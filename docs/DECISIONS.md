@@ -12,6 +12,7 @@
 | D-04 | Codex/engineering agent writes product code; owner and assistant direct, review and accept | This repository is a contract and work-control system, not an invitation for arbitrary coding |
 | D-05 | Short declarative instructions; high macro/micro code quality | Freeze behavior, interfaces, tests and limits; engineers choose idiomatic internal implementation |
 | D-06 | All studied mechanisms remain traceable and prioritized | C01–C20, phase and activation conditions in CAPABILITIES and ROADMAP |
+| D-07 | Engine-first: implement a headless grading core through R5; defer site and LMS | R1–R5 use Python API/CLI, R6 is an explicitly re-approved product extension |
 
 ## Design policies carried from research, proposed for explicit acceptance with product spec
 
@@ -25,7 +26,7 @@ P-01 Teacher-approved rubric is the sole authority for scoring; model-generated 
 | O-02 | Rights to real student submissions, retention/region/provider egress | Before real-data tests or cloud requests | No real personal data; local synthetic only |
 | O-03 | Default inference provider, budget and network permissions | Before live model integration | Offline scripted adapters only |
 | O-04 | Serious-error taxonomy and permitted accepted-risk target | Before auto-grade/risk claims | Human review; uncalibrated risk marked heuristic |
-| O-05 | Specific deploy stack, hosting and frontend ergonomics | Before web app production scaffold | Architectural port/adapter constraint only |
+| O-05 | Hosting, website and frontend ergonomics | Only if R6 web app is later approved | No frontend required for engine delivery |
 | O-06 | First external integrator / LMS / performance SLO | Before external deployment | Stable core API concept, no speculative infrastructure |
 
 ## Decision procedure

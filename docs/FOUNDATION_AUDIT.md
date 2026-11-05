@@ -7,10 +7,10 @@
 | Question | Result |
 | --- | --- |
 | Is this a clean-start repo? | Yes: created from scratch, no import of old Caliber source or Git history; one independent ADR recording the decision |
-| Is there one owner-readable ordered route? | Yes: `planning/work_items.json` is canonical; `docs/ROADMAP.md` is generated and checked for drift; 32 planned outcomes over R0–R6; early website W09 and meaningful scoring UI W24 |
+| Is there one owner-readable ordered route? | Yes: `planning/work_items.json` is canonical; `docs/ROADMAP.md` is generated and checked for drift; engine-first sequence (R0–R5) with UI/integrations deferred to R6 |
 | Are all researched mechanisms represented? | All C01–C20 in `docs/CAPABILITIES.md`, with conditional/future slots explicit |
 | Are critical product/inference authorities separated? | Architecture states teacher rubric > fallible LLM, source spans distinct from truth, scoped math checker, official release outside Core |
-| Does Codex have small, bounded guidance? | Root `AGENTS.md` is short, routes to relevant scope/AC/engineering; first bounded assignment in `planning/CODEX_FIRST_TASK.md` |
+| Does Codex have small, bounded guidance? | Root `AGENTS.md` is short, routes to relevant scope/AC/engineering; bounded Ready Issue in GitHub; no one-off task document |
 | Are testability and uncertainty explicit? | FR-01–18, NFR-01–12, AC-01–21, plus separate unknown/unsupported/tool error and negative cases |
 | Can the documentation contradict its own generated roadmap unnoticed? | `tools/check_repo.py` checks required files, local links, stage/ID/dependencies, capability/FR/NFR/AC presence and generated roadmap; the initial six `unittest` checks were expanded to nine in the audit PR; checks cover correct and broken plans |
 | Does the new repo depend on old code/docs/PR? | No. `docs/SOURCES.md` links research context but says external history is non-normative. No migration needed |
@@ -43,4 +43,8 @@
 
 - Owner reviews `docs/OWNER_PLAYBOOK.md`, `docs/ROADMAP.md`, `docs/DECISIONS.md` (especially O-01–O-03).
 - Verify and enable **main branch protection** (approval, non-bypass, required CI); W01–W05 Issues now exist. First docs integrity run was green; repeat on this audit-fix PR.
-- Codex starts with W02/W03 scoped setup from `planning/CODEX_FIRST_TASK.md`, not an arbitrary checker or architecture rewrite; designer documents open decisions. No coding of the grading engine before approved W03/W04 readiness gate.
+- Codex starts with a scoped Ready GitHub Issue, not an arbitrary checker or architecture rewrite; designer documents open decisions. No coding of the grading engine before approved W03/W04 readiness gate.
+
+## Scope correction (2026-11-05; review PR)
+
+Owner has selected engine-first. Earlier early-browser critical-path steps were invalid. R0–R5 now target a headless library/CLI; R6 is deferred, separately authorized site/integration/pilot. Old one-off Codex task file is removed; GitHub Issues are the sole live assignments. This is a documentation correction, not a completed engine.

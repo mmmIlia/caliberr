@@ -6,10 +6,10 @@
 
 1. **Choose next bounded item** from [Roadmap](ROADMAP.md); open/link a GitHub Issue with FR/NFR/AC, owner, scope/non-goals, dependencies and allowed external actions. Status `Ready` only if DoR passed.
 2. **Short design before coding:** options and tradeoffs when nontrivial; pick simplest sufficient approach consistent with clean boundaries. Material API/data/scoring/security choices → RFC → accepted ADR. Codex can design internals; cannot invent teacher grading policy.
-3. **Small vertical change:** code + tests + one reproducible CLI/API/browser demonstration; no speculative generic framework, excessive indirection or boilerplate to impress review.
+3. **Small vertical change:** code + tests + one reproducible Python API/CLI demonstration (browser only for future UI work); no speculative generic framework, excessive indirection or boilerplate to impress review.
 4. **Self-review:** architecture cohesion and dependency direction; contracts; naming; duplication; failure modes; numerical/math correctness; privacy; test meaningfulness; rollback; doc drift.
 5. **PR + independent review:** link Issue/FR/NFR/AC and exact executed commands/results; run automated checks, show failures honestly. Mathematics/scoring/security cannot be accepted by CI alone.
-6. **Verify and accept:** reviewer checks AC including wrong, unknown, timeout, adversarial cases, regression and UI where relevant. Merge only with approval; close Issue only when DoD achieved; update work item and single owner report.
+6. **Verify and accept:** reviewer checks AC including wrong, unknown, timeout, adversarial cases, regression and UI only for a future authorized adapter. Merge only with approval; close Issue only when DoD achieved; update work item and single owner report.
 
 ## DoR — Definition of Ready
 
@@ -18,6 +18,10 @@ Issue identifies: specific user/technical problem, desired end-to-end result, bo
 ## DoD — Definition of Done
 
 Relevant behavior works **through promised boundary**, not merely a class; actual commands and CI pass or deviations documented; AC evidence is attached; code is typed/idiomatic/readable; regression/security/error paths exercised; no hidden assumptions or unsupported math claims; docs and ADR updated; independent reviewer accepts PR; stage register/Issue links and owner pulse updated. For research DoD is reproducible experiment and conclusion including negative results, not “hypothesis confirmed”.
+
+## Anti-overengineering review
+
+For every new dependency, framework, public abstraction or concurrency feature, identify the **current** FR/AC requiring it, which simpler approach is insufficient and a test proving value. Avoid unused configuration, deeply nested abstractions, duplicated state and mocked-only tests. Review what can be deleted without changing observable behavior. Code must improve overall maintainability, not merely pass green CI.
 
 ## Quality review rubric
 

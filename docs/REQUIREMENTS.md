@@ -19,10 +19,10 @@ Each **FR** below describes observable target behavior, not an implementation cl
 | FR-11 | Apply teacher-approved partial-credit/follow-through and mandatory-method policy deterministically without unsupported double penalties | R4 |
 | FR-12 | Link deductions and feedback to concrete source spans, rules and check results; show unknown/review clearly | R2/R4 |
 | FR-13 | Support conditional critic, limited retries, disagreement and risk/routing policies while retaining original evidence | R5 |
-| FR-14 | Separate AI proposal, teacher correction, teacher approval, official publication and later appeal; never auto-release in first pilot | R1/R4/R6 |
-| FR-15 | Expose headless Core and later external authenticated grade-jobs API with idempotent/asynchronous status where needed | R1/R6 |
+| FR-14 | Core produces a proposal, never an official grade; teacher correction/approval, release and appeal are responsibilities of deferred external application | R1 boundary; R6 app |
+| FR-15 | Stable in-process Python API and CLI first; external authenticated HTTP jobs API and async execution only as later adapters | R1/R5 Core; R6 HTTP |
 | FR-16 | Process multiple works for a frozen task, preserving isolation, ordered versions, retry integrity and distinct caches | R6 |
-| FR-17 | Provide a browser demo early, and later a usable teacher workspace for reviewing individual criteria, source steps and batches | R1/R4/R6 |
+| FR-17 | Later teacher web adapter may inspect and edit Core proposals without changing scoring semantics; it is **not** part of first engine release | R6 (deferred) |
 | FR-18 | Support offline replay, expert-gold evaluation, per-task-family ablation, costs, uncertainty and machine-readable reports | R1–R6 |
 
 ## Non-functional requirements (testable dimensions, thresholds not invented)
@@ -36,7 +36,7 @@ Each **FR** below describes observable target behavior, not an implementation cl
 | NFR-05 | Integrity/reproducibility | Hash/version of submission, rubric, config, provider and checker; immutable audit; repeat-safe jobs |
 | NFR-06 | Maintainability | Clear dependency direction, typed APIs, locally understandable code, no cyclic core↔web imports, contract change tests and review |
 | NFR-07 | Observability and debuggability | Trace across stages with scoped checks, failure reasons, versions and cost without leaking full student text |
-| NFR-08 | Accessibility and UX | Teacher can inspect/edit proposal and unknown without guessing, keyboard path and browser E2E on essential flow |
+| NFR-08 | Accessibility and UX (deferred UI) | Browser keyboard flow, feedback and E2E only when R6 website is authorized |
 | NFR-09 | Performance and cost | Measure end-to-end task prep amortization, p50/p95 and cost per reviewed submission before setting SLO |
 | NFR-10 | Extensibility/portability | New tool/provider/subject strategy by documented port without changing normative scoring semantics |
 | NFR-11 | Correct release boundary | Official grade cannot appear to student before authorized release; approval/action log and permissions test |
