@@ -68,7 +68,7 @@
       "track": "engine",
       "name_ru": "Выбрать минимальный стек и исполняемые quality gates",
       "why_ru": "Проверять код, а не обещания качества",
-      "outcome_ru": "ADR со стеком/зависимостями; lint/type/unit/contract/security commands, CI; запрет лишнего",
+      "outcome_ru": "Обоснованный минимальный Python toolchain; реальные lint/type/test/CI команды на существующем коде, проверка отказа на негативном контроле; Core contract/math gates активируются в W06–W09",
       "depends_on": [
         "W01"
       ],
