@@ -20,7 +20,7 @@ class DocumentIntegrityTests(unittest.TestCase):
     def test_duplicate_or_missing_work_ids_rejected(self):
         corrupt=[dict(x) for x in self.items]
         corrupt[5]['id']=corrupt[4]['id']
-        self.assertTrue(any('W01–W32' in x for x in validate_plan(corrupt)))
+        self.assertTrue(any('sequential W01–Wnn' in x for x in validate_plan(corrupt)))
 
     def test_forward_dependency_rejected(self):
         corrupt=[dict(x) for x in self.items]
@@ -37,6 +37,16 @@ class DocumentIntegrityTests(unittest.TestCase):
             p=Path(d)/'bad.md'
             p.write_text('[fail](missing.md)',encoding='utf-8')
             self.assertEqual(len(relative_links_broken(p)), 1)
+
+    def test_work_status_must_not_be_duplicated_in_plan(self):
+        corrupt=[dict(x) for x in self.items]
+        corrupt[0]['execution']='done'
+        self.assertTrue(any('duplicates GitHub Issue' in x for x in validate_plan(corrupt)))
+
+    def test_malformed_issue_link_rejected(self):
+        corrupt=[dict(x) for x in self.items]
+        corrupt[0]['issue_url']='https://example.com/not-a-real-issue'
+        self.assertTrue(any('invalid GitHub issue URL' in x for x in validate_plan(corrupt)))
 
     def test_roadmap_deterministic(self):
         self.assertEqual(render(self.items),render(json.loads(json.dumps(self.items))))

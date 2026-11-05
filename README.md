@@ -19,7 +19,7 @@
 
 ## Следующее действие
 
-**W01 — приёмка основы**: подтвердить границы и политику учебных примеров в [решениях](docs/DECISIONS.md). Затем **W02** — первые три демонстрационных задания (интеграл, предел/производная, контур ТФКП), **W03** — контракты ядра. Не начинать со случайного математического checker.
+**Начало W01 — приёмка основы**: подтвердить границы и политику учебных примеров в [решениях](docs/DECISIONS.md). Затем **W02** — первые три демонстрационных задания (интеграл, предел/производная, контур ТФКП), **W03** — контракты ядра. Не начинать со случайного математического checker.
 
 ## Прогресс — один источник очередности
 
@@ -34,32 +34,18 @@ python3 -m unittest discover -s tests -v
 
 The above checks validate documentary integrity, **not the application**, which does not yet exist. See [Engineering](docs/ENGINEERING.md) for stronger mandatory gates once code is added.
 
-## Опубликовать независимый Git-репозиторий на GitHub
+## GitHub — актуальное состояние
 
-Создай **пустой приватный** репозиторий `caliberr` в своём GitHub **без автогенерации README**, на странице https://github.com/new.
-
-**Если скачал Git bundle** (содержит готовую Git-историю):
+**[mmmIlia/caliberr](https://github.com/mmmIlia/caliberr)** — созданный независимый приватный репозиторий. Исходники проектной основы опубликованы на ветке `main`. [Issues W01–W05](https://github.com/mmmIlia/caliberr/issues) заведены; живая готовность — только по их статусам, PR и проверкам.
 
 ```bash
-git clone caliberr.git.bundle caliberr
+git clone git@github.com:mmmIlia/caliberr.git
 cd caliberr
-git remote set-url origin git@github.com:<ACCOUNT>/caliberr.git
-git push -u origin main
+python3 tools/check_repo.py
+python3 -m unittest discover -s tests -v
 ```
 
-**Если скачал ZIP** (обычные исходные файлы без Git-истории):
-
-```bash
-unzip caliberr-starter.zip
-cd caliberr
-git init -b main
-git add .
-git commit -m "docs: bootstrap independent caliberr"
-git remote add origin git@github.com:<ACCOUNT>/caliberr.git
-git push -u origin main
-```
-
-Замени `<ACCOUNT>` на свой GitHub login, используй HTTPS remote при отсутствии SSH-настройки. Для аутентификации нужен GitHub-доступ у тебя; в архив не включены ключи и токены. **Если новую приватную репу не видит подключённый GitHub-инструмент, настрой доступ приложения к этой репе.**
+Голые документальные проверки **не удостоверяют** интеллектуальный Core. Защита `main`, независимые review и дополнительные проверки приложения требуют отдельной настройки/проверки в GitHub.
 
 ## Product boundary
 

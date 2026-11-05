@@ -42,9 +42,9 @@ def relative_links_broken(path: Path) -> list[str]:
 def validate_plan(items: list[dict]) -> list[str]:
     errs: list[str] = []
     ids = [x.get('id') for x in items]
-    expected = [f'W{i:02d}' for i in range(1, 33)]
+    expected = [f'W{i:02d}' for i in range(1, len(ids)+1)]
     if ids != expected:
-        errs.append('Ordered work IDs must be exactly W01–W32 without gaps/duplicates')
+        errs.append('Ordered work IDs must be sequential W01–Wnn without gaps/duplicates')
     known = set()
     phases = {f'R{i}' for i in range(7)}
     from_phase = [int(x.get('phase', 'RX')[-1]) for x in items if re.fullmatch(r'R[0-6]',x.get('phase',''))]
@@ -56,8 +56,11 @@ def validate_plan(items: list[dict]) -> list[str]:
             errs.append(f'{wid}: invalid phase')
         if not all(item.get(k) for k in ('name', 'why', 'outcome', 'name_ru', 'why_ru', 'outcome_ru', 'capabilities', 'requirements')):
             errs.append(f'{wid}: missing why/outcome/capability/requirements or Russian owner copy')
-        if item.get('execution') not in {'not_started'}:
-            errs.append(f'{wid}: execution state is not_supported evidence; initial plan must be not_started')
+        if 'execution' in item:
+            errs.append(f'{wid}: execution state duplicates GitHub Issue status; remove from plan')
+        issue_url = item.get('issue_url')
+        if issue_url is not None and not re.fullmatch(r'https://github\.com/mmmIlia/caliberr/issues/[1-9]\d*', issue_url):
+            errs.append(f'{wid}: invalid GitHub issue URL')
         for dep in item.get('depends_on', []):
             if dep not in known:
                 errs.append(f'{wid}: dependency {dep} is missing, future or cyclic')
