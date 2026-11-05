@@ -461,8 +461,9 @@
         "W23"
       ],
       "capabilities": [
-        "C06",
-        "C12"
+        "C01",
+        "C05",
+        "C06"
       ],
       "requirements": [
         "FR-05",
