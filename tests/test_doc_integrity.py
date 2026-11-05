@@ -82,7 +82,7 @@ class DocumentIntegrityTests(unittest.TestCase):
         self.assertEqual(by_id['W04']['depends_on'], ['W01'])
         self.assertEqual(by_id['W05']['depends_on'], ['W02', 'W03', 'W04'])
         self.assertIn('LLM', self.releases[1]['after_ru'])
-        self.assertIn('ТФКП', self.releases[3]['after_ru'])
+        self.assertIn('ТФКП', self.releases[3]['name_ru'])
 
     def test_roadmap_deterministic(self):
         self.assertEqual(render(self.items,self.releases),render(json.loads(json.dumps(self.items)),json.loads(json.dumps(self.releases))))
