@@ -29,7 +29,7 @@ class DocumentIntegrityTests(unittest.TestCase):
 
     def test_missing_outcome_rejected(self):
         corrupt=[dict(x) for x in self.items]
-        corrupt[0]['outcome']=''
+        corrupt[0]['outcome_ru']=''
         self.assertTrue(any('missing why/outcome' in x for x in validate_plan(corrupt)))
 
     def test_missing_relative_link_detected(self):
