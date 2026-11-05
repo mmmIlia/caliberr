@@ -44,19 +44,22 @@ Report **what invariant each test checks, what it cannot establish, and the most
 Use the exact setup/check commands in [README](../README.md#локальная-разработка-и-проверки-w04).
 [ADR-0002](../adr/0002-python-quality-harness.md) records the tooling decision for
 [Issue #4](https://github.com/mmmIlia/caliberr/issues/4), NFR-05/06/12.
-There is no Grading Engine implementation and no product AC is demonstrated by this CI.
+W06 activates the first offline scripted Core contract, not mathematical grading.
+[Executable examples and limits](../examples/w06/README.md) distinguish the implemented
+contract/failure/authority evidence from future mathematical and scoring acceptance.
 
 | Active now | Detects / limits |
 | --- | --- |
 | `pip install -r requirements-dev.txt`, `pip check` | Exact direct/transitive tool versions, wheel SHA-256 validation, no source builds, installed dependency compatibility. Hashes do not prove upstream code is safe. |
+| `pip install --no-build-isolation --no-deps -e .` | Installs the local Core and console script using the pinned build tool; no runtime dependencies. |
 | `ruff format --check .` | Formatting drift in Python files. |
 | `ruff check .` | Undefined/unused names, broken imports ordering, selected syntax/control-flow mistakes (E4/E7/E9/F/I). Not architectural or mathematical correctness. |
 | `mypy` | Strict checking of all discovered Python files, including test bodies; missing annotations, incompatible annotated arguments/returns. The existing JSON plan remains `Any` inside `dict[str, Any]`; this is not schema validation. |
-| `tools/check_repo.py` + `unittest discover -s tests -v` | Required docs/local links, plan ordering/dependencies, release metadata, generated roadmap drift and existing negative integrity cases. No grading or gold evidence. |
+| `tools/check_repo.py` + `unittest discover -s tests -v` | Docs/plan integrity plus strict Core request/candidate validation, source/hash/replay, API/installed CLI parity, failure/authority scenarios and dependency direction. No mathematical grading or gold evidence. |
 
-Ruff and mypy discover new Python files from the repository root; no empty `src` package or
-product test suite is created. Add discoverable `test_*.py` tests under `tests` with the first
-feature; subdirectories need to support unittest discovery. Keep any third-party environments
+Ruff and mypy discover Python files from the repository root, including the W06 `caliberr`
+package and Core tests. Add discoverable `test_*.py` tests under `tests`;
+subdirectories need to support unittest discovery. Keep any third-party environments
 outside the repo or in the standard ignored `.venv`. Existing standalone tools use `tools` as
 the mypy import path; test imports have a narrowly scoped E402 exemption for their explicit
 path setup. Do not copy that workaround into a future packaged Core.

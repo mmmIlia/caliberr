@@ -1,0 +1,51 @@
+{
+  "findings": [
+    {
+      "id": "f1",
+      "claim": "Множитель положителен на D",
+      "spans": [
+        {
+          "submission_hash": "sha256:e086702778ec9b2f1a0182b1767e9ab8c5a08c5a94962ac711778d8b67ff3ba2",
+          "start": 0,
+          "end": 53
+        }
+      ],
+      "interpretation_id": null,
+      "assumptions": [
+        "D=[−1,∞) \\ {0}",
+        "√ — неотрицательный вещественный корень"
+      ],
+      "scope": "Первая строка, только знак множителя",
+      "producer": {
+        "kind": "scripted",
+        "id": "L-A1-direct",
+        "version": "1"
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "criterion_id": "L-P",
+      "level_id": null,
+      "evidence_ids": [
+        "f1"
+      ],
+      "rationale": "Есть гипотеза о предпосылках; требуемая полнота не утверждена",
+      "unresolved_reason": "O-01"
+    },
+    {
+      "criterion_id": "L-T",
+      "level_id": null,
+      "evidence_ids": [],
+      "rationale": "Преобразования не оценивались",
+      "unresolved_reason": "O-01"
+    },
+    {
+      "criterion_id": "L-C",
+      "level_id": null,
+      "evidence_ids": [],
+      "rationale": "Достаточность объяснения не утверждена",
+      "unresolved_reason": "O-01"
+    }
+  ]
+}
