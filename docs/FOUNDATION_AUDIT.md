@@ -28,10 +28,12 @@
 
 ## Post-publication adversarial findings (2026-11-05)
 
+- **High (corrected in review PR):** first CI mistakenly rejected all future `backend/`, `frontend/` or `src/` folders as a violation of clean-start. That would have blocked actual product implementation. Restrict checks only to private/student-data directories; add a regression test proving app directories allowed.
 - **High (corrected in review PR):** initial `work_items.json` contained an `execution=not_started` field and `validate_plan()` rejected every future value. This made updating progress impossible while simultaneously promising a live tracking system. Resolution: remove execution from the static ordered plan; live status belongs exclusively to GitHub Issues.
 - **Medium (corrected in review PR):** README and Owner Playbook still instructed the owner to create a repository after it was already published. Resolution: current links and status, dated.
 - **Medium (corrected in review PR):** roadmap items lacked direct links to real Issues. Resolution: first five W items now link Issues without storing their status in JSON.
 - **Medium (known):** SRS→AC coverage check is syntactic, not a proof of thorough scenario design or mathematical correctness; independent R0 handoff must inspect substance.
+- **Medium (open):** C01–C20 are explicitly covered, but individual one-to-one traceability of the historical 38 Frankenstein responsibilities was not independently proven in this new repo. Audit mapping at W01 before claiming the full 38 are implemented or even formally specified.
 - **Medium (known):** `actions/checkout@v4` and `actions/setup-python@v5` are not pinned to full immutable commit SHAs; before security-sensitive deployments pin and review supply-chain policy.
 - **High (open):** no normative teacher rubric/gold, no allowed live inference provider/budget, no real student data rights, no application implementation; do not mark R1 Ready.
 - **High (open):** mandatory branch protection is not verified; the connected GitHub API cannot read protection (403), and ruleset endpoint reports a plan limitation for private repos. Do not claim PR reviews are technically enforced; owner should verify available settings and use manual review until enforcement is possible.

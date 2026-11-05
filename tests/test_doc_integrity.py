@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT / 'tools'))
-from check_repo import audit, relative_links_broken, validate_plan
+from check_repo import audit, relative_links_broken, validate_plan, forbidden_paths
 from build_plan import render
 
 
@@ -47,6 +47,16 @@ class DocumentIntegrityTests(unittest.TestCase):
         corrupt=[dict(x) for x in self.items]
         corrupt[0]['issue_url']='https://example.com/not-a-real-issue'
         self.assertTrue(any('invalid GitHub issue URL' in x for x in validate_plan(corrupt)))
+
+    def test_application_directory_is_allowed_but_private_data_is_not(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            (root/'backend').mkdir()
+            (root/'frontend').mkdir()
+            (root/'src').mkdir()
+            self.assertEqual(forbidden_paths(root), [])
+            (root/'student_data').mkdir()
+            self.assertEqual(forbidden_paths(root), ['student_data'])
 
     def test_roadmap_deterministic(self):
         self.assertEqual(render(self.items),render(json.loads(json.dumps(self.items))))

@@ -74,6 +74,12 @@ def validate_plan(items: list[dict]) -> list[str]:
     return errs
 
 
+def forbidden_paths(root: Path) -> list[str]:
+    # Application modules are expected once implementation starts. Only private data must be absent.
+    restricted = ('student_data', 'private', 'real_submissions', 'secrets')
+    return [x for x in restricted if (root / x).exists()]
+
+
 def audit() -> list[str]:
     errors: list[str] = []
     for name in REQUIRED:
@@ -118,8 +124,8 @@ def audit() -> list[str]:
     for i in range(7):
         if f'R{i}' not in (ROOT / 'docs/ROADMAP.md').read_text(encoding='utf-8'):
             errors.append(f'Roadmap missing R{i}')
-    if any((ROOT / x).exists() for x in ('backend','frontend','src','student_data','private')):
-        errors.append('Clean foundation unexpectedly includes application/student-data directories')
+    for name in forbidden_paths(ROOT):
+        errors.append(f'Forbidden student-data/private directory tracked at repo root: {name}')
     return errors
 
 
