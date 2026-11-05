@@ -33,6 +33,12 @@ For every new dependency, framework, public abstraction or concurrency feature, 
 
 Reference principles: [Google Engineering Practices](https://google.github.io/eng-practices/review/) and [OpenAI guidance on compact AGENTS.md](https://openai.com/index/harness-engineering/); apply as engineering ideas, not as a claim of official compliance.
 
+## What counts as real verification
+
+Tests are **evidence, not a scorecard**. For each consequential change, name plausible failure modes and a check that would fail if the implementation were subtly wrong. Prefer independent mathematical oracles, counterexamples, boundary/domain cases and metamorphic or property-based checks where they actually expose defects. Separate implementation from adversarial review: the reviewer tries to falsify assumptions and test setup, not just rerun happy paths. A discovered defect gets a minimal regression case. Documentation-only CI proves only documentation integrity.
+
+Report **what invariant each test checks, what it cannot establish, and the most important untested scenario**. A large test count, green CI or coverage percent never suffices as correctness evidence.
+
 ## Status, ownership and reports
 
 GitHub Issues = live execution. Suggested states `Backlog → Ready → In progress → PR review → Verification → Done`, plus `Blocked` and `Parked`. Work-item JSON is an ordered **scope** record and must not become a competing manually-updated Kanban. Update it at stage acceptance and include exact evidence links; any manual Notion overview is dated and non-live.
