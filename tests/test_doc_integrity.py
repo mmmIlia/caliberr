@@ -6,13 +6,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT / 'tools'))
-from check_repo import audit, relative_links_broken, validate_plan, forbidden_paths
+from check_repo import audit, relative_links_broken, validate_plan, validate_releases, forbidden_paths
 from build_plan import render
 
 
 class DocumentIntegrityTests(unittest.TestCase):
     def setUp(self):
-        self.items=json.loads((ROOT/'planning/work_items.json').read_text(encoding='utf-8'))['items']
+        self.plan=json.loads((ROOT/'planning/work_items.json').read_text(encoding='utf-8'))
+        self.items=self.plan['items']
+        self.releases=self.plan['releases']
 
     def test_actual_docs_integrity(self):
         self.assertEqual(audit(), [])
@@ -64,8 +66,26 @@ class DocumentIntegrityTests(unittest.TestCase):
             self.assertEqual(item['track'], 'engine' if item['phase'] != 'R6' else 'later_product')
         self.assertFalse((ROOT / 'planning/CODEX_FIRST_TASK.md').exists())
 
+    def test_release_without_demonstration_rejected(self):
+        corrupt = [dict(release) for release in self.releases]
+        corrupt[1]['demo_ru'] = ''
+        self.assertTrue(any('missing demonstrated result' in x
+                            for x in validate_releases(corrupt, self.items)))
+
+    def test_missing_release_rejected(self):
+        self.assertTrue(any('exactly R0..R6' in x
+                            for x in validate_releases(self.releases[:-1], self.items)))
+
+    def test_parallel_foundation_dependencies_and_first_real_demo(self):
+        by_id = {item['id']: item for item in self.items}
+        self.assertEqual(by_id['W03']['depends_on'], ['W01'])
+        self.assertEqual(by_id['W04']['depends_on'], ['W01'])
+        self.assertEqual(by_id['W05']['depends_on'], ['W02', 'W03', 'W04'])
+        self.assertIn('LLM', self.releases[1]['after_ru'])
+        self.assertIn('ТФКП', self.releases[3]['name_ru'])
+
     def test_roadmap_deterministic(self):
-        self.assertEqual(render(self.items),render(json.loads(json.dumps(self.items))))
+        self.assertEqual(render(self.items,self.releases),render(json.loads(json.dumps(self.items)),json.loads(json.dumps(self.releases))))
 
 
 if __name__ == '__main__':

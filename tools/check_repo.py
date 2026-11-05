@@ -80,6 +80,28 @@ def validate_plan(items: list[dict]) -> list[str]:
     return errs
 
 
+def validate_releases(releases: list[dict], items: list[dict]) -> list[str]:
+    """Every work item must be represented by exactly one owner-visible delivery."""
+    errors: list[str] = []
+    expected = [f"R{i}" for i in range(7)]
+    if [r.get("id") for r in releases] != expected:
+        errors.append("Functional releases must be exactly R0..R6, ordered and unique")
+    required = ("name_ru", "before_ru", "after_ru", "demo_ru",
+                "experiment_ru", "limitations_ru")
+    for release in releases:
+        rid = release.get("id", "unknown")
+        if not all(isinstance(release.get(k), str) and release[k].strip() for k in required):
+            errors.append(f"{rid}: missing demonstrated result, mechanisms evidence or limitations")
+        estimate = release.get("estimate_codex_assignments")
+        if (not isinstance(estimate, list) or len(estimate) != 2
+                or any(type(n) is not int or n < 1 for n in estimate)
+                or estimate[0] > estimate[1]):
+            errors.append(f"{rid}: invalid rough engineering assignment range")
+        if not any(item.get("phase") == rid for item in items):
+            errors.append(f"{rid}: release contains no work items")
+    return errors
+
+
 def forbidden_paths(root: Path) -> list[str]:
     # Application modules are expected once implementation starts. Only private data must be absent.
     restricted = ('student_data', 'private', 'real_submissions', 'secrets')
@@ -100,8 +122,9 @@ def audit() -> list[str]:
     data = json.loads((ROOT / 'planning' / 'work_items.json').read_text(encoding='utf-8'))
     items = data['items']
     errors.extend(validate_plan(items))
+    errors.extend(validate_releases(data.get('releases', []), items))
     from build_plan import render
-    if (ROOT / 'docs/ROADMAP.md').read_text(encoding='utf-8') != render(items):
+    if (ROOT / 'docs/ROADMAP.md').read_text(encoding='utf-8') != render(items, data['releases']):
         errors.append('ROADMAP.md has drifted: run python3 tools/build_plan.py')
     req_text = (ROOT / 'docs/REQUIREMENTS.md').read_text(encoding='utf-8')
     caps_text = (ROOT / 'docs/CAPABILITIES.md').read_text(encoding='utf-8')
@@ -142,7 +165,7 @@ def main() -> None:
         for e in errors:
             print(' -', e)
         sys.exit(1)
-    print(f"OK: required docs, local links, {len(json.loads((ROOT / 'planning/work_items.json').read_text(encoding='utf-8'))['items'])} ordered works/dependencies, C01–C20, FR/NFR, AC and generated roadmap")
+    print('OK: required docs, local links, R0–R6 functional deliveries, ordered W01–W33 dependencies, C01–C20, FR/NFR, AC and generated roadmap')
     print('Note: no application code, quality, live GitHub state or mathematical performance was tested.')
 
 
