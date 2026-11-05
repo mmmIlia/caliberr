@@ -24,6 +24,7 @@
 | **PRM/SFT** | Process Reward Model / Supervised Fine-Tuning → future only with independent expert data |
 | **LMS/LTI** | Learning Management System / Learning Tools Interoperability → optional integration adapters |
 | **BYOK** | Bring Your Own Key → optional model-provider configuration |
-| **R0–R6** | Delivery stages in [Roadmap](ROADMAP.md); one new product, not seven products |
+| **R0–R6** | Functional deliveries in [Roadmap](ROADMAP.md); one product. Active stage has a **specific** contract (e.g. [R1](releases/R1_BASELINE_GRADER.md)), not just repeated general FR/AC |
+| **R1-AC01…** | Stage-specific acceptance conditions; unique to a release. A Wxx Issue additionally has its **own** observable acceptance examples. Do not invent new expansions of FR/NFR for each stage |
 | **C01–C20** | Research capability IDs in [CAPABILITIES](CAPABILITIES.md); slot does not mean implemented |
 | **A–G** | Experimental arms in [EVALUATION](EVALUATION.md), **same research labels**, clean A baseline instead of old code |

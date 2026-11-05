@@ -114,6 +114,9 @@ def validate_releases(releases: list[dict[str, Any]], items: list[dict[str, Any]
         errors.append("Functional releases must be exactly R0..R6, ordered and unique")
     required = ("name_ru", "before_ru", "after_ru", "demo_ru", "experiment_ru", "limitations_ru")
     for release in releases:
+        spec_path = release.get("spec_path")
+        if spec_path and (not isinstance(spec_path, str) or not (ROOT / spec_path).is_file()):
+            errors.append(f"{release.get('id')}: release specification link is missing")
         rid = release.get("id", "unknown")
         if not all(isinstance(release.get(k), str) and release[k].strip() for k in required):
             errors.append(f"{rid}: missing demonstrated result, mechanisms evidence or limitations")
