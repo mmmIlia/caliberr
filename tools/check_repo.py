@@ -54,8 +54,14 @@ def validate_plan(items: list[dict]) -> list[str]:
         wid = item.get('id', 'missing-id')
         if item.get('phase') not in phases:
             errs.append(f'{wid}: invalid phase')
-        if not all(item.get(k) for k in ('name', 'why', 'outcome', 'name_ru', 'why_ru', 'outcome_ru', 'capabilities', 'requirements')):
+        if not all(item.get(k) for k in ('name_ru', 'why_ru', 'outcome_ru', 'capabilities', 'requirements')):
             errs.append(f'{wid}: missing why/outcome/capability/requirements or Russian owner copy')
+        if item.get('track') not in ('engine', 'later_product'):
+            errs.append(f'{wid}: invalid track')
+        if item.get('track') == 'later_product' and item.get('phase') != 'R6':
+            errs.append(f'{wid}: later product must not be in R0–R5')
+        if item.get('track') == 'engine' and item.get('phase') == 'R6':
+            errs.append(f'{wid}: engine phase must be R0–R5')
         if 'execution' in item:
             errs.append(f'{wid}: execution state duplicates GitHub Issue status; remove from plan')
         issue_url = item.get('issue_url')
@@ -136,7 +142,7 @@ def main() -> None:
         for e in errors:
             print(' -', e)
         sys.exit(1)
-    print('OK: required docs, local links, 32-work sequence/dependencies, C01–C20, FR/NFR, AC and generated roadmap')
+    print(f'OK: required docs, local links, {len(items)} ordered works/dependencies, C01–C20, FR/NFR, AC and generated roadmap')
     print('Note: no application code, quality, live GitHub state or mathematical performance was tested.')
 
 

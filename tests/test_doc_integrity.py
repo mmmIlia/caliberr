@@ -58,6 +58,12 @@ class DocumentIntegrityTests(unittest.TestCase):
             (root/'student_data').mkdir()
             self.assertEqual(forbidden_paths(root), ['student_data'])
 
+    def test_engine_first_ui_deferred_and_no_oneoff_task(self):
+        self.assertEqual(len(self.items), 33)
+        for item in self.items:
+            self.assertEqual(item['track'], 'engine' if item['phase'] != 'R6' else 'later_product')
+        self.assertFalse((ROOT / 'planning/CODEX_FIRST_TASK.md').exists())
+
     def test_roadmap_deterministic(self):
         self.assertEqual(render(self.items),render(json.loads(json.dumps(self.items))))
 
