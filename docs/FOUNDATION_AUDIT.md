@@ -12,7 +12,7 @@
 | Are critical product/inference authorities separated? | Architecture states teacher rubric > fallible LLM, source spans distinct from truth, scoped math checker, official release outside Core |
 | Does Codex have small, bounded guidance? | Root `AGENTS.md` is short, routes to relevant scope/AC/engineering; first bounded assignment in `planning/CODEX_FIRST_TASK.md` |
 | Are testability and uncertainty explicit? | FR-01–18, NFR-01–12, AC-01–21, plus separate unknown/unsupported/tool error and negative cases |
-| Can the documentation contradict its own generated roadmap unnoticed? | `tools/check_repo.py` checks required files, local links, stage/ID/dependencies, capability/FR/NFR/AC presence and generated roadmap; six `unittest` checks exercise correct and broken plans |
+| Can the documentation contradict its own generated roadmap unnoticed? | `tools/check_repo.py` checks required files, local links, stage/ID/dependencies, capability/FR/NFR/AC presence and generated roadmap; the initial six `unittest` checks were expanded to nine in the audit PR; checks cover correct and broken plans |
 | Does the new repo depend on old code/docs/PR? | No. `docs/SOURCES.md` links research context but says external history is non-normative. No migration needed |
 
 ## Adversarial review: what remains unsafe or unproven
