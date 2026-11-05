@@ -4,5 +4,5 @@ Accepted architecture/policy changes are append-only: `0001-...md`, `0002-...md`
 
 Use [TEMPLATE](TEMPLATE.md) for alternatives, risks and migration. **Current repository creation does not imply full acceptance of all draft technical choices.** The owner has explicitly selected a clean start and first domain; technical internals and provider stack remain proposed.
 
-[ADR-0003: минимальные Core-контракты из W02](0003-minimal-core-contracts.md) — Proposed,
-W03 / Issue #3; до принятия не является реализованной или утверждённой границей Core.
+[ADR-0003: минимальные Core-контракты из W02](0003-minimal-core-contracts.md) — Accepted,
+W03 / Issue #3; утверждённая граница первого Core, **не реализованный движок**. Изменение существенной семантики — новым ADR.
