@@ -6,6 +6,12 @@ Work item `Wxx` / Issue #...; FR/NFR/AC IDs; previous behavior → working resul
 - Supported and unsupported mathematical scope, assumptions and risks.
 - No product-scoring policy invented without teacher/owner authority.
 
+## Owner-facing status and handoff
+- **Absolute position:** phase/work item, capabilities implemented vs planned, Issue/PR state.
+- **Relative change:** what changed, how/why, benefits, trade-offs, remaining risks.
+- **Owner action needed (or explicitly none):** ...
+- **Next justified work / blocker:** ...
+
 ## Demonstration
 - Reproduction steps using a **synthetic** fixture, with expected outcome, CLI/API/browser evidence.
 
