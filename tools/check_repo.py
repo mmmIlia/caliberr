@@ -142,7 +142,7 @@ def main() -> None:
         for e in errors:
             print(' -', e)
         sys.exit(1)
-    print(f'OK: required docs, local links, {len(items)} ordered works/dependencies, C01–C20, FR/NFR, AC and generated roadmap')
+    print(f"OK: required docs, local links, {len(json.loads((ROOT / 'planning/work_items.json').read_text(encoding='utf-8'))['items'])} ordered works/dependencies, C01–C20, FR/NFR, AC and generated roadmap")
     print('Note: no application code, quality, live GitHub state or mathematical performance was tested.')
 
 
