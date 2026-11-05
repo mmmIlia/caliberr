@@ -97,6 +97,10 @@ trap - EXIT
 # Expected: success, exit 0; then run all README checks.
 ```
 
+## Source availability and non-code deliverables
+
+The [operating agreement](OWNER_PLAYBOOK.md) governs role boundaries, recovering project context and owner reports. Check live `main`, Issue, normative decisions and available permissions before implementation. If a source is inaccessible, flag the precise limitation; do not silently substitute assumptions. For W02 fixtures and W04 tooling, require **their own promised artifacts and adversarial evidence**; an executable Core demo and Core-only math tests cannot be demanded before Core exists.
+
 ## Status, ownership and reports
 
 GitHub Issues = live execution. Suggested states `Backlog → Ready → In progress → PR review → Verification → Done`, plus `Blocked` and `Parked`. Work-item JSON is an ordered **scope** record and must not become a competing manually-updated Kanban. Update it at stage acceptance and include exact evidence links; any manual Notion overview is dated and non-live.
