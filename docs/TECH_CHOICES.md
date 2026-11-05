@@ -9,7 +9,7 @@
 | Real/complex CAS | SymPy for selected exact checks, safe parsing | mpmath for diagnosis only; CAS cannot certify arbitrary analytic proof or branch conditions |
 | SMT/formal | Z3/Lean only in scoped plugins later | High complexity; show math claim scope and formalization errors |
 | Provider interface | Small port + adapters | No default provider until owner budget and data residency approval |
-| Web/API | Thin Python HTTP adapter and TS/React teacher studio are candidates | Evaluate stack consistency, maintenance, browser QA, time to MVP; don't build LMS |
+| Web/API | Deferred to R6: optional HTTP service and teacher studio | No frontend choice/build in R0–R5; ship Python API/CLI engine |
 | Persistence/jobs | PostgreSQL and bounded worker queue if needed | No storage before first vertical contract; immutable events, retry/idempotency always required for live jobs |
 | Testing | Python unit/property/contract; browser Playwright; static typing/lint | Choose commands and pin versions in the first implementation PR; never claim a command is wired before it exists |
 

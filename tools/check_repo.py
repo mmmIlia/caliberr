@@ -42,9 +42,9 @@ def relative_links_broken(path: Path) -> list[str]:
 def validate_plan(items: list[dict]) -> list[str]:
     errs: list[str] = []
     ids = [x.get('id') for x in items]
-    expected = [f'W{i:02d}' for i in range(1, 33)]
+    expected = [f'W{i:02d}' for i in range(1, len(ids)+1)]
     if ids != expected:
-        errs.append('Ordered work IDs must be exactly W01–W32 without gaps/duplicates')
+        errs.append('Ordered work IDs must be sequential W01–Wnn without gaps/duplicates')
     known = set()
     phases = {f'R{i}' for i in range(7)}
     from_phase = [int(x.get('phase', 'RX')[-1]) for x in items if re.fullmatch(r'R[0-6]',x.get('phase',''))]
@@ -54,10 +54,19 @@ def validate_plan(items: list[dict]) -> list[str]:
         wid = item.get('id', 'missing-id')
         if item.get('phase') not in phases:
             errs.append(f'{wid}: invalid phase')
-        if not all(item.get(k) for k in ('name', 'why', 'outcome', 'name_ru', 'why_ru', 'outcome_ru', 'capabilities', 'requirements')):
+        if not all(item.get(k) for k in ('name_ru', 'why_ru', 'outcome_ru', 'capabilities', 'requirements')):
             errs.append(f'{wid}: missing why/outcome/capability/requirements or Russian owner copy')
-        if item.get('execution') not in {'not_started'}:
-            errs.append(f'{wid}: execution state is not_supported evidence; initial plan must be not_started')
+        if item.get('track') not in ('engine', 'later_product'):
+            errs.append(f'{wid}: invalid track')
+        if item.get('track') == 'later_product' and item.get('phase') != 'R6':
+            errs.append(f'{wid}: later product must not be in R0–R5')
+        if item.get('track') == 'engine' and item.get('phase') == 'R6':
+            errs.append(f'{wid}: engine phase must be R0–R5')
+        if 'execution' in item:
+            errs.append(f'{wid}: execution state duplicates GitHub Issue status; remove from plan')
+        issue_url = item.get('issue_url')
+        if issue_url is not None and not re.fullmatch(r'https://github\.com/mmmIlia/caliberr/issues/[1-9]\d*', issue_url):
+            errs.append(f'{wid}: invalid GitHub issue URL')
         for dep in item.get('depends_on', []):
             if dep not in known:
                 errs.append(f'{wid}: dependency {dep} is missing, future or cyclic')
@@ -69,6 +78,12 @@ def validate_plan(items: list[dict]) -> list[str]:
                 errs.append(f'{wid}: invalid requirement {fr}')
         known.add(wid)
     return errs
+
+
+def forbidden_paths(root: Path) -> list[str]:
+    # Application modules are expected once implementation starts. Only private data must be absent.
+    restricted = ('student_data', 'private', 'real_submissions', 'secrets')
+    return [x for x in restricted if (root / x).exists()]
 
 
 def audit() -> list[str]:
@@ -115,8 +130,8 @@ def audit() -> list[str]:
     for i in range(7):
         if f'R{i}' not in (ROOT / 'docs/ROADMAP.md').read_text(encoding='utf-8'):
             errors.append(f'Roadmap missing R{i}')
-    if any((ROOT / x).exists() for x in ('backend','frontend','src','student_data','private')):
-        errors.append('Clean foundation unexpectedly includes application/student-data directories')
+    for name in forbidden_paths(ROOT):
+        errors.append(f'Forbidden student-data/private directory tracked at repo root: {name}')
     return errors
 
 
@@ -127,7 +142,7 @@ def main() -> None:
         for e in errors:
             print(' -', e)
         sys.exit(1)
-    print('OK: required docs, local links, 32-work sequence/dependencies, C01–C20, FR/NFR, AC and generated roadmap')
+    print(f"OK: required docs, local links, {len(json.loads((ROOT / 'planning/work_items.json').read_text(encoding='utf-8'))['items'])} ordered works/dependencies, C01–C20, FR/NFR, AC and generated roadmap")
     print('Note: no application code, quality, live GitHub state or mathematical performance was tested.')
 
 

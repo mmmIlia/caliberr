@@ -23,7 +23,7 @@
 | AC-15 | Teacher edits proposed rubric level | Official decision distinct from model; totals recompute; history immutable | FR-14, NFR-11 |
 | AC-16 | Student accesses unreleased answer/grade | Denied with authorization test; release gate must be explicit | FR-14, NFR-11 |
 | AC-17 | Two duplicate job requests | Idempotent processing/publication; retries cannot double-grade or lose trace | FR-15, FR-16 |
-| AC-18 | CLI vs API vs teacher site for same frozen input | Semantics and versions identical; interface-specific errors only | FR-15, FR-17 |
+| AC-18 | Python API vs CLI now, and teacher site later for same frozen input | Python API/CLI have identical grading semantics and versions; site parity after R6 adapter exists | FR-15, FR-17 |
 | AC-19 | Synthetic test leaked into gold / related paraphrases split apart | Eval harness flags invalid split/provenance, no H1 claim | FR-18, NFR-12 |
 | AC-20 | Instrumental model output appears valid but is mathematically false | Demonstrate negative test detection or explicit uncertainty; not blindly pass | FR-05, FR-08, NFR-01 |
 | AC-21 | Same Core called without a web server or a cloud provider | Local CLI / scripted adapter returns the same contract and failure states; no Django/ORM/LMS dependency | FR-04, NFR-06, NFR-10 |
@@ -39,11 +39,11 @@ These fixtures establish mathematical truth of selected claims, **not** grades u
 ## Gate by stage
 
 - **R0:** owner accepts product scope and required policies; independent engineer can implement R1 item without chat history. Docs-check and traceability checks pass.
-- **R1:** reproducible CLI and early web demonstrator, typed reports, malformed/unknown/provider failures and release boundary.
+- **R1:** reproducible Python API/CLI demonstration (no site), typed reports, malformed/unknown/provider failures and release boundary.
 - **R2:** step/source grounding, valid alternative methods, abandoned branch and hallucinated source tests.
 - **R3:** scoped checkers on oracle parsed math and auto-extracted math, adversarial domain/branch/timeout tests.
-- **R4:** deterministic partial credit, error graph, teacher corrections and full browser E2E.
+- **R4:** deterministic partial credit, error graph, structured engine report and full CLI/API E2E.
 - **R5:** critic rescue **and harm** measurement, risk–coverage, bounded budgets, unresolved human gate.
-- **R6:** allowed authorized pilot, load/privacy/security/recovery, teacher time and H1/H2/H3 report.
+- **R6 (later, optional):** web/API adapters and allowed authorized pilot, load/privacy/security/recovery, teacher time and H1/H2/H3 report.
 
 **Release policy:** early teacher-approved proposals only, no autonomous official-grade publication. Production readiness additionally requires a real threat model and authorized pilot; code-complete and research-validated are different statuses.

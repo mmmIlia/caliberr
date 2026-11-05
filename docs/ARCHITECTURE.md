@@ -1,6 +1,6 @@
 # Target architecture · behavioral boundaries v0.1
 
-**Status:** architecture proposal constrained by owner decisions, not an instruction to create specific classes/files. Independent *modular monolith with a headless Core*. A strategy invokes only applicable submodules; the word “Frankenstein” refers to a **complete catalogue of capabilities**, not a requirement for a 38-agent pipeline or 38 services.
+**Status:** architecture proposal constrained by owner decisions, not an instruction to create specific classes/files. Independent *modular monolith with a headless Core*. R0–R5 must run headlessly as library/CLI, without a browser, DB or LMS. A strategy invokes only applicable submodules; the word “Frankenstein” refers to a **complete catalogue of capabilities**, not a requirement for a 38-agent pipeline or 38 services.
 
 ## End-to-end logical flow
 
@@ -19,7 +19,8 @@
     explain deductions, preserve unresolved criteria
 [6] Conditional critic / repair / repeated judgements / risk gate;
     bounded rechecks and recalculation after fact change
-[7] GradingProposal + provenance/trace → teacher review → API / LMS adapter
+[7] GradingProposal + provenance/trace → Python library API / CLI
+    (later adapters: HTTP, teacher UI, LMS; outside R0–R5)
 ```
 
 ## Authority separation

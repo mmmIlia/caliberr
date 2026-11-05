@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT / 'tools'))
-from check_repo import audit, relative_links_broken, validate_plan
+from check_repo import audit, relative_links_broken, validate_plan, forbidden_paths
 from build_plan import render
 
 
@@ -20,7 +20,7 @@ class DocumentIntegrityTests(unittest.TestCase):
     def test_duplicate_or_missing_work_ids_rejected(self):
         corrupt=[dict(x) for x in self.items]
         corrupt[5]['id']=corrupt[4]['id']
-        self.assertTrue(any('W01–W32' in x for x in validate_plan(corrupt)))
+        self.assertTrue(any('sequential W01–Wnn' in x for x in validate_plan(corrupt)))
 
     def test_forward_dependency_rejected(self):
         corrupt=[dict(x) for x in self.items]
@@ -29,7 +29,7 @@ class DocumentIntegrityTests(unittest.TestCase):
 
     def test_missing_outcome_rejected(self):
         corrupt=[dict(x) for x in self.items]
-        corrupt[0]['outcome']=''
+        corrupt[0]['outcome_ru']=''
         self.assertTrue(any('missing why/outcome' in x for x in validate_plan(corrupt)))
 
     def test_missing_relative_link_detected(self):
@@ -37,6 +37,32 @@ class DocumentIntegrityTests(unittest.TestCase):
             p=Path(d)/'bad.md'
             p.write_text('[fail](missing.md)',encoding='utf-8')
             self.assertEqual(len(relative_links_broken(p)), 1)
+
+    def test_work_status_must_not_be_duplicated_in_plan(self):
+        corrupt=[dict(x) for x in self.items]
+        corrupt[0]['execution']='done'
+        self.assertTrue(any('duplicates GitHub Issue' in x for x in validate_plan(corrupt)))
+
+    def test_malformed_issue_link_rejected(self):
+        corrupt=[dict(x) for x in self.items]
+        corrupt[0]['issue_url']='https://example.com/not-a-real-issue'
+        self.assertTrue(any('invalid GitHub issue URL' in x for x in validate_plan(corrupt)))
+
+    def test_application_directory_is_allowed_but_private_data_is_not(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            (root/'backend').mkdir()
+            (root/'frontend').mkdir()
+            (root/'src').mkdir()
+            self.assertEqual(forbidden_paths(root), [])
+            (root/'student_data').mkdir()
+            self.assertEqual(forbidden_paths(root), ['student_data'])
+
+    def test_engine_first_ui_deferred_and_no_oneoff_task(self):
+        self.assertEqual(len(self.items), 33)
+        for item in self.items:
+            self.assertEqual(item['track'], 'engine' if item['phase'] != 'R6' else 'later_product')
+        self.assertFalse((ROOT / 'planning/CODEX_FIRST_TASK.md').exists())
 
     def test_roadmap_deterministic(self):
         self.assertEqual(render(self.items),render(json.loads(json.dumps(self.items))))

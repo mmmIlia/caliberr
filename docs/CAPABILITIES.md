@@ -15,14 +15,14 @@
 | C09 | Expert-exemplar memory/classifier | Conditional · post-R5 | Only adjudicated teacher labels; held-out task transfer and new-method false penalty checks |
 | C10 | Rubric lint/freeze, optional compiler | Foundation · R1 | Teacher approves all normative rules; automatic rubric proposal is never silently authoritative |
 | C11 | Risk routing/abstention | Core · R5 | Accepted risk vs coverage on calibration/test, random audit of supposedly safe cases |
-| C12 | Human review/correction | Foundation · R1/R4/R6 | Teacher can inspect, edit, approve; preserve original/model/official decisions separately |
-| C13 | Headless/API integration | Core product · R1 internal/R6 external | Same scoring semantics for CLI/site/API; auth/idempotency externally |
+| C12 | Human review/correction | Future product · R6; contract boundary before | Core exposes evidence for external review; teacher UI/approval implemented only when R6 is authorized |
+| C13 | Headless/API integration | Core · R1 Python API/CLI; future R6 HTTP | Same semantics across in-process API and CLI; later HTTP adapter cannot redefine scoring |
 | C14 | Trace/version/replay | Foundation · R1 | Immutable task/submission/report references and full model/checker provenance |
 | C15 | Task, prefix, exact-result caches | Conditional · R2/R6 | Different cache scopes/keys, no stale rubric results; measured benefit before tuning |
 | C16 | Batch/concurrency/queue | Core product · R6 | Bounded throughput and failure recovery; only when pilot needs batch |
 | C17 | Cloud/local/BYOK model gateway | Conditional · R1 abstraction/R6+ providers | Provider-agnostic port; only implement extra adapters with privacy/cost need |
 | C18 | Expert gold/benchmark/ablation | Foundation research · R1–R6 | Reproducible seeded tests and independently adjudicated gold; no leakage, no invented gains |
-| C19 | Manual/hybrid/auto official release | Foundation manual · R1/R6; conditional auto | Teacher approval initially; auto only after policy, risk and external permission |
+| C19 | Manual/hybrid/auto official release | R1: Core prohibits official release; R6: external teacher workflow; auto future | Proposal is never official mark; auto only with policy, measured risk and permission |
 | C20 | PRM/SFT/distillation | Future · post-R5 | Requires sufficient legally usable expert step labels, stronger-than-baseline evidence and cost analysis |
 
 ## Companion patterns from competitor atlas (preserved, not mandated)
