@@ -2,6 +2,10 @@
 
 **No code stack is unconditionally prescribed today.** Macro boundaries and quality gates are fixed; the engineer proposes the smallest technically justified set of implementation choices during W03/W04. Options below are *engineering hypotheses*, not technology mandates.
 
+W04 selects only the Python development harness in [ADR-0002](../adr/0002-python-quality-harness.md):
+Python 3.12, stdlib venv/pip/unittest, Ruff and mypy. Product serialization, CAS and provider
+choices below remain open; the harness does not select them.
+
 | Boundary | Practical candidate | Alternative / decision factors |
 | --- | --- | --- |
 | Pure mathematical Core | Python 3.12+, typed domain interfaces | Python has mature CAS/LLM tool ecosystem; enforce no web/ORM import and dependency direction |
