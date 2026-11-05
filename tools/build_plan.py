@@ -34,8 +34,14 @@ def render(items: list[dict[str, Any]], releases: list[dict[str, Any]]) -> str:
         estimate = b["estimate_codex_assignments"]
         chunks += [
             f"### {b['id']}. {b['name_ru']} · {w_range}",
-            *([f"- **Спецификация сборки:** [{b['id']} — подробные условия](releases/{b['spec_path'].split('/')[-1]})"] if b.get('spec_path') else []),
             "",
+        ]
+        if b.get("spec_path"):
+            chunks += [
+                f"- **Спецификация сборки:** [{b['id']} — подробные условия](releases/{b['spec_path'].split('/')[-1]})",
+                "",
+            ]
+        chunks += [
             f"- **До → после:** {b['before_ru']} → {b['after_ru']}",
             f"- **Механизмы в составе работ:** {', '.join(mechanisms)}. Это не утверждение, что они уже реализованы или включены по умолчанию.",
             f"- **Показать работающий результат:** {b['demo_ru']}",
