@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Render one owner-readable roadmap from the single work-and-release register."""
+
 from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = ROOT / "planning" / "work_items.json"
@@ -14,7 +16,7 @@ def cell(value: object) -> str:
     return str(value).replace("|", r"\|").replace("\n", " ").strip()
 
 
-def render(items: list[dict], releases: list[dict]) -> str:
+def render(items: list[dict[str, Any]], releases: list[dict[str, Any]]) -> str:
     chunks = [
         "# Caliberr — карта работающих возможностей и последовательность работ",
         "",
@@ -27,18 +29,18 @@ def render(items: list[dict], releases: list[dict]) -> str:
     ]
     for b in releases:
         works = [w for w in items if w["phase"] == b["id"]]
-        w_range = f'{works[0]["id"]}–{works[-1]["id"]}'
+        w_range = f"{works[0]['id']}–{works[-1]['id']}"
         mechanisms = list(dict.fromkeys(c for w in works for c in w["capabilities"]))
         estimate = b["estimate_codex_assignments"]
         chunks += [
-            f'### {b["id"]}. {b["name_ru"]} · {w_range}',
+            f"### {b['id']}. {b['name_ru']} · {w_range}",
             "",
-            f'- **До → после:** {b["before_ru"]} → {b["after_ru"]}',
-            f'- **Механизмы в составе работ:** {", ".join(mechanisms)}. Это не утверждение, что они уже реализованы или включены по умолчанию.',
-            f'- **Показать работающий результат:** {b["demo_ru"]}',
-            f'- **Исследование / чем проверим прирост:** {b["experiment_ru"]}',
-            f'- **Честное ограничение:** {b["limitations_ru"]}',
-            f'- **Грубая оценка:** {estimate[0]}–{estimate[1]} самостоятельных Codex-заданий/PR-циклов, не календарный срок. Проверка и исправления могут потребовать дополнительных обращений.',
+            f"- **До → после:** {b['before_ru']} → {b['after_ru']}",
+            f"- **Механизмы в составе работ:** {', '.join(mechanisms)}. Это не утверждение, что они уже реализованы или включены по умолчанию.",
+            f"- **Показать работающий результат:** {b['demo_ru']}",
+            f"- **Исследование / чем проверим прирост:** {b['experiment_ru']}",
+            f"- **Честное ограничение:** {b['limitations_ru']}",
+            f"- **Грубая оценка:** {estimate[0]}–{estimate[1]} самостоятельных Codex-заданий/PR-циклов, не календарный срок. Проверка и исправления могут потребовать дополнительных обращений.",
             "",
         ]
 
@@ -59,11 +61,13 @@ def render(items: list[dict], releases: list[dict]) -> str:
         "| --- | --- | --- | --- | --- | --- | --- |",
     ]
     for w in items:
-        issue = f"[Открыть]({w['issue_url']})" if w.get("issue_url") else "Создать при готовности блока"
+        issue = (
+            f"[Открыть]({w['issue_url']})" if w.get("issue_url") else "Создать при готовности блока"
+        )
         chunks.append(
-            f'| {w["id"]} | {w["phase"]} | **{cell(w["name_ru"])}** — {cell(w["why_ru"])} | '
-            f'{cell(w["outcome_ru"])} | {", ".join(w["depends_on"]) or "—"} | '
-            f'{", ".join(w["capabilities"])} | {issue} |'
+            f"| {w['id']} | {w['phase']} | **{cell(w['name_ru'])}** — {cell(w['why_ru'])} | "
+            f"{cell(w['outcome_ru'])} | {', '.join(w['depends_on']) or '—'} | "
+            f"{', '.join(w['capabilities'])} | {issue} |"
         )
     chunks += [
         "",
@@ -91,7 +95,9 @@ def render(items: list[dict], releases: list[dict]) -> str:
 def main() -> None:
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
     OUT.write_text(render(plan["items"], plan["releases"]), encoding="utf-8")
-    print(f"Generated {OUT.relative_to(ROOT)} from {len(plan['items'])} work items and {len(plan['releases'])} releases")
+    print(
+        f"Generated {OUT.relative_to(ROOT)} from {len(plan['items'])} work items and {len(plan['releases'])} releases"
+    )
 
 
 if __name__ == "__main__":

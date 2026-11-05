@@ -16,13 +16,26 @@
 
 Другие документы — справочники, которые читают **при необходимости конкретной задачи**, а не каждый раз.
 
-## Проверить пока ещё документальную основу
+## Локальная разработка и проверки (W04)
+
+Нужен **Python 3.12** с `venv` и доступ к PyPI при установке. Из корня свежего checkout
+(Linux/macOS; в Windows используйте `.venv\Scripts\python.exe`):
 
 ```bash
-python3 tools/check_repo.py
-python3 -m unittest discover -s tests -v
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m pip check
+.venv/bin/python -m ruff format --check .
+.venv/bin/python -m ruff check .
+.venv/bin/python -m mypy
+.venv/bin/python tools/check_repo.py
+.venv/bin/python -m unittest discover -s tests -v
 ```
 
-**Это не проверки математического движка.** С первой реализацией появятся типизация, линтеры, юнит-, контрактные, негативные математические тесты и соответствующие CI-команды.
+Эти же команды выполняет GitHub CI на PR. Для форматирования: `.venv/bin/python -m ruff format .`.
+**Сейчас проверяются только Python-инструменты и целостность документов, не математический движок.**
+Активные проверки, ограничения и условия подключения Core-тестов — в
+[ENGINEERING](docs/ENGINEERING.md#executable-gates-w04); выбор инструментов — в
+[ADR-0002](adr/0002-python-quality-harness.md).
 
 Core формирует `GradingProposal`, не официальную оценку. Преподавательская рубрика нормативна; неизвестное/неподдерживаемое не означает ошибку студента. Старый Caliber не является базой исходного кода.
