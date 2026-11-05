@@ -1,0 +1,721 @@
+{
+  "version": "0.1",
+  "as_of": "2026-11-05",
+  "status_note": "planned design; do not use this execution flag as a live GitHub status",
+  "items": [
+    {
+      "id": "W01",
+      "phase": "R0",
+      "name": "Approve independent repository foundation",
+      "why": "Prevent ambiguous direction, old-doc inheritance and random coding",
+      "outcome": "Owner-approved target scope, bounded agent rules, working docs CI; no product code",
+      "depends_on": [],
+      "capabilities": [
+        "C14",
+        "C18"
+      ],
+      "requirements": [
+        "FR-04",
+        "FR-18"
+      ],
+      "execution": "not_started",
+      "name_ru": "Утвердить основу независимого проекта",
+      "why_ru": "Чтобы не повторить старые противоречия и хаотичную разработку",
+      "outcome_ru": "Согласованы цель, границы и правила Codex; проверены инструкции и документация"
+    },
+    {
+      "id": "W02",
+      "phase": "R0",
+      "name": "Approve demonstration task/rubric fixtures",
+      "why": "Make mathematical behavior and teacher scoring concrete",
+      "outcome": "Three synthetic real/complex tasks; teacher rubrics obtained or explicitly marked unapproved",
+      "depends_on": [
+        "W01"
+      ],
+      "capabilities": [
+        "C01",
+        "C10"
+      ],
+      "requirements": [
+        "FR-01",
+        "FR-02"
+      ],
+      "execution": "not_started",
+      "name_ru": "Подготовить три задания и критерии",
+      "why_ru": "Чтобы оценивание опиралось на конкретную математику и решения преподавателя",
+      "outcome_ru": "Интеграл, предел/производная и контур ТФКП; критерии либо утверждены, либо помечены учебными"
+    },
+    {
+      "id": "W03",
+      "phase": "R0",
+      "name": "Freeze conceptual contracts and decide core interfaces",
+      "why": "Allow independent implementation without inventing scoring semantics",
+      "outcome": "Accepted ADR for versions, evidence, unknown, proposal/official status and provider boundary",
+      "depends_on": [
+        "W01",
+        "W02"
+      ],
+      "capabilities": [
+        "C06",
+        "C14",
+        "C19"
+      ],
+      "requirements": [
+        "FR-03",
+        "FR-04",
+        "FR-05"
+      ],
+      "execution": "not_started",
+      "name_ru": "Определить контракты нового Core",
+      "why_ru": "Чтобы независимые модули понимали одинаковые сущности и ошибки",
+      "outcome_ru": "Согласован ADR о версиях, evidence, неизвестном результате и границах сервисов"
+    },
+    {
+      "id": "W04",
+      "phase": "R0",
+      "name": "Select minimal implementation stack and quality commands",
+      "why": "Avoid accidental overengineering or incompatible dependencies",
+      "outcome": "Accepted short ADR with actual language/framework/test commands, privacy/permissions and failure strategy",
+      "depends_on": [
+        "W03"
+      ],
+      "capabilities": [
+        "C14",
+        "C18"
+      ],
+      "requirements": [
+        "FR-04",
+        "FR-18"
+      ],
+      "execution": "not_started",
+      "name_ru": "Выбрать минимальный стек и проверки",
+      "why_ru": "Чтобы не получить случайную технологическую мешанину",
+      "outcome_ru": "Короткий ADR: технологии, команды CI, ограничения, стоимость и риски"
+    },
+    {
+      "id": "W05",
+      "phase": "R0",
+      "name": "Independent handoff and first Ready implementation tickets",
+      "why": "Prove Codex can act using repo/Issue only",
+      "outcome": "2–4 small W06–W09 Issues with DoR/AC/fixtures, independent review and owner acceptance",
+      "depends_on": [
+        "W04"
+      ],
+      "capabilities": [
+        "C18"
+      ],
+      "requirements": [
+        "FR-18"
+      ],
+      "execution": "not_started",
+      "name_ru": "Проверить ТЗ независимым исполнителем",
+      "why_ru": "Чтобы Codex мог работать без истории наших чатов",
+      "outcome_ru": "Подготовлены 2–4 небольшие Ready-задачи с DoR, AC и понятной демонстрацией"
+    },
+    {
+      "id": "W06",
+      "phase": "R1",
+      "name": "Headless Core and CLI with typed report",
+      "why": "Make the system executable without website/provider coupling",
+      "outcome": "Task + submission → typed GradingProposal including invalid/unknown/error, version and trace",
+      "depends_on": [
+        "W03",
+        "W04",
+        "W05"
+      ],
+      "capabilities": [
+        "C06",
+        "C13",
+        "C14"
+      ],
+      "requirements": [
+        "FR-03",
+        "FR-04",
+        "FR-05"
+      ],
+      "execution": "not_started",
+      "name_ru": "Собрать независимый Core и CLI",
+      "why_ru": "Получить первый сквозной технический результат без привязки к сайту",
+      "outcome_ru": "Ввод задания и ответа → типизированный отчёт, версии и статусы отказов"
+    },
+    {
+      "id": "W07",
+      "phase": "R1",
+      "name": "Frozen rubric compiler and scoring schema",
+      "why": "Separate teacher rules from model guesses",
+      "outcome": "Approve/freeze rubric; bad weights/levels/references rejected; deterministic version/hash",
+      "depends_on": [
+        "W06",
+        "W02"
+      ],
+      "capabilities": [
+        "C01",
+        "C10"
+      ],
+      "requirements": [
+        "FR-01",
+        "FR-02"
+      ],
+      "execution": "not_started",
+      "name_ru": "Подготовка задания и замороженная рубрика",
+      "why_ru": "Не отдавать модели право придумывать шкалу баллов",
+      "outcome_ru": "Версионированные критерии и проверка некорректных уровней/зависимостей"
+    },
+    {
+      "id": "W08",
+      "phase": "R1",
+      "name": "Bounded direct evaluator and provider port",
+      "why": "Establish a minimal complete strategy/control without making it the whole product",
+      "outcome": "One model or scripted provider produces candidate report; retries/budgets/unknown clearly traced",
+      "depends_on": [
+        "W06",
+        "W07"
+      ],
+      "capabilities": [
+        "C01",
+        "C14",
+        "C17"
+      ],
+      "requirements": [
+        "FR-04",
+        "FR-05"
+      ],
+      "execution": "not_started",
+      "name_ru": "Подключить базовый direct-оценщик",
+      "why_ru": "Иметь простую стратегию и контроль для будущих улучшений",
+      "outcome_ru": "Подключаемая модель/скрипт выдаёт proposal с trace и ограничением затрат"
+    },
+    {
+      "id": "W09",
+      "phase": "R1",
+      "name": "Early website MVP for one task and answer",
+      "why": "Expose full vertical flow early instead of a backend-only demo",
+      "outcome": "In browser teacher enters task/rubric/solution, runs model, inspects proposal or failure (synthetic/live labeled)",
+      "depends_on": [
+        "W08"
+      ],
+      "capabilities": [
+        "C12",
+        "C13",
+        "C19"
+      ],
+      "requirements": [
+        "FR-14",
+        "FR-17"
+      ],
+      "execution": "not_started",
+      "name_ru": "Первый сайт-MVP",
+      "why_ru": "Рано проверить полноценный пользовательский путь",
+      "outcome_ru": "В браузере: условие → критерии → решение → предложение оценки/ошибка"
+    },
+    {
+      "id": "W10",
+      "phase": "R1",
+      "name": "Offline evaluation harness with strong direct control",
+      "why": "Be able to measure any later complex mechanism, not merely assert it helps",
+      "outcome": "Reproducible offline result from synthetic fixtures; gold split contract, no accuracy claims yet",
+      "depends_on": [
+        "W08"
+      ],
+      "capabilities": [
+        "C18"
+      ],
+      "requirements": [
+        "FR-18"
+      ],
+      "execution": "not_started",
+      "name_ru": "Создать независимый стенд измерений",
+      "why_ru": "Чтобы доказательства пользы модулей были воспроизводимы",
+      "outcome_ru": "Offline-тесты, сравнение сильного direct, корректное разделение synthetic и gold"
+    },
+    {
+      "id": "W11",
+      "phase": "R2",
+      "name": "Original-text source anchoring and formula normalization",
+      "why": "Keep interpretation faithful to exact student submission",
+      "outcome": "Stable spans and normalized math map with hallucinated-span negative tests",
+      "depends_on": [
+        "W06"
+      ],
+      "capabilities": [
+        "C06"
+      ],
+      "requirements": [
+        "FR-03",
+        "FR-07"
+      ],
+      "execution": "not_started",
+      "name_ru": "Привязать анализ к оригиналу",
+      "why_ru": "Чтобы система не выдумывала написанные студентом шаги",
+      "outcome_ru": "У каждого вывода есть исходный фрагмент, неверные ссылки отклоняются"
+    },
+    {
+      "id": "W12",
+      "phase": "R2",
+      "name": "Step/claim/assumption parser",
+      "why": "Represent solution structure rather than one global judgment",
+      "outcome": "Steps and claims, active/abandoned branches, stated assumptions and unknowns in typed IR",
+      "depends_on": [
+        "W11"
+      ],
+      "capabilities": [
+        "C04"
+      ],
+      "requirements": [
+        "FR-07"
+      ],
+      "execution": "not_started",
+      "name_ru": "Выделять математические шаги и условия",
+      "why_ru": "Чтобы проверять ход решения, а не только итог",
+      "outcome_ru": "Шаги, утверждения, допущения и отброшенные ветви с unknown"
+    },
+    {
+      "id": "W13",
+      "phase": "R2",
+      "name": "Multiple references and method/milestone matching",
+      "why": "Avoid false penalties for valid alternative approaches",
+      "outcome": "Method-independent milestones, valid unseen method tests and explicit teacher restrictions",
+      "depends_on": [
+        "W07",
+        "W12"
+      ],
+      "capabilities": [
+        "C03"
+      ],
+      "requirements": [
+        "FR-06"
+      ],
+      "execution": "not_started",
+      "name_ru": "Добавить эталоны и альтернативные методы",
+      "why_ru": "Чтобы правильный нестандартный путь не считался ошибкой",
+      "outcome_ru": "Несколько способов решения, milestones и корректная обработка unknown method"
+    },
+    {
+      "id": "W14",
+      "phase": "R2",
+      "name": "Teacher view of understood steps and method",
+      "why": "Make analysis inspectable and correctable before grading",
+      "outcome": "Original spans and extracted steps/milestones side by side, uncertain interpretations highlighted",
+      "depends_on": [
+        "W09",
+        "W12",
+        "W13"
+      ],
+      "capabilities": [
+        "C03",
+        "C06",
+        "C12"
+      ],
+      "requirements": [
+        "FR-12",
+        "FR-17"
+      ],
+      "execution": "not_started",
+      "name_ru": "Показать понимание решения в интерфейсе",
+      "why_ru": "Чтобы преподаватель видел и мог оспорить интерпретацию",
+      "outcome_ru": "Оригинал рядом с шагами, гипотезами и найденными достижениями"
+    },
+    {
+      "id": "W15",
+      "phase": "R2",
+      "name": "Measure reference/step analysis against direct",
+      "why": "Check benefit and harms of complex parsing",
+      "outcome": "Paired analysis with false-penalty and first-error cases, negative result allowed",
+      "depends_on": [
+        "W10",
+        "W13"
+      ],
+      "capabilities": [
+        "C03",
+        "C04",
+        "C18"
+      ],
+      "requirements": [
+        "FR-18"
+      ],
+      "execution": "not_started",
+      "name_ru": "Исследовать эффект эталонов и шагов",
+      "why_ru": "Чтобы не включать усложнения без измеренной пользы",
+      "outcome_ru": "Сравнение с direct, ошибки распознавания и ложные штрафы за альтернативы"
+    },
+    {
+      "id": "W16",
+      "phase": "R3",
+      "name": "Safe math expression/checker interface",
+      "why": "Provide trustworthy formalized claim checking without unsafe execution",
+      "outcome": "Typed scopes, assumptions, supported/contradicted/unknown/unsupported/tool_error and parser safety tests",
+      "depends_on": [
+        "W06",
+        "W11"
+      ],
+      "capabilities": [
+        "C02"
+      ],
+      "requirements": [
+        "FR-08",
+        "FR-09"
+      ],
+      "execution": "not_started",
+      "name_ru": "Сделать безопасный математический verifier",
+      "why_ru": "Чтобы точные проверки имели строгую область применимости",
+      "outcome_ru": "Единые статусы верно/неверно/unknown/unsupported/ошибка инструмента"
+    },
+    {
+      "id": "W17",
+      "phase": "R3",
+      "name": "Real calculus derivative and antiderivative checks",
+      "why": "Validate supported computation claims independently",
+      "outcome": "Correct/wrong derivative and differentiated antiderivative with domain/constant limits",
+      "depends_on": [
+        "W16"
+      ],
+      "capabilities": [
+        "C02"
+      ],
+      "requirements": [
+        "FR-08"
+      ],
+      "execution": "not_started",
+      "name_ru": "Проверка производных и первообразных",
+      "why_ru": "Добавить независимую проверку вычислений обычного матана",
+      "outcome_ru": "Позитивные и ошибочные примеры с областью определения и константами"
+    },
+    {
+      "id": "W18",
+      "phase": "R3",
+      "name": "Limited limits, series and theorem-condition checkers",
+      "why": "Extend subject coverage without false universal proof",
+      "outcome": "Documented supported scope, positive/negative/unknown tests on real analysis",
+      "depends_on": [
+        "W16"
+      ],
+      "capabilities": [
+        "C02"
+      ],
+      "requirements": [
+        "FR-08"
+      ],
+      "execution": "not_started",
+      "name_ru": "Пределы, ряды и условия теорем",
+      "why_ru": "Постепенно расширить охват без притворства универсальным доказателем",
+      "outcome_ru": "Ограниченные предметные проверки и честный отказ вне области поддержки"
+    },
+    {
+      "id": "W19",
+      "phase": "R3",
+      "name": "Complex analysis/ТФКП checker pack",
+      "why": "Validate simple meromorphic residues and contour claims",
+      "outcome": "Correct pole/residue/orientation, unknown branch cuts or unsupported contour hypotheses",
+      "depends_on": [
+        "W16"
+      ],
+      "capabilities": [
+        "C02"
+      ],
+      "requirements": [
+        "FR-09"
+      ],
+      "execution": "not_started",
+      "name_ru": "ТФКП: полюсы, вычеты, контуры",
+      "why_ru": "Поддержать комплексный анализ как предметный модуль",
+      "outcome_ru": "Проверка полюсов/вычетов/ориентации, явные ограничения ветвей функций"
+    },
+    {
+      "id": "W20",
+      "phase": "R3",
+      "name": "Math evidence linked to teacher report",
+      "why": "Expose limits of formal verdict to reviewer",
+      "outcome": "Source claim → parsed expression → assumptions → checker verdict UI, including abstention",
+      "depends_on": [
+        "W14",
+        "W17",
+        "W19"
+      ],
+      "capabilities": [
+        "C02",
+        "C06",
+        "C12"
+      ],
+      "requirements": [
+        "FR-12",
+        "FR-17"
+      ],
+      "execution": "not_started",
+      "name_ru": "Показать математические проверки в UI",
+      "why_ru": "Чтобы математические инструменты не были невидимой магией",
+      "outcome_ru": "Фрагмент → формализация → допущения → результат/unknown в отчёте"
+    },
+    {
+      "id": "W21",
+      "phase": "R3",
+      "name": "Evaluate oracle-AST vs extracted-AST checking",
+      "why": "Isolate math engine error from model formalization error",
+      "outcome": "Error audit and measured false support/refutation/unknown by claim family",
+      "depends_on": [
+        "W10",
+        "W17",
+        "W19"
+      ],
+      "capabilities": [
+        "C02",
+        "C18"
+      ],
+      "requirements": [
+        "FR-18"
+      ],
+      "execution": "not_started",
+      "name_ru": "Измерить ошибки математических инструментов",
+      "why_ru": "Отделить ошибку solver от неверной формализации LLM",
+      "outcome_ru": "Сравнение ручного AST и извлечённого AST, ложные подтверждения/отказы"
+    },
+    {
+      "id": "W22",
+      "phase": "R4",
+      "name": "First-error and causal/dependency graph",
+      "why": "Identify root, propagated and independently new errors",
+      "outcome": "Graph can distinguish wrong start, valid follow-through, corrected and abandoned branches",
+      "depends_on": [
+        "W12",
+        "W16"
+      ],
+      "capabilities": [
+        "C04",
+        "C05"
+      ],
+      "requirements": [
+        "FR-10"
+      ],
+      "execution": "not_started",
+      "name_ru": "Построить граф причин ошибок",
+      "why_ru": "Понимать первопричину и зависимые последствия",
+      "outcome_ru": "Различаются первая ошибка, следствие, новая ошибка и исправленная ветвь"
+    },
+    {
+      "id": "W23",
+      "phase": "R4",
+      "name": "Teacher-approved deterministic scoring policy",
+      "why": "Apply actual pedagogy, not LLM-improvised penalties",
+      "outcome": "Allowed levels only, method constraints, partial credit and no unsupported repeated penalty",
+      "depends_on": [
+        "W07",
+        "W22"
+      ],
+      "capabilities": [
+        "C01",
+        "C05",
+        "C10"
+      ],
+      "requirements": [
+        "FR-11"
+      ],
+      "execution": "not_started",
+      "name_ru": "Реализовать правила частичного зачёта",
+      "why_ru": "Чтобы баллы ставились по политике преподавателя",
+      "outcome_ru": "Детерминированные уровни, обязательные методы, follow-through и отсутствие двойного штрафа"
+    },
+    {
+      "id": "W24",
+      "phase": "R4",
+      "name": "Useful teacher MVP: reason → criterion → score → edit",
+      "why": "Deliver meaningful math-checking workflow, not a shell",
+      "outcome": "End-to-end browser: solution/errors/explanations/proposal/teacher correction/trace",
+      "depends_on": [
+        "W20",
+        "W23"
+      ],
+      "capabilities": [
+        "C06",
+        "C12",
+        "C19"
+      ],
+      "requirements": [
+        "FR-12",
+        "FR-14",
+        "FR-17"
+      ],
+      "execution": "not_started",
+      "name_ru": "Полезный MVP проверки КР",
+      "why_ru": "Соединить математический интеллект с реальной работой преподавателя",
+      "outcome_ru": "В браузере: работа → ошибка → причина → критерий → балл → правка"
+    },
+    {
+      "id": "W25",
+      "phase": "R4",
+      "name": "Gold partial-credit ablations and teacher time pilot",
+      "why": "Know whether graph and checker really outperform direct",
+      "outcome": "Paired H1/H2 on permitted cases; ablate checker × policy and compare cost",
+      "depends_on": [
+        "W15",
+        "W21",
+        "W24"
+      ],
+      "capabilities": [
+        "C04",
+        "C05",
+        "C18"
+      ],
+      "requirements": [
+        "FR-18"
+      ],
+      "execution": "not_started",
+      "name_ru": "Исследовать частичный зачёт на gold",
+      "why_ru": "Проверить, улучшает ли архитектура результат на реальных задачах",
+      "outcome_ru": "Сравнения и абляции с H1/H2, указаны ухудшения и цена"
+    },
+    {
+      "id": "W26",
+      "phase": "R5",
+      "name": "Independent semantic critic with bounded calls",
+      "why": "Catch grader mistakes without pretending second LLM is proof",
+      "outcome": "Structured counterarguments; rescue and damage measured; scoped tool evidence preserved",
+      "depends_on": [
+        "W23"
+      ],
+      "capabilities": [
+        "C07"
+      ],
+      "requirements": [
+        "FR-13"
+      ],
+      "execution": "not_started",
+      "name_ru": "Добавить независимого критика",
+      "why_ru": "Попытаться обнаруживать ошибочные суждения оценщика",
+      "outcome_ru": "Дополнительная проверка claims; измерены спасённые и испорченные случаи"
+    },
+    {
+      "id": "W27",
+      "phase": "R5",
+      "name": "Disagreement arbitration and risk routing",
+      "why": "Surface dangerous uncertainty to human",
+      "outcome": "Conflicting findings → bounded extra check/regrade or needs_review; risk/coverage tracked",
+      "depends_on": [
+        "W26",
+        "W25"
+      ],
+      "capabilities": [
+        "C11"
+      ],
+      "requirements": [
+        "FR-13"
+      ],
+      "execution": "not_started",
+      "name_ru": "Арбитраж, риск и эскалация",
+      "why_ru": "Корректно обрабатывать противоречия и неопределённость",
+      "outcome_ru": "Дополнительная проверка/пересчёт/передача преподавателю с причиной"
+    },
+    {
+      "id": "W28",
+      "phase": "R5",
+      "name": "Equal-budget repeats and strategy selection experiments",
+      "why": "Test complexity against a simple alternative at fair cost",
+      "outcome": "Repeat/aggregate strategy evaluated; documented default/conditional disable decision",
+      "depends_on": [
+        "W26",
+        "W27"
+      ],
+      "capabilities": [
+        "C08",
+        "C18"
+      ],
+      "requirements": [
+        "FR-13",
+        "FR-18"
+      ],
+      "execution": "not_started",
+      "name_ru": "Повторы и сравнение стратегий",
+      "why_ru": "Понять, когда сложный конвейер выгоднее простого при равном бюджете",
+      "outcome_ru": "Equal-budget эксперименты, решение об активации каждого механизма"
+    },
+    {
+      "id": "W29",
+      "phase": "R6",
+      "name": "Production teacher studio and batch review",
+      "why": "Make instructor work efficient and auditable",
+      "outcome": "Review queue, batch corrections, approvals, release controls, accessible browser tests",
+      "depends_on": [
+        "W24",
+        "W27"
+      ],
+      "capabilities": [
+        "C12",
+        "C16",
+        "C19"
+      ],
+      "requirements": [
+        "FR-14",
+        "FR-16",
+        "FR-17"
+      ],
+      "execution": "not_started",
+      "name_ru": "Доработать teacher studio",
+      "why_ru": "Уменьшить ручной труд преподавателя при массовой проверке",
+      "outcome_ru": "Очередь работ, групповое исправление, утверждение и журнал решений"
+    },
+    {
+      "id": "W30",
+      "phase": "R6",
+      "name": "Versioned external grading API",
+      "why": "Enable integration without building a replacement LMS",
+      "outcome": "Authenticated/idempotent jobs and same Core report semantics via web/API",
+      "depends_on": [
+        "W29"
+      ],
+      "capabilities": [
+        "C13"
+      ],
+      "requirements": [
+        "FR-15"
+      ],
+      "execution": "not_started",
+      "name_ru": "Открыть внешний grading API",
+      "why_ru": "Встроить Caliberr в существующие платформы без создания LMS",
+      "outcome_ru": "Аутентифицированные задания и одинаковая семантика сайта/API"
+    },
+    {
+      "id": "W31",
+      "phase": "R6",
+      "name": "Safe jobs, caching, monitoring and recovery",
+      "why": "Protect throughput and correctness under repeated submissions",
+      "outcome": "Concurrent batch, scoped cache invalidation, backup/restore, privacy and failure test evidence",
+      "depends_on": [
+        "W29",
+        "W30"
+      ],
+      "capabilities": [
+        "C14",
+        "C15",
+        "C16"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "execution": "not_started",
+      "name_ru": "Очереди, кеши и восстановление",
+      "why_ru": "Сделать пакетную проверку надёжной",
+      "outcome_ru": "Повторы, версии кешей, восстановление и безопасность на нагрузке"
+    },
+    {
+      "id": "W32",
+      "phase": "R6",
+      "name": "Authorized mathematical-assessment pilot and release decision",
+      "why": "Validate total product value and practical safety",
+      "outcome": "Teacher-approved limited pilot, H1/H2/H3, serious errors and costs, documented next-stage decision",
+      "depends_on": [
+        "W25",
+        "W28",
+        "W31"
+      ],
+      "capabilities": [
+        "C18",
+        "C19"
+      ],
+      "requirements": [
+        "FR-18"
+      ],
+      "execution": "not_started",
+      "name_ru": "Контролируемый пилот и решение о выпуске",
+      "why_ru": "Проверить продуктовую ценность, качество и безопасность",
+      "outcome_ru": "Разрешённый пилот, H1/H2/H3, недостатки, расходы и обоснованное решение"
+    }
+  ]
+}
