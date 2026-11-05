@@ -1,6 +1,6 @@
 # ADR-0002: Minimal executable Python quality harness
 
-**Status:** Proposed (implemented in W04 PR; independent review/acceptance pending)
+**Status:** Accepted for W04 tooling only (independently reviewed 2026-11-05; Grading Core contracts/math still unimplemented)
 **Date:** 2026-11-05
 **Decision owner:** Engineering author; reviewer/owner accepts through PR
 **Related:** W04 / [Issue #4](https://github.com/mmmIlia/caliberr/issues/4), NFR-05/06/12;
