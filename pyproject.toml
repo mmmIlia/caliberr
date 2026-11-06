@@ -21,13 +21,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "caliberr"
-version = "0.3.0"
-description = "Experimental direct analysis and exact synthetic demo scoring"
+version = "0.4.0"
+description = "Headless experimental grading with optional stages and offline comparison"
 requires-python = ">=3.12,<3.13"
 dependencies = []
 
 [project.scripts]
 caliberr = "caliberr.cli:main"
+caliberr-compare = "caliberr.comparison:main"
 
 [tool.setuptools.packages.find]
 include = ["caliberr"]

@@ -1,0 +1,12 @@
+{
+  "model": "fake-model-1",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "message": {
+        "role": "assistant",
+        "content": "{\"decisions\": [{\"criterion_id\": \"S-formula\", \"level_id\": \"justified\", \"rationale\": \"Controlled FAKE response for extension proof, not live LLM or gold\", \"unresolved_reason\": null}, {\"criterion_id\": \"S-domain\", \"level_id\": \"stated\", \"rationale\": \"Controlled FAKE response for extension proof, not live LLM or gold\", \"unresolved_reason\": null}]}"
+      }
+    }
+  ]
+}

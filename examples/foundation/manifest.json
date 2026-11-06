@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "id": "foundation-synthetic",
+  "version": "1",
+  "variants": [
+    {
+      "id": "A",
+      "version": "direct-baseline-1"
+    },
+    {
+      "id": "B",
+      "version": "optional-component-1"
+    }
+  ],
+  "cases": [
+    {
+      "id": "correct-two-recorded-generations",
+      "request": "../direct/experiments/groq-closeout-2026-11-06/API-correct/request.json",
+      "request_hash": "sha256:5f178ed8208178e860cc7eecbfe36004bf742e893e7f3b6fdcac5cd16de625b6",
+      "bundle_hash": "sha256:fefdd6f76e09bda3d26e9d8216587fd7effcf3a70cfdb1bf75e4d9a160a9fc7a",
+      "submission_hash": "sha256:76fadbd14fd869c89cf52d3b4c769a9f99382474242856f474838a4e6e85ff72",
+      "rubric": "limit-demo",
+      "rubric_hash": "sha256:0c783ea4e9f4c0781233222abc94e59b9b8a13bdd2d339ff12e518f1caed5d9d",
+      "sources": [
+        {
+          "variant_id": "A",
+          "mode": "matched_replay",
+          "path": "../direct/experiments/groq-closeout-2026-11-06/API-correct/provider_response.bin",
+          "hash": "sha256:e70bb42d991f1220de150fed964146b8422e8d753b2390edbd19dfd887288816",
+          "component": null
+        },
+        {
+          "variant_id": "B",
+          "mode": "matched_replay",
+          "path": "../direct/experiments/groq-closeout-2026-11-06/CLI-correct/provider_response.bin",
+          "hash": "sha256:b40e09f6ccd69010dbaaa7f48a82dad09ba12388f6bfafa33e9f08e6be9c0246",
+          "component": "compatible"
+        }
+      ]
+    },
+    {
+      "id": "wrong-direct-only",
+      "request": "../direct/experiments/groq-closeout-2026-11-06/CLI-wrong/request.json",
+      "request_hash": "sha256:e43a3e53c75227da63e4d79474e5b0a32a45f139cead7111f83d67a66094b3b4",
+      "bundle_hash": "sha256:fefdd6f76e09bda3d26e9d8216587fd7effcf3a70cfdb1bf75e4d9a160a9fc7a",
+      "submission_hash": "sha256:f91b35b26cd47c1ec0d2949029befe0437e32726262c19e9d23a1316776a0242",
+      "rubric": "limit-demo",
+      "rubric_hash": "sha256:0c783ea4e9f4c0781233222abc94e59b9b8a13bdd2d339ff12e518f1caed5d9d",
+      "sources": [
+        {
+          "variant_id": "A",
+          "mode": "matched_replay",
+          "path": "../direct/experiments/groq-closeout-2026-11-06/CLI-wrong/provider_response.bin",
+          "hash": "sha256:a0645cf96460679ef441dfa1760e2c305ef33baefcdc234681b2edb5dc6b93a5",
+          "component": null
+        },
+        {
+          "variant_id": "B",
+          "mode": "matched_replay",
+          "path": "../direct/experiments/groq-closeout-2026-11-06/CLI-wrong/provider_response.bin",
+          "hash": "sha256:a0645cf96460679ef441dfa1760e2c305ef33baefcdc234681b2edb5dc6b93a5",
+          "component": null
+        }
+      ]
+    },
+    {
+      "id": "alternative-conflict",
+      "request": "../scoring/experiments/groq-2026-11-06/live/request.json",
+      "request_hash": "sha256:dfa775f7ba04764cebb4460d6dddc569bbe2b276d0573dd8b42d8b73d9872b7c",
+      "bundle_hash": "sha256:fefdd6f76e09bda3d26e9d8216587fd7effcf3a70cfdb1bf75e4d9a160a9fc7a",
+      "submission_hash": "sha256:dd0978aea56ff28043bfd70a0891d285b098c75af61e847d3878d7b8bf1de83c",
+      "rubric": "limit-demo",
+      "rubric_hash": "sha256:0c783ea4e9f4c0781233222abc94e59b9b8a13bdd2d339ff12e518f1caed5d9d",
+      "sources": [
+        {
+          "variant_id": "A",
+          "mode": "matched_replay",
+          "path": "../scoring/experiments/groq-2026-11-06/live/provider_response.bin",
+          "hash": "sha256:9bf8babcfc9786fb6aaba2b9a369b9a376b8c01e6ba4d0e850eae6c6cd1fdcca",
+          "component": null
+        },
+        {
+          "variant_id": "B",
+          "mode": "matched_replay",
+          "path": "../scoring/experiments/groq-2026-11-06/live/provider_response.bin",
+          "hash": "sha256:9bf8babcfc9786fb6aaba2b9a369b9a376b8c01e6ba4d0e850eae6c6cd1fdcca",
+          "component": "conflict"
+        }
+      ]
+    },
+    {
+      "id": "ambiguous-unknown-component",
+      "request": "../direct/experiments/groq-closeout-2026-11-06/CLI-ambiguous/request.json",
+      "request_hash": "sha256:f6a92641ffb489f6f0f2595143a6f64a32fa2fca549211cff4c98c7df612feb8",
+      "bundle_hash": "sha256:fefdd6f76e09bda3d26e9d8216587fd7effcf3a70cfdb1bf75e4d9a160a9fc7a",
+      "submission_hash": "sha256:2b8a5e9dc108919f890b7a7cd36c40a9037bc9bac624811b9c90f84bebee3090",
+      "rubric": "limit-demo",
+      "rubric_hash": "sha256:0c783ea4e9f4c0781233222abc94e59b9b8a13bdd2d339ff12e518f1caed5d9d",
+      "sources": [
+        {
+          "variant_id": "A",
+          "mode": "matched_replay",
+          "path": "../direct/experiments/groq-closeout-2026-11-06/CLI-ambiguous/provider_response.bin",
+          "hash": "sha256:ec79c21419e744ae9555c5ff7538c3e89268ee6cacaaaad4c2439e49d6318f05",
+          "component": null
+        },
+        {
+          "variant_id": "B",
+          "mode": "matched_replay",
+          "path": "../direct/experiments/groq-closeout-2026-11-06/CLI-ambiguous/provider_response.bin",
+          "hash": "sha256:ec79c21419e744ae9555c5ff7538c3e89268ee6cacaaaad4c2439e49d6318f05",
+          "component": "unknown"
+        }
+      ]
+    },
+    {
+      "id": "direct-timeout-skips-component",
+      "request": "../direct/experiments/groq-closeout-2026-11-06/API-correct/request.json",
+      "request_hash": "sha256:5f178ed8208178e860cc7eecbfe36004bf742e893e7f3b6fdcac5cd16de625b6",
+      "bundle_hash": "sha256:fefdd6f76e09bda3d26e9d8216587fd7effcf3a70cfdb1bf75e4d9a160a9fc7a",
+      "submission_hash": "sha256:76fadbd14fd869c89cf52d3b4c769a9f99382474242856f474838a4e6e85ff72",
+      "rubric": "limit-demo",
+      "rubric_hash": "sha256:0c783ea4e9f4c0781233222abc94e59b9b8a13bdd2d339ff12e518f1caed5d9d",
+      "sources": [
+        {
+          "variant_id": "A",
+          "mode": "matched_replay",
+          "path": "../direct/experiments/groq-closeout-2026-11-06/API-correct/provider_response.bin",
+          "hash": "sha256:e70bb42d991f1220de150fed964146b8422e8d753b2390edbd19dfd887288816",
+          "component": null
+        },
+        {
+          "variant_id": "B",
+          "mode": "fake_timeout",
+          "path": null,
+          "hash": null,
+          "component": "error"
+        }
+      ]
+    },
+    {
+      "id": "unknown-unbound-control",
+      "request": "../direct/experiments/groq-closeout-2026-11-06/API-correct/request.json",
+      "request_hash": "sha256:5f178ed8208178e860cc7eecbfe36004bf742e893e7f3b6fdcac5cd16de625b6",
+      "bundle_hash": "sha256:fefdd6f76e09bda3d26e9d8216587fd7effcf3a70cfdb1bf75e4d9a160a9fc7a",
+      "submission_hash": "sha256:76fadbd14fd869c89cf52d3b4c769a9f99382474242856f474838a4e6e85ff72",
+      "rubric": "limit-demo",
+      "rubric_hash": "sha256:0c783ea4e9f4c0781233222abc94e59b9b8a13bdd2d339ff12e518f1caed5d9d",
+      "sources": [
+        {
+          "variant_id": "A",
+          "mode": "unbound_replay",
+          "path": "../scoring/controlled/unknown-fake-response.json",
+          "hash": "sha256:1637e9318544c3b2f41fc7a77b60b58002d942adbb640eb0494f512cce25fca2",
+          "component": null
+        },
+        {
+          "variant_id": "B",
+          "mode": "unbound_replay",
+          "path": "../scoring/controlled/unknown-fake-response.json",
+          "hash": "sha256:1637e9318544c3b2f41fc7a77b60b58002d942adbb640eb0494f512cce25fca2",
+          "component": null
+        }
+      ]
+    },
+    {
+      "id": "component-error",
+      "request": "../direct/experiments/groq-closeout-2026-11-06/API-correct/request.json",
+      "request_hash": "sha256:5f178ed8208178e860cc7eecbfe36004bf742e893e7f3b6fdcac5cd16de625b6",
+      "bundle_hash": "sha256:fefdd6f76e09bda3d26e9d8216587fd7effcf3a70cfdb1bf75e4d9a160a9fc7a",
+      "submission_hash": "sha256:76fadbd14fd869c89cf52d3b4c769a9f99382474242856f474838a4e6e85ff72",
+      "rubric": "limit-demo",
+      "rubric_hash": "sha256:0c783ea4e9f4c0781233222abc94e59b9b8a13bdd2d339ff12e518f1caed5d9d",
+      "sources": [
+        {
+          "variant_id": "A",
+          "mode": "matched_replay",
+          "path": "../direct/experiments/groq-closeout-2026-11-06/API-correct/provider_response.bin",
+          "hash": "sha256:e70bb42d991f1220de150fed964146b8422e8d753b2390edbd19dfd887288816",
+          "component": null
+        },
+        {
+          "variant_id": "B",
+          "mode": "matched_replay",
+          "path": "../direct/experiments/groq-closeout-2026-11-06/API-correct/provider_response.bin",
+          "hash": "sha256:e70bb42d991f1220de150fed964146b8422e8d753b2390edbd19dfd887288816",
+          "component": "error"
+        }
+      ]
+    },
+    {
+      "id": "component-disabled",
+      "request": "../direct/experiments/groq-closeout-2026-11-06/API-correct/request.json",
+      "request_hash": "sha256:5f178ed8208178e860cc7eecbfe36004bf742e893e7f3b6fdcac5cd16de625b6",
+      "bundle_hash": "sha256:fefdd6f76e09bda3d26e9d8216587fd7effcf3a70cfdb1bf75e4d9a160a9fc7a",
+      "submission_hash": "sha256:76fadbd14fd869c89cf52d3b4c769a9f99382474242856f474838a4e6e85ff72",
+      "rubric": "limit-demo",
+      "rubric_hash": "sha256:0c783ea4e9f4c0781233222abc94e59b9b8a13bdd2d339ff12e518f1caed5d9d",
+      "sources": [
+        {
+          "variant_id": "A",
+          "mode": "matched_replay",
+          "path": "../direct/experiments/groq-closeout-2026-11-06/API-correct/provider_response.bin",
+          "hash": "sha256:e70bb42d991f1220de150fed964146b8422e8d753b2390edbd19dfd887288816",
+          "component": null
+        },
+        {
+          "variant_id": "B",
+          "mode": "matched_replay",
+          "path": "../direct/experiments/groq-closeout-2026-11-06/API-correct/provider_response.bin",
+          "hash": "sha256:e70bb42d991f1220de150fed964146b8422e8d753b2390edbd19dfd887288816",
+          "component": null
+        }
+      ]
+    },
+    {
+      "id": "second-task-and-rubric",
+      "request": "series-request.json",
+      "request_hash": "sha256:3d44157b9de19649ca9b915020ee7d590a80982baa132a24326aa4a3b418e2ba",
+      "bundle_hash": "sha256:ca890884cb32fd4b3941dbfabfd61b967f148121d11444b0a68c2741871db732",
+      "submission_hash": "sha256:c164799653287d384d5be2a131d0e46c9af213c537498173e9cace05bebd146a",
+      "rubric": "series-demo",
+      "rubric_hash": "sha256:6e6415b2f6f2e3f9ef0c33f2cdf97994fb03c019ace2dc5aa8d59472c33c687c",
+      "sources": [
+        {
+          "variant_id": "A",
+          "mode": "unbound_replay",
+          "path": "series-A-fake.json",
+          "hash": "sha256:03a7d2cfe0ecaa80c085cdd33c204405e2bab3c6b95f3d8e5025b4e303129cde",
+          "component": null
+        },
+        {
+          "variant_id": "B",
+          "mode": "unbound_replay",
+          "path": "series-B-fake.json",
+          "hash": "sha256:1b81dde694f2d0498f11a66894926d2be5f7da4e058f6e38eb772655b1ca2ae1",
+          "component": "compatible"
+        }
+      ]
+    },
+    {
+      "id": "component-unsupported",
+      "request": "../direct/experiments/groq-closeout-2026-11-06/API-correct/request.json",
+      "request_hash": "sha256:5f178ed8208178e860cc7eecbfe36004bf742e893e7f3b6fdcac5cd16de625b6",
+      "bundle_hash": "sha256:fefdd6f76e09bda3d26e9d8216587fd7effcf3a70cfdb1bf75e4d9a160a9fc7a",
+      "submission_hash": "sha256:76fadbd14fd869c89cf52d3b4c769a9f99382474242856f474838a4e6e85ff72",
+      "rubric": "limit-demo",
+      "rubric_hash": "sha256:0c783ea4e9f4c0781233222abc94e59b9b8a13bdd2d339ff12e518f1caed5d9d",
+      "sources": [
+        {
+          "variant_id": "A",
+          "mode": "matched_replay",
+          "path": "../direct/experiments/groq-closeout-2026-11-06/API-correct/provider_response.bin",
+          "hash": "sha256:e70bb42d991f1220de150fed964146b8422e8d753b2390edbd19dfd887288816",
+          "component": null
+        },
+        {
+          "variant_id": "B",
+          "mode": "matched_replay",
+          "path": "../direct/experiments/groq-closeout-2026-11-06/API-correct/provider_response.bin",
+          "hash": "sha256:e70bb42d991f1220de150fed964146b8422e8d753b2390edbd19dfd887288816",
+          "component": "unsupported"
+        }
+      ]
+    }
+  ],
+  "hash": "sha256:2c3e250f6e26a56d246a3389414b1fc4da1522bc797acb38ac3113571feec692"
+}

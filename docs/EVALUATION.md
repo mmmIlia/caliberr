@@ -39,3 +39,12 @@ Every run manifest contains code commit, task/rubric/dataset hashes, split, prom
 ## Decision gate
 
 A mechanism is not enabled by default solely because its code passes unit tests. Require adequate subject-fit and measured H1/H2 benefit at acceptable cost/false-harm, or an explicit safety requirement (e.g. abstention). Unknown/unmeasured means **unmeasured**, not bad or good. First web MVP may be labelled *demonstrator only* without gold.
+
+## Implemented bounded engineering harness (W10)
+
+[Issue #27 foundation demo](../examples/foundation/README.md) uses the same production
+Core/scorer for two pinned arms on ten synthetic **scenarios** (some share input). It reports
+levels, points, disagreement, source/config hashes and failure/unknown counts; accuracy/MAE
+are null without teacher gold. Replaying paired Groq records is not new live inference;
+controlled new-task responses and the optional second component are explicitly fake. This
+validates engineering composition/reproducibility, not the A–G quality hypotheses above.

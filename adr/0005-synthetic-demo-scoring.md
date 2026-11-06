@@ -1,6 +1,6 @@
 # ADR-0005: W09 · test-only scoring result, separate from legacy analysis
 
-**Status:** Proposed for independent review / owner acceptance in W09.
+**Status:** Accepted — ограниченный synthetic-only W09 scope принят владельцем и merge PR #24 (`a3a5534`, 2026-11-06). Не teacher approval и не математическая/полная R1 приёмка.
 **Date:** 2026-11-06
 **Related:** [Issue #23](https://github.com/mmmIlia/caliberr/issues/23),
 [ADR-0003](0003-minimal-core-contracts.md), [ADR-0004](0004-direct-model-analysis.md).
