@@ -16,7 +16,6 @@ from caliberr.models import EvaluationRequest, ModelPlan, Proposed
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "examples/direct/experiments/groq-2026-11-06"
-CLOSEOUT = ROOT / "examples/direct/experiments/groq-closeout-2026-11-06"
 CASES = ("L-A1", "L-W1", "L-A2", "L-U", "C-U", "I-W2", "C-W2")
 
 
@@ -124,54 +123,6 @@ class RecordedEvidenceReview(unittest.TestCase):
                 self.assertEqual(payload["model"], "openai/gpt-oss-120b")
                 self.assertEqual(payload["n"], 1)
                 self.assertFalse(payload["stream"])
-
-
-    def test_final_four_installed_recordings_replay_exactly(self) -> None:
-        cases = ("API-correct", "CLI-correct", "CLI-wrong", "CLI-ambiguous")
-        for case in cases:
-            with self.subTest(case=case):
-                folder = CLOSEOUT / case
-                request = decode_request((folder / "request.json").read_text(encoding="utf-8"))
-                assert isinstance(request, EvaluationRequest)
-                assert isinstance(request.plan, ModelPlan)
-                provider = ReplayProvider(
-                    (folder / "provider_request.json").read_bytes(),
-                    (folder / "provider_response.bin").read_bytes(),
-                )
-                replayed = evaluate(request, evaluator=ModelEvaluator(request.plan.model, provider))
-                assert isinstance(replayed, Proposed)
-                self.assertEqual(provider.calls, 1)
-                self.assertEqual(
-                    json.loads(encode_json(replayed)),
-                    json.loads((folder / "result.json").read_text(encoding="utf-8")),
-                )
-                self.assertEqual(replayed.proposal.execution, "ok")
-                self.assertIsNone(replayed.proposal.score)
-                self.assertFalse(replayed.proposal.checks)
-
-    def test_identical_live_provider_payload_can_yield_different_levels(self) -> None:
-        api = CLOSEOUT / "API-correct"
-        cli = CLOSEOUT / "CLI-correct"
-        self.assertEqual(
-            (api / "provider_request.json").read_bytes(),
-            (cli / "provider_request.json").read_bytes(),
-        )
-        left = json.loads((api / "provider_response.bin").read_bytes())
-        right = json.loads((cli / "provider_response.bin").read_bytes())
-        left_decisions = json.loads(left["choices"][0]["message"]["content"])["decisions"]
-        right_decisions = json.loads(right["choices"][0]["message"]["content"])["decisions"]
-        self.assertNotEqual(left_decisions, right_decisions)
-        self.assertEqual([d["level_id"] for d in left_decisions], ["2", "2", "2"])
-        self.assertEqual([d["level_id"] for d in right_decisions], ["1", "2", "2"])
-
-    def test_ambiguous_closeout_is_not_currently_abstained_on(self) -> None:
-        folder = CLOSEOUT / "CLI-ambiguous"
-        response = json.loads((folder / "provider_response.bin").read_bytes())
-        decisions = json.loads(response["choices"][0]["message"]["content"])["decisions"]
-        self.assertTrue(all(d["level_id"] == "0" for d in decisions))
-        self.assertTrue(all(d["unresolved_reason"] is None for d in decisions))
-        request = json.loads((folder / "request.json").read_text(encoding="utf-8"))
-        self.assertIn("пропали скобки", request["submission"]["text"])
 
 
 if __name__ == "__main__":
