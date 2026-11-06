@@ -141,9 +141,10 @@ class RecordedEvidenceReview(unittest.TestCase):
                 replayed = evaluate(request, evaluator=ModelEvaluator(request.plan.model, provider))
                 assert isinstance(replayed, Proposed)
                 self.assertEqual(provider.calls, 1)
-                self.assertEqual(json.loads(encode_json(replayed)), json.loads(
-                    (folder / "result.json").read_text(encoding="utf-8")
-                ))
+                self.assertEqual(
+                    json.loads(encode_json(replayed)),
+                    json.loads((folder / "result.json").read_text(encoding="utf-8")),
+                )
                 self.assertEqual(replayed.proposal.execution, "ok")
                 self.assertIsNone(replayed.proposal.score)
                 self.assertFalse(replayed.proposal.checks)
@@ -157,18 +158,11 @@ class RecordedEvidenceReview(unittest.TestCase):
         )
         left = json.loads((api / "provider_response.bin").read_bytes())
         right = json.loads((cli / "provider_response.bin").read_bytes())
-        self.assertNotEqual(
-            json.loads(left["choices"][0]["message"]["content"]),
-            json.loads(right["choices"][0]["message"]["content"]),
-        )
-        self.assertEqual(
-            [d["level_id"] for d in json.loads(left["choices"][0]["message"]["content"])["decisions"]],
-            ["2", "2", "2"],
-        )
-        self.assertEqual(
-            [d["level_id"] for d in json.loads(right["choices"][0]["message"]["content"])["decisions"]],
-            ["1", "2", "2"],
-        )
+        left_decisions = json.loads(left["choices"][0]["message"]["content"])["decisions"]
+        right_decisions = json.loads(right["choices"][0]["message"]["content"])["decisions"]
+        self.assertNotEqual(left_decisions, right_decisions)
+        self.assertEqual([d["level_id"] for d in left_decisions], ["2", "2", "2"])
+        self.assertEqual([d["level_id"] for d in right_decisions], ["1", "2", "2"])
 
     def test_ambiguous_closeout_is_not_currently_abstained_on(self) -> None:
         folder = CLOSEOUT / "CLI-ambiguous"
@@ -176,9 +170,8 @@ class RecordedEvidenceReview(unittest.TestCase):
         decisions = json.loads(response["choices"][0]["message"]["content"])["decisions"]
         self.assertTrue(all(d["level_id"] == "0" for d in decisions))
         self.assertTrue(all(d["unresolved_reason"] is None for d in decisions))
-        self.assertIn("пропали скобки", json.loads(
-            (folder / "request.json").read_text(encoding="utf-8")
-        )["submission"]["text"])
+        request = json.loads((folder / "request.json").read_text(encoding="utf-8"))
+        self.assertIn("пропали скобки", request["submission"]["text"])
 
 
 if __name__ == "__main__":
