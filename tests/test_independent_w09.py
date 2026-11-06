@@ -14,7 +14,6 @@ from caliberr.models import EvaluationRequest, ModelPlan, Proposed
 from caliberr.replay import RecordedProvider
 from caliberr.scoring import exact_total
 
-
 ROOT = Path(__file__).resolve().parents[1]
 CLOSEOUT = ROOT / "examples/direct/experiments/groq-closeout-2026-11-06"
 
