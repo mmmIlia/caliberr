@@ -13,13 +13,7 @@ from unittest.mock import patch
 
 from caliberr import decode_request, encode_json, evaluate
 from caliberr.codec import hash_json
-from caliberr.models import (
-    Candidate,
-    EvaluationRequest,
-    Producer,
-    Proposed,
-    SourceAnchor,
-)
+from caliberr.models import Candidate, EvaluationRequest, Producer, Proposed, SourceAnchor
 from caliberr.scripted import ScriptedEvaluator
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,10 +73,7 @@ class IndependentW06Review(unittest.TestCase):
     def test_false_claim_can_only_be_unverified_hypothesis(self) -> None:
         request = source_request()
         candidate = original_candidate(request)
-        altered = replace(
-            candidate,
-            findings=(replace(candidate.findings[0], claim="2 + 2 = 5"),),
-        )
+        altered = replace(candidate, findings=(replace(candidate.findings[0], claim="2 + 2 = 5"),))
         adapter = ReviewEvaluator(altered)
         result = evaluate(request, evaluator=adapter)
         self.assertIsInstance(result, Proposed)
@@ -113,11 +104,13 @@ class IndependentW06Review(unittest.TestCase):
         source = replace(
             request.submission,
             text=new_text,
-            hash=hash_json({
-                "id": request.submission.id,
-                "format": request.submission.format,
-                "text": new_text,
-            }),
+            hash=hash_json(
+                {
+                    "id": request.submission.id,
+                    "format": request.submission.format,
+                    "text": new_text,
+                }
+            ),
         )
         changed = replace(request, submission=source)
         candidate = original_candidate(request)
