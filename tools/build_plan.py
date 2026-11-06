@@ -35,6 +35,14 @@ def render(items: list[dict[str, Any]], releases: list[dict[str, Any]]) -> str:
         chunks += [
             f"### {b['id']}. {b['name_ru']} · {w_range}",
             "",
+        ]
+        if b.get("spec_path"):
+            spec_link = Path(b["spec_path"]).relative_to("docs").as_posix()
+            chunks += [
+                f"- **Спецификация сборки:** [{b['id']} — подробные условия]({spec_link})",
+                "",
+            ]
+        chunks += [
             f"- **До → после:** {b['before_ru']} → {b['after_ru']}",
             f"- **Механизмы в составе работ:** {', '.join(mechanisms)}. Это не утверждение, что они уже реализованы или включены по умолчанию.",
             f"- **Показать работающий результат:** {b['demo_ru']}",

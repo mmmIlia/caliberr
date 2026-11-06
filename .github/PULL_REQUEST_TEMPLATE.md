@@ -1,5 +1,5 @@
 ## Why and what changed
-Work item `Wxx` / Issue #...; FR/NFR/AC IDs; previous behavior → working result.
+Work item `Wxx` / Issue #...; applicable global FR/NFR/AC, **release-specific Rxx-AC and task-specific scenarios**; previous *observed* behavior → working result. Links alone do not prove acceptance.
 
 ## Design and compatibility
 - Boundaries changed, ADR/RFC if material, alternatives and reason for chosen approach.
@@ -7,13 +7,14 @@ Work item `Wxx` / Issue #...; FR/NFR/AC IDs; previous behavior → working resul
 - No product-scoring policy invented without teacher/owner authority.
 
 ## Owner-facing status and handoff
-- **Absolute position:** phase/work item, capabilities implemented vs planned, Issue/PR state.
+- **Source preflight:** main SHA, Issue/ADR/release spec/CI actually read; inaccessible sources and contradictions explicitly stated.
+- **Absolute position:** phase/work item, capabilities proposed vs implemented vs independently checked vs measured, Issue/PR state.
 - **Relative change:** what changed, how/why, benefits, trade-offs, remaining risks.
 - **Owner action needed (or explicitly none):** ...
 - **Next justified work / blocker:** ...
 
 ## Demonstration
-- Reproduction steps using a **synthetic** fixture, with expected outcome, CLI/API/browser evidence.
+- Reproduction steps using a **synthetic** fixture, with actual input/expected vs observed output and CLI/API/browser evidence; state what does *not* yet work. Reference concrete stage/task acceptance.
 
 ## Actual verification (do not mark unrun as passed)
 | Check | Command or CI URL | PASS / FAIL / NOT RUN and reason |

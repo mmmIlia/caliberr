@@ -115,6 +115,19 @@ def validate_releases(releases: list[dict[str, Any]], items: list[dict[str, Any]
     required = ("name_ru", "before_ru", "after_ru", "demo_ru", "experiment_ru", "limitations_ru")
     for release in releases:
         rid = release.get("id", "unknown")
+        spec_path = release.get("spec_path")
+        if rid == "R1" or "spec_path" in release:
+            if not isinstance(spec_path, str) or not spec_path.strip():
+                errors.append(f"{rid}: required release specification link is missing")
+            else:
+                target = (ROOT / spec_path).resolve()
+                release_dir = (ROOT / "docs" / "releases").resolve()
+                if (
+                    not target.is_relative_to(release_dir)
+                    or target.suffix != ".md"
+                    or not target.is_file()
+                ):
+                    errors.append(f"{rid}: release specification link is missing")
         if not all(isinstance(release.get(k), str) and release[k].strip() for k in required):
             errors.append(f"{rid}: missing demonstrated result, mechanisms evidence or limitations")
         estimate = release.get("estimate_codex_assignments")

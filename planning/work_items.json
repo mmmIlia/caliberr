@@ -183,8 +183,8 @@
         "C06"
       ],
       "requirements": [
-        "FR-05",
-        "FR-11"
+        "FR-02",
+        "FR-05"
       ]
     },
     {
@@ -675,7 +675,8 @@
       "estimate_codex_assignments": [
         3,
         6
-      ]
+      ],
+      "spec_path": "docs/releases/R1_BASELINE_GRADER.md"
     },
     {
       "id": "R2",
