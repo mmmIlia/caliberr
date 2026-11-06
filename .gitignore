@@ -1,4 +1,5 @@
-# Never add real student data, secrets, personal records or generated model traces.
+# Never add real student data, secrets, personal records or unapproved model traces.
+# Explicitly authorized synthetic smoke evidence belongs in examples/direct/experiments/.
 .env
 .env.*
 !.env.example

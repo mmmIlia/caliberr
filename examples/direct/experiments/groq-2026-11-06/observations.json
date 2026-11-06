@@ -1,0 +1,123 @@
+[
+  {
+    "case": "L-A1",
+    "http_status": "2xx",
+    "execution": "technical_failure",
+    "failure_codes": [
+      "malformed_reply"
+    ],
+    "schema_accepted": false,
+    "elapsed_ms": 7404,
+    "score": null,
+    "review": "needs_review",
+    "findings": 0,
+    "levels": [
+      null,
+      null,
+      null
+    ],
+    "recorded_at_utc": "2026-11-06T11:20:52.209587+00:00"
+  },
+  {
+    "case": "L-W1",
+    "http_status": "2xx",
+    "execution": "ok",
+    "failure_codes": [],
+    "schema_accepted": true,
+    "elapsed_ms": 6879,
+    "score": null,
+    "review": "needs_review",
+    "findings": 3,
+    "levels": [
+      "0",
+      "0",
+      "0"
+    ],
+    "recorded_at_utc": "2026-11-06T11:22:00.097079+00:00"
+  },
+  {
+    "case": "L-A2",
+    "http_status": "2xx",
+    "execution": "ok",
+    "failure_codes": [],
+    "schema_accepted": true,
+    "elapsed_ms": 8202,
+    "score": null,
+    "review": "needs_review",
+    "findings": 3,
+    "levels": [
+      "1",
+      "2",
+      "2"
+    ],
+    "recorded_at_utc": "2026-11-06T11:23:09.309310+00:00"
+  },
+  {
+    "case": "L-U",
+    "http_status": "2xx",
+    "execution": "ok",
+    "failure_codes": [],
+    "schema_accepted": true,
+    "elapsed_ms": 5423,
+    "score": null,
+    "review": "needs_review",
+    "findings": 1,
+    "levels": [
+      "0",
+      "0",
+      "0"
+    ],
+    "recorded_at_utc": "2026-11-06T11:25:07.149327+00:00"
+  },
+  {
+    "case": "C-U",
+    "http_status": "2xx",
+    "execution": "ok",
+    "failure_codes": [],
+    "schema_accepted": true,
+    "elapsed_ms": 3906,
+    "score": null,
+    "review": "needs_review",
+    "findings": 1,
+    "levels": [
+      "0",
+      "0",
+      "1"
+    ],
+    "recorded_at_utc": "2026-11-06T11:26:12.067177+00:00"
+  },
+  {
+    "case": "I-W2",
+    "http_status": "2xx",
+    "execution": "ok",
+    "failure_codes": [],
+    "schema_accepted": true,
+    "elapsed_ms": 6462,
+    "score": null,
+    "review": "needs_review",
+    "findings": 3,
+    "levels": [
+      "1",
+      "2",
+      "1"
+    ],
+    "recorded_at_utc": "2026-11-06T11:27:19.537136+00:00"
+  },
+  {
+    "case": "C-W2",
+    "http_status": "2xx",
+    "execution": "ok",
+    "failure_codes": [],
+    "schema_accepted": true,
+    "elapsed_ms": 5952,
+    "score": null,
+    "review": "needs_review",
+    "findings": 3,
+    "levels": [
+      "1",
+      "2",
+      "0"
+    ],
+    "recorded_at_utc": "2026-11-06T11:28:26.496515+00:00"
+  }
+]

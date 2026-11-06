@@ -39,6 +39,11 @@ adapter требует точный набор полей, назначает `{
 approval и изменения рубрики в model reply отклоняются, не игнорируются.
 Envelope должен вернуть ровно запрошенный model ID (для live использовать pinned snapshot),
 один законченный text choice; refusal, truncation/tool calls — malformed_reply.
+Внешний provider envelope допускает конечные дробные JSON numbers (например Groq usage
+queue_time/total_time), с прежними ограничениями размера/глубины и запретом duplicate keys,
+NaN/Infinity и повреждённого Unicode. Внутренний candidate по-прежнему проходит строгий
+доменный decoder: дробные source offsets/levels недопустимы. Это поправка транспорта,
+не изменение v1/v2 grading wire.
 
 V2 trace producer добавляет `prompt_hash` (SHA-256 точных provider request bytes),
 `response_hash` (SHA-256 точных response bytes либо null до ответа), `prompt_version`.
@@ -55,6 +60,10 @@ model, secret из окружения и opt-in сети вне untrusted reques
 auto retries, redirects, tools или исполнения student text/URL/LaTeX.
 Формат транспорта: [официальный HTTP reference](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create),
 max_completion_tokens, JSON object output и локальная строгая проверка. Новых runtime deps нет.
+Минимальный payload опускает `store`: [Groq Chat reference](https://console.groq.com/docs/api-reference)
+не поддерживает это поле; отсутствие поля не является гарантией retention policy. Worker
+представляется `User-Agent: caliberr/0.2.0`. Ограниченное тело HTTP error доступно только
+явному raw recorder с response_hash; proposal/stderr не публикуют его содержимое.
 
 Чтобы timeout ограничивал весь сетевой вызов (включая DNS, headers и медленное тело),
 только HTTP exchange выполняется в одном короткоживущем subprocess с communicate timeout
@@ -65,9 +74,12 @@ max_completion_tokens, JSON object output и локальная строгая �
 ограничивает чтение bytes; ожидаемые network/HTTP ошибки → adapter_error, deadline → timeout,
 некорректные данные → malformed_reply, program bugs не маскируются.
 
-O-03 не разрешён: этот PR не делает платных/live вызовов. Fake HTTP server тестирует именно
-транспорт/контракт и не доказывает математику. Fake источник явно назван в inputs/trace/report.
-Реальный smoke L-A1/L-W1/L-A2/L-U/C-U/I-W2/C-W2 и R1-AC03/05 остаётся **not_run / blocked O-03**.
+Первоначальный offline этап не имел O-03. 6 ноября владелец отдельно разрешил только
+Groq Free, `openai/gpt-oss-120b`, синтетические решения, без платного fallback. Free подтверждён
+заявлением владельца; billing console независимо не проверена. Ограниченный live smoke и
+ошибки записаны в [raw evidence/report](../examples/direct/experiments/groq-2026-11-06/README.md).
+Это не общее разрешение на будущие вызовы и не закрывает предметную приёмку R1-AC03/05.
+Fake HTTP server проверяет транспорт/контракт, fake источник явно назван и не доказывает математику.
 Даже разрешённый live finding — unverified hypothesis, needs_review, score=null, checks=[].
 
 W09 scoring, реальный teacher approval, R2–R6, gold/H1, универсальность провайдеров отсутствуют.

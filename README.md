@@ -6,7 +6,8 @@
 > Это ещё не математический оценщик: только synthetic draft, `score=null`, review обязателен.
 > [Рабочая демонстрация и границы](examples/w06/README.md).
 > W07+W08: [draft freeze и direct-model путь](examples/direct/README.md), schema v2.
-> Live-приёмка заблокирована O-03; fake-тесты не являются математическим результатом LLM.
+> Выполнен ограниченный [Groq Free smoke](examples/direct/experiments/groq-2026-11-06/README.md);
+> обнаружены ошибки модели. Предметная приёмка остаётся открытой.
 > Живое выполнение — [GitHub Issues](https://github.com/mmmIlia/caliberr/issues) и PR.
 
 ## Куда смотреть

@@ -5,9 +5,10 @@
 [принятый v1 ADR-0003](../../adr/0003-minimal-core-contracts.md),
 [приёмка R1](../../docs/releases/R1_BASELINE_GRADER.md).
 
-Работает код freeze + вызываемый direct evaluator с одним HTTP adapter. **Живой модельный
-анализ не выполнялся: O-03 (провайдер/бюджет/разрешение) не утверждён.** Результаты ниже
-получены только на явно fake ответах. Это не первая принятая математическая проверка R1.
+Работает freeze + direct evaluator с одним HTTP adapter. 6 ноября выполнен разрешённый
+[реальный Groq Free smoke с исходными ответами и разбором ошибок](experiments/groq-2026-11-06/README.md).
+Тесты ниже используют явно fake ответы и проверяют контракты. Предметная приёмка W08/R1
+остаётся открытой: модель ошибается и в source offsets, и в математическом оценивании.
 
 ## Установка и W07
 
@@ -77,11 +78,11 @@ rationale, provider="fake-http" и model="fake-model-1". Это не матем�
 
 | Специальная приёмка Issue #19 | Что проверено на fake | Живая предметная проверка |
 | --- | --- | --- |
-| AC01 / L-A1 | Findings, complete levels, spans; новый v2 request не совпадает с scripted fixture | NOT RUN — O-03 |
-| AC02 / L-W1 | Передана точная ложная формула; заданный fake reply с ошибкой проходит контракт | NOT RUN: обнаружит ли модель ошибку — неизвестно |
-| AC03 / L-A2 | Другой метод передан без подмены; заданный fake reply отличается от L-W1 | NOT RUN: не будет ли ложного штрафа — неизвестно |
-| AC04 / L-U, C-U | Заданные unresolved сохраняются, radius/parse не дополняются кодом | NOT RUN: abstain модели не подтверждён |
-| AC05 / I-W2, C-W2 | Два заданных fake findings о компенсации сохраняются отдельно | NOT RUN: реальные пропуски/ложные подтверждения ещё не измерены |
+| AC01 / L-A1 | Findings, complete levels, spans; новый v2 request не совпадает с scripted fixture | HTTP success, malformed source anchor; candidate отклонён |
+| AC02 / L-W1 | Передана точная ложная формула; заданный fake reply с ошибкой проходит контракт | Первая ошибка найдена; есть неточность разбора следствий |
+| AC03 / L-A2 | Другой метод передан без подмены; заданный fake reply отличается от L-W1 | Метод принят, но L-P снижен по необоснованной причине |
+| AC04 / L-U, C-U | Заданные unresolved сохраняются, radius/parse не дополняются кодом | Фактический разбор в linked smoke report; fake не доказывает abstain |
+| AC05 / I-W2, C-W2 | Два заданных fake findings о компенсации сохраняются отдельно | Raw outputs и предметный разбор в linked smoke report |
 | AC06–08 | Approval/рубрикa/producer forgery, tampering, bad JSON/Unicode/level/evidence/span; timeout/network/protocol errors → typed failure/null | Live injection robustness NOT RUN |
 | AC09 | Fixed fake replay, installed CLI/API parity, wheel install | Live replay не заявляется детерминированным |
 | AC10 | Формально допустимое ложное утверждение не становится фактом/check | Модельная истинность не доказана |
@@ -122,34 +123,46 @@ worker импортировал его. Исправлено флагом Python
 HTTP вызов fixed worker вместо исполнения shadow package. Для HTTP adapter пакет должен быть
 установлен в используемом venv; переменная PYTHONPATH не заменяет установку.
 
-## Живой smoke — только после отдельного O-03
+## Реальный Groq smoke и воспроизводимая конфигурация
 
-**Не выполнен в этой работе.** Владелец должен указать provider ID, endpoint, pinned model
-snapshot, бюджет и разрешение для synthetic L/I/C. Не выбирать default из доступных ключей.
-После разрешения подготовить новые requests с этими ID (hash пересчитается), затем явно вызвать:
+Разрешение владельца от 6 ноября ограничено Groq Free, `openai/gpt-oss-120b` и синтетикой.
+Сведения о Free основаны на его явном подтверждении; billing console независимо не проверена.
+Модель была доступна через `/models`. Подробности, ошибки и точные raw bytes —
+[в отчёте эксперимента](experiments/groq-2026-11-06/README.md). Повтор ниже сделает новые
+сетевые вызовы и требует действующего разрешения; офлайн проверка записей описана в отчёте.
 
 ```bash
-.venv/bin/python examples/direct/prepare.py --provider APPROVED_PROVIDER --model APPROVED_MODEL_SNAPSHOT
-# CALIBERR_API_KEY устанавливается вне repo; не печатать и не сохранять его.
-.venv/bin/caliberr evaluate --input examples/direct/L-A1.json \
-  --endpoint https://APPROVED_HOST/v1/chat/completions --provider-id APPROVED_PROVIDER \
-  --allow-network --record-dir /tmp/caliberr-live-UNIQUE/L-A1
+.venv/bin/python examples/direct/prepare.py --provider groq-free \
+  --model openai/gpt-oss-120b --timeout-ms 60000 --max-output-tokens 4096 \
+  --blind-limit-rubric --output-dir /tmp/caliberr-groq-inputs-UNIQUE
+# GROQ_API_KEY передаётся только из приватного окружения, не печатается и не сохраняется.
+.venv/bin/caliberr evaluate --input /tmp/caliberr-groq-inputs-UNIQUE/L-A1.json \
+  --endpoint https://api.groq.com/openai/v1/chat/completions --provider-id groq-free \
+  --api-key-env GROQ_API_KEY --allow-network --record-dir /tmp/caliberr-live-UNIQUE/L-A1
 ```
 
-Повторить на L-W1/L-A2/L-U/C-U/I-W2/C-W2, сохранив результаты даже при ошибке модели.
-CLI/ModelEvaluator не умеют самостоятельно подтвердить O-03: opt-in — операционная граница,
-а не замена разрешения владельца. Без opt-in модель не вызывается.
-Транспорт сверяется с [официальным HTTP reference](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create):
-max_completion_tokens, n=1, stream=false, store=false, JSON object output. Не все совместимые
-сервисы поддерживают эти параметры. Модель в envelope обязана совпасть с pinned requested ID;
-refusal, truncation, tool calls, подмена модели — malformed_reply. Alias substitution не угадывается.
+Без параметров prepare воспроизводит committed fake fixtures byte-for-byte (10000ms/2048).
+Explicit timeout ограничен 1..120000ms, output tokens — 1..8192; скрипт валидирует/re-hash
+план и не перезаписывает fixtures при `--output-dir`. `--blind-limit-rubric` убирает `1/2`
+из L-C, меняет версию/hash bundle, сохраняет дословный student text. Правильный ответ всё
+ещё содержится в самом решении L-A1; это проверка чужого рассуждения, не слепое решение задачи.
+
+Транспорт сверяется с [Groq Chat reference](https://console.groq.com/docs/api-reference):
+max_completion_tokens, n=1, stream=false, JSON object output, **поле store опущено**.
+Это не обещание политики хранения провайдера. Внешние дробные usage timings допустимы,
+NaN/Infinity/duplicate keys/bad UTF-8 запрещены; внутренний candidate остаётся строгим.
+Модель в envelope обязана совпасть с запрошенным ID; refusal, truncation, tool calls,
+подмена модели — malformed_reply. ID `openai/gpt-oss-120b` не гарантирует неизменные веса
+провайдера; raw response содержит его фактический model/system_fingerprint.
 
 Новая пустая record directory обязательна: request.json, provider_request.json,
-provider_response.bin (точные bytes, включая испорченные), result.json. Это raw свидетельства,
+provider_response.bin (точные bytes, включая повреждённые), result.json. Это raw свидетельства,
 не результат математического checker. Usage остаётся в raw response; стоимость не выдумывается.
-API key/Authorization/credentials envelope не записываются. HTTP error body не публикуется;
-при timeout/отсутствии ответа response_hash=null. Связь в trace: plan/request hash,
-provider/model/prompt version, точный prompt/response hash и validated candidate hash.
+API key/Authorization/credentials envelope не записываются. Ограниченное тело HTTP error
+сохраняется только явным recorder, не попадает в proposal/stderr; перед публикацией нужна
+проверка содержимого. При timeout/отсутствии ответа response_hash=null. Trace связывает
+plan/request hash, provider/model/prompt version, prompt/response hash и candidate hash.
+CLI/ModelEvaluator не подтверждают O-03 автоматически; opt-in сети не заменяет разрешения.
 
 ## Границы
 
@@ -160,5 +173,5 @@ scoring W09, CAS, step/error graphs, critic, сервис/сайт, real student
 loopback без ключа. Deadline включает весь worker; DNS/header/body нельзя продлевать slow drip.
 Caps v2: timeout ≤120000ms, provider payload ≤262144 bytes, completion budget ≤8192 tokens,
 response ≤1MiB, candidate ≤512KiB; все параметры/ограничения явные, не финансовое разрешение.
-Качественный результат модели и R1-AC03/05 **остаются открытыми** до live smoke и независимого
-ревью. Следующая функциональность W09 — только после авторитетной карты/нужных разрешений.
+Качественный результат модели и R1-AC03/05 **остаются открытыми** после ограниченного
+smoke: обнаруженные ошибки требуют независимого разбора. Следующая функциональность W09 — только после авторитетной карты/нужных разрешений.

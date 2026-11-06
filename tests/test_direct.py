@@ -128,6 +128,35 @@ class FakeProvider:
 
 
 class DirectTests(unittest.TestCase):
+    def test_recorded_groq_responses_replay_without_network_or_repair(self) -> None:
+        # Offline replay of actual synthetic responses, NOT seven new live invocations.
+        root = ROOT / "examples/direct/experiments/groq-2026-11-06"
+        for case in CASES:
+            with self.subTest(case=case):
+                folder = root / case
+                request = decode_request((folder / "request.json").read_text(encoding="utf-8"))
+                assert isinstance(request, EvaluationRequest) and isinstance(
+                    request.plan, ModelPlan
+                )
+                port = FakeProvider((folder / "provider_response.bin").read_bytes())
+                port.id = "groq-free"  # Preserve historical provenance for exact replay only.
+                result = evaluate(request, evaluator=ModelEvaluator(request.plan.model, port))
+                self.assertEqual(
+                    encode_json(result), (folder / "result.json").read_text(encoding="utf-8")
+                )
+                self.assertEqual(
+                    port.calls, [((folder / "provider_request.json").read_bytes(), 60000)]
+                )
+                assert isinstance(result, Proposed)
+                self.assertIsNone(result.proposal.score)
+                self.assertEqual(result.proposal.checks, ())
+                self.assertEqual(result.proposal.review, "needs_review")
+                if case == "L-A1":
+                    # Its real final span ends at 171, while the original has 170 code points.
+                    self.assertEqual(result.proposal.failures[0].code, "malformed_reply")
+                    self.assertTrue(all(d.level_id is None for d in result.proposal.decisions))
+                    self.assertFalse(result.proposal.findings)
+
     def test_finite_provider_timings_are_metadata_not_candidate_numbers(self) -> None:
         request = request_for()
         value = json.loads(envelope(fake_content(request)))
