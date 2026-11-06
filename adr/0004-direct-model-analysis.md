@@ -85,3 +85,30 @@ Fake HTTP server проверяет транспорт/контракт, fake и
 W09 scoring, реальный teacher approval, R2–R6, gold/H1, универсальность провайдеров отсутствуют.
 Проверки: v1 regression, freeze/tamper, fake transport/API/CLI/wheel, invalid Unicode/JSON/spans,
 forged authority/producer, timeout/network errors, false-but-valid claim и negative control.
+
+## Owner experiment, 6 ноября: direct-2-no-spans (не принятие R1)
+
+Обновлённая Issue #19 и owner comment PR #20 отменяют приоритет quote-to-offset matching.
+Добавляется opt-in prompt_version=`direct-2-no-spans` в существующий v2 model plan;
+значение входит в plan hash, trace и provider payload. V1, direct-1 и исторические bytes
+не меняются. Альтернативы: repair цитат добавляет неподтверждённую сложность;
+ослабление SourceAnchor сломало бы действующий контракт. Выбран уже допустимый Candidate
+с findings=[], evidence_ids=[] и содержательными решениями. Новый внутренний model content
+строго содержит только decisions с criterion_id/level_id/rationale/unresolved_reason;
+adapter явно добавляет пустые evidence_ids. Лишние поля, ссылки и пустые rationale отвергаются.
+Это локальная эволюция experimental v2 prompt, не новая публичная grading сущность.
+Core uncertainty явно сообщает отсутствие source references. Ни rationale, ни level не
+проверены математически. Численные баллы и official release отсутствуют.
+
+Две исследуемые гипотезы: отдельная проверка достаточности/однозначности данных до уровней;
+проверка первого неверного перехода, допустимых следствий и независимого конечного ответа.
+Изменение формата и математических инструкций происходит вместе: без ablation нельзя
+приписать эффект одному фактору. Известные семь — development data, новый малый control
+набор фиксируется до live ответов и не является expert gold.
+
+**Предлагаемая будущая поправка, НЕ Accepted:** для baseline-части R1-AC03/P-03 разрешить
+criterion rationale без source spans при сохранении полного исходного submission/hash,
+версий и явного `no source references`; не называть такие rationale доказанной привязкой
+или математическим фактом. Для аудита/апелляций grounding остаётся отдельным требованием.
+Принятые ADR-0003, P-03 и R1-AC03 сейчас не переписаны и не объявляются выполненными.
+Результаты и ограничения — в [эксперименте](../examples/direct/experiments/groq-no-spans-2026-11-06/README.md).

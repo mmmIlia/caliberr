@@ -38,11 +38,14 @@ def prepare(
     max_output_tokens: int = 2048,
     output_dir: Path | None = None,
     blind_limit_rubric: bool = False,
+    prompt_version: str = "direct-1",
 ) -> list[Path]:
     if type(timeout_ms) is not int or not 1 <= timeout_ms <= MAX_MODEL_TIMEOUT_MS:
         raise ValueError(f"timeout_ms must be an integer in 1..{MAX_MODEL_TIMEOUT_MS}")
     if type(max_output_tokens) is not int or not 1 <= max_output_tokens <= MAX_MODEL_OUTPUT_TOKENS:
         raise ValueError(f"max_output_tokens must be an integer in 1..{MAX_MODEL_OUTPUT_TOKENS}")
+    if prompt_version not in ("direct-1", "direct-2-no-spans"):
+        raise ValueError("unsupported prompt_version")
     target = output_dir if output_dir is not None else Path(__file__).resolve().parent
     limit = json.loads((ROOT / "examples/w06/request.json").read_text(encoding="utf-8"))["bundle"]
     limit.pop("hash")
@@ -141,7 +144,7 @@ def prepare(
             submission = GroundedSubmission(
                 case, "text", text, hash_json({"id": case, "format": "text", "text": text}), ()
             )
-            settings = ModelSettings(provider, model, "direct-1", 65_536, max_output_tokens)
+            settings = ModelSettings(provider, model, prompt_version, 65_536, max_output_tokens)
             plan = ModelPlan(
                 "direct-model", "1", "", "direct_model", ("direct",), 1, timeout_ms, settings
             )
@@ -171,6 +174,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--provider", default="fake-http")
     parser.add_argument("--model", default="fake-model-1")
+    parser.add_argument(
+        "--prompt-version", choices=("direct-1", "direct-2-no-spans"), default="direct-1"
+    )
     parser.add_argument("--timeout-ms", type=int, default=10_000)
     parser.add_argument("--max-output-tokens", type=int, default=2048)
     parser.add_argument("--output-dir", type=Path)
@@ -184,6 +190,7 @@ def main() -> None:
             max_output_tokens=args.max_output_tokens,
             output_dir=args.output_dir,
             blind_limit_rubric=args.blind_limit_rubric,
+            prompt_version=args.prompt_version,
         )
     except ValueError as exc:
         parser.error(str(exc))

@@ -56,7 +56,7 @@ needs_review, score=null. При явном подключении разреш�
 Содержательные findings/levels зависят от реального ответа; нет принудительного always-null
 или always-complete. Программа сохраняет уровни либо unresolved, не проверяет математику.
 
-Модель возвращает JSON `findings` и `decisions` с полями ADR-0004. Provenance назначает
+В legacy direct-1 модель возвращает JSON `findings` и `decisions` с полями ADR-0004. Provenance назначает
 adapter — поле producer в model content запрещено. Проверяются span/code points/hash,
 уровни и evidence refs, порядок и полнота criterion decisions. Malformed candidate целиком
 отбрасывается. Даже корректный по структуре claim `2+2=5` остаётся unverified hypothesis:
@@ -175,3 +175,22 @@ Caps v2: timeout ≤120000ms, provider payload ≤262144 bytes, completion budge
 response ≤1MiB, candidate ≤512KiB; все параметры/ограничения явные, не финансовое разрешение.
 Качественный результат модели и R1-AC03/05 **остаются открытыми** после ограниченного
 smoke: обнаруженные ошибки требуют независимого разбора. Следующая функциональность W09 — только после авторитетной карты/нужных разрешений.
+
+## Новый эксперимент: decisions без цитат
+
+`--prompt-version direct-2-no-spans` при prepare явно выбирает opt-in v2 путь.
+Defaults остаются direct-1. Модель выдаёт только decisions с criterion_id/level_id,
+математическим rationale и unresolved_reason. Findings и evidence_ids результата пусты;
+uncertainty сообщает `no source references`. Это не доказательство истинности rationale.
+Не реализуются quote matching, починка offsets или CAS framework.
+[Сравнение с историческим baseline и новые контроли](experiments/groq-no-spans-2026-11-06/README.md).
+
+```bash
+.venv/bin/python examples/direct/prepare.py --provider groq-free \
+  --model openai/gpt-oss-120b --prompt-version direct-2-no-spans \
+  --timeout-ms 60000 --max-output-tokens 4096 --blind-limit-rubric \
+  --output-dir /tmp/caliberr-no-spans-UNIQUE
+```
+
+Дальше используется прежний CLI evaluate/record-dir. Это подготовка без сети;
+реальный вызов требует разрешения и приватного окружения с ключом.

@@ -148,7 +148,13 @@ def evaluate(request: EvaluationRequest, *, evaluator: DirectEvaluator) -> Evalu
             Uncertainty(
                 "unverified_model",
                 tuple(c.id for c in request.bundle.criteria),
-                "Model output is an unverified hypothesis; no mathematical checker or scoring ran",
+                "Model output is an unverified hypothesis; no mathematical checker or scoring ran"
+                + (
+                    "; experimental no-spans: no source references"
+                    if isinstance(request.plan, ModelPlan)
+                    and request.plan.model.prompt_version == "direct-2-no-spans"
+                    else ""
+                ),
             )
         )
     request_hash = hash_json(to_wire(request))

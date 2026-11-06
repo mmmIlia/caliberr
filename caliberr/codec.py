@@ -359,7 +359,7 @@ def _plan(value: JSONValue, schema_version: SchemaVersion) -> ExecutionPlan | Mo
             timeout > MAX_MODEL_TIMEOUT_MS
             or not 1 <= input_bytes <= 262_144
             or not 1 <= output_tokens <= MAX_MODEL_OUTPUT_TOKENS
-            or m["prompt_version"] != "direct-1"
+            or m["prompt_version"] not in ("direct-1", "direct-2-no-spans")
         ):
             raise InvalidContract(p, "unsupported_plan")
         return ModelPlan(
@@ -373,7 +373,7 @@ def _plan(value: JSONValue, schema_version: SchemaVersion) -> ExecutionPlan | Mo
             ModelSettings(
                 _id(m["provider"], p + "/model/provider"),
                 _id(m["model"], p + "/model/model"),
-                "direct-1",
+                str(m["prompt_version"]),
                 input_bytes,
                 output_tokens,
             ),
