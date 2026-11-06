@@ -8,7 +8,7 @@ import json
 import unittest
 from fractions import Fraction
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from caliberr import decode_request, encode_json, evaluate
 from caliberr.direct import ModelEvaluator
@@ -20,12 +20,12 @@ CASES = ("L-A1", "L-W1", "L-A2", "L-U", "C-U", "I-W2", "C-W2")
 
 
 def raw_json(case: str, filename: str) -> dict[str, Any]:
-    return json.loads((EVIDENCE / case / filename).read_bytes())
+    return cast(dict[str, Any], json.loads((EVIDENCE / case / filename).read_bytes()))
 
 
 def content(case: str) -> dict[str, Any]:
     envelope = raw_json(case, "provider_response.bin")
-    return json.loads(envelope["choices"][0]["message"]["content"])
+    return cast(dict[str, Any], json.loads(envelope["choices"][0]["message"]["content"]))
 
 
 class ReplayProvider:
