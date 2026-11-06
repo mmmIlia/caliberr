@@ -23,6 +23,21 @@
     (later adapters: HTTP, teacher UI, LMS; outside R0–R5)
 ```
 
+## Implemented W07/W08 baseline versus target
+
+The flow above is a target, not a list of working components. PR #20 implements immutable
+models, codec/freeze, Core with one DirectEvaluator, ModelEvaluator with a TextProvider port,
+one HTTP adapter and CLI. The strategy/provider can be replaced by trusted injected code;
+the current plan permits only one direct stage. There is no configurable checker/critic/
+mapper composition, and checks and score remain empty/null. Free-text criterion rationale
+is not a typed formal claim ready for independent verification.
+
+Owner amendment 2026-11-06: experimental direct-2 decisions need no citations; preserve exact
+input/hash and explicitly report no source references. Existing Finding/SourceAnchor contracts
+are unchanged. Evidence attribution/appeals and typed scoped verification are deferred.
+Do not build their interfaces in this baseline closeout. Future functional slices should
+prove one useful composition end-to-end before expanding the target catalogue.
+
 ## Authority separation
 
 1. **Task/Rubric authority:** teacher-approved task version, explicit method restrictions, scoring rules. Generated knowledge and reference methods do **not** override it.

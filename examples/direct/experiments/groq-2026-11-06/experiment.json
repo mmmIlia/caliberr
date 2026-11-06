@@ -1,0 +1,26 @@
+{
+  "code_commit": "6415e9e62d97db9b49a62b165608d0c2167f43aa",
+  "model": "openai/gpt-oss-120b",
+  "provider": "groq-free",
+  "account_plan": "Free",
+  "plan_confirmation_source": "explicit owner statement in this chat, 2026-11-06",
+  "billing_console_independently_verified": false,
+  "paid_fallback": false,
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "timeout_ms": 60000,
+  "max_completion_tokens": 4096,
+  "max_inference_calls": 7,
+  "automatic_retries": 0,
+  "minimum_spacing_after_response_seconds": 61,
+  "blind_limit_rubric": true,
+  "case_order": [
+    "L-A1",
+    "L-W1",
+    "L-A2",
+    "L-U",
+    "C-U",
+    "I-W2",
+    "C-W2"
+  ],
+  "started_at_utc": "2026-11-06T11:20:44.315595+00:00"
+}

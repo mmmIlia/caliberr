@@ -1,4 +1,4 @@
-"""Explicit v1 JSON boundary; no coercion, normalization or inferred defaults."""
+"""Explicit versioned JSON boundary; no coercion, normalization or inferred defaults."""
 
 import hashlib
 import json
@@ -22,8 +22,12 @@ from .models import (
     Interpretation,
     Level,
     MethodPolicy,
+    ModelPlan,
+    ModelSettings,
+    ModelTraceProducer,
     Producer,
     Rejected,
+    SchemaVersion,
     SourceAnchor,
 )
 
@@ -36,6 +40,8 @@ MAX_CRITERIA = 128
 MAX_LEVELS = 128
 MAX_NUMBER_DIGITS = 128
 MAX_ID_BYTES = 256
+MAX_MODEL_TIMEOUT_MS = 120_000
+MAX_MODEL_OUTPUT_TOKENS = 8192
 _HASH = re.compile(r"sha256:[0-9a-f]{64}\Z")
 _POINTS = re.compile(r"(?:0|[1-9][0-9]*)(?:\.[0-9]+)?\Z")
 
@@ -226,7 +232,7 @@ def _unique(ids: tuple[str, ...], path: str, code: ErrorCode = "invalid_referenc
         raise InvalidContract(path, code)
 
 
-def _bundle(value: JSONValue) -> AssessmentBundle:
+def bundle_from_wire(value: JSONValue) -> AssessmentBundle:
     p = "/bundle"
     b = _obj(value, p, "id version hash condition method_policy approval criteria")
     policy = _obj(b["method_policy"], p + "/method_policy", "kind text")
@@ -320,17 +326,58 @@ def _submission(value: JSONValue) -> GroundedSubmission:
     return GroundedSubmission(base.id, base.format, base.text, base.hash, tuple(interpretations))
 
 
-def _plan(value: JSONValue) -> ExecutionPlan:
+def _plan(value: JSONValue, schema_version: SchemaVersion) -> ExecutionPlan | ModelPlan:
     p = "/plan"
-    plan = _obj(value, p, "id version hash mode steps max_calls timeout_ms")
+    plan = _obj(
+        value,
+        p,
+        "id version hash mode steps max_calls timeout_ms"
+        + (" model" if schema_version == 2 else ""),
+    )
     mode = _text(plan["mode"], p + "/mode")
     steps = _strings(plan["steps"], p + "/steps")
     calls, timeout = (
         _int(plan["max_calls"], p + "/max_calls"),
         _int(plan["timeout_ms"], p + "/timeout_ms"),
     )
-    if mode != "offline_scripted" or steps != ("direct",) or calls != 1 or timeout <= 0:
+    if (
+        mode != ("offline_scripted" if schema_version == 1 else "direct_model")
+        or steps != ("direct",)
+        or calls != 1
+        or timeout <= 0
+    ):
         raise InvalidContract(p, "unsupported_plan")
+    if schema_version == 2:
+        m = _obj(
+            plan["model"],
+            p + "/model",
+            "provider model prompt_version max_input_bytes max_output_tokens",
+        )
+        input_bytes = _int(m["max_input_bytes"], p + "/model/max_input_bytes")
+        output_tokens = _int(m["max_output_tokens"], p + "/model/max_output_tokens")
+        if (
+            timeout > MAX_MODEL_TIMEOUT_MS
+            or not 1 <= input_bytes <= 262_144
+            or not 1 <= output_tokens <= MAX_MODEL_OUTPUT_TOKENS
+            or m["prompt_version"] not in ("direct-1", "direct-2-no-spans")
+        ):
+            raise InvalidContract(p, "unsupported_plan")
+        return ModelPlan(
+            _id(plan["id"], p + "/id"),
+            _id(plan["version"], p + "/version"),
+            _verify_hash(plan, p),
+            "direct_model",
+            ("direct",),
+            calls,
+            timeout,
+            ModelSettings(
+                _id(m["provider"], p + "/model/provider"),
+                _id(m["model"], p + "/model/model"),
+                str(m["prompt_version"]),
+                input_bytes,
+                output_tokens,
+            ),
+        )
     return ExecutionPlan(
         _id(plan["id"], p + "/id"),
         _id(plan["version"], p + "/version"),
@@ -346,33 +393,53 @@ def request_from_wire(value: JSONValue) -> EvaluationRequest:
     canonical_json(value)
     root = _obj(value, "", "schema_version bundle submission plan")
     version = _int(root["schema_version"], "/schema_version")
-    if version != 1:
+    if version not in (1, 2):
         raise InvalidContract("/schema_version", "unsupported_version")
+    supported = cast(SchemaVersion, version)
     bundle, submission, plan = (
-        _bundle(root["bundle"]),
+        bundle_from_wire(root["bundle"]),
         _submission(root["submission"]),
-        _plan(root["plan"]),
+        _plan(root["plan"], supported),
     )
     _unique(
         tuple(c.id for c in bundle.criteria) + tuple(i.id for i in submission.interpretations),
         "/submission/interpretations",
     )
-    return EvaluationRequest(1, bundle, submission, plan)
+    return EvaluationRequest(supported, bundle, submission, plan)
+
+
+def result_version(value: JSONValue) -> SchemaVersion:
+    if (
+        type(value) is dict
+        and type(value.get("schema_version")) is int
+        and value["schema_version"] == 2
+    ):
+        return 2
+    return 1
 
 
 def decode_request(text: str) -> EvaluationRequest | Rejected:
+    value: JSONValue = None
     try:
-        return request_from_wire(load_json(text))
+        value = load_json(text)
+        return request_from_wire(value)
     except (InvalidContract, UnicodeError, RecursionError) as exc:
         error = (
             exc.error
             if isinstance(exc, InvalidContract)
             else ContractError("", "invalid_structure")
         )
-        return Rejected((error,))
+        return Rejected((error,), schema_version=result_version(value))
 
 
 def validate_request(request: EvaluationRequest) -> EvaluationRequest | Rejected:
+    version: SchemaVersion = (
+        2
+        if type(request) is EvaluationRequest
+        and type(request.schema_version) is int
+        and request.schema_version == 2
+        else 1
+    )
     try:
         if type(request) is not EvaluationRequest:
             raise InvalidContract()
@@ -383,13 +450,15 @@ def validate_request(request: EvaluationRequest) -> EvaluationRequest | Rejected
             if isinstance(exc, InvalidContract)
             else ContractError("", "invalid_structure")
         )
-        return Rejected((error,))
+        return Rejected((error,), schema_version=version)
 
 
-def validate_producer(producer: Producer) -> Producer:
+def validate_producer(
+    producer: Producer, kind: Literal["scripted", "model"] = "scripted"
+) -> Producer:
     value = to_wire(producer)
     canonical_json(value)
-    return _producer_value(value)
+    return _producer_value(value, kind)
 
 
 def candidate_from_wire(
@@ -403,7 +472,10 @@ def candidate_from_wire(
     for i, value in enumerate(_array(root["findings"], "/findings")):
         p = f"/findings/{i}"
         f = _obj(value, p, "id claim spans interpretation_id assumptions scope producer")
-        if _producer_value(f["producer"]) != producer:
+        if (
+            _producer_value(f["producer"], "model" if request.schema_version == 2 else "scripted")
+            != producer
+        ):
             raise InvalidContract(p + "/producer")
         interpretation = _nullable(f["interpretation_id"], p + "/interpretation_id")
         if interpretation is not None and interpretation not in interpretations:
@@ -456,8 +528,34 @@ def candidate_from_wire(
     return Candidate(tuple(findings), tuple(decisions))
 
 
-def _producer_value(value: JSONValue) -> Producer:
+def _producer_value(value: JSONValue, kind: Literal["scripted", "model"] = "scripted") -> Producer:
     p = _obj(value, "", "kind id version")
-    if p["kind"] != "scripted":
+    if p["kind"] != kind:
         raise InvalidContract()
-    return Producer("scripted", _id(p["id"], ""), _id(p["version"], ""))
+    return Producer(kind, _id(p["id"], ""), _id(p["version"], ""))
+
+
+def validate_model_trace(
+    trace: ModelTraceProducer, request: EvaluationRequest, candidate: Candidate | None
+) -> ModelTraceProducer:
+    if type(trace) is not ModelTraceProducer:
+        raise InvalidContract()
+    value = to_wire(trace)
+    canonical_json(value)
+    t = _obj(value, "", "kind id version artifact_hash prompt_hash response_hash prompt_version")
+    if not isinstance(request.plan, ModelPlan) or t["kind"] != "model":
+        raise InvalidContract()
+    settings = request.plan.model
+    if (t["id"], t["version"], t["prompt_version"]) != (
+        settings.provider,
+        settings.model,
+        settings.prompt_version,
+    ):
+        raise InvalidContract()
+    _hash(t["prompt_hash"], "")
+    if t["response_hash"] is not None:
+        _hash(t["response_hash"], "")
+    expected = hash_json(to_wire(candidate)) if candidate is not None else None
+    if t["artifact_hash"] != expected or (candidate is not None and t["response_hash"] is None):
+        raise InvalidContract()
+    return trace

@@ -362,7 +362,8 @@ class DecodeTests(unittest.TestCase):
         ):
             with self.subTest(prefix=text[:40]):
                 self.assertIsInstance(decode_request(text), Rejected)
-        for key, value in (("extra", None), ("schema_version", 2)):
+        # V2 is an explicit supported decoder now; unknown versions still reject.
+        for key, value in (("extra", None), ("schema_version", 3)):
             raw = object_value(to_wire(request_value()))
             raw[key] = value
             result = decode_request(json.dumps(raw))

@@ -1,0 +1,81 @@
+{
+  "id": "L-T",
+  "version": "w02-1",
+  "condition": "Вычислить вещественный двусторонний предел lim_{x→0} (√(1+x)−1)/x, где √ — неотрицательный вещественный корень. D=[−1,∞) \\ {0}. Метод свободный; требуется обоснование.",
+  "method_policy": {
+    "kind": "unrestricted",
+    "text": "Любой обоснованный метод"
+  },
+  "approval": {
+    "status": "NOT_TEACHER_APPROVED",
+    "reference": null
+  },
+  "criteria": [
+    {
+      "id": "L-P",
+      "description": "Область и предпосылки выбранного метода",
+      "max_points": "2",
+      "levels": [
+        {
+          "id": "0",
+          "description": "Установленное нарушение",
+          "points": null
+        },
+        {
+          "id": "1",
+          "description": "Частичное обоснование",
+          "points": null
+        },
+        {
+          "id": "2",
+          "description": "Полное",
+          "points": null
+        }
+      ]
+    },
+    {
+      "id": "L-T",
+      "description": "Корректные преобразования / разностное отношение",
+      "max_points": "2",
+      "levels": [
+        {
+          "id": "0",
+          "description": "Установленное нарушение",
+          "points": null
+        },
+        {
+          "id": "1",
+          "description": "Частичное обоснование",
+          "points": null
+        },
+        {
+          "id": "2",
+          "description": "Полное",
+          "points": null
+        }
+      ]
+    },
+    {
+      "id": "L-C",
+      "description": "Обоснование двустороннего значения 1/2",
+      "max_points": "2",
+      "levels": [
+        {
+          "id": "0",
+          "description": "Установленное нарушение",
+          "points": null
+        },
+        {
+          "id": "1",
+          "description": "Частичное обоснование",
+          "points": null
+        },
+        {
+          "id": "2",
+          "description": "Полное",
+          "points": null
+        }
+      ]
+    }
+  ]
+}

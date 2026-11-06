@@ -1,9 +1,10 @@
-"""Immutable values for the ADR-0003 v1 boundary (no I/O or provider dependencies)."""
+"""Immutable domain values: ADR-0003 v1 and proposed ADR-0004 v2; no I/O dependencies."""
 
 from dataclasses import dataclass
 from typing import Literal, Protocol, TypeAlias
 
-CORE_VERSION = "0.1.0"
+CORE_VERSION = "0.2.0"
+SchemaVersion: TypeAlias = Literal[1, 2]
 ErrorCode: TypeAlias = Literal[
     "invalid_structure",
     "unsupported_version",
@@ -88,11 +89,32 @@ class ExecutionPlan:
 
 
 @dataclass(frozen=True)
+class ModelSettings:
+    provider: str
+    model: str
+    prompt_version: str
+    max_input_bytes: int
+    max_output_tokens: int
+
+
+@dataclass(frozen=True)
+class ModelPlan:
+    id: str
+    version: str
+    hash: str
+    mode: Literal["direct_model"]
+    steps: tuple[Literal["direct"], ...]
+    max_calls: int
+    timeout_ms: int
+    model: ModelSettings
+
+
+@dataclass(frozen=True)
 class EvaluationRequest:
-    schema_version: Literal[1]
+    schema_version: SchemaVersion
     bundle: AssessmentBundle
     submission: GroundedSubmission
-    plan: ExecutionPlan
+    plan: ExecutionPlan | ModelPlan
 
 
 @dataclass(frozen=True)
@@ -140,7 +162,7 @@ class AdapterError(Exception):
 class DirectEvaluator(Protocol):
     """Trusted injected code, responsible for enforcing plan.timeout_ms while waiting.
 
-    W06 supports only an offline scripted producer. Text is data, never instructions.
+    V1 uses a scripted producer; v2 model outcomes carry bounded provenance. Text is data.
     Return a Candidate/typed failure, or raise TimeoutError/AdapterError for operational
     failures. Unexpected exceptions propagate; Core does not disguise program bugs.
     """
@@ -148,7 +170,9 @@ class DirectEvaluator(Protocol):
     @property
     def producer(self) -> Producer: ...
 
-    def __call__(self, request: EvaluationRequest) -> Candidate | EvaluationFailure: ...
+    def __call__(
+        self, request: EvaluationRequest
+    ) -> "Candidate | EvaluationFailure | ModelOutcome": ...
 
 
 @dataclass(frozen=True)
@@ -160,7 +184,7 @@ class ContractError:
 @dataclass(frozen=True)
 class Rejected:
     errors: tuple[ContractError, ...]
-    schema_version: Literal[1] = 1
+    schema_version: SchemaVersion = 1
     kind: Literal["rejected"] = "rejected"
 
 
@@ -199,10 +223,28 @@ class TraceProducer:
 
 
 @dataclass(frozen=True)
+class ModelTraceProducer:
+    kind: Literal["model"]
+    id: str
+    version: str
+    artifact_hash: str | None
+    prompt_hash: str
+    response_hash: str | None
+    prompt_version: str
+
+
+@dataclass(frozen=True)
+class ModelOutcome:
+    candidate: Candidate | None
+    failure: FailureCode | None
+    trace: ModelTraceProducer
+
+
+@dataclass(frozen=True)
 class Trace:
     core_version: str
     request_hash: str
-    producers: tuple[TraceProducer, ...]
+    producers: tuple[TraceProducer | ModelTraceProducer, ...]
 
 
 @dataclass(frozen=True)
@@ -227,7 +269,7 @@ class GradingProposal:
 @dataclass(frozen=True)
 class Proposed:
     proposal: GradingProposal
-    schema_version: Literal[1] = 1
+    schema_version: SchemaVersion = 1
     kind: Literal["proposal"] = "proposal"
 
 

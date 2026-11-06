@@ -6,7 +6,8 @@ from pathlib import Path
 
 DOMAIN = Path(__file__).resolve().parents[1] / "caliberr"
 ALLOWED = {
-    "__init__": {"codec", "core", "models"},
+    "__init__": {"codec", "core", "models", "bundles"},
+    "bundles": {"codec", "models"},
     "models": {"dataclasses", "typing"},
     "codec": {"hashlib", "json", "re", "dataclasses", "decimal", "typing", "models"},
     "core": {"codec", "models"},
