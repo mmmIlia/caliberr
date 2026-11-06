@@ -1,6 +1,6 @@
 # ADR-0006: one optional component and a bounded offline comparison harness
 
-**Status:** Proposed for Issue #27 independent review / owner acceptance.
+**Status:** Accepted for the narrow experimental W10 scope after independent review and merge of PR #28 (`6076df6`, 2026-11-06). Not approval of universal plugin composition, mathematical reliability, or official scoring.
 **Date:** 2026-11-06
 **Base:** main `a3a5534`, W09 accepted only as synthetic experimental scoring.
 **Related:** [Issue #27](https://github.com/mmmIlia/caliberr/issues/27),
