@@ -214,9 +214,13 @@ metadata добавлены в ещё Proposed ADR-0005. Старые replay_res
 Математическая правильность и подлинность удалённой генерации хешами не доказываются.
 Trusted Python injection также не sandbox. Эти границы не повышают scoring до официальной оценки.
 
-Проверки поправки: локально **94/94 tests PASS**, Ruff, strict mypy (27 files), pip check и
+Проверки поправки: локально **95/95 tests PASS**, Ruff, strict mypy (27 files), pip check и
 docs checker. Отрицательный контроль временно заменил bound complete на старое unbound
 чтение: тест чужого решения **FAIL** (неожиданное 6/6 вместо scoring=null); patch не сохранён.
 Final-head wheel/CI evidence — в PR #24. Для параллельных запусков создавать отдельные
 provider/evaluator экземпляры: адаптеры хранят snapshot последнего исполнения; общего
 concurrency-механизма в этом срезе нет.
+
+CLI unbound replay requires --demo-scoring so v3 JSON always exposes its unverified origin;
+legacy v1/v2 JSON is unchanged. For legacy API calls, ModelEvaluator.origin exposes provenance
+programmatically without changing the historical analysis.

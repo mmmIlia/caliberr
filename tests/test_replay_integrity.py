@@ -156,6 +156,23 @@ class ReplayIntegrityTests(unittest.TestCase):
         result = evaluate_scored(request, evaluator=bad_evaluator, demo_rubric=limit_demo_rubric())
         self.assertNotEqual(result.analysis_origin.binding, "matched")
 
+    def test_cli_cannot_emit_unmarked_unbound_legacy_json(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            p = subprocess.run(
+                [
+                    str(CLI),
+                    "evaluate",
+                    "--input",
+                    str(RECORDS / "API-correct/request.json"),
+                    "--unbound-replay-response",
+                    str(RECORDS / "API-correct/provider_response.bin"),
+                ],
+                cwd=directory,
+                capture_output=True,
+            )
+        self.assertEqual(p.returncode, 2)
+        self.assertFalse(p.stdout)
+
     def test_reusing_provider_cannot_leave_stale_matched_status(self) -> None:
         port = RecordedProvider("groq-free", RECORDS / "API-correct/provider_response.bin")
         first = run_record(request_for(), port)

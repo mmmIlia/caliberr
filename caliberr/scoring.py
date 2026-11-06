@@ -75,13 +75,13 @@ class ScoredResult:
     analysis: EvaluationResult
     scoring: DemoScore | None
     scoring_reason: ScoringReason | None
-    analysis_origin: AnalysisOrigin = field(default_factory=AnalysisOrigin)
-    analysis_scope: Literal["pre_scoring_snapshot"] = "pre_scoring_snapshot"
-    stage_note: str = "analysis is a preserved pre-scoring snapshot; scoring, when present, is a separate synthetic calculation. No mathematical checker ran."
     schema_version: Literal[3] = 3
     kind: Literal["scored_result"] = "scored_result"
     review: Literal["needs_review"] = "needs_review"
     official_release: Literal[False] = False
+    analysis_origin: AnalysisOrigin = field(default_factory=AnalysisOrigin)
+    analysis_scope: Literal["pre_scoring_snapshot"] = "pre_scoring_snapshot"
+    stage_note: str = "analysis is a preserved pre-scoring snapshot; scoring, when present, is a separate synthetic calculation. No mathematical checker ran."
 
 
 def decimal_points(text: str) -> Decimal:

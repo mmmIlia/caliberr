@@ -99,3 +99,7 @@ ModelEvaluator snapshots adapter origin per execution (including failed calls), 
 Core rejection has no matched origin. Effectful evaluator/provider instances are per-run
 for concurrency; immutable domain analysis records are unchanged. No generic routing/registry
 or new intellectual mechanism is introduced.
+
+CLI unbound replay requires --demo-scoring so v3 JSON always exposes its unverified origin;
+legacy v1/v2 JSON is unchanged. For legacy API calls, ModelEvaluator.origin exposes provenance
+programmatically without changing the historical analysis.

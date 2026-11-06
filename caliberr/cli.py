@@ -64,6 +64,8 @@ def main(argv: Sequence[str] | None = None, *, evaluator: DirectEvaluator | None
         if args.command == "evaluate"
         else None
     )
+    if args.command == "evaluate" and args.unbound_replay_response and not args.demo_scoring:
+        parser.error("unbound replay requires --demo-scoring for machine-readable v3 origin")
     if replay_path and args.allow_network:
         parser.error("replay cannot enable network")
     try:
