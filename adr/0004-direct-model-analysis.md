@@ -106,9 +106,9 @@ Core uncertainty явно сообщает отсутствие source reference
 приписать эффект одному фактору. Известные семь — development data, новый малый control
 набор фиксируется до live ответов и не является expert gold.
 
-**Предлагаемая будущая поправка, НЕ Accepted:** для baseline-части R1-AC03/P-03 разрешить
+**Owner amendment 2026-11-06, experimental scope:** для baseline-части R1-AC03/P-03 разрешено
 criterion rationale без source spans при сохранении полного исходного submission/hash,
 версий и явного `no source references`; не называть такие rationale доказанной привязкой
 или математическим фактом. Для аудита/апелляций grounding остаётся отдельным требованием.
-Принятые ADR-0003, P-03 и R1-AC03 сейчас не переписаны и не объявляются выполненными.
+В этом PR внесены датированные уточнения P-03, R1-AC03 и scope-note ADR-0003. V1 wire и Finding.spans не изменены. ADR-0004 остаётся Proposed до независимой приёмки; R1 не объявляется выполненной.
 Результаты и ограничения — в [эксперименте](../examples/direct/experiments/groq-no-spans-2026-11-06/README.md).

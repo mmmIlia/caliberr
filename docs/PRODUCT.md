@@ -5,7 +5,7 @@
 ## Users and boundaries
 
 - **Instructor / task author (future application or fixtures):** supplies task, discrete rubric, method restrictions, references, textbook notes; approves normative rubric version.
-- **Integrator / engineer (current engine):** calls the Core as a library or CLI, receives a typed `GradingProposal` with criterion decisions, source evidence, uncertainty, versions and trace.
+- **Integrator / engineer (current engine):** calls the Core as a library or CLI, receives a typed `GradingProposal` with criterion decisions, optional source evidence in the experimental baseline, uncertainty, versions and trace.
 - **Student and teacher web experience (later R6):** submission, review, edit, approval, release and appeal are outer-product responsibilities; **not prerequisites for engine release**.
 
 Core consumes **exact text/LaTeX**, frozen task/rubric and bounded execution settings. It separates model hypotheses, tool-verified scoped facts, scoring policy and unresolved cases. It never publishes an official mark.
@@ -31,3 +31,12 @@ Measure **H1** agreement and serious scoring errors, **H2** teacher work (once a
 Website/React, student/teacher accounts, grades publication, LMS/LTI, OCR handwriting, batch infrastructure, model training/fine-tuning, universal Lean proofs, self-governing agent swarm and production deployment. These are **not forgotten**: they remain in [capability register](CAPABILITIES.md) and [future plan](ROADMAP.md). External model egress requires owner authorization; initially use synthetic permitted data.
 
 Open pedagogical decisions: specific first teacher-approved rubric/partial credit, dataset permissions, chosen provider/budget, accepted risk thresholds. See [DECISIONS](DECISIONS.md).
+
+## Experimental baseline boundary · owner amendment 2026-11-06
+
+W07/W08 can be technically reviewed with optional citations, exact original input/hash,
+criterion rationale, explicit unverified/no-source-reference status and score=null.
+Recorded failures (ambiguity, false math, invented student steps) are research results,
+not silently waived R1 quality conditions. A useful experimental baseline may retain them.
+The product goal remains an extensible intelligent grading engine with optional independent
+mechanisms; the current Groq direct strategy is its first measured slice, not the whole engine.

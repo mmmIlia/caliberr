@@ -16,7 +16,21 @@
 
 ## Design policies carried from research, proposed for explicit acceptance with product spec
 
-P-01 Teacher-approved rubric is the sole authority for scoring; model-generated rubrics are drafts. P-02 Mathematical validity and method compliance are different dimensions. P-03 Preserve source spans and assumptions; no invented text. P-04 Tool verdict proves only scoped formal claims, not an entire proof. P-05 Unsupported/unknown/tool errors never imply zero credit. P-06 Official release stays in app boundary and needs teacher approval in first version. P-07 All outcomes versioned and traceable. P-08 No unapproved transmission of student data to providers.
+P-01 Teacher-approved rubric is the sole authority for scoring; model-generated rubrics are drafts. P-02 Mathematical validity and method compliance are different dimensions. P-03 Preserve exact original submission and assumptions; preserve and validate source spans when supplied; no invented text. For the experimental W07/W08 direct baseline, citations/spans are optional and their absence must be explicit (owner amendment, 2026-11-06; ADR-0004). P-04 Tool verdict proves only scoped formal claims, not an entire proof. P-05 Unsupported/unknown/tool errors never imply zero credit. P-06 Official release stays in app boundary and needs teacher approval in first version. P-07 All outcomes versioned and traceable. P-08 No unapproved transmission of student data to providers.
+
+## Owner amendment · 2026-11-06 · experimental baseline only
+
+Owner handoff in [PR #20](https://github.com/mmmIlia/caliberr/pull/20#issuecomment-6686680382)
+permits criterion rationale without mandatory citations. P-03 above changes only that scope:
+exact input/hash/provenance remain required; existing Finding.spans rules and v1 remain intact.
+This amendment does not make rationale a verified claim, accept ADR-0004 automatically,
+or remove future evidence/appeal requirements. Technical acceptance of a documented experimental
+baseline is separate from R1 mathematical acceptance and teacher-authorized scoring.
+
+Historical lessons supplied by the owner from October Caliber audits are retained as research
+constraints: no mandatory quote loop, no CI-as-accuracy claim, early math experiments before
+infrastructure expansion, separate deterministic rubric scoring. Old source/audits were not
+imported or independently re-audited here; D-01 independence remains in force.
 
 ## Open decisions — owner/teacher required before applicable work
 

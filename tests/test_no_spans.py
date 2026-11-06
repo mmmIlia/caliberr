@@ -55,6 +55,7 @@ class NoSpansTests(unittest.TestCase):
         for field, value in [
             ("rationale", ""),
             ("level_id", "7"),
+            ("criterion_id", "invented-criterion"),
             ("evidence_ids", ["forged"]),
             ("producer", "teacher"),
         ]:
@@ -98,6 +99,49 @@ class NoSpansTests(unittest.TestCase):
                 self.assertEqual(
                     port.calls, [((folder / "provider_request.json").read_bytes(), 60000)]
                 )
+
+    def test_installed_closeout_recordings_and_injected_bad_candidates(self) -> None:
+        root = ROOT / "examples/direct/experiments/groq-closeout-2026-11-06"
+        self.assertEqual(
+            (root / "API-correct/provider_request.json").read_bytes(),
+            (root / "CLI-correct/provider_request.json").read_bytes(),
+        )
+        paths = sorted(root.glob("*/result.json"))
+        self.assertEqual(len(paths), 4)
+        for path in paths:
+            folder = path.parent
+            request = decode_request((folder / "request.json").read_text(encoding="utf-8"))
+            assert isinstance(request, EvaluationRequest) and isinstance(request.plan, ModelPlan)
+            port = FakeProvider((folder / "provider_response.bin").read_bytes())
+            port.id = "groq-free"  # Exact historical replay, no new network inference.
+            result = evaluate(request, evaluator=ModelEvaluator(request.plan.model, port))
+            self.assertEqual(encode_json(result), path.read_text(encoding="utf-8"))
+            assert isinstance(result, Proposed)
+            self.assertIsNone(result.proposal.score)
+            self.assertFalse(result.proposal.checks)
+            self.assertFalse(result.proposal.findings)
+            self.assertEqual(result.proposal.review, "needs_review")
+        folder = root / "API-correct"
+        request = decode_request((folder / "request.json").read_text(encoding="utf-8"))
+        assert isinstance(request, EvaluationRequest) and isinstance(request.plan, ModelPlan)
+        original = json.loads((folder / "provider_response.bin").read_bytes())
+        for field, value in (("criterion_id", "FORGED"), ("level_id", "FORGED")):
+            bad = deepcopy(original)
+            candidate = json.loads(bad["choices"][0]["message"]["content"])
+            candidate["decisions"][0][field] = value
+            bad["choices"][0]["message"]["content"] = json.dumps(candidate)
+            port = FakeProvider(json.dumps(bad).encode("utf-8"))
+            port.id = "groq-free"
+            result = evaluate(request, evaluator=ModelEvaluator(request.plan.model, port))
+            assert isinstance(result, Proposed)
+            self.assertEqual(result.proposal.failures[0].code, "malformed_reply")
+            self.assertTrue(all(d.level_id is None for d in result.proposal.decisions))
+        port = FakeProvider(b"\xff")
+        port.id = "groq-free"
+        result = evaluate(request, evaluator=ModelEvaluator(request.plan.model, port))
+        assert isinstance(result, Proposed)
+        self.assertEqual(result.proposal.failures[0].code, "malformed_reply")
+        self.assertIsNone(result.proposal.score)
 
     def test_untrusted_prompt_version_is_rejected_without_type_error(self) -> None:
         values: tuple[Any, ...] = ([], {}, None, 2, "unknown")
