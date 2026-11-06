@@ -21,8 +21,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "caliberr"
-version = "0.2.0"
-description = "Independent draft-rubric direct analysis with unverified model hypotheses"
+version = "0.3.0"
+description = "Experimental direct analysis and exact synthetic demo scoring"
 requires-python = ">=3.12,<3.13"
 dependencies = []
 

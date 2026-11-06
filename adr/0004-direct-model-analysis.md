@@ -1,6 +1,6 @@
 # ADR-0004: W07+W08 — draft freeze и прямой model-вызов
 
-**Status:** Proposed for owner/independent review in Issue #19 PR; не меняет Accepted ADR-0003 задним числом.
+**Status:** Accepted — только ограниченный experimental v2 direct baseline, принят владельцем и merge PR #20 (`4081967`, 2026-11-06). Не означает готовую R1, teacher approval, scoring или математическую надёжность; ADR-0003 v1 не изменён.
 **Date:** 2026-11-06
 **Related:** [Issue #19](https://github.com/mmmIlia/caliberr/issues/19),
 [ADR-0003](0003-minimal-core-contracts.md), [R1](../docs/releases/R1_BASELINE_GRADER.md).
@@ -110,5 +110,5 @@ Core uncertainty явно сообщает отсутствие source reference
 criterion rationale без source spans при сохранении полного исходного submission/hash,
 версий и явного `no source references`; не называть такие rationale доказанной привязкой
 или математическим фактом. Для аудита/апелляций grounding остаётся отдельным требованием.
-В этом PR внесены датированные уточнения P-03, R1-AC03 и scope-note ADR-0003. V1 wire и Finding.spans не изменены. ADR-0004 остаётся Proposed до независимой приёмки; R1 не объявляется выполненной.
+В этом PR внесены датированные уточнения P-03, R1-AC03 и scope-note ADR-0003. V1 wire и Finding.spans не изменены. Ограниченный experimental scope принят с PR #20; R1 не объявляется выполненной.
 Результаты и ограничения — в [эксперименте](../examples/direct/experiments/groq-no-spans-2026-11-06/README.md).

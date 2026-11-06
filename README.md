@@ -10,6 +10,9 @@
 > обнаружены ошибки модели. Предметная приёмка остаётся открытой.
 > Живое выполнение — [GitHub Issues](https://github.com/mmmIlia/caliberr/issues) и PR.
 
+> W09: [экспериментальные Decimal-баллы по явно выбранной synthetic demo-карте](examples/scoring/README.md).
+> Это не teacher-approved или официальная оценка; legacy v1/v2 сохраняют score=null.
+
 ## Куда смотреть
 
 | Вопрос | Документ |

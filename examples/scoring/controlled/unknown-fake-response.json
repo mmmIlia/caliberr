@@ -1,0 +1,12 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "message": {
+        "role": "assistant",
+        "content": "{\"decisions\": [{\"criterion_id\": \"L-P\", \"level_id\": null, \"rationale\": \"Controlled FAKE, not model inference\", \"unresolved_reason\": \"missing_information\"}, {\"criterion_id\": \"L-T\", \"level_id\": \"2\", \"rationale\": \"Controlled FAKE, not model inference\", \"unresolved_reason\": null}, {\"criterion_id\": \"L-C\", \"level_id\": \"2\", \"rationale\": \"Controlled FAKE, not model inference\", \"unresolved_reason\": null}]}"
+      }
+    }
+  ]
+}
