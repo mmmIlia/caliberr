@@ -63,7 +63,15 @@ class IndependentInstalledWheel(unittest.TestCase):
             py = venv / "bin/python"
             cli = venv / "bin/caliberr"
             checked(
-                [str(py), "-m", "pip", "install", "--no-index", "--no-deps", str(wheels[0])],
+                [
+                    str(py),
+                    "-m",
+                    "pip",
+                    "install",
+                    "--no-index",
+                    "--no-deps",
+                    str(wheels[0]),
+                ],
                 cwd=temp,
             )
             path_result = checked(
@@ -81,7 +89,9 @@ class IndependentInstalledWheel(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8"))
             self.assertEqual(result.stderr, b"")
-            self.assertEqual(result.stdout, (encode_json(source_result) + "\n").encode("utf-8"))
+            self.assertEqual(
+                result.stdout, (encode_json(source_result) + "\n").encode("utf-8")
+            )
             payload = json.loads(result.stdout)
             self.assertEqual(payload["kind"], "proposal")
             self.assertEqual(payload["proposal"]["execution"], "ok")
@@ -89,9 +99,7 @@ class IndependentInstalledWheel(unittest.TestCase):
             self.assertIsNone(payload["proposal"]["score"])
 
             tampered = temp / "stale_hash.json"
-            changed = REQUEST.read_text(encoding="utf-8").replace(
-                "sqrt", "other", 1
-            )
+            changed = REQUEST.read_text(encoding="utf-8").replace("sqrt", "other", 1)
             self.assertNotEqual(changed, REQUEST.read_text(encoding="utf-8"))
             tampered.write_text(changed, encoding="utf-8")
             rejected = subprocess.run(
