@@ -58,7 +58,7 @@ class IndependentW09Tests(unittest.TestCase):
         )
 
     def test_replay_accepts_cross_submission_response(self) -> None:
-        """Negative observation: replay does not authenticate prompt-response pairing."""
+        """Replay does not authenticate prompt-response pairing."""
         original = json.loads(
             (CLOSEOUT / "API-correct/request.json").read_text(encoding="utf-8")
         )
