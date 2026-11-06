@@ -50,6 +50,13 @@ class RecordedProvider:
             receipt = load_json(_read(folder / "result.json").decode("utf-8", errors="strict"))
             if type(receipt) is not dict:
                 raise InvalidContract()
+            origin = receipt.get("analysis_origin")
+            if "analysis_origin" in receipt and origin not in (
+                {"kind": "live_transport", "binding": "not_applicable"},
+                {"kind": "recorded_replay", "binding": "matched"},
+            ):
+                self._origin = AnalysisOrigin("recorded_replay", "mismatch")
+                raise AdapterError("Replay receipt has no bound origin")
             analysis = receipt.get("analysis", receipt)
             if type(analysis) is not dict:
                 raise InvalidContract()

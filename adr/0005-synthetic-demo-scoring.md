@@ -103,3 +103,7 @@ or new intellectual mechanism is introduced.
 CLI unbound replay requires --demo-scoring so v3 JSON always exposes its unverified origin;
 legacy v1/v2 JSON is unchanged. For legacy API calls, ModelEvaluator.origin exposes provenance
 programmatically without changing the historical analysis.
+
+Receipts with an explicit unbound/injected origin cannot be promoted to matched by replaying
+the newly recorded files. Only known live-transport or already matched origin is eligible;
+legacy v2/v3 receipts without the new field remain supported, not cryptographically authenticated.

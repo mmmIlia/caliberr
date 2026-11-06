@@ -156,6 +156,22 @@ class ReplayIntegrityTests(unittest.TestCase):
         result = evaluate_scored(request, evaluator=bad_evaluator, demo_rubric=limit_demo_rubric())
         self.assertNotEqual(result.analysis_origin.binding, "matched")
 
+    def test_recorded_unbound_execution_cannot_be_promoted_to_matched(self) -> None:
+        result = run_record(
+            request_for(),
+            UnboundRecordedProvider("groq-free", RECORDS / "API-correct/provider_response.bin"),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            for name in ("provider_request.json", "provider_response.bin"):
+                shutil.copyfile(RECORDS / "API-correct" / name, folder / name)
+            (folder / "result.json").write_text(encode_json(result), encoding="utf-8")
+            replay = run_record(
+                request_for(), RecordedProvider("groq-free", folder / "provider_response.bin")
+            )
+        self.assertIsNone(replay.scoring)
+        self.assertEqual(replay.analysis_origin.binding, "mismatch")
+
     def test_cli_cannot_emit_unmarked_unbound_legacy_json(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             p = subprocess.run(
