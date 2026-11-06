@@ -29,6 +29,7 @@ class FakeServer(ThreadingHTTPServer):
         self.broken_protocol = False
         self.reject_store = False
         self.requests: list[bytes] = []
+        self.user_agents: list[str] = []
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -36,6 +37,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         self.server.requests.append(self.rfile.read(int(self.headers["Content-Length"])))
+        self.server.user_agents.append(self.headers.get("User-Agent", ""))
         if self.server.reject_store and "store" in json.loads(self.server.requests[-1]):
             self.send_response(400)
             self.send_header("Content-Length", "0")
@@ -133,6 +135,7 @@ class HTTPDirectTests(unittest.TestCase):
             self.assertEqual((process.returncode, process.stderr), (0, b""))
             self.assertEqual(process.stdout.decode().strip(), encode_json(result))
             self.assertTrue(all("store" not in json.loads(raw) for raw in server.requests))
+            self.assertEqual(server.user_agents, ["caliberr/0.2.0", "caliberr/0.2.0"])
 
     def test_worker_cannot_import_a_shadow_package_from_cli_working_directory(self) -> None:
         request = request_for()
