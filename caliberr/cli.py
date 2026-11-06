@@ -9,6 +9,7 @@ from pathlib import Path
 from .bundles import freeze_bundle
 from .codec import MAX_JSON_BYTES, decode_request, encode_json
 from .core import evaluate
+from .demo import limit_demo_rubric
 from .direct import ChatCompletionsProvider, ModelEvaluator
 from .models import (
     AssessmentBundle,
@@ -19,6 +20,8 @@ from .models import (
     ModelPlan,
     Rejected,
 )
+from .replay import RecordedProvider
+from .scoring import ScoredResult, evaluate_scored
 from .scripted import ScriptedEvaluator
 
 
@@ -30,7 +33,16 @@ def main(argv: Sequence[str] | None = None, *, evaluator: DirectEvaluator | None
         help="Scripted or explicitly configured model hypotheses; never an official grade",
     )
     command.add_argument("--input", required=True)
-    command.add_argument("--endpoint")
+    command.add_argument(
+        "--demo-scoring",
+        action="store_true",
+        help="Synthetic test-only points from the fixed limit-demo map; never teacher approval",
+    )
+    transport = command.add_mutually_exclusive_group()
+    transport.add_argument("--endpoint")
+    transport.add_argument(
+        "--replay-response", type=Path, help="Offline saved response replay; not a new model call"
+    )
     command.add_argument("--provider-id")
     command.add_argument("--api-key-env", default="CALIBERR_API_KEY")
     command.add_argument("--allow-network", action="store_true")
@@ -42,8 +54,10 @@ def main(argv: Sequence[str] | None = None, *, evaluator: DirectEvaluator | None
     )
     freeze.add_argument("--input", required=True)
     args = parser.parse_args(argv)
+    if args.command == "evaluate" and args.replay_response and args.allow_network:
+        parser.error("replay cannot enable network")
     try:
-        result: EvaluationResult | AssessmentBundle
+        result: EvaluationResult | AssessmentBundle | ScoredResult
         try:
             with open(args.input, "rb") as stream:
                 data = stream.read(MAX_JSON_BYTES + 1)
@@ -60,6 +74,14 @@ def main(argv: Sequence[str] | None = None, *, evaluator: DirectEvaluator | None
             result = freeze_bundle(source)
         else:
             request = decode_request(source)
+            if (
+                args.replay_response
+                and isinstance(request, EvaluationRequest)
+                and not isinstance(request.plan, ModelPlan)
+            ):
+                request = Rejected(
+                    (ContractError("/plan", "unsupported_plan"),), request.schema_version
+                )
             target: Path | None = None
             if args.record_dir and isinstance(request, EvaluationRequest):
                 target = Path(args.record_dir)
@@ -72,11 +94,17 @@ def main(argv: Sequence[str] | None = None, *, evaluator: DirectEvaluator | None
                 and isinstance(request, EvaluationRequest)
                 and isinstance(request.plan, ModelPlan)
             ):
-                provider = ChatCompletionsProvider(
-                    args.provider_id or request.plan.model.provider,
-                    args.endpoint or "",
-                    os.environ.get(args.api_key_env, ""),
-                    bool(args.allow_network and args.provider_id and args.endpoint),
+                provider = (
+                    RecordedProvider(
+                        args.provider_id or request.plan.model.provider, args.replay_response
+                    )
+                    if args.replay_response
+                    else ChatCompletionsProvider(
+                        args.provider_id or request.plan.model.provider,
+                        args.endpoint or "",
+                        os.environ.get(args.api_key_env, ""),
+                        bool(args.allow_network and args.provider_id and args.endpoint),
+                    )
                 )
 
                 def record(payload: bytes, raw: bytes | None) -> None:
@@ -85,29 +113,35 @@ def main(argv: Sequence[str] | None = None, *, evaluator: DirectEvaluator | None
                     if raw is not None:
                         (target / "provider_response.bin").write_bytes(raw)
 
+                if args.replay_response:
+                    print("caliberr: recorded replay (no model call)", file=sys.stderr)
                 selected = ModelEvaluator(
                     request.plan.model, provider, record if target is not None else None
                 )
-            result = (
-                request
-                if isinstance(request, Rejected)
-                else evaluate(
-                    request,
-                    evaluator=selected if selected is not None else ScriptedEvaluator(),
+            if isinstance(request, Rejected):
+                result = request
+            else:
+                chosen = selected if selected is not None else ScriptedEvaluator()
+                result = (
+                    evaluate_scored(request, evaluator=chosen, demo_rubric=limit_demo_rubric())
+                    if args.demo_scoring
+                    else evaluate(request, evaluator=chosen)
                 )
-            )
             if target is not None:
                 (target / "result.json").write_text(encode_json(result), encoding="utf-8")
+        if args.command == "evaluate" and args.demo_scoring and isinstance(result, Rejected):
+            result = ScoredResult(result, None, "input_rejected")
         output = (encode_json(result) + "\n").encode("utf-8")
         sys.stdout.buffer.write(output)
-        if isinstance(result, Rejected):
+        status_result = result.analysis if isinstance(result, ScoredResult) else result
+        if isinstance(status_result, Rejected):
             print("caliberr: rejected", file=sys.stderr)
             return 2
-        if isinstance(result, AssessmentBundle):
+        if isinstance(status_result, AssessmentBundle):
             return 0
-        if result.proposal.execution == "technical_failure":
+        if status_result.proposal.execution == "technical_failure":
             print(
-                "caliberr: technical_failure (" + result.proposal.failures[0].code + ")",
+                "caliberr: technical_failure (" + status_result.proposal.failures[0].code + ")",
                 file=sys.stderr,
             )
             return 3
