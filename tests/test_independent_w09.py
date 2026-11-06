@@ -53,17 +53,19 @@ class IndependentW09Tests(unittest.TestCase):
             self.assertIsNotNone(answer.scoring)
             assert answer.scoring is not None
             results.append((answer.scoring.total, answer.scoring.authority))
-        self.assertEqual(results, [("6", "synthetic_test_only"), ("5", "synthetic_test_only")])
+        self.assertEqual(
+            results, [("6", "synthetic_test_only"), ("5", "synthetic_test_only")]
+        )
 
-    def test_swapped_recorded_response_is_accepted_for_different_submission(self) -> None:
-        """Negative observation: replay does NOT authenticate prompt-response pairing."""
+    def test_replay_accepts_cross_submission_response(self) -> None:
+        """Negative observation: replay does not authenticate prompt-response pairing."""
         original = json.loads(
             (CLOSEOUT / "API-correct/request.json").read_text(encoding="utf-8")
         )
-        original["submission"]["text"] = "2 + 2 = 5. This is the entire student solution."
-        original["submission"]["hash"] = hash_json(
-            {key: value for key, value in original["submission"].items() if key != "hash"}
-        )
+        original["submission"]["text"] = "2 + 2 = 5."
+        to_hash = dict(original["submission"])
+        to_hash.pop("hash")
+        original["submission"]["hash"] = hash_json(to_hash)
         new_request = decode_request(json.dumps(original, ensure_ascii=False))
         self.assertIsInstance(new_request, EvaluationRequest)
         assert isinstance(new_request, EvaluationRequest)
