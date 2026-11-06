@@ -57,16 +57,12 @@ class RecordedEvidenceReview(unittest.TestCase):
                     (EVIDENCE / case / "provider_request.json").read_bytes(),
                     (EVIDENCE / case / "provider_response.bin").read_bytes(),
                 )
-                replayed = evaluate(
-                    request, evaluator=ModelEvaluator(request.plan.model, provider)
-                )
+                replayed = evaluate(request, evaluator=ModelEvaluator(request.plan.model, provider))
                 self.assertEqual(provider.calls, 1)
                 self.assertIsInstance(replayed, Proposed)
                 assert isinstance(replayed, Proposed)
                 self.assertIsNone(replayed.proposal.score)
-                self.assertEqual(
-                    json.loads(encode_json(replayed)), raw_json(case, "result.json")
-                )
+                self.assertEqual(json.loads(encode_json(replayed)), raw_json(case, "result.json"))
                 self.assertEqual(
                     replayed.proposal.execution,
                     "technical_failure" if case == "L-A1" else "ok",
@@ -77,10 +73,7 @@ class RecordedEvidenceReview(unittest.TestCase):
         a1_findings = content("L-A1")["findings"]
         self.assertEqual(len(a1), 170)
         self.assertGreater(a1_findings[2]["spans"][0]["end"], len(a1))
-        self.assertEqual(
-            a1[a1_findings[1]["spans"][0]["start"]],
-            "о",
-        )
+        self.assertEqual(a1[a1_findings[1]["spans"][0]["start"]], "о")
         self.assertEqual(a1[a1_findings[1]["spans"][0]["start"] - 1], "П")
 
         contour = raw_json("C-W2", "request.json")["submission"]["text"]
@@ -95,9 +88,7 @@ class RecordedEvidenceReview(unittest.TestCase):
         x = Fraction(2)
         actual = x / (x * x - 1)
         wrong_decomposition = Fraction(1, 2) * (1 / (x - 1) - 1 / (x + 1))
-        derivative_of_final_antiderivative = Fraction(1, 2) * (
-            1 / (x - 1) + 1 / (x + 1)
-        )
+        derivative_of_final_antiderivative = Fraction(1, 2) * (1 / (x - 1) + 1 / (x + 1))
         self.assertEqual(actual, Fraction(2, 3))
         self.assertEqual(wrong_decomposition, Fraction(1, 3))
         self.assertEqual(derivative_of_final_antiderivative, actual)
