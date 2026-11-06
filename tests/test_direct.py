@@ -128,6 +128,26 @@ class FakeProvider:
 
 
 class DirectTests(unittest.TestCase):
+    def test_finite_provider_timings_are_metadata_not_candidate_numbers(self) -> None:
+        request = request_for()
+        value = json.loads(envelope(fake_content(request)))
+        value["usage"] = {"queue_time": 0.01, "total_time": 0.125, "total_tokens": 300}
+        raw = json.dumps(value).encode("utf-8")
+        result = self.run_fake(request, FakeProvider(raw))
+        self.assertEqual(result.proposal.execution, "ok")
+        trace = to_wire(result.proposal.trace.producers[0])
+        assert isinstance(trace, dict)
+        self.assertEqual(trace["response_hash"], bytes_hash(raw))
+        # Domain numbers remain strict, even though the outer provider has timings.
+        content = fake_content(request)
+        content["findings"][0]["spans"][0]["start"] = 0.0
+        bad = self.run_fake(request, FakeProvider(envelope(content)))
+        self.assertEqual(bad.proposal.failures[0].code, "malformed_reply")
+        for timing in (float("nan"), float("inf"), float("-inf")):
+            value["usage"]["total_time"] = timing
+            failed = self.run_fake(request, FakeProvider(json.dumps(value).encode("utf-8")))
+            self.assertEqual(failed.proposal.failures[0].code, "malformed_reply")
+
     def test_tampered_model_trace_and_oversize_response_fail_closed(self) -> None:
         from caliberr.codec import MAX_JSON_BYTES
 

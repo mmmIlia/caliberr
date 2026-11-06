@@ -40,6 +40,8 @@ MAX_CRITERIA = 128
 MAX_LEVELS = 128
 MAX_NUMBER_DIGITS = 128
 MAX_ID_BYTES = 256
+MAX_MODEL_TIMEOUT_MS = 120_000
+MAX_MODEL_OUTPUT_TOKENS = 8192
 _HASH = re.compile(r"sha256:[0-9a-f]{64}\Z")
 _POINTS = re.compile(r"(?:0|[1-9][0-9]*)(?:\.[0-9]+)?\Z")
 
@@ -354,9 +356,9 @@ def _plan(value: JSONValue, schema_version: SchemaVersion) -> ExecutionPlan | Mo
         input_bytes = _int(m["max_input_bytes"], p + "/model/max_input_bytes")
         output_tokens = _int(m["max_output_tokens"], p + "/model/max_output_tokens")
         if (
-            timeout > 120_000
+            timeout > MAX_MODEL_TIMEOUT_MS
             or not 1 <= input_bytes <= 262_144
-            or not 1 <= output_tokens <= 8192
+            or not 1 <= output_tokens <= MAX_MODEL_OUTPUT_TOKENS
             or m["prompt_version"] != "direct-1"
         ):
             raise InvalidContract(p, "unsupported_plan")

@@ -27,6 +27,7 @@ class FakeServer(ThreadingHTTPServer):
         self.status = 200
         self.delay = 0.0
         self.broken_protocol = False
+        self.reject_store = False
         self.requests: list[bytes] = []
 
 
@@ -35,6 +36,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         self.server.requests.append(self.rfile.read(int(self.headers["Content-Length"])))
+        if self.server.reject_store and "store" in json.loads(self.server.requests[-1]):
+            self.send_response(400)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
         if self.server.delay:
             time.sleep(self.server.delay)
         if self.server.broken_protocol:
@@ -107,6 +113,27 @@ def cli_result(
 
 
 class HTTPDirectTests(unittest.TestCase):
+    def test_groq_style_server_rejects_store_and_returns_float_usage(self) -> None:
+        request = request_for()
+        value = json.loads(envelope(fake_content(request)))
+        value["usage"] = {
+            "prompt_tokens": 100,
+            "completion_tokens": 200,
+            "queue_time": 0.01,
+            "prompt_time": 0.02,
+            "completion_time": 0.3,
+            "total_time": 0.32,
+        }
+        # A controlled Groq-shaped response, not a real Groq/model invocation.
+        with fake_server(json.dumps(value).encode("utf-8")) as (server, endpoint):
+            server.reject_store = True
+            result = http_result(request, endpoint)
+            self.assertEqual(result.proposal.execution, "ok")
+            process = cli_result(request, endpoint)
+            self.assertEqual((process.returncode, process.stderr), (0, b""))
+            self.assertEqual(process.stdout.decode().strip(), encode_json(result))
+            self.assertTrue(all("store" not in json.loads(raw) for raw in server.requests))
+
     def test_worker_cannot_import_a_shadow_package_from_cli_working_directory(self) -> None:
         request = request_for()
         with (
@@ -160,7 +187,7 @@ class HTTPDirectTests(unittest.TestCase):
                         json.loads(encode_json(request)),
                     )
                     self.assertEqual(payload["max_completion_tokens"], 2048)
-                    self.assertFalse(payload["store"])
+                    self.assertNotIn("store", payload)
                     self.assertFalse(payload["stream"])
                     self.assertNotIn("tools", payload)
             self.assertEqual(len(server.requests), 2 * len(CASES))
@@ -240,6 +267,21 @@ class HTTPDirectTests(unittest.TestCase):
             again = cli_result(request, endpoint, record=record)
             self.assertEqual(again.returncode, 1)
             self.assertFalse(again.stdout)
+
+    def test_http_error_original_body_is_recorded_but_not_published_as_proposal_text(self) -> None:
+        request = request_for()
+        raw = b'{"error":{"message":"synthetic rate limit","code":"rate_limit_exceeded"}}'
+        with tempfile.TemporaryDirectory() as directory, fake_server(raw) as (server, endpoint):
+            server.status = 429
+            record = Path(directory) / "record"
+            process = cli_result(request, endpoint, record=record)
+            self.assertEqual(process.returncode, 3)
+            self.assertEqual((record / "provider_response.bin").read_bytes(), raw)
+            self.assertEqual(
+                json.loads(process.stdout)["proposal"]["failures"][0]["code"], "adapter_error"
+            )
+            self.assertNotIn(b"synthetic rate limit", process.stdout + process.stderr)
+            self.assertEqual(len(server.requests), 1)
 
 
 if __name__ == "__main__":

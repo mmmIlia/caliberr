@@ -5,6 +5,7 @@ No canned answer lookup and no scoring. HTTP is an optional concrete adapter, ou
 
 import hashlib
 import json
+import math
 import subprocess
 import sys
 from collections.abc import Callable
@@ -13,7 +14,10 @@ from typing import Protocol
 from urllib.parse import urlsplit
 
 from .codec import (
+    MAX_DEPTH,
+    MAX_ITEMS,
     MAX_JSON_BYTES,
+    MAX_NUMBER_DIGITS,
     InvalidContract,
     JSONValue,
     candidate_from_wire,
@@ -67,6 +71,15 @@ class TextProvider(Protocol):
     def complete(self, payload: bytes, *, timeout_ms: int) -> bytes: ...
 
 
+class HTTPProviderError(AdapterError):
+    """Bounded original error response for an explicit recorder, never exception text."""
+
+    def __init__(self, status: int | None, response: bytes) -> None:
+        super().__init__("Provider HTTP failure")
+        self.status = status
+        self.response = response
+
+
 def bytes_hash(value: bytes) -> str:
     return "sha256:" + hashlib.sha256(value).hexdigest()
 
@@ -84,15 +97,57 @@ def provider_payload(request: EvaluationRequest) -> bytes:
         "response_format": {"type": "json_object"},
         "stream": False,
         "n": 1,
-        "store": False,
     }
     return json.dumps(
         body, ensure_ascii=False, allow_nan=False, separators=(",", ":"), sort_keys=True
     ).encode("utf-8")
 
 
+def _provider_pairs(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    value: dict[str, object] = {}
+    for key, item in pairs:
+        if key in value or len(value) >= MAX_ITEMS:
+            raise InvalidContract()
+        value[key] = item
+    return value
+
+
+def _check_provider_json(value: object, depth: int = 0) -> None:
+    """Same bounded JSON shape, with finite timing floats only outside domain content."""
+    if depth > MAX_DEPTH:
+        raise InvalidContract()
+    if type(value) is dict:
+        for key, item in value.items():
+            key.encode("utf-8", errors="strict")
+            _check_provider_json(item, depth + 1)
+    elif type(value) is list:
+        if len(value) > MAX_ITEMS:
+            raise InvalidContract()
+        for item in value:
+            _check_provider_json(item, depth + 1)
+    elif type(value) is str:
+        value.encode("utf-8", errors="strict")
+    elif type(value) is float:
+        if not math.isfinite(value):
+            raise InvalidContract()
+    elif type(value) is int:
+        if value.bit_length() > MAX_NUMBER_DIGITS * 4 or len(str(abs(value))) > MAX_NUMBER_DIGITS:
+            raise InvalidContract()
+
+
+def _provider_envelope(raw: bytes) -> object:
+    try:
+        value: object = json.loads(
+            raw.decode("utf-8", errors="strict"), object_pairs_hook=_provider_pairs
+        )
+        _check_provider_json(value)
+        return value
+    except (ValueError, UnicodeError, RecursionError) as exc:
+        raise InvalidContract() from exc
+
+
 def _candidate(raw: bytes, request: EvaluationRequest, producer: Producer) -> Candidate:
-    envelope = load_json(raw.decode("utf-8", errors="strict"))
+    envelope = _provider_envelope(raw)
     if type(envelope) is not dict or envelope.get("model") != producer.version:
         raise InvalidContract()
     choices = envelope.get("choices")
@@ -168,6 +223,9 @@ class ModelEvaluator:
                 raw = self.provider.complete(payload, timeout_ms=request.plan.timeout_ms)
             except TimeoutError:
                 failure = "timeout"
+            except HTTPProviderError as exc:
+                raw = exc.response or None
+                failure = "adapter_error"
             except AdapterError:
                 failure = "adapter_error"
             else:
@@ -250,7 +308,8 @@ class ChatCompletionsProvider:
         except OSError as exc:
             raise AdapterError() from exc
         if process.returncode == 2:
-            raise AdapterError()
+            status = int(process.stderr) if process.stderr.strip().isdigit() else None
+            raise HTTPProviderError(status, process.stdout)
         if process.returncode == 3:
             raise TimeoutError()
         if process.returncode != 0:

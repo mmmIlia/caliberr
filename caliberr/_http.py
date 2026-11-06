@@ -7,7 +7,7 @@ the supplied deadline, including DNS/connect/slow headers. Not a plugin executio
 import json
 import sys
 from http.client import HTTPException
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 from .codec import MAX_JSON_BYTES
@@ -39,6 +39,16 @@ def main() -> int:
             raw = response.read(MAX_JSON_BYTES + 1)
     except TimeoutError:
         return 3
+    except HTTPError as exc:
+        try:
+            raw = exc.read(MAX_JSON_BYTES + 1)
+        except TimeoutError:
+            return 3
+        except (OSError, HTTPException):
+            return 2
+        sys.stdout.buffer.write(raw)
+        sys.stderr.write(str(exc.code))
+        return 2
     except (URLError, OSError, HTTPException):
         return 2
     sys.stdout.buffer.write(raw)
