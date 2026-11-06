@@ -16,6 +16,60 @@
 > W10: [офлайн сравнение и исполняемая композиция direct + optional fake](examples/foundation/README.md).
 > Другая тестовая рубрика, конфликт/unknown/отказ, повторяемые API/CLI прогоны; не проверка математики.
 
+## Что можно сделать прямо сейчас · практический старт
+
+Это **библиотека и терминальные команды, не сайт**. В настоящий момент работает одна
+стратегия `direct LLM`, отдельный **только демонстрационный** scorer и один опциональный
+доверенный пост-анализатор (`compatible/conflict/unknown`). Ни один из них не удостоверяет
+математическую истинность или преподавательскую оценку. Сборка использует **Python 3.12**.
+
+После установки `.venv` по инструкциям ниже можно получить готовый отчёт из **исторической**
+записи модели (без API-ключа и без сети):
+
+```bash
+.venv/bin/caliberr evaluate --demo-scoring \
+  --input examples/direct/experiments/groq-closeout-2026-11-06/API-correct/request.json \
+  --replay-response examples/direct/experiments/groq-closeout-2026-11-06/API-correct/provider_response.bin
+```
+
+Этот пример возвращает тестовое предложение **6/6** и пояснения. Для нового решения на
+том же задании сначала создайте собственный JSON-запрос с новым `submission.id/text/hash`;
+студенческий hash можно пересчитать через `caliberr.codec.hash_json` от
+`{"id": id, "format": "text", "text": text}` (см.
+[подготовку новых синтетических запросов](examples/direct/prepare.py)).
+После этого нужен **настоящий** вызов разрешённой модели, не replay чужой записи:
+
+```bash
+.venv/bin/caliberr evaluate --demo-scoring --input new-request.json \
+  --endpoint https://api.groq.com/openai/v1/chat/completions \
+  --provider-id groq-free --api-key-env GROQ_API_KEY --allow-network
+```
+
+Ключ `GROQ_API_KEY` должен находиться в окружении. Это новый сетевой вызов; не передавайте
+реальные студенческие работы без соответствующих разрешений. `--demo-scoring` в CLI
+разрешает **только фиксированную рубрику limit-demo**, а не произвольные пользовательские
+баллы. Для другого задания создайте `AssessmentBundle` через `freeze_bundle`, а
+тестовую `DemoRubric` предоставьте из **доверенного** Python-кода; действующий пример
+со второй задачей — [series_demo_bundle / series_demo_rubric](caliberr/demo.py).
+Прямой `evaluate` без доверенного scorer возвращает решения по критериям, но не баллы.
+
+Для связки direct + optional-stage используйте Python API `evaluate_combined(...,
+component=...)` и [пример на двух заданиях](examples/foundation/api_demo.py). Для
+ограниченного **офлайн** сравнения замороженных A/B-настроек, а не сравнения качества по
+экспертной разметке:
+
+```bash
+.venv/bin/caliberr-compare --manifest examples/foundation/manifest.json
+```
+
+**Нет:** сайта, авторизации, базы, автоматической загрузки произвольной преподавательской
+рубрики, официального выпуска оценок, общего batch API, выделенной структуры для методичек,
+настоящих математических checker/critic или универсального оркестратора. Несколько работ
+можно обработать **внешним циклом Python или shell**, создавая отдельный запрос и новый
+`ModelEvaluator` для каждого запуска; результаты сохраняет вызывающая программа или
+явный `--record-dir`, не Core. Подробная граница применимости — в [PRODUCT](docs/PRODUCT.md)
+и [архитектуре](docs/ARCHITECTURE.md).
+
 ## Куда смотреть
 
 | Вопрос | Документ |
