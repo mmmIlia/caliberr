@@ -15,3 +15,22 @@ files = ["."]
 mypy_path = "tools"
 strict = true
 check_untyped_defs = true
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "caliberr"
+version = "0.1.0"
+description = "Independent synthetic-only offline grading contract (W06)"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[project.scripts]
+caliberr = "caliberr.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["caliberr"]
+
+[tool.setuptools.package-data]
+caliberr = ["fixtures/*.json", "py.typed"]
