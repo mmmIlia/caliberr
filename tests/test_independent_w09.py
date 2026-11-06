@@ -60,9 +60,8 @@ class IndependentW09Tests(unittest.TestCase):
         request_path = CLOSEOUT / "API-correct" / "request.json"
         original = json.loads(request_path.read_text(encoding="utf-8"))
         original["submission"]["text"] = "2 + 2 = 5."
-        to_hash = dict(original["submission"])
-        to_hash.pop("hash")
-        original["submission"]["hash"] = hash_json(to_hash)
+        content = {key: original["submission"][key] for key in ("id", "format", "text")}
+        original["submission"]["hash"] = hash_json(content)
         new_request = decode_request(json.dumps(original, ensure_ascii=False))
         self.assertIsInstance(new_request, EvaluationRequest)
         assert isinstance(new_request, EvaluationRequest)
