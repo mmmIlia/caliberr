@@ -37,8 +37,9 @@ def render(items: list[dict[str, Any]], releases: list[dict[str, Any]]) -> str:
             "",
         ]
         if b.get("spec_path"):
+            spec_link = Path(b["spec_path"]).relative_to("docs").as_posix()
             chunks += [
-                f"- **Спецификация сборки:** [{b['id']} — подробные условия](releases/{b['spec_path'].split('/')[-1]})",
+                f"- **Спецификация сборки:** [{b['id']} — подробные условия]({spec_link})",
                 "",
             ]
         chunks += [
