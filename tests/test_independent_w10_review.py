@@ -10,7 +10,7 @@ from caliberr.codec import hash_json, to_wire
 from caliberr.composition import ComponentProducer, ComponentResult
 from caliberr.demo import limit_demo_rubric
 from caliberr.direct import ModelEvaluator
-from caliberr.models import CriterionDecision, ModelPlan
+from caliberr.models import CriterionDecision, EvaluationRequest, ModelPlan
 from caliberr.replay import RecordedProvider
 from caliberr.testing_component import ControlledComponent
 
@@ -38,7 +38,7 @@ class ForeignResultComponent:
 
 
 class IndependentW10Review(unittest.TestCase):
-    def _direct(self) -> tuple[object, ModelEvaluator]:
+    def _direct(self) -> tuple[EvaluationRequest, ModelEvaluator]:
         request = request_for()
         assert isinstance(request.plan, ModelPlan)
         port = RecordedProvider(
@@ -77,12 +77,8 @@ class IndependentW10Review(unittest.TestCase):
         """Observed limit: standalone validates request but not supplied decisions."""
         request, _ = self._direct()
         fake = ControlledComponent("compatible", (request.bundle.hash,))
-        bad_decision = CriterionDecision(
-            "not-in-rubric", "not-a-level", (), "Fabricated", None
-        )
-        result = run_component(
-            ComponentInput(request, (bad_decision,)), component=fake
-        )
+        bad_decision = CriterionDecision("not-in-rubric", "not-a-level", (), "Fabricated", None)
+        result = run_component(ComponentInput(request, (bad_decision,)), component=fake)
         self.assertIsInstance(result, ComponentResult)
         assert isinstance(result, ComponentResult)
         self.assertEqual(result.status, "ok")
