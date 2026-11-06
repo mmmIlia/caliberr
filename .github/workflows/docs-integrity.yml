@@ -20,6 +20,7 @@ jobs:
           python-version-file: .python-version
       - run: python3.12 -m venv .venv
       - run: .venv/bin/python -m pip install -r requirements-dev.txt
+      - run: .venv/bin/python -m pip install --no-build-isolation --no-deps -e .
       - run: .venv/bin/python -m pip check
       - run: .venv/bin/python -m ruff format --check .
       - run: .venv/bin/python -m ruff check .

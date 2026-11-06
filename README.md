@@ -2,7 +2,10 @@
 
 **Независимый движок критериальной проверки развёрнутых математических решений.** Первая область — математический анализ, включая ТФКП. Сейчас разрабатываем **headless engine (Python API + CLI)**; сайт и LMS позже и отдельно.
 
-> Новый Grading Engine пока **не реализован**. Живое выполнение — [GitHub Issues](https://github.com/mmmIlia/caliberr/issues) и PR, не даты в документах.
+> W06: исполняемый **offline scripted контрактный срез** Python Core + CLI.
+> Это ещё не математический оценщик: только synthetic draft, `score=null`, review обязателен.
+> [Рабочая демонстрация и границы](examples/w06/README.md).
+> Живое выполнение — [GitHub Issues](https://github.com/mmmIlia/caliberr/issues) и PR.
 
 ## Куда смотреть
 
@@ -24,6 +27,7 @@
 ```bash
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m pip install --no-build-isolation --no-deps -e .
 .venv/bin/python -m pip check
 .venv/bin/python -m ruff format --check .
 .venv/bin/python -m ruff check .
@@ -33,9 +37,14 @@ python3.12 -m venv .venv
 ```
 
 Эти же команды выполняет GitHub CI на PR. Для форматирования: `.venv/bin/python -m ruff format .`.
-**Сейчас проверяются только Python-инструменты и целостность документов, не математический движок.**
+Проверяются инструменты, документы, Core-контракты, API/CLI parity и offline failure/authority
+границы. **Математическая надёжность и нормативное оценивание не проверяются.**
 Активные проверки, ограничения и условия подключения Core-тестов — в
 [ENGINEERING](docs/ENGINEERING.md#executable-gates-w04); выбор инструментов — в
 [ADR-0002](adr/0002-python-quality-harness.md).
 
 Core формирует `GradingProposal`, не официальную оценку. Преподавательская рубрика нормативна; неизвестное/неподдерживаемое не означает ошибку студента. Старый Caliber не является базой исходного кода.
+
+```bash
+.venv/bin/caliberr evaluate --input examples/w06/request.json
+```

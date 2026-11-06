@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "bundle": {
+    "id": "L-T",
+    "version": "w02-1",
+    "hash": "sha256:2e463c4356bb964389c2d2c93bfe0e67e8ed29cb778f224a70e0b25c8a9e7cd6",
+    "condition": "Вычислить вещественный двусторонний предел lim_{x→0} (√(1+x)−1)/x, где √ — неотрицательный вещественный корень. D=[−1,∞) \\ {0}. Метод свободный; требуется обоснование.",
+    "method_policy": {
+      "kind": "unrestricted",
+      "text": "Любой обоснованный метод"
+    },
+    "approval": {
+      "status": "NOT_TEACHER_APPROVED",
+      "reference": null
+    },
+    "criteria": [
+      {
+        "id": "L-P",
+        "description": "Область и предпосылки выбранного метода",
+        "max_points": "2",
+        "levels": [
+          {
+            "id": "0",
+            "description": "Установленное нарушение",
+            "points": null
+          },
+          {
+            "id": "1",
+            "description": "Частичное обоснование",
+            "points": null
+          },
+          {
+            "id": "2",
+            "description": "Полное",
+            "points": null
+          }
+        ]
+      },
+      {
+        "id": "L-T",
+        "description": "Корректные преобразования / разностное отношение",
+        "max_points": "2",
+        "levels": [
+          {
+            "id": "0",
+            "description": "Установленное нарушение",
+            "points": null
+          },
+          {
+            "id": "1",
+            "description": "Частичное обоснование",
+            "points": null
+          },
+          {
+            "id": "2",
+            "description": "Полное",
+            "points": null
+          }
+        ]
+      },
+      {
+        "id": "L-C",
+        "description": "Обоснование двустороннего значения 1/2",
+        "max_points": "2",
+        "levels": [
+          {
+            "id": "0",
+            "description": "Установленное нарушение",
+            "points": null
+          },
+          {
+            "id": "1",
+            "description": "Частичное обоснование",
+            "points": null
+          },
+          {
+            "id": "2",
+            "description": "Полное",
+            "points": null
+          }
+        ]
+      }
+    ]
+  },
+  "submission": {
+    "id": "L-A1",
+    "format": "text",
+    "hash": "sha256:e086702778ec9b2f1a0182b1767e9ab8c5a08c5a94962ac711778d8b67ff3ba2",
+    "interpretations": [],
+    "text": "Для x∈D умножу числитель и знаменатель на √(1+x)+1>0.\nПолучу (√(1+x)−1)/x = 1/(√(1+x)+1).\nПо непрерывности корня и ненулевому знаменателю предел справа и слева равен 1/2."
+  },
+  "plan": {
+    "id": "direct",
+    "version": "1",
+    "hash": "sha256:8b9e8e7bb26fe2093495310d34b7af4cdfecb2d610d8c119ab233a43ebd3aa71",
+    "mode": "offline_scripted",
+    "steps": [
+      "direct"
+    ],
+    "max_calls": 1,
+    "timeout_ms": 1000
+  }
+}
