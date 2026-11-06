@@ -144,7 +144,8 @@
       "requirements": [
         "FR-01",
         "FR-02"
-      ]
+      ],
+      "issue_url": "https://github.com/mmmIlia/caliberr/issues/19"
     },
     {
       "id": "W08",
@@ -165,7 +166,8 @@
       "requirements": [
         "FR-04",
         "FR-05"
-      ]
+      ],
+      "issue_url": "https://github.com/mmmIlia/caliberr/issues/19"
     },
     {
       "id": "W09",

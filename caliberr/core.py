@@ -1,10 +1,11 @@
-"""One bounded direct call, strict candidate boundary and unresolved W06 proposal."""
+"""One direct call, strict candidate/provenance boundary and an unverified proposal."""
 
 from .codec import (
     InvalidContract,
     candidate_from_wire,
     hash_json,
     to_wire,
+    validate_model_trace,
     validate_producer,
     validate_request,
 )
@@ -20,6 +21,9 @@ from .models import (
     Failure,
     FailureCode,
     GradingProposal,
+    ModelOutcome,
+    ModelPlan,
+    ModelTraceProducer,
     Proposed,
     Rejected,
     SubmissionRef,
@@ -43,9 +47,15 @@ def evaluate(request: EvaluationRequest, *, evaluator: DirectEvaluator) -> Evalu
     request = validated
     failure: FailureCode | None = None
     candidate = Candidate((), ())
-    producers: tuple[TraceProducer, ...] = ()
+    producers: tuple[TraceProducer | ModelTraceProducer, ...] = ()
+    is_model = isinstance(request.plan, ModelPlan)
     try:
-        producer = validate_producer(evaluator.producer)
+        producer = validate_producer(evaluator.producer, "model" if is_model else "scripted")
+        if isinstance(request.plan, ModelPlan) and (producer.id, producer.version) != (
+            request.plan.model.provider,
+            request.plan.model.model,
+        ):
+            raise InvalidContract()
     except (InvalidContract, UnicodeError, RecursionError):
         failure = "malformed_reply"
     else:
@@ -56,10 +66,26 @@ def evaluate(request: EvaluationRequest, *, evaluator: DirectEvaluator) -> Evalu
         except AdapterError:
             failure = "adapter_error"
         else:
+            if type(reply) is ModelOutcome:
+                try:
+                    if not is_model or (reply.candidate is None) == (reply.failure is None):
+                        raise InvalidContract()
+                    trace = validate_model_trace(reply.trace, request, reply.candidate)
+                    producers = (trace,)
+                    if reply.failure is not None:
+                        reply = EvaluationFailure(reply.failure)
+                    else:
+                        assert reply.candidate is not None
+                        reply = reply.candidate
+                except (InvalidContract, UnicodeError, RecursionError):
+                    reply = EvaluationFailure("malformed_reply")
+            elif is_model and type(reply) is Candidate:
+                reply = EvaluationFailure("malformed_reply")
             if type(reply) is EvaluationFailure:
                 failure = (
                     reply.code
-                    if reply.code in ("timeout", "adapter_error", "malformed_reply")
+                    if type(reply.code) is str
+                    and reply.code in ("timeout", "adapter_error", "malformed_reply")
                     else "malformed_reply"
                 )
             else:
@@ -68,9 +94,10 @@ def evaluate(request: EvaluationRequest, *, evaluator: DirectEvaluator) -> Evalu
                         raise InvalidContract()
                     candidate = candidate_from_wire(to_wire(reply), request, producer)
                     artifact_hash = hash_json(to_wire(candidate))
-                    producers = (
-                        TraceProducer("scripted", producer.id, producer.version, artifact_hash),
-                    )
+                    if not is_model:
+                        producers = (
+                            TraceProducer("scripted", producer.id, producer.version, artifact_hash),
+                        )
                 except (InvalidContract, UnicodeError, RecursionError):
                     failure = "malformed_reply"
 
@@ -88,7 +115,9 @@ def evaluate(request: EvaluationRequest, *, evaluator: DirectEvaluator) -> Evalu
                 for c in request.bundle.criteria
             ),
         )
-        producers = ()
+        producers = tuple(
+            p for p in producers if isinstance(p, ModelTraceProducer) and p.artifact_hash is None
+        )
 
     reasons = ["draft_rubric"]
     uncertainties = [
@@ -113,6 +142,14 @@ def evaluate(request: EvaluationRequest, *, evaluator: DirectEvaluator) -> Evalu
         reasons.append("technical_failure")
         uncertainties.append(
             Uncertainty("technical_failure", (), "Direct evaluator failed; no mathematical verdict")
+        )
+    if is_model:
+        uncertainties.append(
+            Uncertainty(
+                "unverified_model",
+                tuple(c.id for c in request.bundle.criteria),
+                "Model output is an unverified hypothesis; no mathematical checker or scoring ran",
+            )
         )
     request_hash = hash_json(to_wire(request))
     proposal_hash = hash_json(
@@ -142,5 +179,6 @@ def evaluate(request: EvaluationRequest, *, evaluator: DirectEvaluator) -> Evalu
             checks=(),
             uncertainties=tuple(uncertainties),
             trace=Trace(CORE_VERSION, request_hash, producers),
-        )
+        ),
+        schema_version=request.schema_version,
     )

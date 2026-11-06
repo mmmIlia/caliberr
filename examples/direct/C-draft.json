@@ -1,0 +1,81 @@
+{
+  "id": "C-T",
+  "version": "w02-1",
+  "condition": "Вычислить обычный контурный интеграл ∮_γ dz/((z−1)(z−3)), γ(t)=2 exp(it), 0≤t≤2π, один обход против часовой стрелки. z комплексная; не главное значение. Метод свободный.",
+  "method_policy": {
+    "kind": "unrestricted",
+    "text": "Любой обоснованный метод"
+  },
+  "approval": {
+    "status": "NOT_TEACHER_APPROVED",
+    "reference": null
+  },
+  "criteria": [
+    {
+      "id": "C-S",
+      "description": "Особенности, их положение и допустимость контура",
+      "max_points": "2",
+      "levels": [
+        {
+          "id": "0",
+          "description": "Установленное нарушение",
+          "points": null
+        },
+        {
+          "id": "1",
+          "description": "Часть обоснована",
+          "points": null
+        },
+        {
+          "id": "2",
+          "description": "Полное содержание критерия",
+          "points": null
+        }
+      ]
+    },
+    {
+      "id": "C-M",
+      "description": "Корректные вычеты или альтернативный расчёт",
+      "max_points": "2",
+      "levels": [
+        {
+          "id": "0",
+          "description": "Установленное нарушение",
+          "points": null
+        },
+        {
+          "id": "1",
+          "description": "Часть обоснована",
+          "points": null
+        },
+        {
+          "id": "2",
+          "description": "Полное содержание критерия",
+          "points": null
+        }
+      ]
+    },
+    {
+      "id": "C-O",
+      "description": "Ориентация / индекс и итог",
+      "max_points": "2",
+      "levels": [
+        {
+          "id": "0",
+          "description": "Установленное нарушение",
+          "points": null
+        },
+        {
+          "id": "1",
+          "description": "Часть обоснована",
+          "points": null
+        },
+        {
+          "id": "2",
+          "description": "Полное содержание критерия",
+          "points": null
+        }
+      ]
+    }
+  ]
+}

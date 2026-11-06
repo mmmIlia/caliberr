@@ -1,0 +1,75 @@
+# ADR-0004: W07+W08 — draft freeze и прямой model-вызов
+
+**Status:** Proposed for owner/independent review in Issue #19 PR; не меняет Accepted ADR-0003 задним числом.
+**Date:** 2026-11-06
+**Related:** [Issue #19](https://github.com/mmmIlia/caliberr/issues/19),
+[ADR-0003](0003-minimal-core-contracts.md), [R1](../docs/releases/R1_BASELINE_GRADER.md).
+
+## Расхождение и выбор
+
+ADR-0003 v1 допускает только offline_scripted, scripted provenance и неизменный wire.
+Молча разрешить model/сетевые параметры в v1 нарушило бы §7. Отдельный framework или
+approval service не нужен для synthetic draft анализа. Выбираем явную **schema_version=2**
+для direct_model; v1 decoder и его входы/состояния/shape сохраняются. Новый decoder не
+означает owner acceptance предлагаемого расширения до ревью/merge.
+
+W07: `freeze_bundle(source_json)` принимает ровно поля bundle ADR-0003 **без hash**,
+проверяет их тем же валидатором и возвращает frozen AssessmentBundle с вычисленным hash
+либо Rejected. Нет восстановления stale hash: evaluate всегда проверяет его заново.
+Принимается только NOT_TEACHER_APPROVED. Draft сохраняет исходные discrete IDs, method,
+nullable decimal points; политики баллов не дополняются. Trusted approval loader остаётся
+нереализованным для W09; test-only утверждение тоже не нужно для этого пути.
+
+## V2, только необходимые изменения
+
+Request сохраняет bundle/submission и их hash-правила. Plan содержит прежние поля,
+`mode="direct_model"`, steps=["direct"], max_calls=1 и дополнительный `model`:
+`{provider,model,prompt_version,max_input_bytes,max_output_tokens}`. Все параметры явные.
+Hash plan включает model; H(request) включает schema_version. Provider/model — непустые
+opaque IDs, prompt_version сейчас `direct-1`. V2 timeout 1..120000 ms, input budget
+1..262144 UTF-8 bytes полного provider payload, output budget 1..8192 completion tokens;
+HTTP response до 1 MiB, candidate до 512 KiB. Это инженерные caps, **не** финансовое разрешение.
+V2 result возвращает schema_version=2, остальные proposal состояния/score/checks неизменны.
+Неизвестная версия даёт v1 rejected/unsupported_version; разобранная известная v2 — v2 rejected
+при нарушении контракта. Decode-ошибка без достоверного конверта — v1 rejected с path="".
+
+Model не получает права объявлять producer. Её findings содержат те же поля, но **без producer**;
+adapter требует точный набор полей, назначает `{kind:"model",id:provider,version:model}`,
+затем использует общий candidate/source/level/reference validator. Поля checks, score,
+approval и изменения рубрики в model reply отклоняются, не игнорируются.
+Envelope должен вернуть ровно запрошенный model ID (для live использовать pinned snapshot),
+один законченный text choice; refusal, truncation/tool calls — malformed_reply.
+
+V2 trace producer добавляет `prompt_hash` (SHA-256 точных provider request bytes),
+`response_hash` (SHA-256 точных response bytes либо null до ответа), `prompt_version`.
+`artifact_hash` — hash валидированного Candidate либо null при technical_failure.
+Источник/версия совпадают с frozen plan и внедрённым trusted adapter. ModelOutcome — маленькое
+внутрипроцессное значение для передачи этих данных Core, не новая wire-сущность.
+Некорректный candidate целиком исключается; failure сохраняет bounded hashes, не raw text.
+Raw inputs/provider bytes можно сохранять явным recorder вне Core для разрешённого smoke.
+
+## Исполнение, полномочия, границы
+
+Один конкретный Chat Completions HTTP adapter, не registry: явные endpoint/provider ID,
+model, secret из окружения и opt-in сети вне untrusted request. Нет default provider/model,
+auto retries, redirects, tools или исполнения student text/URL/LaTeX.
+Формат транспорта: [официальный HTTP reference](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create),
+max_completion_tokens, JSON object output и локальная строгая проверка. Новых runtime deps нет.
+
+Чтобы timeout ограничивал весь сетевой вызов (включая DNS, headers и медленное тело),
+только HTTP exchange выполняется в одном короткоживущем subprocess с communicate timeout
+и kill/reap. Альтернатива — socket timeout в том же процессе — не ограничивает DNS/slow drip;
+общий async/router framework избыточен. Subprocess служит текущему NFR-02/AC08, не запускает
+код из JSON; фиксированный модуль, секрет передаётся через stdin, не argv/trace. Worker
+запускается с Python `-I`: cwd/PYTHONPATH не могут подменить его установленный пакет. Worker
+ограничивает чтение bytes; ожидаемые network/HTTP ошибки → adapter_error, deadline → timeout,
+некорректные данные → malformed_reply, program bugs не маскируются.
+
+O-03 не разрешён: этот PR не делает платных/live вызовов. Fake HTTP server тестирует именно
+транспорт/контракт и не доказывает математику. Fake источник явно назван в inputs/trace/report.
+Реальный smoke L-A1/L-W1/L-A2/L-U/C-U/I-W2/C-W2 и R1-AC03/05 остаётся **not_run / blocked O-03**.
+Даже разрешённый live finding — unverified hypothesis, needs_review, score=null, checks=[].
+
+W09 scoring, реальный teacher approval, R2–R6, gold/H1, универсальность провайдеров отсутствуют.
+Проверки: v1 regression, freeze/tamper, fake transport/API/CLI/wheel, invalid Unicode/JSON/spans,
+forged authority/producer, timeout/network errors, false-but-valid claim и negative control.

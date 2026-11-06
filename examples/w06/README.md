@@ -11,7 +11,7 @@
 Python 3.12; runtime-зависимостей нет. Фиксированный setuptools нужен только для сборки
 пакета/console script; он установлен hash-pinned requirements-dev.txt. Для обычного wheel:
 `python -m pip wheel --no-build-isolation --no-deps . -w /tmp/caliberr-wheel`, затем
-`python -m pip install --no-deps /tmp/caliberr-wheel/caliberr-0.1.0-py3-none-any.whl`.
+`python -m pip install --no-deps /tmp/caliberr-wheel/caliberr-0.2.0-py3-none-any.whl`.
 
 ## API и CLI на одном входе
 
@@ -39,7 +39,8 @@ Hash исходника `sha256:e086702778ec9b2f1a0182b1767e9ab8c5a08c5a94962ac7
 request hash `sha256:33f74c99abb95be786519bf04fbd2157d55af6f83fd77025338f19a46ccf257f`;
 artifact hash `sha256:a0dae7238610420fbe48b98eafb746397c0204ef8c1e0cd2a573b5d09d8a3064`.
 Содержимое request и fixture дословно перенесено из JSON ADR §5; тест отдельно сверяет
-исходник с W02 без служебных номеров строк. Версия Core — `0.1.0`.
+исходник с W02 без служебных номеров строк. Текущая версия Core — `0.2.0`;
+v1 request/fixture hashes сохранены, версию содержит trace.core_version.
 
 `evaluate` принимает frozen `EvaluationRequest` с tuple-полями и повторно проверяет
 значения до эффектов. `decode_request(str)` возвращает `EvaluationRequest | Rejected`;

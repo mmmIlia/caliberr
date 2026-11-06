@@ -5,6 +5,8 @@
 > W06: исполняемый **offline scripted контрактный срез** Python Core + CLI.
 > Это ещё не математический оценщик: только synthetic draft, `score=null`, review обязателен.
 > [Рабочая демонстрация и границы](examples/w06/README.md).
+> W07+W08: [draft freeze и direct-model путь](examples/direct/README.md), schema v2.
+> Live-приёмка заблокирована O-03; fake-тесты не являются математическим результатом LLM.
 > Живое выполнение — [GitHub Issues](https://github.com/mmmIlia/caliberr/issues) и PR.
 
 ## Куда смотреть

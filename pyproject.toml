@@ -21,8 +21,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "caliberr"
-version = "0.1.0"
-description = "Independent synthetic-only offline grading contract (W06)"
+version = "0.2.0"
+description = "Independent draft-rubric direct analysis with unverified model hypotheses"
 requires-python = ">=3.12,<3.13"
 dependencies = []
 
