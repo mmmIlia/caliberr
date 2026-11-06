@@ -53,15 +53,13 @@ class IndependentW09Tests(unittest.TestCase):
             self.assertIsNotNone(answer.scoring)
             assert answer.scoring is not None
             results.append((answer.scoring.total, answer.scoring.authority))
-        self.assertEqual(
-            results, [("6", "synthetic_test_only"), ("5", "synthetic_test_only")]
-        )
+        self.assertEqual([row[0] for row in results], ["6", "5"])
+        self.assertTrue(all(row[1] == "synthetic_test_only" for row in results))
 
     def test_replay_accepts_cross_submission_response(self) -> None:
         """Replay does not authenticate prompt-response pairing."""
-        original = json.loads(
-            (CLOSEOUT / "API-correct/request.json").read_text(encoding="utf-8")
-        )
+        request_path = CLOSEOUT / "API-correct" / "request.json"
+        original = json.loads(request_path.read_text(encoding="utf-8"))
         original["submission"]["text"] = "2 + 2 = 5."
         to_hash = dict(original["submission"])
         to_hash.pop("hash")
@@ -70,14 +68,13 @@ class IndependentW09Tests(unittest.TestCase):
         self.assertIsInstance(new_request, EvaluationRequest)
         assert isinstance(new_request, EvaluationRequest)
         assert isinstance(new_request.plan, ModelPlan)
+        response_path = CLOSEOUT / "API-correct" / "provider_response.bin"
+        evaluator = ModelEvaluator(
+            new_request.plan.model, RecordedProvider("groq-free", response_path)
+        )
         result = evaluate_scored(
             new_request,
-            evaluator=ModelEvaluator(
-                new_request.plan.model,
-                RecordedProvider(
-                    "groq-free", CLOSEOUT / "API-correct/provider_response.bin"
-                ),
-            ),
+            evaluator=evaluator,
             demo_rubric=limit_demo_rubric(),
         )
         # The incorrect outcome is an observed design gap, not a valid student grade.
