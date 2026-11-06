@@ -155,6 +155,7 @@ class CoreTests(unittest.TestCase):
                 ),
             ),
             replace(self.request, plan=replace(self.request.plan, max_calls=True)),
+            replace(self.request, submission=replace(self.request.submission, text="\ud800")),
             replace(self.request, plan=replace(self.request.plan, timeout_ms=1 << 20000)),
             replace(
                 self.request,
@@ -275,6 +276,7 @@ class CoreTests(unittest.TestCase):
             replace(self.candidate, findings=(replace(f, id="L-P"),)),
             replace(self.candidate, findings=(f, f)),
             replace(self.candidate, findings=(replace(f, interpretation_id="missing"),)),
+            replace(self.candidate, findings=(replace(f, claim="\ud800"),)),
             replace(self.candidate, findings=(replace(f, claim="x" * (MAX_CANDIDATE_BYTES + 1)),)),
         )
         for candidate in candidates:

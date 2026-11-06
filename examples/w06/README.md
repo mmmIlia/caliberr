@@ -79,6 +79,12 @@ Core делает один вызов без retries, не может прерв
 в trace: producers пуст, failures содержит stage/code. Успешный trace содержит producer
 и hash фактического candidate (findings+decisions).
 
+Повреждённый UTF-8 пакетной fixture, битый JSON или неверный artifact hash дают
+`malformed_reply`; отсутствующий/недоступный ресурс — `adapter_error`. В обоих случаях
+API возвращает технический отказ, CLI — тот же JSON и exit 3, без содержимого неисправного
+ресурса в диагностике. Регрессии в `tests/test_scripted.py` читают настоящий временный файл
+с байтом `0xff` и проверяют соседние границы; неожиданные ошибки reader не маскируются.
+
 ID proposal вычисляется из request hash, Core version, failure code и validated artifact
 hash/provenance: повторный replay одинаков; изменённые вход/кандидат создают новый ID.
 Хранилище, жизненный цикл regrade и release не реализованы.

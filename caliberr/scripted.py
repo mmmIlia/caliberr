@@ -52,6 +52,8 @@ class ScriptedEvaluator:
                     .joinpath("fixtures/l_a1_candidate.json")
                     .read_text(encoding="utf-8")
                 )
+            except UnicodeDecodeError:
+                return EvaluationFailure("malformed_reply")
             except OSError as exc:
                 raise AdapterError() from exc
             try:
