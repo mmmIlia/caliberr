@@ -89,7 +89,7 @@ class IndependentInstalledWheel(unittest.TestCase):
             self.assertIsNone(payload["proposal"]["score"])
 
             tampered = temp / "stale_hash.json"
-            changed = REQUEST.read_text(encoding="utf-8").replace("sqrt", "other", 1)
+            changed = REQUEST.read_text(encoding="utf-8").replace("√(1+x)", "√(2+x)", 1)
             self.assertNotEqual(changed, REQUEST.read_text(encoding="utf-8"))
             tampered.write_text(changed, encoding="utf-8")
             rejected = subprocess.run(
