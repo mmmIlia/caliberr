@@ -13,6 +13,9 @@
 > W09: [экспериментальные Decimal-баллы по явно выбранной synthetic demo-карте](examples/scoring/README.md).
 > Это не teacher-approved или официальная оценка; legacy v1/v2 сохраняют score=null.
 
+> W10: [офлайн сравнение и исполняемая композиция direct + optional fake](examples/foundation/README.md).
+> Другая тестовая рубрика, конфликт/unknown/отказ, повторяемые API/CLI прогоны; не проверка математики.
+
 ## Куда смотреть
 
 | Вопрос | Документ |

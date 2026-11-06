@@ -38,6 +38,20 @@ are unchanged. Evidence attribution/appeals and typed scoped verification are de
 Do not build their interfaces in this baseline closeout. Future functional slices should
 prove one useful composition end-to-end before expanding the target catalogue.
 
+## W09/W10 experimental integration boundary
+
+W09 adds separate synthetic Decimal mapping while preserving v1/v2 analysis. W10 (Issue #27)
+adds the concrete optional-component port and bounded offline comparison described in
+[ADR-0006](../adr/0006-optional-stage-and-offline-comparison.md). It retains direct + provisional
+scoring, calls at most one independent component, then gates the final score conservatively.
+Conflict/unknown/unsupported/tool_error withhold the final total; raw direct remains visible.
+This is a real two-stage composition, not a registry or all-purpose orchestrator. The test
+component does not verify mathematics, alter levels or confer teacher authority. Evidence
+for both old and new task/rubric lives in [the executable foundation demo](../examples/foundation/README.md).
+The original single-direct restriction describes the underlying legacy Core; the new explicit
+v4 wrapper is separate and does not change those v1/v2/v3 contracts. Source-grounded claims,
+mathematical checkers and level-changing reconciliation remain outside this slice.
+
 ## Authority separation
 
 1. **Task/Rubric authority:** teacher-approved task version, explicit method restrictions, scoring rules. Generated knowledge and reference methods do **not** override it.
