@@ -10,8 +10,9 @@ ALLOWED = {
     "bundles": {"codec", "models"},
     "models": {"dataclasses", "typing"},
     "codec": {"hashlib", "json", "re", "dataclasses", "decimal", "typing", "models"},
+    "provenance": {"dataclasses", "typing"},
     "core": {"codec", "models"},
-    "scoring": {"re", "dataclasses", "decimal", "typing", "codec", "core", "models"},
+    "scoring": {"re", "dataclasses", "decimal", "typing", "codec", "core", "models", "provenance"},
 }
 
 

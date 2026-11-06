@@ -111,7 +111,10 @@ class ScoringTests(unittest.TestCase):
             ),
             demo_rubric=limit_demo_rubric(),
         )
-        self.assertEqual(encode_json(result), (folder / "result.json").read_text(encoding="utf-8"))
+        historical = json.loads((folder / "result.json").read_text(encoding="utf-8"))
+        current = json.loads(encode_json(result))
+        self.assertEqual({key: current[key] for key in historical}, historical)
+        self.assertEqual(result.analysis_origin.binding, "matched")
         assert result.scoring is not None
         self.assertEqual(result.scoring.total, "6")
 

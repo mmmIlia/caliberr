@@ -20,7 +20,7 @@ from .models import (
     ModelPlan,
     Rejected,
 )
-from .replay import RecordedProvider
+from .replay import RecordedProvider, UnboundRecordedProvider
 from .scoring import ScoredResult, evaluate_scored
 from .scripted import ScriptedEvaluator
 
@@ -43,6 +43,11 @@ def main(argv: Sequence[str] | None = None, *, evaluator: DirectEvaluator | None
     transport.add_argument(
         "--replay-response", type=Path, help="Offline saved response replay; not a new model call"
     )
+    transport.add_argument(
+        "--unbound-replay-response",
+        type=Path,
+        help="Unbound test bytes, not a matched historical analysis",
+    )
     command.add_argument("--provider-id")
     command.add_argument("--api-key-env", default="CALIBERR_API_KEY")
     command.add_argument("--allow-network", action="store_true")
@@ -54,7 +59,12 @@ def main(argv: Sequence[str] | None = None, *, evaluator: DirectEvaluator | None
     )
     freeze.add_argument("--input", required=True)
     args = parser.parse_args(argv)
-    if args.command == "evaluate" and args.replay_response and args.allow_network:
+    replay_path = (
+        (args.replay_response or args.unbound_replay_response)
+        if args.command == "evaluate"
+        else None
+    )
+    if replay_path and args.allow_network:
         parser.error("replay cannot enable network")
     try:
         result: EvaluationResult | AssessmentBundle | ScoredResult
@@ -75,7 +85,7 @@ def main(argv: Sequence[str] | None = None, *, evaluator: DirectEvaluator | None
         else:
             request = decode_request(source)
             if (
-                args.replay_response
+                replay_path
                 and isinstance(request, EvaluationRequest)
                 and not isinstance(request.plan, ModelPlan)
             ):
@@ -94,11 +104,12 @@ def main(argv: Sequence[str] | None = None, *, evaluator: DirectEvaluator | None
                 and isinstance(request, EvaluationRequest)
                 and isinstance(request.plan, ModelPlan)
             ):
+                replay_provider = (
+                    UnboundRecordedProvider if args.unbound_replay_response else RecordedProvider
+                )
                 provider = (
-                    RecordedProvider(
-                        args.provider_id or request.plan.model.provider, args.replay_response
-                    )
-                    if args.replay_response
+                    replay_provider(args.provider_id or request.plan.model.provider, replay_path)
+                    if replay_path
                     else ChatCompletionsProvider(
                         args.provider_id or request.plan.model.provider,
                         args.endpoint or "",
@@ -113,7 +124,7 @@ def main(argv: Sequence[str] | None = None, *, evaluator: DirectEvaluator | None
                     if raw is not None:
                         (target / "provider_response.bin").write_bytes(raw)
 
-                if args.replay_response:
+                if replay_path:
                     print("caliberr: recorded replay (no model call)", file=sys.stderr)
                 selected = ModelEvaluator(
                     request.plan.model, provider, record if target is not None else None

@@ -68,3 +68,34 @@ with endpoint/network opt-in). It reads bounded local bytes through normal Model
 validation; stderr labels replay, original producer identity/hash is retained for historical
 reproducibility, not proof of a fresh network call. Missing file => adapter_error; malformed
 bytes => malformed_reply. No scoring rules enter the provider payload.
+
+## Targeted replay integrity amendment (independent review #5803614107)
+
+Exact RecordedProvider now binds current payload to sibling provider_request.json and checks
+both byte hashes against the model trace in sibling result.json (legacy v2 or nested v3).
+Missing/malformed sidecars fail closed; inconsistent payload/response/producer gives adapter_error.
+No silent fallback. Alternative stderr-only marking cannot protect API consumers; permitting
+all arbitrary bytes as matched was the reproduced defect. No cryptographic registry is added.
+
+Explicit UnboundRecordedProvider / CLI --unbound-replay-response preserves intentional
+fake/contract injection without claimed pairing. It is mutually exclusive with bound replay,
+endpoint and network opt-in. Candidate validation and synthetic scoring authority remain intact.
+Proposed v3 output additionally carries analysis_origin={kind,binding}, analysis_scope=
+pre_scoring_snapshot and readable stage_note. kind: injected/live_transport/recorded_replay/
+unbound_replay; binding: unverified/not_applicable/not_checked/matched/mismatch/unavailable.
+Matched means consistency with the selected local record, not authentication by Groq or math truth.
+Changed submissions (even valid rehashes) cannot use foreign replies as matched replay.
+
+The embedded legacy analysis remains byte-identical and predates the separate scoring stage;
+its historical "no ... scoring ran" note is scoped by the new fields. Old recorded v3 bytes
+are preserved, while regenerated v3 adds metadata; v1/v2 encoding is unchanged. This is an
+amendment to this still-Proposed output contract, not a silent change to an accepted v1/v2.
+Adapter provenance is a per-call snapshot; early/budget failures cannot inherit an old match.
+No Core, prompt, teacher approval or mathematical mechanism was changed. Full record forgery
+(request+response+receipt coherently replaced) is outside local hash consistency, explicitly
+not solved by this mechanism. Execution from trusted Python code is not sandboxed.
+
+ModelEvaluator snapshots adapter origin per execution (including failed calls), while early
+Core rejection has no matched origin. Effectful evaluator/provider instances are per-run
+for concurrency; immutable domain analysis records are unchanged. No generic routing/registry
+or new intellectual mechanism is introduced.

@@ -1,7 +1,7 @@
 """Test-only rubric mapping after the existing Core; no model, transport or approval I/O."""
 
 import re
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from decimal import Decimal, Inexact, localcontext
 from typing import Literal, TypeAlias
 
@@ -16,6 +16,7 @@ from .models import (
     Rejected,
     VersionedRef,
 )
+from .provenance import AnalysisOrigin, origin_of
 
 ScoringReason: TypeAlias = Literal[
     "input_rejected", "invalid_demo_rubric", "technical_failure", "no_demo_authority"
@@ -74,6 +75,9 @@ class ScoredResult:
     analysis: EvaluationResult
     scoring: DemoScore | None
     scoring_reason: ScoringReason | None
+    analysis_origin: AnalysisOrigin = field(default_factory=AnalysisOrigin)
+    analysis_scope: Literal["pre_scoring_snapshot"] = "pre_scoring_snapshot"
+    stage_note: str = "analysis is a preserved pre-scoring snapshot; scoring, when present, is a separate synthetic calculation. No mathematical checker ran."
     schema_version: Literal[3] = 3
     kind: Literal["scored_result"] = "scored_result"
     review: Literal["needs_review"] = "needs_review"
@@ -166,12 +170,17 @@ def evaluate_scored(
                 "invalid_demo_rubric",
             )
     analysis = evaluate(validated, evaluator=evaluator)
+    origin = (
+        origin_of(evaluator)
+        if isinstance(analysis, Proposed) and analysis.proposal.trace.producers
+        else AnalysisOrigin()
+    )
     if not isinstance(analysis, Proposed):
-        return ScoredResult(analysis, None, "input_rejected")
+        return ScoredResult(analysis, None, "input_rejected", analysis_origin=origin)
     if analysis.proposal.execution != "ok":
-        return ScoredResult(analysis, None, "technical_failure")
+        return ScoredResult(analysis, None, "technical_failure", analysis_origin=origin)
     if demo_rubric is None:
-        return ScoredResult(analysis, None, "no_demo_authority")
+        return ScoredResult(analysis, None, "no_demo_authority", analysis_origin=origin)
     rows = tuple(
         CriterionPoints(
             decision.criterion_id,
@@ -195,4 +204,4 @@ def evaluate_scored(
         exact_total(tuple(row.max_points for row in rows)),
         "complete" if complete else "partial",
     )
-    return ScoredResult(analysis, score, None)
+    return ScoredResult(analysis, score, None, analysis_origin=origin)

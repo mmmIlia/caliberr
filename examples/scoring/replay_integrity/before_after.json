@@ -1,0 +1,38 @@
+{
+  "before_installed_66b94fe": {
+    "total": "6",
+    "analysis_origin": null,
+    "execution": "ok",
+    "failures": []
+  },
+  "after_bound": {
+    "total": null,
+    "analysis_origin": {
+      "binding": "mismatch",
+      "kind": "recorded_replay"
+    },
+    "execution": "technical_failure",
+    "failures": [
+      {
+        "code": "adapter_error",
+        "stage": "direct"
+      }
+    ]
+  },
+  "--replay-response": {
+    "exit": 3,
+    "total": null,
+    "analysis_origin": {
+      "binding": "mismatch",
+      "kind": "recorded_replay"
+    }
+  },
+  "--unbound-replay-response": {
+    "exit": 0,
+    "total": "6",
+    "analysis_origin": {
+      "binding": "unverified",
+      "kind": "unbound_replay"
+    }
+  }
+}

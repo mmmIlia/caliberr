@@ -76,7 +76,7 @@ cd "$CALIBERR_SCORE_ROOT"
 Чтобы получить 5/6 или 0/6, в команде заменить API-correct на CLI-correct/CLI-wrong/
 CLI-ambiguous **одновременно** для request и response. Для unknown использовать
 API-correct/request.json и [controlled/unknown-fake-response.json](controlled/unknown-fake-response.json);
-для malformed — [controlled/malformed.bin](controlled/malformed.bin). Это явно fake/повреждённые
+для malformed также выбрать `--unbound-replay-response` и [controlled/malformed.bin](controlled/malformed.bin). Это явно fake/повреждённые
 bytes, не выданные за новые model outputs. Никакие ключи для replay не нужны.
 
 Python API в том же установленном venv (без сети):
@@ -174,3 +174,49 @@ Notion и Issue status не менялись; новый PR без self-merge. �
 
 Локальные gates: Python 3.12.13, pip check, Ruff format/check, strict mypy (25 files),
 docs checker, git diff --check и полный suite **87/87 PASS**; final-head wheel/CI receipt — в PR.
+
+## Поправка целостности replay после независимого review
+
+`--replay-response` / RecordedProvider теперь требуют три sidecar-файла одной записи:
+provider_request.json, provider_response.bin (либо выбранное имя response), result.json.
+Последний содержит старый v2 analysis либо v3 wrapper. Проверяются полное равенство
+формируемого payload сохранённому и SHA-256 обоих byte streams по original model trace,
+а также producer ID/kind. Несоответствие => adapter_error/technical_failure, scoring=null.
+Отсутствующая/повреждённая запись не превращается автоматически в unbound replay.
+
+Намеренные fake/controlled ответы: `--unbound-replay-response PATH` или
+`UnboundRecordedProvider(id, response_path)` из caliberr.replay. Это те же строгие проверки
+candidate/levels, но **без утверждения исходного pairing**. Числа для контрактных тестов
+допустимы, с программным analysis_origin.kind=unbound_replay, binding=unverified.
+Исторический matched replay имеет kind=recorded_replay, binding=matched; mismatch явно
+передаётся как binding=mismatch. Обычная injection имеет injected/unverified, HTTP route —
+live_transport/not_applicable (название маршрута не гарантирует успешный вызов).
+При отказе до исполнения origin не утверждает matched. Metadata фиксируется на конкретный
+вызов, не наследует статус предыдущего использования adapter.
+
+Новая v3 добавляет analysis_origin, analysis_scope=pre_scoring_snapshot и stage_note:
+analysis — неизменённый снимок **до начисления**, scoring — отдельный последующий synthetic
+расчёт, если присутствует. Поэтому legacy фраза «no ... scoring ran» относится к analysis
+stage, а не ко всему scored result. Никакой mathematical checker не запускался.
+Старые v1/v2 и raw historical v3 files не переписаны; прежние v3 fields сохранены, новые
+metadata добавлены в ещё Proposed ADR-0005. Старые replay_results.json — исторический receipt
+первой итерации; для текущего контракта см. [до/после](replay_integrity/before_after.json).
+
+Независимый контрпример воспроизведён на **установленном старом wheel 66b94fe**:
+[правильно перехешированное другое решение](replay_integrity/cross_submission.json)
+`2 + 2 = 5.` + ответ Groq для рационализации раньше давали 6/6 без source marker.
+Теперь matched path: CLI exit 3, scoring=null, recorded_replay/mismatch.
+Явный unbound path: 6/6, unbound_replay/unverified — подставленные test bytes, не проверка
+нового решения моделью. Никакой новый Groq call в этой поправке не выполнялся.
+
+Ограничение: проверка — **локальная согласованность записи**, не подпись провайдера.
+Тот, кто согласованно подменит request, response и receipt, может подделать запись.
+Математическая правильность и подлинность удалённой генерации хешами не доказываются.
+Trusted Python injection также не sandbox. Эти границы не повышают scoring до официальной оценки.
+
+Проверки поправки: локально **94/94 tests PASS**, Ruff, strict mypy (27 files), pip check и
+docs checker. Отрицательный контроль временно заменил bound complete на старое unbound
+чтение: тест чужого решения **FAIL** (неожиданное 6/6 вместо scoring=null); patch не сохранён.
+Final-head wheel/CI evidence — в PR #24. Для параллельных запусков создавать отдельные
+provider/evaluator экземпляры: адаптеры хранят snapshot последнего исполнения; общего
+concurrency-механизма в этом срезе нет.

@@ -37,6 +37,7 @@ from .models import (
     ModelTraceProducer,
     Producer,
 )
+from .provenance import AnalysisOrigin, origin_of
 
 PROMPT_VERSION = "direct-1"
 INSTRUCTIONS = """Analyze a mathematical solution against the supplied discrete draft rubric.
@@ -247,18 +248,24 @@ def _candidate(raw: bytes, request: EvaluationRequest, producer: Producer) -> Ca
     )
 
 
-@dataclass(frozen=True)
+@dataclass
 class ModelEvaluator:
     settings: ModelSettings
     provider: TextProvider
     # Optional explicit recorder receives prompt/response bytes, never the API key.
     record: Callable[[bytes, bytes | None], None] | None = None
+    _origin: AnalysisOrigin = field(default_factory=AnalysisOrigin, init=False, repr=False)
+
+    @property
+    def origin(self) -> AnalysisOrigin:
+        return self._origin
 
     @property
     def producer(self) -> Producer:
         return Producer("model", self.provider.id, self.settings.model)
 
     def __call__(self, request: EvaluationRequest) -> ModelOutcome:
+        self._origin = AnalysisOrigin()
         if (
             not isinstance(request.plan, ModelPlan)
             or request.plan.model != self.settings
@@ -289,6 +296,8 @@ class ModelEvaluator:
                     candidate = _candidate(raw, request, self.producer)
                 except (InvalidContract, UnicodeError, RecursionError):
                     failure = "malformed_reply"
+            finally:
+                self._origin = origin_of(self.provider)
         if self.record is not None:
             self.record(payload, raw)
         trace = ModelTraceProducer(
@@ -315,6 +324,10 @@ class ChatCompletionsProvider:
     endpoint: str
     api_key: str = field(repr=False)
     allow_network: bool = False
+
+    @property
+    def origin(self) -> AnalysisOrigin:
+        return AnalysisOrigin("live_transport", "not_applicable")
 
     def complete(self, payload: bytes, *, timeout_ms: int) -> bytes:
         try:
