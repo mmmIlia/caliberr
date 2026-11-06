@@ -50,7 +50,7 @@ class GarbledResource:
         return self
 
     def read_text(self, *, encoding: str) -> str:
-        raise UnicodeDecodeError("utf-8", b"\\xff", 0, 1, "invalid start byte")
+        raise UnicodeDecodeError("utf-8", b"\xff", 0, 1, "invalid start byte")
 
 
 class IndependentW06Review(unittest.TestCase):
