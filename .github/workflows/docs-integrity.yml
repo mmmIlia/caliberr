@@ -23,6 +23,7 @@ jobs:
       - run: .venv/bin/python -m pip install --no-build-isolation --no-deps -e .
       - run: .venv/bin/python -m pip check
       - run: .venv/bin/python -m ruff format --check .
+      - run: .venv/bin/python -m ruff check --diff tests/test_independent_w09.py
       - run: .venv/bin/python -m ruff check .
       - run: .venv/bin/python -m mypy
       - run: .venv/bin/python tools/check_repo.py
