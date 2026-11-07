@@ -82,8 +82,10 @@ class ArchitectureProbes(unittest.TestCase):
         request, evaluator = self._setup()
         critic = InspectingCritic("conflict")
         result = evaluate_combined(
-            request, evaluator=evaluator,
-            demo_rubric=limit_demo_rubric(), component=critic,
+            request,
+            evaluator=evaluator,
+            demo_rubric=limit_demo_rubric(),
+            component=critic,
         )
         self.assertEqual(len(critic.observed), 1)
         self.assertEqual(
@@ -99,7 +101,8 @@ class ArchitectureProbes(unittest.TestCase):
     def test_compatible_critic_keeps_baseline_without_adding_facts(self) -> None:
         request, evaluator = self._setup()
         result = evaluate_combined(
-            request, evaluator=evaluator,
+            request,
+            evaluator=evaluator,
             demo_rubric=limit_demo_rubric(),
             component=InspectingCritic("compatible"),
         )
@@ -112,8 +115,10 @@ class ArchitectureProbes(unittest.TestCase):
     def test_expected_failure_is_withheld_unexpected_bug_propagates(self) -> None:
         request, evaluator = self._setup()
         result = evaluate_combined(
-            request, evaluator=evaluator,
-            demo_rubric=limit_demo_rubric(), component=OperationalFailure(),
+            request,
+            evaluator=evaluator,
+            demo_rubric=limit_demo_rubric(),
+            component=OperationalFailure(),
         )
         self.assertEqual(result.status, "withheld")
         self.assertIsNone(result.scoring)
@@ -122,15 +127,19 @@ class ArchitectureProbes(unittest.TestCase):
         _, second_evaluator = self._setup()
         with self.assertRaises(RuntimeError):
             evaluate_combined(
-                request, evaluator=second_evaluator,
-                demo_rubric=limit_demo_rubric(), component=UnexpectedCrash(),
+                request,
+                evaluator=second_evaluator,
+                demo_rubric=limit_demo_rubric(),
+                component=UnexpectedCrash(),
             )
 
     def test_level_rewriting_requires_a_different_contract(self) -> None:
         request, evaluator = self._setup()
         result = evaluate_combined(
-            request, evaluator=evaluator,
-            demo_rubric=limit_demo_rubric(), component=cast(AdditionalComponent, WrongContractRepair()),
+            request,
+            evaluator=evaluator,
+            demo_rubric=limit_demo_rubric(),
+            component=cast(AdditionalComponent, WrongContractRepair()),
         )
         self.assertEqual(result.status, "withheld")
         self.assertIsNone(result.scoring)
@@ -151,9 +160,17 @@ class ArchitectureProbes(unittest.TestCase):
         self.assertEqual(
             final,
             {
-                "direct", "component", "scoring", "scoring_reason", "status",
-                "component_state", "schema_version", "kind", "review",
-                "official_release", "stage_note",
+                "direct",
+                "component",
+                "scoring",
+                "scoring_reason",
+                "status",
+                "component_state",
+                "schema_version",
+                "kind",
+                "review",
+                "official_release",
+                "stage_note",
             },
         )
         self.assertNotIn("claims", incoming)
