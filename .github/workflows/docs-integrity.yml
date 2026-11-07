@@ -22,6 +22,7 @@ jobs:
       - run: .venv/bin/python -m pip install -r requirements-dev.txt
       - run: .venv/bin/python -m pip install --no-build-isolation --no-deps -e .
       - run: .venv/bin/python -m pip check
+      - run: .venv/bin/python -m ruff format --diff tests/test_architecture_probe_review.py
       - run: .venv/bin/python -m ruff format --check .
       - run: .venv/bin/python -m ruff check .
       - run: .venv/bin/python -m mypy
