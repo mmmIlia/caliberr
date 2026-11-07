@@ -13,7 +13,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from caliberr.codec import decode_request, encode_json
+from caliberr.codec import canonical_json, decode_request, encode_json
 from caliberr.demo import limit_demo_rubric
 from caliberr.direct import ModelEvaluator
 from caliberr.models import EvaluationRequest, ModelPlan, Proposed
@@ -57,7 +57,21 @@ def run(image: str, output: Path) -> None:
             **kwargs,
         )
         assert enabled.failure is None
-        assert enabled.tools[0].result.stdout == (path / "expected_stdout.txt").read_text()
+        assert (
+            sum(json.loads(e.payload)["max_completion_tokens"] for e in enabled.exchanges)
+            <= config.budget.max_output_tokens_total
+        )
+        if path.name.endswith("-sequential"):
+            assert len(enabled.exchanges) == 3 and len(enabled.tools) == 2
+            assert [json.loads(e.payload)["max_completion_tokens"] for e in enabled.exchanges] == [
+                2048,
+                2048,
+                2048,
+            ]
+        assert (
+            "".join(e.result.stdout for e in enabled.tools)
+            == (path / "expected_stdout.txt").read_text()
+        )
         disabled_config = replace(config, tools_enabled=False)
         # Deliberately controlled same-final response. Not a second real inference.
         disabled = evaluate_tools(
@@ -92,7 +106,9 @@ def run(image: str, output: Path) -> None:
         cli_value = json.loads(cli.stdout)
         api_value = json.loads(encode_json(enabled))
         assert levels(cli_value) == levels(api_value)
-        assert cli_value["tools"][0]["result"]["stdout"] == enabled.tools[0].result.stdout
+        assert [e["result"]["stdout"] for e in cli_value["tools"]] == [
+            e.result.stdout for e in enabled.tools
+        ]
         assert cli_value["analysis"]["scoring"] == api_value["analysis"]["scoring"]
         assert (
             cli_value["analysis"]["analysis"]["proposal"]["decisions"]
@@ -100,7 +116,8 @@ def run(image: str, output: Path) -> None:
         )
         (target / "cli.json").write_bytes(cli.stdout)
         baseline: Any = None
-        baseline_path = RECORDS / f"{path.name}--direct-2-no-spans"
+        basecase = path.name.removesuffix("-sequential")
+        baseline_path = RECORDS / f"{basecase}--direct-2-no-spans"
         if path.name == "L-A1":
             baseline_path = HERE.parent / "direct/experiments/groq-closeout-2026-11-06/API-correct"
         if baseline_path.is_dir():
@@ -139,7 +156,16 @@ def run(image: str, output: Path) -> None:
                 "actual_network_calls": 0,
                 "reported_new_model_tokens": None,
                 "actual_tool_calls": len(enabled.tools),
-                "tool_elapsed_ms": enabled.tools[0].result.elapsed_ms,
+                "tool_elapsed_ms": sum(e.result.elapsed_ms for e in enabled.tools),
+                "tool_stdout": [e.result.stdout for e in enabled.tools],
+                "requested_output_tokens": [
+                    json.loads(e.payload)["max_completion_tokens"] for e in enabled.exchanges
+                ],
+                "trace_bytes_used": len(
+                    canonical_json(
+                        {"exchanges": api_value["exchanges"], "tools": api_value["tools"]}
+                    ).encode("utf-8")
+                ),
                 "elapsed_ms": enabled.elapsed_ms,
                 "mathematical_verification": "not_established",
                 "expert_diagnostic": "known_false_acceptance_due_to_wrong_transcription"

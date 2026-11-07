@@ -36,7 +36,7 @@ from .models import (
 )
 from .provenance import AnalysisOrigin, origin_of
 from .scoring import DemoRubric, ScoredResult, evaluate_scored
-from .tool_contracts import Tool, ToolResult
+from .tool_contracts import MAX_TOOL_RESULT_BYTES, Tool, ToolResult
 
 PROMPT_VERSION = "tool-assisted-1"
 INSTRUCTIONS = """Analyze the exact mathematical submission against the given draft rubric.
@@ -191,6 +191,41 @@ def _candidate(content: object, request: EvaluationRequest, producer: Producer) 
     return candidate_from_wire({"findings": [], "decisions": decisions}, request, producer)
 
 
+def _wire_size(value: object) -> int:
+    return len(canonical_json(to_wire(value)).encode("utf-8"))
+
+
+def _result_text(result: object) -> str:
+    if (
+        type(result) is not ToolResult
+        or type(result.status) is not str
+        or result.status
+        not in {
+            "ok",
+            "invalid_arguments",
+            "missing_dependency",
+            "execution_error",
+            "timeout",
+            "output_limit",
+            "unavailable",
+            "invalid_output",
+            "resource_limit",
+        }
+        or type(result.stdout) is not str
+        or type(result.stderr) is not str
+        or type(result.runtime) is not str
+        or not result.runtime
+        or type(result.elapsed_ms) is not int
+        or result.elapsed_ms < 0
+        or (result.exit_code is not None and type(result.exit_code) is not int)
+    ):
+        raise InvalidContract()
+    result_text = canonical_json(to_wire(result))
+    if len(result_text.encode("utf-8")) > MAX_TOOL_RESULT_BYTES:
+        raise InvalidContract()
+    return result_text
+
+
 def _tokens(envelope: dict[str, object], name: str) -> int | None:
     usage = envelope.get("usage")
     value = usage.get(name) if type(usage) is dict else None
@@ -242,12 +277,17 @@ class _ToolEvaluator:
         candidate: Candidate | None = None
         code: FailureCode | None = None
         tool_failed = False
-        trace_size = 0
+        # Size of the complete serialized trace object, including array separators.
+        trace_size = len(canonical_json({"exchanges": [], "tools": []}).encode("utf-8"))
         first_payload_hash = bytes_hash(b"")
-        for _ in range(budget.max_rounds):
+        for round_index in range(budget.max_rounds):
             remaining = int((deadline - time.monotonic()) * 1000)
+            tokens_left = budget.max_output_tokens_total - reserved_tokens
+            rounds_left = budget.max_rounds - round_index
+            # Deterministic fair allocation, not usage-based credit or adaptive scheduling.
+            # Reserve every requested token even when usage is absent/false/zero.
             allowance = min(
-                plan.model.max_output_tokens, budget.max_output_tokens_total - reserved_tokens
+                plan.model.max_output_tokens, tokens_left, max(1, tokens_left // rounds_left)
             )
             if remaining <= 0 or allowance <= 0:
                 self.failure, code = "dialogue_budget", "timeout"
@@ -272,7 +312,7 @@ class _ToolEvaluator:
                 first_payload_hash = bytes_hash(payload)
             if (
                 len(payload) > plan.model.max_input_bytes
-                or trace_size + len(payload) > budget.trace_bytes
+                or trace_size + max(len(payload), 1024) + bool(self.exchanges) > budget.trace_bytes
             ):
                 self.failure, code = "context_or_trace_budget", "adapter_error"
                 break
@@ -328,13 +368,13 @@ class _ToolEvaluator:
                 self.origin,
             )
             try:
-                size = len(canonical_json(to_wire(exchange)).encode("utf-8"))
+                size = _wire_size(exchange)
             except InvalidContract:
                 size = budget.trace_bytes + 1
-            if trace_size + size > budget.trace_bytes:
+            if trace_size + size + bool(self.exchanges) > budget.trace_bytes:
                 self.failure, code = "trace_budget", "adapter_error"
                 exchange = replace(exchange, payload="", response=None, capture="hash_only")
-            trace_size += len(canonical_json(to_wire(exchange)).encode("utf-8"))
+            trace_size += _wire_size(exchange) + bool(self.exchanges)
             self.exchanges.append(exchange)
             reported = exchange.completion_tokens
             if reported is not None and reported > allowance:
@@ -347,7 +387,10 @@ class _ToolEvaluator:
             try:
                 if finish == "stop" and message.get("tool_calls") is None:
                     candidate = _candidate(message.get("content"), request, self.producer)
-                    if tool_failed:
+                    if time.monotonic() >= deadline:
+                        candidate = None
+                        self.failure, code = "dialogue_timeout", "timeout"
+                    elif tool_failed:
                         candidate = None
                         self.failure, code = "tool_failure_during_dialogue", "adapter_error"
                     break
@@ -381,16 +424,42 @@ class _ToolEvaluator:
                     args = load_json(func["arguments"])
                     used_ids.add(cid)
                     batch.append((cid, func["name"], func["arguments"], args))
+                # Do not execute a tool if no subsequent model exchange is affordable.
+                if rounds_left == 1 or reserved_tokens >= budget.max_output_tokens_total:
+                    self.failure, code = "no_final_within_budget", "adapter_error"
+                    break
                 # Retain assistant tool_calls/content/reasoning as returned, not a summary.
                 canonical_message = load_json(
                     json.dumps(message, ensure_ascii=False, allow_nan=False)
                 )
                 messages.append(canonical_message)
                 for cid, name, arguments, args in batch:
+                    # Reserve a FULL maximum-size valid result before the side effect.
+                    # An invalid/oversized result keeps this bounded failure receipt.
+                    receipt = ToolEvent(
+                        cid,
+                        name,
+                        arguments,
+                        ToolResult(
+                            "invalid_output",
+                            "",
+                            "No valid tool completion recorded",
+                            None,
+                            name,
+                            0,
+                        ),
+                    )
+                    receipt_size = _wire_size(receipt)
+                    reservation = receipt_size - _wire_size(receipt.result) + MAX_TOOL_RESULT_BYTES
+                    if trace_size + bool(self.events) + reservation > budget.trace_bytes:
+                        self.failure, code = "trace_budget", "adapter_error"
+                        break
                     remaining = int((deadline - time.monotonic()) * 1000)
                     if remaining <= 0:
                         self.failure, code = "dialogue_timeout", "timeout"
                         break
+                    trace_size += receipt_size + bool(self.events)
+                    self.events.append(receipt)
                     try:
                         result = tools[name].execute(
                             args, timeout_ms=min(remaining, budget.tool_timeout_ms)
@@ -399,39 +468,14 @@ class _ToolEvaluator:
                         result = ToolResult("timeout", "", "", None, name, 0)
                     except AdapterError:
                         result = ToolResult("unavailable", "", "", None, name, 0)
-                    if (
-                        type(result) is not ToolResult
-                        or result.status
-                        not in {
-                            "ok",
-                            "invalid_arguments",
-                            "missing_dependency",
-                            "execution_error",
-                            "timeout",
-                            "output_limit",
-                            "unavailable",
-                            "invalid_output",
-                            "resource_limit",
-                        }
-                        or type(result.stdout) is not str
-                        or type(result.stderr) is not str
-                        or type(result.runtime) is not str
-                        or not result.runtime
-                        or type(result.elapsed_ms) is not int
-                        or result.elapsed_ms < 0
-                        or (result.exit_code is not None and type(result.exit_code) is not int)
-                    ):
-                        raise InvalidContract()
-                    result_text = canonical_json(to_wire(result))
-                    if len(result_text.encode("utf-8")) > 65536:
-                        raise InvalidContract()
+                    result_text = _result_text(result)
                     event = ToolEvent(cid, name, arguments, result)
-                    trace_size += len(canonical_json(to_wire(event)).encode("utf-8"))
-                    if trace_size > budget.trace_bytes:
-                        self.failure, code = "trace_budget", "adapter_error"
-                        break
+                    trace_size += _wire_size(event) - receipt_size
+                    self.events[-1] = event
                     tool_failed |= result.status != "ok"
-                    self.events.append(event)
+                    if time.monotonic() >= deadline:
+                        self.failure, code = "dialogue_timeout", "timeout"
+                        break
                     messages.append({"role": "tool", "tool_call_id": cid, "content": result_text})
             except (InvalidContract, UnicodeError, RecursionError):
                 self.failure, code = "invalid_tool_call_or_final", "malformed_reply"

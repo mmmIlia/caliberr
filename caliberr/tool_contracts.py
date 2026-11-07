@@ -5,6 +5,8 @@ from typing import Literal, Protocol
 
 from .codec import JSONValue
 
+MAX_TOOL_RESULT_BYTES = 65536  # Serialized UTF-8 JSON, including both output streams.
+
 ToolStatus = Literal[
     "ok",
     "invalid_arguments",
@@ -32,6 +34,7 @@ class Tool(Protocol):
     """Injected implementations are trusted host code, not dynamically loaded plugins.
 
     Each implementation owns its narrow argument validation and enforces timeout_ms.
+    Results must fit MAX_TOOL_RESULT_BYTES. The loop reserves that bound before effects.
     The loop has no knowledge of Python, Docker or any particular parameter schema.
     """
 

@@ -12,10 +12,11 @@ import tempfile
 import unittest
 from dataclasses import replace
 from pathlib import Path
+from unittest.mock import patch
 
 from test_tool_analysis import call, config_for, reply
 
-from caliberr.codec import JSONValue, encode_json
+from caliberr.codec import JSONValue, canonical_json, encode_json, to_wire
 from caliberr.models import ModelPlan, Proposed
 from caliberr.python_tool import PythonTool
 from caliberr.tool_analysis import decode_tool_request, evaluate_tools
@@ -141,7 +142,7 @@ except OSError:
         self.assertLessEqual(int(pids.stdout.split()[1]), 32)
 
     def test_scripted_e2e_actual_calculus_contour_and_extraction_counterexample(self) -> None:
-        for case in ("I-W2", "C-W2", "L-U", "C-U", "transcription", "I-correct"):
+        for case in ("I-W2", "I-W2-sequential", "C-W2", "L-U", "C-U", "transcription", "I-correct"):
             with self.subTest(case=case):
                 path = ROOT / "examples/tools/cases" / case
                 config = decode_tool_request((path / "request.json").read_text())
@@ -152,16 +153,29 @@ except OSError:
                 )
                 api = evaluate_tools(config, provider=provider, tools=(self.tool,))
                 self.assertIsNone(api.failure)
-                self.assertEqual(len(api.tools), 1)
+                self.assertEqual(len(api.tools), 2 if case.endswith("-sequential") else 1)
                 self.assertEqual(api.tools[0].result.status, "ok")
                 self.assertEqual(
-                    api.tools[0].result.stdout, (path / "expected_stdout.txt").read_text()
+                    "".join(e.result.stdout for e in api.tools),
+                    (path / "expected_stdout.txt").read_text(),
                 )
                 returned = json.loads(api.exchanges[1].payload)["messages"][-1]
                 self.assertEqual(returned["tool_call_id"], api.tools[0].call_id)
                 self.assertEqual(
                     json.loads(returned["content"])["stdout"], api.tools[0].result.stdout
                 )
+                if case.endswith("-sequential"):
+                    self.assertEqual(len(api.exchanges), 3)
+                    self.assertEqual(
+                        [json.loads(e.payload)["max_completion_tokens"] for e in api.exchanges],
+                        [2048] * 3,
+                    )
+                    messages = json.loads(api.exchanges[2].payload)["messages"]
+                    self.assertEqual(
+                        [m["tool_call_id"] for m in messages if m["role"] == "tool"],
+                        ["compute_1", "compute_2"],
+                    )
+                    self.assertEqual([e.result.stdout for e in api.tools], ["2/3 1/3\n", "0\n"])
                 cli = subprocess.run(
                     [
                         sys.executable,
@@ -186,7 +200,10 @@ except OSError:
                     wire["analysis"]["analysis"]["proposal"]["decisions"],
                     json.loads(encode_json(analysis))["proposal"]["decisions"],
                 )
-                self.assertEqual(wire["tools"][0]["result"]["stdout"], api.tools[0].result.stdout)
+                self.assertEqual(
+                    [e["result"]["stdout"] for e in wire["tools"]],
+                    [e.result.stdout for e in api.tools],
+                )
                 self.assertEqual(wire["mathematical_verification"], "not_established")
                 if case == "transcription":
                     # Correct calculation for WRONG extraction is accepted as a hypothesis.
@@ -206,17 +223,64 @@ except OSError:
                     )
                 ],
             ),
+            reply(
+                config,
+                calls=[
+                    call(
+                        "repair_2",
+                        name="python_execute",
+                        args=json.dumps(
+                            {
+                                "code": "import sympy as s; x=s.symbols('x'); print(s.diff(x**2,x))",
+                            }
+                        ),
+                    )
+                ],
+            ),
             reply(config, levels=("0", "0", "0")),
         )
         result = evaluate_tools(
             config, provider=ScriptedDialogue("fake-http", responses), tools=(self.tool,)
         )
         self.assertEqual(result.failure, "tool_failure_during_dialogue")
+        self.assertEqual(len(result.exchanges), 3)
+        self.assertEqual([e.result.status for e in result.tools], ["missing_dependency", "ok"])
+        self.assertEqual(result.tools[1].result.stdout, "2*x\n")
         self.assertIsNone(result.analysis.scoring)
         analysis = result.analysis.analysis
         assert isinstance(analysis, Proposed)
         self.assertEqual(analysis.proposal.execution, "technical_failure")
         self.assertTrue(all(d.level_id is None for d in analysis.proposal.decisions))
+
+    def test_real_executed_action_remains_when_next_cannot_fit_trace(self) -> None:
+        config = replace(config_for(), budget=replace(config_for().budget, trace_bytes=80000))
+        code = json.dumps({"code": "print('x'*20000)"})
+        raw = reply(
+            config,
+            calls=[
+                call(name="python_execute", args=code),
+                call("call_2", name="python_execute", args=code),
+            ],
+        )
+        real_execute = PythonTool.execute
+        # Spy delegates to REAL Docker execution; it does not replace computation.
+        with patch.object(
+            PythonTool, "execute", autospec=True, side_effect=real_execute
+        ) as execute:
+            result = evaluate_tools(
+                config,
+                provider=ScriptedDialogue("fake-http", (raw,)),
+                tools=(PythonTool(IMAGE, output_bytes=32768),),
+            )
+        self.assertEqual(execute.call_count, 1)
+        self.assertEqual(result.failure, "trace_budget")
+        self.assertEqual(len(result.tools), 1)
+        self.assertEqual(result.tools[0].call_id, "call_1")
+        self.assertEqual(result.tools[0].result.status, "ok")
+        self.assertEqual(result.tools[0].result.stdout, "x" * 20000 + "\n")
+        trace = {"exchanges": to_wire(result.exchanges), "tools": to_wire(result.tools)}
+        self.assertLessEqual(len(canonical_json(trace).encode()), config.budget.trace_bytes)
+        self.assertIsNone(result.analysis.scoring)
 
     def test_unavailable_image_is_failure_without_host_fallback(self) -> None:
         result = PythonTool("sha256:" + "0" * 64).execute(

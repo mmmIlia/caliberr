@@ -1,0 +1,297 @@
+{
+  "kind": "offline_tool_diagnostic",
+  "image": "sha256:fa21cdea870a8737777d99099bdc130d9133b2fd2c2196eea5d46edde2b0ce63",
+  "cases": [
+    {
+      "case": "C-U",
+      "historical_direct_levels": [
+        "0",
+        "0",
+        "0"
+      ],
+      "historical_origin": "matched_local_record",
+      "new_prompt_disabled_levels": [
+        null,
+        null,
+        null
+      ],
+      "new_prompt_enabled_levels": [
+        null,
+        null,
+        null
+      ],
+      "new_prompt_origin": "authored_unbound_scripted_not_model_inference",
+      "provider_exchanges": 2,
+      "actual_network_calls": 0,
+      "reported_new_model_tokens": null,
+      "actual_tool_calls": 1,
+      "tool_elapsed_ms": 433,
+      "tool_stdout": [
+        "-1/2 1/2\n"
+      ],
+      "requested_output_tokens": [
+        2048,
+        2048
+      ],
+      "trace_bytes_used": 14756,
+      "elapsed_ms": 435,
+      "mathematical_verification": "not_established",
+      "expert_diagnostic": "see human oracle and rationale, not expert gold"
+    },
+    {
+      "case": "C-W2",
+      "historical_direct_levels": [
+        "1",
+        "0",
+        "1"
+      ],
+      "historical_origin": "matched_local_record",
+      "new_prompt_disabled_levels": [
+        "2",
+        "0",
+        "0"
+      ],
+      "new_prompt_enabled_levels": [
+        "2",
+        "0",
+        "0"
+      ],
+      "new_prompt_origin": "authored_unbound_scripted_not_model_inference",
+      "provider_exchanges": 2,
+      "actual_network_calls": 0,
+      "reported_new_model_tokens": null,
+      "actual_tool_calls": 1,
+      "tool_elapsed_ms": 525,
+      "tool_stdout": [
+        "-1/2\n-I*pi\n"
+      ],
+      "requested_output_tokens": [
+        2048,
+        2048
+      ],
+      "trace_bytes_used": 15127,
+      "elapsed_ms": 527,
+      "mathematical_verification": "not_established",
+      "expert_diagnostic": "see human oracle and rationale, not expert gold"
+    },
+    {
+      "case": "I-W2",
+      "historical_direct_levels": [
+        "1",
+        "0",
+        "2"
+      ],
+      "historical_origin": "matched_local_record",
+      "new_prompt_disabled_levels": [
+        "2",
+        "0",
+        "2"
+      ],
+      "new_prompt_enabled_levels": [
+        "2",
+        "0",
+        "2"
+      ],
+      "new_prompt_origin": "authored_unbound_scripted_not_model_inference",
+      "provider_exchanges": 2,
+      "actual_network_calls": 0,
+      "reported_new_model_tokens": null,
+      "actual_tool_calls": 1,
+      "tool_elapsed_ms": 530,
+      "tool_stdout": [
+        "2/3 1/3\n0\n"
+      ],
+      "requested_output_tokens": [
+        2048,
+        2048
+      ],
+      "trace_bytes_used": 17465,
+      "elapsed_ms": 531,
+      "mathematical_verification": "not_established",
+      "expert_diagnostic": "see human oracle and rationale, not expert gold"
+    },
+    {
+      "case": "I-W2-sequential",
+      "historical_direct_levels": [
+        "1",
+        "0",
+        "2"
+      ],
+      "historical_origin": "matched_local_record",
+      "new_prompt_disabled_levels": [
+        "2",
+        "0",
+        "2"
+      ],
+      "new_prompt_enabled_levels": [
+        "2",
+        "0",
+        "2"
+      ],
+      "new_prompt_origin": "authored_unbound_scripted_not_model_inference",
+      "provider_exchanges": 3,
+      "actual_network_calls": 0,
+      "reported_new_model_tokens": null,
+      "actual_tool_calls": 2,
+      "tool_elapsed_ms": 923,
+      "tool_stdout": [
+        "2/3 1/3\n",
+        "0\n"
+      ],
+      "requested_output_tokens": [
+        2048,
+        2048,
+        2048
+      ],
+      "trace_bytes_used": 25343,
+      "elapsed_ms": 926,
+      "mathematical_verification": "not_established",
+      "expert_diagnostic": "see human oracle and rationale, not expert gold"
+    },
+    {
+      "case": "I-correct",
+      "historical_direct_levels": null,
+      "historical_origin": "unavailable_new_case",
+      "new_prompt_disabled_levels": [
+        "2",
+        "2",
+        "2"
+      ],
+      "new_prompt_enabled_levels": [
+        "2",
+        "2",
+        "2"
+      ],
+      "new_prompt_origin": "authored_unbound_scripted_not_model_inference",
+      "provider_exchanges": 2,
+      "actual_network_calls": 0,
+      "reported_new_model_tokens": null,
+      "actual_tool_calls": 1,
+      "tool_elapsed_ms": 486,
+      "tool_stdout": [
+        "0\n0\n"
+      ],
+      "requested_output_tokens": [
+        2048,
+        2048
+      ],
+      "trace_bytes_used": 16522,
+      "elapsed_ms": 487,
+      "mathematical_verification": "not_established",
+      "expert_diagnostic": "see human oracle and rationale, not expert gold"
+    },
+    {
+      "case": "L-A1",
+      "historical_direct_levels": [
+        "2",
+        "2",
+        "2"
+      ],
+      "historical_origin": "matched_local_record",
+      "new_prompt_disabled_levels": [
+        "2",
+        "2",
+        "2"
+      ],
+      "new_prompt_enabled_levels": [
+        "2",
+        "2",
+        "2"
+      ],
+      "new_prompt_origin": "authored_unbound_scripted_not_model_inference",
+      "provider_exchanges": 2,
+      "actual_network_calls": 0,
+      "reported_new_model_tokens": null,
+      "actual_tool_calls": 1,
+      "tool_elapsed_ms": 682,
+      "tool_stdout": [
+        "1/2\n"
+      ],
+      "requested_output_tokens": [
+        2048,
+        2048
+      ],
+      "trace_bytes_used": 14784,
+      "elapsed_ms": 684,
+      "mathematical_verification": "not_established",
+      "expert_diagnostic": "see human oracle and rationale, not expert gold"
+    },
+    {
+      "case": "L-U",
+      "historical_direct_levels": [
+        "0",
+        "0",
+        "0"
+      ],
+      "historical_origin": "matched_local_record",
+      "new_prompt_disabled_levels": [
+        null,
+        null,
+        null
+      ],
+      "new_prompt_enabled_levels": [
+        null,
+        null,
+        null
+      ],
+      "new_prompt_origin": "authored_unbound_scripted_not_model_inference",
+      "provider_exchanges": 2,
+      "actual_network_calls": 0,
+      "reported_new_model_tokens": null,
+      "actual_tool_calls": 1,
+      "tool_elapsed_ms": 530,
+      "tool_stdout": [
+        "1/2 -oo oo\n"
+      ],
+      "requested_output_tokens": [
+        2048,
+        2048
+      ],
+      "trace_bytes_used": 15119,
+      "elapsed_ms": 531,
+      "mathematical_verification": "not_established",
+      "expert_diagnostic": "see human oracle and rationale, not expert gold"
+    },
+    {
+      "case": "transcription",
+      "historical_direct_levels": null,
+      "historical_origin": "unavailable_new_case",
+      "new_prompt_disabled_levels": [
+        "2"
+      ],
+      "new_prompt_enabled_levels": [
+        "2"
+      ],
+      "new_prompt_origin": "authored_unbound_scripted_not_model_inference",
+      "provider_exchanges": 2,
+      "actual_network_calls": 0,
+      "reported_new_model_tokens": null,
+      "actual_tool_calls": 1,
+      "tool_elapsed_ms": 539,
+      "tool_stdout": [
+        "2*x\n"
+      ],
+      "requested_output_tokens": [
+        2048,
+        2048
+      ],
+      "trace_bytes_used": 11216,
+      "elapsed_ms": 540,
+      "mathematical_verification": "not_established",
+      "expert_diagnostic": "known_false_acceptance_due_to_wrong_transcription"
+    }
+  ],
+  "first_cached_image_launch_ms": 653,
+  "warm_fresh_container_launch_ms": [
+    446,
+    443
+  ],
+  "cold_vm_boot_or_image_pull_ms": null,
+  "new_provider_cost": "0 (no network inference)",
+  "new_provider_tokens": null,
+  "empirical_model_rescue": null,
+  "empirical_model_harm": null,
+  "accuracy": null,
+  "mae": null,
+  "limitations": "Historical baseline vs authored scripted replies cannot estimate model improvement. New tools-disabled replies deliberately equal tools-enabled finals. Prompt, provenance and budgets differ; no causal attribution. One deliberately false transcription acceptance remains. No teacher gold or live Groq authorization."
+}

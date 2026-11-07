@@ -33,8 +33,20 @@ adapter; Core и Decimal mapper остаются прежними. Новый п
 Budget: max_rounds 1..8, max_tool_calls 0..16, max_output_tokens_total 1..32768,
 timeout_ms 1..120000, tool_timeout_ms 1..30000, trace_bytes 1024..524288. Дополнительно
 старый model.max_input_bytes ограничивает **каждый полный** контекст, max_output_tokens —
-каждый ответ. Output tokens резервируются по запрошенному максимуму, даже если usage
-не сообщён; это консервативнее actual usage. Точный input token budget без провайдерского
+каждый ответ как **ceiling**, а не обещание выдавать весь этот максимум на каждом раунде.
+После независимого review (7 ноября) budget распределяется детерминированно:
+`allowance = min(per_reply_ceiling, tokens_left, max(1, tokens_left // rounds_left))`.
+Перед отправкой резервируется весь allowance; usage не возвращает резерв, даже если оно
+нулевое, отсутствует или недостоверно. 8192/4 при per-reply ceiling 4096 даёт четыре
+запроса до 2048, а не два до 4096. При неравном делении остаток доступен поздним раундам;
+если total меньше числа раундов, запросы идут до исчерпания total. `max_rounds` остаётся
+верхней границей, не гарантией исполнения всех раундов при любом маленьком бюджете.
+Reported completion_tokens > allowance означает terminal provider_token_budget_violation;
+невалидное usage — unknown, не кредит. Строгая гарантия: сумма **запрошенных** output-token
+лимитов ≤ total; это не доказательство корректного billing провайдера. Для четырёх ответов
+до 4096 caller явно задаёт total=16384 в разрешённых пределах. Не создан adaptive scheduler.
+Нельзя запустить tool в последнем раунде или после исчерпания output reserve: нет возможности
+вернуть его результат модели. Финальный ответ без tool в последнем раунде допустим. Точный input token budget без провайдерского
 токенизатора не обещается: вход ограничен bytes. Actual reported tokens nullable и не
 выводятся из длины текста. Никакого автоматического retry, обрезки старого контекста или
 суммаризации. Время cleanup контейнера ограничено отдельно (до 10 секунд).
@@ -46,6 +58,18 @@ Core ModelTrace.prompt_hash — первый фактический payload (emp
 response_hash — последний captured response; каждый обмен отдельно хранит собственные hash.
 Новый request_hash включает v5 budget и исходный запрос. При переполнении trace запрос
 проваливается; `capture=hash_only` явно сохраняет hashes без oversized raw content.
+`trace_bytes` ограничивает точный UTF-8 JSON объекта `{exchanges:[...],tools:[...]}`, включая
+скобки/разделители; не весь result wrapper. Перед model exchange остаётся резерв для bounded
+hash-only receipt. Перед КАЖДЫМ tool execution проверяется место для полного максимально
+допустимого ToolResult (65536 serialized bytes) плюс точный envelope/arguments. Недостаточно
+места — **не исполнять**. После preflight сохраняется bounded receipt с call_id/name/точными
+arguments и invalid_output «No valid tool completion recorded». Валидный результат заменяет
+его целиком; malformed/oversized completion сохраняет этот receipt и terminal failure.
+Поэтому факт эффекта не исчезает из-за trace overflow/ошибки валидации результата. Это
+консервативнее упаковки только фактически малого stdout: при малом trace budget запуск
+может быть отклонён заранее. Проверка времени повторяется после вычисления и final parsing;
+поздний результат сохраняется в trace, но не получает student levels/scoring.
+Это in-memory журнал возвращённой попытки; crash recovery/persistent audit не добавлены.
 Это не successful/matched replay. ScriptedDialogue всегда unbound injected, а не Groq.
 
 V1/v2 прежних режимов, v3 scorer, v4 optional stage и старые replay receipts неизменны.

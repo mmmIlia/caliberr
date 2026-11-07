@@ -14,7 +14,7 @@ from unittest.mock import MagicMock, patch
 
 from test_direct import ROOT, rehash_request, request_for
 
-from caliberr.codec import InvalidContract, encode_json, to_wire
+from caliberr.codec import InvalidContract, canonical_json, encode_json, to_wire
 from caliberr.demo import limit_demo_rubric
 from caliberr.models import AdapterError, ModelPlan, Proposed
 from caliberr.python_tool import PythonTool
@@ -318,6 +318,204 @@ class ToolAnalysisTests(unittest.TestCase):
         self.assertEqual(result.exchanges[0].capture, "hash_only")
         self.assertIsNone(result.analysis.scoring)
         self.assertLess(len(encode_json(result).encode()), 10000)
+
+    def test_sequential_tools_fit_round_budget_without_trusting_usage(self) -> None:
+        raw = to_wire(config_for().request)
+        assert isinstance(raw, dict) and isinstance(raw["plan"], dict)
+        assert isinstance(raw["plan"]["model"], dict)
+        raw["plan"]["model"]["max_output_tokens"] = 4096
+        config = ToolRequest(rehash_request(raw))
+        for usage in (
+            None,
+            {"completion_tokens": 0},
+            {"completion_tokens": -1},
+            {"completion_tokens": False},
+            {"completion_tokens": "1"},
+            {"completion_tokens": 0.0},
+            {"completion_tokens": 20},
+        ):
+            with self.subTest(usage=usage):
+                responses = []
+                for response in (
+                    reply(config, calls=[call()]),
+                    reply(config, calls=[call("call_2")]),
+                    reply(config),
+                ):
+                    value = json.loads(response)
+                    value["usage"] = usage
+                    responses.append(json.dumps(value).encode())
+                tool = EchoTool()
+                result = evaluate_tools(
+                    config,
+                    tools=(tool,),
+                    provider=ScriptedDialogue("fake-http", tuple(responses)),
+                    demo_rubric=limit_demo_rubric(),
+                )
+                self.assertIsNone(result.failure)
+                self.assertEqual(result.analysis.scoring.total, "6")  # type: ignore[union-attr]
+                self.assertEqual(tool.count, 2)
+                payloads = [json.loads(e.payload) for e in result.exchanges]
+                self.assertEqual([p["max_completion_tokens"] for p in payloads], [2048] * 3)
+                self.assertLessEqual(sum(p["max_completion_tokens"] for p in payloads), 8192)
+                for before, after in zip(payloads, payloads[1:]):
+                    self.assertEqual(
+                        after["messages"][: len(before["messages"])], before["messages"]
+                    )
+                    self.assertEqual(after["messages"][-1]["role"], "tool")
+                self.assertEqual([e.call_id for e in result.tools], ["call_1", "call_2"])
+
+    def test_four_rounds_and_later_context_limit_preserve_executed_history(self) -> None:
+        raw = to_wire(config_for().request)
+        assert isinstance(raw, dict) and isinstance(raw["plan"], dict)
+        assert isinstance(raw["plan"]["model"], dict)
+        raw["plan"]["model"]["max_output_tokens"] = 4096
+        config = ToolRequest(rehash_request(raw))
+        tool = EchoTool()
+        responses = tuple(reply(config, calls=[call(f"call_{i}")]) for i in range(3)) + (
+            reply(config),
+        )
+        result = evaluate_tools(
+            config, provider=ScriptedDialogue("fake-http", responses), tools=(tool,)
+        )
+        self.assertIsNone(result.failure)
+        self.assertEqual(tool.count, 3)
+        self.assertEqual(len(result.exchanges), 4)
+        self.assertEqual(
+            sum(json.loads(e.payload)["max_completion_tokens"] for e in result.exchanges), 8192
+        )
+        # A later context overflow must retain the preceding actual tool action.
+        raw["plan"]["model"]["max_input_bytes"] = 8192
+        config = ToolRequest(rehash_request(raw))
+
+        class LargeResult(EchoTool):
+            def execute(self, arguments: Any, *, timeout_ms: int) -> ToolResult:
+                self.count += 1
+                return ToolResult("ok", "x" * 20000, "", 0, "test-large", 0)
+
+        tool = LargeResult()
+        provider = ScriptedDialogue("fake-http", (reply(config, calls=[call()]), reply(config)))
+        result = evaluate_tools(config, provider=provider, tools=(tool,))
+        self.assertEqual(result.failure, "context_or_trace_budget")
+        self.assertEqual(provider.position, 1)
+        self.assertEqual(tool.count, 1)
+        self.assertEqual(len(result.tools), 1)
+        self.assertEqual(result.tools[0].result.stdout, "x" * 20000)
+        self.assertIsNone(result.analysis.scoring)
+
+    def test_no_usage_cannot_bypass_hard_token_limit_or_run_unusable_tools(self) -> None:
+        config = replace(config_for(), budget=ToolBudget(max_rounds=4, max_output_tokens_total=2))
+        responses = []
+        for i in range(4):
+            value = json.loads(reply(config, calls=[call(f"call_{i}")]))
+            value.pop("usage")
+            responses.append(json.dumps(value).encode())
+        tool = EchoTool()
+        provider = ScriptedDialogue("fake-http", tuple(responses))
+        result = evaluate_tools(config, provider=provider, tools=(tool,))
+        self.assertIsNotNone(result.failure)
+        self.assertEqual(provider.position, 2)
+        self.assertEqual(tool.count, 1)  # No effect after the last affordable exchange.
+        self.assertEqual(
+            sum(json.loads(e.payload)["max_completion_tokens"] for e in result.exchanges), 2
+        )
+        self.assertIsNone(result.analysis.scoring)
+        config = replace(config_for(), budget=ToolBudget(max_rounds=1))
+        tool = EchoTool()
+        result = evaluate_tools(
+            config,
+            tools=(tool,),
+            provider=ScriptedDialogue("fake-http", (reply(config, calls=[call()]),)),
+        )
+        self.assertEqual(result.failure, "no_final_within_budget")
+        self.assertEqual(tool.count, 0)
+
+    def test_trace_review_counterexample_prevents_effect_at_7500_bytes(self) -> None:
+        path = ROOT / "examples/tools/cases/I-W2"
+        config = decode_tool_request((path / "request.json").read_text())
+        config = replace(config, budget=replace(config.budget, trace_bytes=7500))
+        assert isinstance(config.request.plan, ModelPlan)
+        responses = json.loads((path / "dialogue.json").read_text())["responses"]
+        tool = EchoTool(name="python_execute")
+        provider = ScriptedDialogue(
+            config.request.plan.model.provider, tuple(s.encode() for s in responses)
+        )
+        result = evaluate_tools(config, provider=provider, tools=(tool,))
+        self.assertEqual(result.failure, "trace_budget")
+        self.assertEqual(len(result.exchanges), 1)
+        self.assertEqual(result.exchanges[0].capture, "full")
+        self.assertEqual(tool.count, 0)  # This assertion FAILS on the reviewed HEAD.
+        self.assertEqual(result.tools, ())
+        trace = {"exchanges": to_wire(result.exchanges), "tools": to_wire(result.tools)}
+        self.assertLessEqual(len(canonical_json(trace).encode()), config.budget.trace_bytes)
+
+    def test_trace_budget_preserves_executed_first_action_and_blocks_second(self) -> None:
+        config = replace(config_for(), budget=ToolBudget(trace_bytes=80000))
+
+        class LargeResult(EchoTool):
+            def execute(self, arguments: Any, *, timeout_ms: int) -> ToolResult:
+                self.count += 1
+                return ToolResult("ok", "x" * 20000, "", 0, "test-large", 0)
+
+        tool = LargeResult()
+        result = evaluate_tools(
+            config,
+            tools=(tool,),
+            provider=ScriptedDialogue(
+                "fake-http", (reply(config, calls=[call(), call("call_2")]),)
+            ),
+        )
+        self.assertEqual(result.failure, "trace_budget")
+        self.assertEqual(tool.count, 1)
+        self.assertEqual(len(result.tools), 1)
+        self.assertEqual(result.tools[0].call_id, "call_1")
+        self.assertEqual(result.tools[0].result.stdout, "x" * 20000)
+        trace = {"exchanges": to_wire(result.exchanges), "tools": to_wire(result.tools)}
+        self.assertLessEqual(len(canonical_json(trace).encode()), config.budget.trace_bytes)
+
+    def test_invalid_tool_completion_retains_bounded_execution_receipt(self) -> None:
+        config = config_for()
+        for bad in (
+            None,
+            ToolResult("ok", "x" * 65536, "", 0, "test", 0),
+            ToolResult("ok", "\ud800", "", 0, "test", 0),
+        ):
+
+            class BrokenResult(EchoTool):
+                def execute(self, arguments: Any, *, timeout_ms: int) -> Any:
+                    self.count += 1
+                    return bad
+
+            tool = BrokenResult()
+            result = evaluate_tools(
+                config,
+                tools=(tool,),
+                provider=ScriptedDialogue("fake-http", (reply(config, calls=[call()]),)),
+            )
+            self.assertEqual(tool.count, 1)
+            self.assertIsNotNone(result.failure)
+            self.assertIsNone(result.analysis.scoring)
+            self.assertEqual(len(result.tools), 1)
+            self.assertEqual(result.tools[0].call_id, "call_1")
+            self.assertEqual(result.tools[0].arguments, '{"text":"hello"}')
+            self.assertEqual(result.tools[0].result.status, "invalid_output")
+            self.assertLess(len(encode_json(result).encode()), config.budget.trace_bytes)
+
+    def test_late_tool_retains_result_and_cannot_produce_grade(self) -> None:
+        clock = [0.0]
+
+        class LateTool(EchoTool):
+            def execute(self, arguments: Any, *, timeout_ms: int) -> ToolResult:
+                clock[0] = 1.0
+                return super().execute(arguments, timeout_ms=timeout_ms)
+
+        config = replace(config_for(), budget=ToolBudget(timeout_ms=10))
+        provider = ScriptedDialogue("fake-http", (reply(config, calls=[call()]), reply(config)))
+        with patch("caliberr.tool_analysis.time.monotonic", side_effect=lambda: clock[0]):
+            result = evaluate_tools(config, provider=provider, tools=(LateTool(),))
+        self.assertEqual(result.failure, "dialogue_timeout")
+        self.assertEqual(provider.position, 1)
+        self.assertEqual(result.tools[0].result.stdout, "hello")
+        self.assertIsNone(result.analysis.scoring)
 
     def test_flooding_attach_is_disconnected_before_container_cleanup(self) -> None:
         # Deterministic regression for the real Linux CI flooding failure. No model

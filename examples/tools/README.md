@@ -84,6 +84,70 @@ ChatCompletionsProvider; CLI имеет явные `--endpoint/--allow-network/-
 CI сохраняет полный demo как artifact. Результаты содержат elapsed и потому побайтово
 не обязаны совпадать; сравниваются source, decisions, scoring, stdout и статусы.
 
+## Исправления независимого review · последовательные вызовы и trace
+
+Исходный проверенный HEAD `6f6976c` имел два дефекта. Новые регрессии отдельно запущены
+против установленного старого wheel: adapter bytes сверены с git blob этого HEAD.
+Sequential-tool test упал на всех 7 вариантах usage с `dialogue_budget`; trace test упал
+на существенном утверждении `executor.count == 0` (фактически 1). На исправленной версии
+оба сценария проходят. Это не только проверка наличия failure.
+
+Консервативное резервирование сохранено, но запрашиваемый максимум теперь распределён
+между оставшимися раундами: min(model ceiling, remaining total, max(1, remaining total //
+remaining rounds)). При total=8192, max_rounds=4, model ceiling=4096 каждый обмен получает
+до 2048. **Usage не возвращает резерв**; absent/zero/negative/bool/string/float metadata
+не позволяет увеличить расходы. Reported valid integer выше allowance завершает run.
+Если нужно четыре ответа до 4096, caller явно задаёт total=16384. Это предел output-token
+запросов, не финансовая гарантия billing и не адаптивный выбор сложности. Очень малый total
+может исчерпаться раньше max_rounds. Tool не исполняется, если следующего обмена уже не будет.
+
+Новая fixture [I-W2-sequential](cases/I-W2-sequential/) использует тот же точный вход и рубрику
+I-W2, но **три** scripted LLM exchanges и **два** настоящих Python/SymPy вызова:
+
+1. Assistant `compute_1` просит проверить разложение при x=2 → новый контейнер → stdout
+   `2/3 1/3`, role=tool с тем же ID возвращается в полный контекст.
+2. Следующий assistant `compute_2` просит отдельно проверить производную финальной суммы
+   логарифмов → другой чистый контейнер → stdout `0`, role=tool с ID `compute_2`.
+3. Последний assistant предлагает I-D=2, I-M=0, I-V=2 с прежним математическим rationale.
+   Requested output maxima: **2048+2048+2048=6144 ≤8192**. Usage в fixture отсутствует.
+   Final остаётся гипотезой, checks=[] и legacy score=null.
+
+Через установленный CLI (после подготовки image из инструкции выше):
+
+```bash
+/tmp/caliberr-installed/bin/caliberr-tools \
+  --input /Users/ilatiunov/Jobs/caliberr/examples/tools/cases/I-W2-sequential/request.json \
+  --scripted-dialogue /Users/ilatiunov/Jobs/caliberr/examples/tools/cases/I-W2-sequential/dialogue.json \
+  --sandbox-image "$CALIBERR_SANDBOX_IMAGE"
+```
+
+`run_demo.py` теперь включает этот восьмой сценарий (это повтор I-W2, не восьмая независимая
+работа), проверяет API/CLI и сохраняет все stdout/requests. Новый [полный trace](evidence/I-W2-sequential.json) и [сводка review-прогона](evidence/review-summary.json) добавлены
+отдельно; первоначальные [evidence](evidence/) не переписываются задним числом.
+
+Для trace выбран preflight полного верхнего размера результата **до эффекта**: 65536
+serialized UTF-8 JSON bytes + точный event envelope с исходными arguments. Резерв не расходует
+память под несуществующий stdout; после вызова учитывается фактический размер. При 7500 B
+первый Exchange записан, но tool вообще не вызывается. При 80000 B реальный первый вызов
+с stdout из 20000 символов записан целиком, второй не запускается. Размер всего trace JSON,
+включая framing, не превышает budget. Malformed/oversized return после эффекта оставляет
+bounded receipt `invalid_output` с ID/name/arguments вместо исчезновения действия; run fails.
+
+Проверены также late tool, отсутствие дальнейшего round/token budget и восстановление после
+реального missing_dependency → успешное новое вычисление → final. Последний сценарий всё
+равно technical_failure без баллов: консервативная политика tool error **не изменена**.
+После исправлений review полный набор из чисто установленного wheel вне checkout:
+**138 tests, 31.692 s, OK, без skip**; промежуточный полный прогон — 137 tests, 33.686 s, OK.
+Новый wheel SHA-256: `340fa461b004ea38897b50707779a696f4fa5a23d86f15d0a79fe0211dd98392`.
+Модуль импортирован из `/tmp/caliberr-pr33-review-installed/lib/python3.12/site-packages`.
+В реальном sequential E2E: 3 exchanges, 2 executions, stdout `2/3 1/3` / `0`, уровни 2/0/2,
+request token reserve 6144, trace 25343/524288 bytes, elapsed 926 ms (локальный замер, не SLO).
+Полный runnable demo из wheel включает installed API/CLI на всех 8 сценариях; новый случай
+I-W2-sequential использует повтор того же решения. Ruff format/check, strict mypy, pip check,
+integrity и diff --check прошли. Окончательный remote CI и точный HEAD указаны в PR.
+Никакой persistent audit/recovery, stateful Python, adaptive budget или новая архитектура
+не добавлены. Новых Groq/API inference нет; AC03 и содержательный live AC07 открыты.
+
 ## Математические входы, вычисления и независимый oracle
 
 | Случай | Точный существенный ввод / code | Настоящий stdout | Scripted final / экспертный разбор |
@@ -124,7 +188,7 @@ I-correct/transcription baseline отсутствует. Empirical rescue/harm, 
 
 Фактическая локальная среда: macOS arm64, Docker Desktop engine 29.3.0. Первый измеренный
 запуск с уже cached image — 509 ms, два следующих **новых** контейнера — 481/478 ms.
-Вычисления семи случаев — 365–578 ms/call. Самый первый smoke до серии занял 2270 ms;
+В первом сохранённом прогоне вычисления семи случаев — 365–578 ms/call. Самый первый smoke до серии занял 2270 ms;
 VM boot и cold image pull не измерялись. Образ собирается отдельно, runtime на каждый call
 заново; нет скрытого долгоживущего student state. Новые model tokens неизвестны (null),
 сетевых inference 0, стоимость нового provider inference 0. CI/локальный CPU, RAM, disk
@@ -151,7 +215,7 @@ CALIBERR_SANDBOX_IMAGE="$CALIBERR_SANDBOX_IMAGE" .venv/bin/python -m unittest di
 
 Первый обычный запуск без разрешения локальных sockets дал 12 PermissionError в старых
 HTTP fake-server тестах; после запуска с доступом к localhost/Docker полный набор прошёл.
-Финальный локальный прогон после исправления cleanup из установленного wheel вне checkout: **130 тестов, 42.209 s, OK**, без skip; предыдущий wheel прогон: 129 тестов, 31.176 s, OK; editable прогон до двух дополнительных negative controls: 127 тестов, 30.321 s, OK. Ruff format/check, strict mypy, pip check и integrity прошли.
+Исторический локальный прогон после исправления cleanup из установленного wheel вне checkout: **130 тестов, 42.209 s, OK**, без skip; предыдущий wheel прогон: 129 тестов, 31.176 s, OK; editable прогон до двух дополнительных negative controls: 127 тестов, 30.321 s, OK. Ruff format/check, strict mypy, pip check и integrity прошли.
 Отдельная suite явно skip без image; **CI всегда собирает image и запускает её**, настроенная,
 но недоступная sandbox считается failure, не skip. Доказательства итогового прогона и wheel
 указаны в PR; не называть локальные проверки выполненным удалённым CI до его окончания.
@@ -161,7 +225,7 @@ HTTP fake-server тестах; после запуска с доступом к 
 | W32-AC01 | API/CLI без tools, original JSON/hash сохраняются, executor count=0; уровни и Decimal проходят |
 | W32-AC02 | Installed API/CLI: I-correct/I-W2 (derivative) и C-W2 (residue), реальные stdout и role=tool/ID, full trace; inference scripted |
 | W32-AC03 | **НЕ выполнен:** нового owner budget/live Groq разрешения нет; никакой scripted ответ не засчитан |
-| W32-AC04 | Строгий batch до эффектов, unknown tools/criteria/levels/ID/дубли/UTF-8, partial/length/stop, бюджет context/trace/output tokens/calls/rounds/time, provider failures, missing package/ошибка/crash/timeout → no score; любой tool error блокирует final |
+| W32-AC04 | Исправлены sequential round budget и pre-effect trace reservation; новые counterexamples на old wheel действительно падают. Строгий batch до эффектов, unknown tools/criteria/levels/ID/дубли/UTF-8, partial/length/stop, бюджет context/trace/output tokens/calls/rounds/time, provider failures, missing package/ошибка/crash/timeout → no score; любой tool error блокирует final |
 | W32-AC05 | Настоящие network/host/secret/socket/readonly/shell, CPU/memory/output/pids/tmpfs/time tests, fresh state; Docker runtime обязателен в CI; kernel escape не обещан |
 | W32-AC06 | I-W2/C-W2/L-U/C-U + wrong extraction, ручные oracles и сохранённый ложный accept; общий математический успех **не** засчитан |
 | W32-AC07 | Частично: runnable 3-arm offline diagnostic, реальные overhead/calls, происхождение помечено; **нет** same-model live comparison, empirical rescue/harm и H1 неизвестны |
