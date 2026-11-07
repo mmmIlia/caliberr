@@ -2,7 +2,7 @@
 
 import unittest
 from dataclasses import fields, replace
-from pathlib import Path
+from typing import cast
 
 from test_scoring import RECORDS, request_for
 
@@ -17,9 +17,8 @@ from caliberr.composition import (
 )
 from caliberr.demo import limit_demo_rubric
 from caliberr.direct import ModelEvaluator
-from caliberr.models import AdapterError, CriterionDecision, ModelPlan, Proposed
+from caliberr.models import AdapterError, CriterionDecision, EvaluationRequest, ModelPlan, Proposed
 from caliberr.replay import RecordedProvider
-from caliberr.scoring import DemoScore
 from caliberr.testing_component import ControlledComponent
 
 
@@ -68,7 +67,7 @@ class WrongContractRepair:
 
 
 class ArchitectureProbes(unittest.TestCase):
-    def _setup(self) -> tuple[object, ModelEvaluator]:
+    def _setup(self) -> tuple[EvaluationRequest, ModelEvaluator]:
         request = request_for()
         assert isinstance(request.plan, ModelPlan)
         return request, ModelEvaluator(
@@ -131,7 +130,7 @@ class ArchitectureProbes(unittest.TestCase):
         request, evaluator = self._setup()
         result = evaluate_combined(
             request, evaluator=evaluator,
-            demo_rubric=limit_demo_rubric(), component=WrongContractRepair(),
+            demo_rubric=limit_demo_rubric(), component=cast(AdditionalComponent, WrongContractRepair()),
         )
         self.assertEqual(result.status, "withheld")
         self.assertIsNone(result.scoring)
