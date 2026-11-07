@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "responses": [
+    "{\"model\": \"openai/gpt-oss-120b\", \"choices\": [{\"finish_reason\": \"tool_calls\", \"message\": {\"role\": \"assistant\", \"content\": null, \"tool_calls\": [{\"id\": \"compute_1\", \"type\": \"function\", \"function\": {\"name\": \"python_execute\", \"arguments\": \"{\\\"code\\\": \\\"import sympy as s\\\\nx=s.symbols('x', real=True)\\\\nprint(s.limit((s.sqrt(1+x)-1)/x,x,0))\\\"}\"}}]}}]}",
+    "{\"model\": \"openai/gpt-oss-120b\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"L-P\\\", \\\"level_id\\\": \\\"2\\\", \\\"rationale\\\": \\\"Рационализация даёт 1/(sqrt(1+x)+1) при x≠0, предел 1/2. Вычисление согласуется с данным обоснованием; это scripted предложение, не модельный эксперимент.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"L-T\\\", \\\"level_id\\\": \\\"2\\\", \\\"rationale\\\": \\\"Рационализация даёт 1/(sqrt(1+x)+1) при x≠0, предел 1/2. Вычисление согласуется с данным обоснованием; это scripted предложение, не модельный эксперимент.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"L-C\\\", \\\"level_id\\\": \\\"2\\\", \\\"rationale\\\": \\\"Рационализация даёт 1/(sqrt(1+x)+1) при x≠0, предел 1/2. Вычисление согласуется с данным обоснованием; это scripted предложение, не модельный эксперимент.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+  ]
+}

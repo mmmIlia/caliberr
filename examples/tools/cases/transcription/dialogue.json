@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "responses": [
+    "{\"model\": \"openai/gpt-oss-120b\", \"choices\": [{\"finish_reason\": \"tool_calls\", \"message\": {\"role\": \"assistant\", \"content\": null, \"tool_calls\": [{\"id\": \"compute_1\", \"type\": \"function\", \"function\": {\"name\": \"python_execute\", \"arguments\": \"{\\\"code\\\": \\\"import sympy as s\\\\nx=s.symbols('x')\\\\n# INCORRECT MODEL TRANSCRIPTION: student expression is 2*x**2\\\\nprint(s.diff(x**2,x))\\\"}\"}}]}}]}",
+    "{\"model\": \"openai/gpt-oss-120b\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"D-derivative\\\", \\\"level_id\\\": \\\"2\\\", \\\"rationale\\\": \\\"НАМЕРЕННО НЕВЕРНАЯ SCRIPTED ГИПОТЕЗА: производная 2*x, решение верно. Модель проверила x**2 вместо студенческого 2*x**2; этот вывод ошибочен, несмотря на успешное вычисление.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+  ]
+}

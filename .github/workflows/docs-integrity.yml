@@ -26,4 +26,23 @@ jobs:
       - run: .venv/bin/python -m ruff check .
       - run: .venv/bin/python -m mypy
       - run: .venv/bin/python tools/check_repo.py
+      - name: Build pinned isolated Python runtime
+        run: |
+          docker build -t caliberr-python:ci sandbox
+          echo "CALIBERR_SANDBOX_IMAGE=$(docker image inspect caliberr-python:ci --format '{{.Id}}')" >> "$GITHUB_ENV"
       - run: .venv/bin/python -m unittest discover -s tests -v
+      - name: Clean wheel, installed API/CLI and sandbox experiment
+        run: |
+          .venv/bin/python -m pip wheel --no-build-isolation --no-deps --wheel-dir "$RUNNER_TEMP/wheelhouse" .
+          python3.12 -m venv "$RUNNER_TEMP/caliberr-wheel"
+          "$RUNNER_TEMP/caliberr-wheel/bin/python" -m pip install --no-deps "$RUNNER_TEMP"/wheelhouse/caliberr-*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/caliberr-wheel/bin/python" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests" -v
+          "$RUNNER_TEMP/caliberr-wheel/bin/python" -I "$GITHUB_WORKSPACE/examples/tools/run_demo.py" --sandbox-image "$CALIBERR_SANDBOX_IMAGE" --output "$RUNNER_TEMP/tool-demo"
+      - name: Preserve offline experiment (no model API calls)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: offline-tool-demo
+          path: ${{ runner.temp }}/tool-demo
+          if-no-files-found: warn

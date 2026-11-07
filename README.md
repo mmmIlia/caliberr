@@ -70,6 +70,11 @@ component=...)` и [пример на двух заданиях](examples/founda
 явный `--record-dir`, не Core. Подробная граница применимости — в [PRODUCT](docs/PRODUCT.md)
 и [архитектуре](docs/ARCHITECTURE.md).
 
+Эксперимент Issue #32: [инструментальный Python/SymPy режим](examples/tools/README.md)
+через `evaluate_tools` / `caliberr-tools`. Настоящие вычисления идут только в изолированном
+Docker runtime; доступен воспроизводимый offline scripted цикл. Новые живые Groq-вызовы
+не выполнялись, математическая надёжность и полный DoD не подтверждены.
+
 ## Куда смотреть
 
 | Вопрос | Документ |

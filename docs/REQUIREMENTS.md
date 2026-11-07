@@ -31,7 +31,7 @@ Each **FR** below describes observable target behavior, not an implementation cl
 | --- | --- | --- |
 | NFR-01 | Mathematical and scoring quality | Serious over/under-credit, full criterion vector, normalized MAE, first-error on expert-labeled held-out families; report intervals and abstentions |
 | NFR-02 | Reliability of errors and abstentions | Distinct unknown/unsupported/tool_error; no false zero from failure; bounded retries/timeouts |
-| NFR-03 | Security against untrusted input | No code execution, no prompt injection authority escalation, least privilege, isolated tool runtime |
+| NFR-03 | Security against untrusted input | No untrusted code execution in host/Core; model-generated Python only in a resource-bounded isolated tool runtime; no prompt injection authority escalation, least privilege |
 | NFR-04 | Privacy and data governance | Consent/licensing, minimized logs, provider egress allowlist, retention/deletion decision, no real data in synthetic test repo |
 | NFR-05 | Integrity/reproducibility | Hash/version of submission, rubric, config, provider and checker; immutable audit; repeat-safe jobs |
 | NFR-06 | Maintainability | Clear dependency direction, typed APIs, locally understandable code, no cyclic core↔web imports, contract change tests and review |
@@ -45,3 +45,7 @@ Each **FR** below describes observable target behavior, not an implementation cl
 ## Requirement change control
 
 Every implemented work item links the relevant `FR-xx`/`NFR-xx`, an `AC-xx` and tests/PR. Changes to teacher policy, source authority, result states and external APIs require recorded ADR and appropriate owner acceptance. Completion of all FRs is **not** equivalent to quantitative NFR-01 or production approval.
+
+Issue #32 interpretation of NFR-03 (2026-11-07, proposed for owner acceptance before merge):
+controlled model code is allowed only inside the isolated runtime, never host/Core.
+See [ADR-0007](../adr/0007-bounded-tool-analysis.md); this does not authorize live inference or real student data.

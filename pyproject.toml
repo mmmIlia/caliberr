@@ -14,6 +14,7 @@ python_version = "3.12"
 files = ["."]
 mypy_path = "tools"
 strict = true
+exclude = ["^build/"]
 check_untyped_defs = true
 [build-system]
 requires = ["setuptools==80.9.0"]
@@ -21,7 +22,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "caliberr"
-version = "0.4.0"
+version = "0.5.0"
 description = "Headless experimental grading with optional stages and offline comparison"
 requires-python = ">=3.12,<3.13"
 dependencies = []
@@ -29,6 +30,7 @@ dependencies = []
 [project.scripts]
 caliberr = "caliberr.cli:main"
 caliberr-compare = "caliberr.comparison:main"
+caliberr-tools = "caliberr.tools_cli:main"
 
 [tool.setuptools.packages.find]
 include = ["caliberr"]
