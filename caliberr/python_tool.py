@@ -175,7 +175,16 @@ class PythonTool:
         except (OSError, BrokenPipeError):
             status = "unavailable"
         finally:
-            # Killing the CLI alone does NOT kill its container. Remove by unguessable name.
+            # Disconnect attach BEFORE rm: a flooding container can otherwise block
+            # daemon teardown while its client's output pipe is no longer drained.
+            if process is not None:
+                if process.poll() is None:
+                    process.kill()
+                process.wait()
+                for pipe in (process.stdout, process.stderr):
+                    if pipe is not None:
+                        pipe.close()
+            # Killing the CLI alone does NOT kill its container or descendants.
             try:
                 cleanup = subprocess.run(
                     ["docker", "rm", "-f", name], capture_output=True, timeout=10, check=False
@@ -184,11 +193,4 @@ class PythonTool:
                     status = "unavailable"
             except (OSError, subprocess.TimeoutExpired):
                 status = "unavailable"
-            if process is not None:
-                if process.poll() is None:
-                    process.kill()
-                process.wait()
-                for pipe in (process.stdout, process.stderr):
-                    if pipe is not None:
-                        pipe.close()
         return result()

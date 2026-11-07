@@ -151,7 +151,7 @@ CALIBERR_SANDBOX_IMAGE="$CALIBERR_SANDBOX_IMAGE" .venv/bin/python -m unittest di
 
 Первый обычный запуск без разрешения локальных sockets дал 12 PermissionError в старых
 HTTP fake-server тестах; после запуска с доступом к localhost/Docker полный набор прошёл.
-Финальный локальный прогон из установленного wheel вне checkout: **129 тестов, 31.176 s, OK**, без skip; editable прогон до двух дополнительных negative controls: 127 тестов, 30.321 s, OK. Ruff format/check, strict mypy, pip check и integrity прошли.
+Финальный локальный прогон после исправления cleanup из установленного wheel вне checkout: **130 тестов, 42.209 s, OK**, без skip; предыдущий wheel прогон: 129 тестов, 31.176 s, OK; editable прогон до двух дополнительных negative controls: 127 тестов, 30.321 s, OK. Ruff format/check, strict mypy, pip check и integrity прошли.
 Отдельная suite явно skip без image; **CI всегда собирает image и запускает её**, настроенная,
 но недоступная sandbox считается failure, не skip. Доказательства итогового прогона и wheel
 указаны в PR; не называть локальные проверки выполненным удалённым CI до его окончания.
@@ -166,6 +166,11 @@ HTTP fake-server тестах; после запуска с доступом к 
 | W32-AC06 | I-W2/C-W2/L-U/C-U + wrong extraction, ручные oracles и сохранённый ложный accept; общий математический успех **не** засчитан |
 | W32-AC07 | Частично: runnable 3-arm offline diagnostic, реальные overhead/calls, происхождение помечено; **нет** same-model live comparison, empirical rescue/harm и H1 неизвестны |
 | W32-AC08 | Clean wheel/API/CLI, прежние regressions, Ruff/mypy/integrity/full tests и CI; независимое review и окончание remote CI — отдельные gates |
+
+Первый Linux CI [run 42398722855](https://github.com/mmmIlia/caliberr/actions/runs/42398722855)
+обнаружил output-flood cleanup failure: docker rm ожидал ещё подключённый attach с забитым
+выходным pipe. Исправлено: Docker client завершается, потоки закрываются **до** rm контейнера.
+Добавлена детерминированная регрессия порядка teardown; resource test не ослаблен.
 
 Самопроверка нашла и устранила: неподходящий для Groq dotted wire-name; риск блокировки
 host при записи code в stdin pipe (заменён anonymous file descriptor); риск раздувания

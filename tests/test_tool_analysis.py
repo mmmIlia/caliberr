@@ -1,6 +1,7 @@
 """Scripted protocol tests; not measurements of real model mathematical quality."""
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -9,12 +10,14 @@ import unittest
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
+from unittest.mock import MagicMock, patch
 
 from test_direct import ROOT, rehash_request, request_for
 
 from caliberr.codec import InvalidContract, encode_json, to_wire
 from caliberr.demo import limit_demo_rubric
 from caliberr.models import AdapterError, ModelPlan, Proposed
+from caliberr.python_tool import PythonTool
 from caliberr.tool_analysis import (
     PROMPT_VERSION,
     ToolBudget,
@@ -315,6 +318,38 @@ class ToolAnalysisTests(unittest.TestCase):
         self.assertEqual(result.exchanges[0].capture, "hash_only")
         self.assertIsNone(result.analysis.scoring)
         self.assertLess(len(encode_json(result).encode()), 10000)
+
+    def test_flooding_attach_is_disconnected_before_container_cleanup(self) -> None:
+        # Deterministic regression for the real Linux CI flooding failure. No model
+        # code or Docker command is executed here; real container coverage is separate.
+        stdout_r, stdout_w = os.pipe()
+        stderr_r, stderr_w = os.pipe()
+        os.write(stdout_w, b"x" * 512)
+        os.close(stdout_w)
+        os.close(stderr_w)
+        process = MagicMock()
+        process.stdout = os.fdopen(stdout_r, "rb")
+        process.stderr = os.fdopen(stderr_r, "rb")
+        state = {"running": True}
+        process.poll.side_effect = lambda: None if state["running"] else -9
+        process.kill.side_effect = lambda: state.update(running=False)
+        process.wait.return_value = -9
+
+        def cleanup(*args: Any, **kwargs: Any) -> Any:
+            self.assertFalse(state["running"])
+            self.assertTrue(process.stdout.closed)
+            self.assertTrue(process.stderr.closed)
+            return subprocess.CompletedProcess(args[0], 0, b"", b"")
+
+        with (
+            patch("caliberr.python_tool.subprocess.Popen", return_value=process),
+            patch("caliberr.python_tool.subprocess.run", side_effect=cleanup),
+        ):
+            result = PythonTool("sha256:" + "0" * 64, output_bytes=256).execute(
+                {"code": "never executed"}, timeout_ms=8000
+            )
+        self.assertEqual(result.status, "output_limit")
+        self.assertEqual(len(result.stdout), 256)
 
     def test_invalid_api_configuration_before_effects(self) -> None:
         config = config_for()
