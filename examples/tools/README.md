@@ -7,10 +7,10 @@ teacher rubric loader/официальных оценок, production sandbox и
 их, действительно исполняет Python/SymPy изолированно, возвращает role=tool и валидирует
 final по прежней рубрике. Direct-1/direct-2 и v1–v4 сохранены.
 
-**Новых модельных API-вызовов нет.** Все новые ответы — вручную написанные unbound
-scripted fixtures. Вычисления ниже настоящие; выбор инструмента настоящей моделью не
-проверен. O-03/AC03 и полноценный DoD остаются открыты. Не запускать live команду без
-отдельного согласования provider/model/числа запросов/токенов/стоимости.
+Ниже описан первоначальный offline-прогон. Его модельные ответы scripted, вычисления
+в Docker настоящие. Отдельно воспроизведён живой Groq tool round-trip по I-W2 с
+диагностической инструкцией и `tool_choice=auto`. См. [отчёт AC03, исходные
+запросы и ответы](experiments/groq-ac03-2026-12-08/README.md).
 
 ## Воспроизведение установленного пакета
 
@@ -224,7 +224,7 @@ HTTP fake-server тестах; после запуска с доступом к 
 | --- | --- |
 | W32-AC01 | API/CLI без tools, original JSON/hash сохраняются, executor count=0; уровни и Decimal проходят |
 | W32-AC02 | Installed API/CLI: I-correct/I-W2 (derivative) и C-W2 (residue), реальные stdout и role=tool/ID, full trace; inference scripted |
-| W32-AC03 | **НЕ выполнен:** нового owner budget/live Groq разрешения нет; никакой scripted ответ не засчитан |
+| W32-AC03 | Живой I-W2 с диагностической инструкцией: Groq выбрал инструмент, принял результат Docker и вернул уровни. При штатном промпте обе задачи завершились без инструмента. [Trace](experiments/groq-ac03-2026-12-08/README.md) |
 | W32-AC04 | Исправлены sequential round budget и pre-effect trace reservation; новые counterexamples на old wheel действительно падают. Строгий batch до эффектов, unknown tools/criteria/levels/ID/дубли/UTF-8, partial/length/stop, бюджет context/trace/output tokens/calls/rounds/time, provider failures, missing package/ошибка/crash/timeout → no score; любой tool error блокирует final |
 | W32-AC05 | Настоящие network/host/secret/socket/readonly/shell, CPU/memory/output/pids/tmpfs/time tests, fresh state; Docker runtime обязателен в CI; kernel escape не обещан |
 | W32-AC06 | I-W2/C-W2/L-U/C-U + wrong extraction, ручные oracles и сохранённый ложный accept; общий математический успех **не** засчитан |
