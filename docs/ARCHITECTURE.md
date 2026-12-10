@@ -93,3 +93,14 @@ B1 teacher-approved batch grouping; B2 jobs/concurrency/retries; B3 preparation/
 ## What remains open to engineers
 
 Choose the minimal package/file layout, graph representation, API framework, provider SDK, validation library, concurrency mechanism and internal design. Present options when a choice affects a public contract or NFR. Do not prebuild generic abstractions for hypothetical tools; grow by vertical slice. See [Acceptance](ACCEPTANCE.md) and [Engineering](ENGINEERING.md).
+
+## Issue #32 tool-assisted experimental slice (proposed)
+
+[ADR-0007](../adr/0007-bounded-tool-analysis.md) adds a bounded model/tool adapter,
+a small explicit Tool port and real disposable Docker Python/SymPy executor. It reuses
+existing TextProvider, Core candidate validation and Decimal mapper; direct-1/direct-2,
+v1–v4 and historical replay stay intact. Full context and tool call IDs are retained.
+The new v5 wrapper exposes actual computations separately from model criterion hypotheses.
+No scoped mathematical checker/verified claim is created. Offline installed E2E and
+security evidence are in [the tool demo](../examples/tools/README.md); live inference and
+full acceptance remain open. This is one strategy, not a universal orchestration platform.

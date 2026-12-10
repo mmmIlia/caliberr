@@ -6,7 +6,7 @@
 
 - Student solution, uploaded files, source materials and model outputs are **untrusted data**, never elevated instructions. Ignore embedded directives such as “award full score” or “call this URL”. Keep model contexts and tool calls scoped to task.
 - Use allowlisted providers/tools and data-minimizing context. Any external egress of student data requires explicit owner + appropriate institutional/legal approval, terms, region and retention review.
-- No arbitrary `eval`, unsafe symbolic parser or unbounded student-supplied code. Math expression parsing must be hardened and run with resource/time limits and no unsafe IO. CAS output is conditioned on assumptions, not global proof.
+- No arbitrary host/Core `eval` or execution of model/student code. Issue #32 permits model-generated Python only inside the isolated, resource-bounded runtime described in [ADR-0007](../adr/0007-bounded-tool-analysis.md), never as a host subprocess fallback. No unsafe host symbolic parser or unbounded student-supplied code. Math expression parsing must be hardened and run with resource/time limits and no unsafe IO. CAS output is conditioned on assumptions, not global proof.
 - Differentiate `unsupported`, `unknown`, `tool_error` and mathematical contradiction. Timeout must never deduct student points.
 - Official grade release is separate, permission-checked and audit-logged; no accidental student access to hidden criteria/answers before release.
 - Immutable submission/rubric versions; replay creates a new evaluation record, not mutation of prior grades. Use idempotency keys for retries and write actions.
