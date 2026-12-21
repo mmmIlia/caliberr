@@ -366,6 +366,7 @@ def _plan(value: JSONValue, schema_version: SchemaVersion) -> ExecutionPlan | Mo
                 "tool-assisted-1",
                 "file-direct-1",
                 "file-tool-1",
+                "file-grading-1",
             )
         ):
             raise InvalidContract(p, "unsupported_plan")

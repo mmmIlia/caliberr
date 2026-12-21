@@ -48,7 +48,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--provider-id", required=True, help="Must match manifest model.provider")
     parser.add_argument("--api-key-env", default="CALIBERR_API_KEY")
     parser.add_argument(
-        "--tool-catalog", type=Path, help="Local catalog for a tool-assisted manifest"
+        "--tool-catalog", type=Path, help="Local catalog for selected external tools"
     )
     parser.add_argument("--sandbox-image", help="Immutable ID of the trusted Python Docker image")
     args = parser.parse_args(argv)
