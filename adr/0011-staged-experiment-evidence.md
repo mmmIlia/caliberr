@@ -1,6 +1,6 @@
 # ADR-0011 — экспериментальные планы и метрики по записям стадий
 
-**Статус: Proposed.** [Issue #42](https://github.com/mmmIlia/caliberr/issues/42),
+**Статус: Accepted.** [Issue #42](https://github.com/mmmIlia/caliberr/issues/42),
 P5-AC00–04, FR-05/08/15/17, AC-04/18/20/21.
 
 Эксперимент использует манифесты v3 и тот же файловый путь для A–F.
