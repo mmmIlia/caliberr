@@ -164,7 +164,13 @@ def decode_tool_request(source: str) -> ToolRequest:
     )
 
 
-def _candidate(content: object, request: EvaluationRequest, producer: Producer) -> Candidate:
+def _candidate(
+    content: object,
+    request: EvaluationRequest,
+    producer: Producer,
+    *,
+    allow_omitted_resolved_reason: bool = False,
+) -> Candidate:
     if type(content) is not str:
         raise InvalidContract()
     value = load_json(content)
@@ -175,13 +181,13 @@ def _candidate(content: object, request: EvaluationRequest, producer: Producer) 
     ):
         raise InvalidContract()
     decisions: list[JSONValue] = []
+    required = {"criterion_id", "level_id", "rationale"}
     for d in value["decisions"]:
-        if type(d) is not dict or set(d) != {
-            "criterion_id",
-            "level_id",
-            "rationale",
-            "unresolved_reason",
-        }:
+        if type(d) is not dict:
+            raise InvalidContract()
+        if allow_omitted_resolved_reason and set(d) == required and type(d["level_id"]) is str:
+            d = {**d, "unresolved_reason": None}
+        if set(d) != required | {"unresolved_reason"}:
             raise InvalidContract()
         decisions.append({**d, "evidence_ids": []})
     return candidate_from_wire({"findings": [], "decisions": decisions}, request, producer)

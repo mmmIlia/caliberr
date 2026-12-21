@@ -8,7 +8,7 @@ from typing import Literal
 
 from ._prompts import prompt_text
 from .codec import InvalidContract, JSONValue, _array, _obj, load_json
-from .models import Candidate, EvaluationRequest, Producer
+from .models import Candidate, EvaluationRequest, ModelPlan, Producer
 from .tool_analysis import _candidate
 
 LEGACY_GRADING_PROMPT = "file-grading-1"
@@ -54,6 +54,18 @@ def _analyze(content: object, request: EvaluationRequest, producer: Producer) ->
     return _observations(content, "observations suspected_errors assumptions possible_checks")
 
 
+def _grade(content: object, request: EvaluationRequest, producer: Producer) -> Candidate:
+    plan = request.plan
+    return _candidate(
+        content,
+        request,
+        producer,
+        allow_omitted_resolved_reason=(
+            isinstance(plan, ModelPlan) and plan.model.prompt_version == GRADING_PROMPT
+        ),
+    )
+
+
 @dataclass(frozen=True)
 class StageDefinition:
     version: str
@@ -79,7 +91,7 @@ STAGE_DEFINITIONS: dict[StageKind, StageDefinition] = {
         GRADING_PROMPT,
         prompt_text("file-grading-1"),
         True,
-        _candidate,
+        _grade,
     ),
 }
 

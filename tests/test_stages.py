@@ -235,6 +235,51 @@ class StageTests(unittest.TestCase):
         self.assertEqual(result["analysis"]["scoring"]["total"], "3.75")
         self.assertEqual(result["stages"][-1]["tools"], [])
 
+    def test_staged_grading_defaults_only_missing_reason_for_resolved_level(self) -> None:
+        self.options(("grading",))
+        self.group["solutions"] = ["slope/solutions/alternative.txt"]
+        decision = {
+            "criterion_id": "method",
+            "level_id": "full",
+            "rationale": "The student finds the limit of the difference quotient.",
+            "unresolved_reason": None,
+        }
+        second = {
+            "criterion_id": "value",
+            "level_id": "full",
+            "rationale": "The quotient tends to 12.",
+        }
+        cases = {
+            "resolved": (second, True),
+            "zero-level": ({**second, "level_id": "zero"}, True),
+            "unknown-level": ({**second, "level_id": "invented"}, False),
+            "wrong-criterion": ({**second, "criterion_id": "invented"}, False),
+            "null-level": ({**second, "level_id": None}, False),
+            "numeric-level": ({**second, "level_id": 1}, False),
+            "extra-field": ({**second, "score": "1.25"}, False),
+            "explicit-reason": ({**second, "unresolved_reason": "Uncertain"}, False),
+            "empty-rationale": ({**second, "rationale": ""}, False),
+        }
+        for name, (entry, accepted) in cases.items():
+            with self.subTest(name=name):
+                raw = reply({"decisions": [decision, entry]})
+                self.dialogues["slope", "alternative"] = (raw,)
+                index = self.run_batch(name)
+                (path,) = self.attempts(name, index)
+                result = read(path)["result"]
+                self.assertEqual(
+                    (path.parent / "grading/exchange-01.response.bin").read_bytes(), raw
+                )
+                if accepted:
+                    self.assertEqual(index.results[0].status, "complete")
+                    proposal = result["analysis"]["analysis"]["proposal"]
+                    self.assertIsNone(proposal["decisions"][1]["unresolved_reason"])
+                    expected = "2.5" if name == "zero-level" else "3.75"
+                    self.assertEqual(result["analysis"]["scoring"]["total"], expected)
+                else:
+                    self.assertEqual(index.results[0].status, "technical_failure")
+                    self.assertIsNone(result["analysis"]["scoring"])
+
     def test_unknown_tool_and_http_400_cannot_produce_a_grade(self) -> None:
         self.options(("grading",), {"grading"})
         self.group["solutions"] = ["slope/solutions/alternative.txt"]
