@@ -195,9 +195,9 @@ def _provider_envelope(raw: bytes) -> object:
         raise InvalidContract() from exc
 
 
-def _candidate(raw: bytes, request: EvaluationRequest, producer: Producer) -> Candidate:
+def _final_content(raw: bytes, model: str) -> str:
     envelope = _provider_envelope(raw)
-    if type(envelope) is not dict or envelope.get("model") != producer.version:
+    if type(envelope) is not dict or envelope.get("model") != model:
         raise InvalidContract()
     choices = envelope.get("choices")
     if type(choices) is not list or len(choices) != 1 or type(choices[0]) is not dict:
@@ -219,7 +219,11 @@ def _candidate(raw: bytes, request: EvaluationRequest, producer: Producer) -> Ca
     content = message.get("content")
     if type(content) is not str:
         raise InvalidContract()
-    value = load_json(content)
+    return content
+
+
+def _candidate(raw: bytes, request: EvaluationRequest, producer: Producer) -> Candidate:
+    value = load_json(_final_content(raw, producer.version))
     if (
         isinstance(request.plan, ModelPlan)
         and request.plan.model.prompt_version in NO_SPANS_PROMPTS

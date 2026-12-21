@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "mode": "python-assisted",
+  "model": {
+    "provider": "controlled",
+    "model": "diagnostic-controlled",
+    "max_input_bytes": 65536,
+    "max_output_tokens": 1024
+  },
+  "timeout_ms": 10000,
+  "tool_budget": {
+    "max_rounds": 2,
+    "max_tool_calls": 1,
+    "max_output_tokens_total": 2048,
+    "timeout_ms": 20000,
+    "tool_timeout_ms": 10000,
+    "trace_bytes": 262144
+  },
+  "limits": {
+    "max_calls": 24,
+    "max_output_tokens": 24576
+  },
+  "groups": [
+    {
+      "task": "b1-int/task.json",
+      "rubric": "b1-int/rubric.json",
+      "materials": [],
+      "solutions": [
+        "b1-int/work-01.tex",
+        "b1-int/work-02.tex",
+        "b1-int/work-03.tex",
+        "b1-int/work-04.tex"
+      ]
+    },
+    {
+      "task": "ai-fun/task.json",
+      "rubric": "ai-fun/rubric.json",
+      "materials": [],
+      "solutions": [
+        "ai-fun/work-01.tex",
+        "ai-fun/work-02.tex",
+        "ai-fun/work-03.tex",
+        "ai-fun/work-04.tex"
+      ]
+    },
+    {
+      "task": "aiv-complex/task.json",
+      "rubric": "aiv-complex/rubric.json",
+      "materials": [],
+      "solutions": [
+        "aiv-complex/work-01.tex",
+        "aiv-complex/work-02.tex",
+        "aiv-complex/work-03.tex",
+        "aiv-complex/work-04.tex"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "dev-series-rubric",
+  "version": "1",
+  "criteria": [
+    {
+      "id": "proof",
+      "description": "Обосновать правильный вывод.",
+      "max_points": "2",
+      "levels": [
+        {
+          "id": "full",
+          "points": "2",
+          "description": "Все указанные требования выполнены."
+        },
+        {
+          "id": "part",
+          "points": "1",
+          "description": "Получен правильный результат без достаточного обоснования."
+        },
+        {
+          "id": "zero",
+          "points": "0",
+          "description": "Нет обоснованного результата из описания уровней full и part."
+        }
+      ]
+    }
+  ]
+}

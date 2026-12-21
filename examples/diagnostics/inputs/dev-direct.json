@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "mode": "direct",
+  "model": {
+    "provider": "controlled",
+    "model": "diagnostic-controlled",
+    "max_input_bytes": 65536,
+    "max_output_tokens": 1024
+  },
+  "timeout_ms": 10000,
+  "tool_budget": null,
+  "limits": {
+    "max_calls": 3,
+    "max_output_tokens": 3072
+  },
+  "groups": [
+    {
+      "task": "dev-series/task.json",
+      "rubric": "dev-series/rubric.json",
+      "materials": [],
+      "solutions": [
+        "dev-series/work-01.tex"
+      ]
+    },
+    {
+      "task": "dev-compact/task.json",
+      "rubric": "dev-compact/rubric.json",
+      "materials": [],
+      "solutions": [
+        "dev-compact/work-01.tex"
+      ]
+    },
+    {
+      "task": "dev-prob/task.json",
+      "rubric": "dev-prob/rubric.json",
+      "materials": [],
+      "solutions": [
+        "dev-prob/work-01.tex"
+      ]
+    }
+  ]
+}

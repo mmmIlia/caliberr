@@ -1,0 +1,9 @@
+{
+  "id": "dev-series",
+  "version": "1",
+  "condition": "Определите сходимость \\(\\sum_{n\\ge1} 1/(n(n+1))\\) и сумму.",
+  "method_policy": {
+    "kind": "unrestricted",
+    "text": "Любой математически обоснованный метод."
+  }
+}
