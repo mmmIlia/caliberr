@@ -8,7 +8,9 @@ import unittest
 from pathlib import Path
 from typing import Any
 
+from caliberr.codec import to_wire
 from caliberr.diagnostics import _run, compare, load_corpus, summarize
+from caliberr.scoring import score_levels
 
 CORPUS = Path(__file__).resolve().parents[1] / "examples/diagnostics"
 IMAGE = os.environ.get("CALIBERR_SANDBOX_IMAGE", "")
@@ -95,6 +97,50 @@ class DiagnosticsTests(unittest.TestCase):
                 with self.subTest(relative=relative), self.assertRaisesRegex(ValueError, "Frozen"):
                     load_corpus(root)
                 path.write_bytes(original)
+
+    def test_scored_receipt_cannot_override_final_provider_reply(self) -> None:
+        corpus = load_corpus(CORPUS)
+        case = corpus.cases["dev"]["dev-series", "work-01"]
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp).resolve() / "run"
+            # The dev dialogues have no tool calls, so neither arm needs Docker.
+            _run(CORPUS, output, "dev", "sha256:" + "0" * 64, "0" * 40, corpus)
+            compare(corpus, "dev", output)
+            for mode in ("direct", "python-assisted"):
+                index = json.loads((output / mode / "index.json").read_bytes())
+                row = next(r for r in index["results"] if r["task_id"] == "dev-series")
+                path = output / mode / row["report"]
+                original = path.read_bytes()
+                report = json.loads(original)
+                scored = (
+                    report["result"]["analysis"] if mode == "python-assisted" else report["result"]
+                )
+
+                with self.subTest(mode=mode, changed="score only"):
+                    scored["scoring"] = to_wire(score_levels(case.rubric, ("zero",)))
+                    path.write_text(json.dumps(report), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "scoring differs"):
+                        compare(corpus, "dev", output)
+                with self.subTest(mode=mode, changed="score and proposal"):
+                    scored["analysis"]["proposal"]["decisions"][0]["level_id"] = "zero"
+                    path.write_text(json.dumps(report), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "proposal differs"):
+                        compare(corpus, "dev", output)
+                with self.subTest(mode=mode, changed="trace"):
+                    report = json.loads(original)
+                    scored = (
+                        report["result"]["analysis"]
+                        if mode == "python-assisted"
+                        else report["result"]
+                    )
+                    scored["analysis"]["proposal"]["trace"]["producers"][0]["response_hash"] = (
+                        "sha256:" + "0" * 64
+                    )
+                    path.write_text(json.dumps(report), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "trace differs"):
+                        compare(corpus, "dev", output)
+                path.write_bytes(original)
+            compare(corpus, "dev", output)
 
     @unittest.skipUnless(IMAGE, "Explicit Docker test image required")
     def test_offline_roundtrip_and_paired_artifact_integrity(self) -> None:

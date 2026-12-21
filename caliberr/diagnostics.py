@@ -12,13 +12,15 @@ from importlib.metadata import version
 from pathlib import Path
 from typing import Any
 
-from .codec import MAX_JSON_BYTES, InvalidContract, _pairs, hash_json, to_wire
-from .direct import TextProvider, bytes_hash, provider_payload
+from .codec import MAX_JSON_BYTES, InvalidContract, _pairs, hash_json, request_from_wire, to_wire
+from .direct import TextProvider, _final_content, bytes_hash, provider_payload
+from .direct import _candidate as _direct_candidate
 from .file_batch import _prepare, run_file_batch
-from .models import ModelPlan
+from .models import ModelPlan, ModelTraceProducer, Producer
 from .python_tool import PythonTool
 from .scoring import DemoRubric, DemoScore, score_levels
 from .tool_analysis import ToolRequest, _dialogue_start
+from .tool_analysis import _candidate as _tool_candidate
 from .tools_cli import ScriptedDialogue
 
 MODES = ("direct", "python-assisted")
@@ -202,6 +204,58 @@ def _usage(meta: list[Any], field: str) -> int | None:
     return sum(values) if values and all(type(v) is int and v >= 0 for v in values) else None
 
 
+def _verify_scored_reply(
+    mode: str,
+    case: Case,
+    scored: dict[str, Any],
+    score: dict[str, Any],
+    exchanges: list[Any],
+    metas: list[Path],
+) -> None:
+    if not exchanges or not exchanges[-1]["response_saved"]:
+        raise ValueError("Scored result has no final provider reply")
+    raw = metas[-1].with_name(metas[-1].name.replace(".meta.json", ".response.bin")).read_bytes()
+    if len(raw) > MAX_JSON_BYTES:
+        raise ValueError("Oversized final provider reply")
+    expected = case.requests[mode]
+    assert isinstance(expected, dict)
+    request = request_from_wire(expected["request"] if mode == "python-assisted" else expected)
+    plan = request.plan
+    assert isinstance(plan, ModelPlan)
+    producer = Producer("model", plan.model.provider, plan.model.model)
+    try:
+        candidate = (
+            _tool_candidate(_final_content(raw, producer.version), request, producer)
+            if mode == "python-assisted"
+            else _direct_candidate(raw, request, producer)
+        )
+    except InvalidContract as exc:
+        raise ValueError("Invalid final provider reply") from exc
+    proposal = scored["analysis"]["proposal"]
+    trace = proposal["trace"]
+    expected_producer = ModelTraceProducer(
+        "model",
+        producer.id,
+        producer.version,
+        hash_json(to_wire(candidate)),
+        exchanges[0]["payload_hash"],
+        bytes_hash(raw),
+        plan.model.prompt_version,
+    )
+    if trace["request_hash"] != hash_json(to_wire(request)) or trace["producers"] != [
+        to_wire(expected_producer)
+    ]:
+        raise ValueError("Saved proposal trace differs from provider exchange")
+    if (
+        proposal["execution"] != "ok"
+        or proposal["decisions"] != to_wire(candidate.decisions)
+        or proposal["findings"] != to_wire(candidate.findings)
+    ):
+        raise ValueError("Saved proposal differs from final provider reply")
+    if score != to_wire(score_levels(case.rubric, tuple(d.level_id for d in candidate.decisions))):
+        raise ValueError("Saved scoring differs from final provider reply")
+
+
 def _outcome(directory: Path, row: dict[str, Any], case: Case, mode: str) -> dict[str, Any]:
     path = _safe_report(directory, row["report"])
     data = _read(path)
@@ -232,15 +286,6 @@ def _outcome(directory: Path, row: dict[str, Any], case: Case, mode: str) -> dic
         )
     ):
         raise ValueError("Inconsistent scoring receipt")
-    if score is not None:
-        levels = tuple(predicted[c.id]["level_id"] for c in case.rubric.criteria)
-        if any(
-            level is not None and level not in {entry.id for entry in c.levels}
-            for level, c in zip(levels, case.rubric.criteria, strict=True)
-        ):
-            raise ValueError("Unknown predicted level")
-        if score != to_wire(score_levels(case.rubric, levels)):
-            raise ValueError("Saved points differ from the frozen scoring map")
     criteria = []
     for expected in case.score.criteria:
         actual = predicted.get(expected.criterion_id, {})
@@ -295,8 +340,9 @@ def _outcome(directory: Path, row: dict[str, Any], case: Case, mode: str) -> dic
         if exchange["origin"]["kind"] != "injected":
             raise ValueError("This runner expects controlled provider artifacts")
         exchanges.append(exchange)
-    if status in ("complete", "partial") and not exchanges:
-        raise ValueError("Scored result has no provider exchange")
+    if score is not None:
+        assert scored is not None
+        _verify_scored_reply(mode, case, scored, score, exchanges, metas)
     return {
         "status": status,
         "failure": row["failure"],
