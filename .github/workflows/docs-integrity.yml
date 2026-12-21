@@ -41,6 +41,9 @@ jobs:
           "$RUNNER_TEMP/caliberr-wheel/bin/python" -I "$GITHUB_WORKSPACE/examples/tools/run_demo.py" --sandbox-image "$CALIBERR_SANDBOX_IMAGE" --output "$RUNNER_TEMP/tool-demo"
           "$RUNNER_TEMP/caliberr-wheel/bin/caliberr-files" --manifest "$GITHUB_WORKSPACE/examples/files/manifest.json" --provider-id controlled --controlled "$GITHUB_WORKSPACE/examples/files/controlled.json" --output-dir "$RUNNER_TEMP/file-demo-direct"
           "$RUNNER_TEMP/caliberr-wheel/bin/caliberr-files" --manifest "$GITHUB_WORKSPACE/examples/files/manifest-python.json" --provider-id controlled --controlled "$GITHUB_WORKSPACE/examples/files/controlled-python.json" --sandbox-image "$CALIBERR_SANDBOX_IMAGE" --output-dir "$RUNNER_TEMP/file-demo-python"
+          "$RUNNER_TEMP/caliberr-wheel/bin/caliberr-diagnostics" run --corpus "$GITHUB_WORKSPACE/examples/diagnostics" --output "$RUNNER_TEMP/diagnostics" --sandbox-image "$CALIBERR_SANDBOX_IMAGE" --commit "$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)"
+          "$RUNNER_TEMP/caliberr-wheel/bin/caliberr-diagnostics" summarize --corpus "$GITHUB_WORKSPACE/examples/diagnostics" --output "$RUNNER_TEMP/diagnostics" > "$RUNNER_TEMP/diagnostics/recomputed.json"
+          diff "$RUNNER_TEMP/diagnostics/comparison.json" "$RUNNER_TEMP/diagnostics/recomputed.json"
       - name: Preserve offline experiment (no model API calls)
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -50,4 +53,5 @@ jobs:
             ${{ runner.temp }}/tool-demo
             ${{ runner.temp }}/file-demo-direct
             ${{ runner.temp }}/file-demo-python
+            ${{ runner.temp }}/diagnostics
           if-no-files-found: warn

@@ -1,0 +1,130 @@
+{
+  "version": "analisi-p2-v1",
+  "test": {
+    "direct": {
+      "b1-int": {
+        "work-01": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"iv\\\", \\\"level_id\\\": \\\"part\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"v\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"vi\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}], \"usage\": {\"prompt_tokens\": 200, \"completion_tokens\": 40}}"
+        ],
+        "work-02": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"iv\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"v\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"vi\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ],
+        "work-03": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"iv\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"v\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"vi\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ],
+        "work-04": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"iv\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"v\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"vi\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ]
+      },
+      "ai-fun": {
+        "work-01": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"i\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"ii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"iii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"iv\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"v\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"vi\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ],
+        "work-02": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"i\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"ii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"iii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"iv\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"v\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"vi\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ],
+        "work-03": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"i\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"ii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"iii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"iv\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"v\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"vi\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ],
+        "work-04": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"i\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"ii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"iii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"iv\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"v\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"vi\\\", \\\"level_id\\\": null, \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": \\\"Недостаточно данных.\\\"}]}\"}}]}"
+        ]
+      },
+      "aiv-complex": {
+        "work-01": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"i\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"iii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"v\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"vii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ],
+        "work-02": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"i\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"iii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"v\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"vii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ],
+        "work-03": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"i\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"iii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"v\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"vii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ],
+        "work-04": [
+          "{malformed"
+        ]
+      }
+    },
+    "python-assisted": {
+      "b1-int": {
+        "work-01": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"tool_calls\", \"message\": {\"role\": \"assistant\", \"content\": null, \"tool_calls\": [{\"id\": \"fraction-check\", \"type\": \"function\", \"function\": {\"name\": \"python_execute\", \"arguments\": \"{\\\"code\\\": \\\"import sympy as s\\\\nx=s.symbols('x')\\\\nprint(s.apart(1/(x*x+6*x+5),x))\\\"}\"}}]}}]}",
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"iv\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"v\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"vi\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}], \"usage\": {\"prompt_tokens\": 200, \"completion_tokens\": 40}}"
+        ],
+        "work-02": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"iv\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"v\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"vi\\\", \\\"level_id\\\": \\\"part\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ],
+        "work-03": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"iv\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"v\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"vi\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ],
+        "work-04": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"iv\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"v\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"vi\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ]
+      },
+      "ai-fun": {
+        "work-01": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"i\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"ii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"iii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"iv\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"v\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"vi\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ],
+        "work-02": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"i\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"ii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"iii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"iv\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"v\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"vi\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ],
+        "work-03": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"i\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"ii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"iii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"iv\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"v\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"vi\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ],
+        "work-04": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"i\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"ii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"iii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"iv\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"v\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"vi\\\", \\\"level_id\\\": null, \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": \\\"Недостаточно данных.\\\"}]}\"}}]}"
+        ]
+      },
+      "aiv-complex": {
+        "work-01": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"i\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"iii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"v\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"vii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ],
+        "work-02": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"i\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"iii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"v\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"vii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ],
+        "work-03": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"i\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"iii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"v\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"vii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ],
+        "work-04": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"i\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"iii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"v\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"vii\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ]
+      }
+    }
+  },
+  "dev": {
+    "direct": {
+      "dev-series": {
+        "work-01": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"proof\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ]
+      },
+      "dev-compact": {
+        "work-01": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"proof\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ]
+      },
+      "dev-prob": {
+        "work-01": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"proof\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ]
+      }
+    },
+    "python-assisted": {
+      "dev-series": {
+        "work-01": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"proof\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ]
+      },
+      "dev-compact": {
+        "work-01": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"proof\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ]
+      },
+      "dev-prob": {
+        "work-01": [
+          "{\"model\": \"diagnostic-controlled\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"proof\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Управляемая реплика для проверки протокола.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+        ]
+      }
+    }
+  }
+}

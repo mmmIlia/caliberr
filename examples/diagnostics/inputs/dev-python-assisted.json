@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "mode": "python-assisted",
+  "model": {
+    "provider": "controlled",
+    "model": "diagnostic-controlled",
+    "max_input_bytes": 65536,
+    "max_output_tokens": 1024
+  },
+  "timeout_ms": 10000,
+  "tool_budget": {
+    "max_rounds": 2,
+    "max_tool_calls": 1,
+    "max_output_tokens_total": 2048,
+    "timeout_ms": 20000,
+    "tool_timeout_ms": 10000,
+    "trace_bytes": 262144
+  },
+  "limits": {
+    "max_calls": 6,
+    "max_output_tokens": 6144
+  },
+  "groups": [
+    {
+      "task": "dev-series/task.json",
+      "rubric": "dev-series/rubric.json",
+      "materials": [],
+      "solutions": [
+        "dev-series/work-01.tex"
+      ]
+    },
+    {
+      "task": "dev-compact/task.json",
+      "rubric": "dev-compact/rubric.json",
+      "materials": [],
+      "solutions": [
+        "dev-compact/work-01.tex"
+      ]
+    },
+    {
+      "task": "dev-prob/task.json",
+      "rubric": "dev-prob/rubric.json",
+      "materials": [],
+      "solutions": [
+        "dev-prob/work-01.tex"
+      ]
+    }
+  ]
+}

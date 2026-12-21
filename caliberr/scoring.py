@@ -181,22 +181,24 @@ def evaluate_scored(
         return ScoredResult(analysis, None, "technical_failure", analysis_origin=origin)
     if demo_rubric is None:
         return ScoredResult(analysis, None, "no_demo_authority", analysis_origin=origin)
+    score = score_levels(demo_rubric, tuple(d.level_id for d in analysis.proposal.decisions))
+    return ScoredResult(analysis, score, None, analysis_origin=origin)
+
+
+def score_levels(rubric: DemoRubric, levels: tuple[str | None, ...]) -> DemoScore:
+    """Map ordered levels against an already validated rubric."""
     rows = tuple(
         CriterionPoints(
-            decision.criterion_id,
-            decision.level_id,
-            next(
-                (level.points for level in criterion.levels if level.id == decision.level_id), None
-            ),
+            criterion.id,
+            level_id,
+            next((level.points for level in criterion.levels if level.id == level_id), None),
             criterion.max_points,
         )
-        for decision, criterion in zip(
-            analysis.proposal.decisions, demo_rubric.criteria, strict=True
-        )
+        for level_id, criterion in zip(levels, rubric.criteria, strict=True)
     )
     complete = all(row.points is not None for row in rows)
-    score = DemoScore(
-        VersionedRef(demo_rubric.id, demo_rubric.version, demo_rubric.hash),
+    return DemoScore(
+        VersionedRef(rubric.id, rubric.version, rubric.hash),
         rows,
         exact_total(tuple(row.points for row in rows if row.points is not None))
         if complete
@@ -204,4 +206,3 @@ def evaluate_scored(
         exact_total(tuple(row.max_points for row in rows)),
         "complete" if complete else "partial",
     )
-    return ScoredResult(analysis, score, None, analysis_origin=origin)
