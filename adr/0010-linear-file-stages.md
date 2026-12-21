@@ -1,6 +1,6 @@
 # ADR-0010 — последовательные стадии файлового оценивания
 
-**Статус: Proposed.** [Issue #40](https://github.com/mmmIlia/caliberr/issues/40),
+**Статус: Accepted.** [Issue #40](https://github.com/mmmIlia/caliberr/issues/40),
 P4-AC01–04, FR-03/04/05/08/15, AC-03/04/18/20/21.
 
 Файловый манифест v3 задаёт линейный план по группе. Для каждой стадии
