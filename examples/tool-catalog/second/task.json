@@ -1,0 +1,9 @@
+{
+  "id": "synthetic-cubic",
+  "version": "1",
+  "condition": "На x>0 найдите F(x), если F′(x)=3x² ln x и F(1)=1.",
+  "method_policy": {
+    "kind": "unrestricted",
+    "text": "Любой корректный метод."
+  }
+}

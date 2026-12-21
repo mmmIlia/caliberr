@@ -298,11 +298,13 @@ def _tool_allowance(plan: ModelPlan, tokens_left: int, rounds_left: int) -> int:
 _TRACE_BASE_BYTES = len(canonical_json({"exchanges": [], "tools": []}).encode("utf-8"))
 
 
-def initial_tool_payload_fits(config: ToolRequest, tool: Tool, *, context: str) -> bool:
+def initial_tool_payload_fits(
+    config: ToolRequest, tools: tuple[Tool, ...], *, context: str
+) -> bool:
     """Preflight common input before starting a file batch."""
     plan, budget = config.request.plan, config.budget
     assert isinstance(plan, ModelPlan)
-    messages, definitions = _dialogue_start(config, (tool,), context)
+    messages, definitions = _dialogue_start(config, tools, context)
     size = len(
         _dialogue_payload(
             plan,

@@ -1,0 +1,40 @@
+{
+  "id": "synthetic-cubic-demo",
+  "version": "1",
+  "criteria": [
+    {
+      "id": "derivative",
+      "description": "Предложенная функция имеет требуемую производную на x>0.",
+      "max_points": "2.5",
+      "levels": [
+        {
+          "id": "zero",
+          "description": "Условие явно нарушено.",
+          "points": "0"
+        },
+        {
+          "id": "full",
+          "description": "Условие выполнено.",
+          "points": "2.5"
+        }
+      ]
+    },
+    {
+      "id": "initial",
+      "description": "Предложенная функция имеет требуемое значение при x=1.",
+      "max_points": "1.25",
+      "levels": [
+        {
+          "id": "zero",
+          "description": "Условие явно нарушено.",
+          "points": "0"
+        },
+        {
+          "id": "full",
+          "description": "Условие выполнено.",
+          "points": "1.25"
+        }
+      ]
+    }
+  ]
+}

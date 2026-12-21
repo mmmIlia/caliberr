@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "tools": [
+    {
+      "name": "check_antiderivative",
+      "version": "1",
+      "description": "Check the candidate finite sum of c*x^p*log(x)^q on x>0 against the assigned derivative and initial value. Send only terms extracted from the candidate. c is an exact rational string; supported p=-8..8 and q=0..4. Unsupported is not evidence that the solution is wrong.",
+      "source": "antiderivative.py",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "terms": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "type": "object",
+              "properties": {
+                "c": {
+                  "type": "string",
+                  "maxLength": 32
+                },
+                "p": {
+                  "type": "integer",
+                  "minimum": -32,
+                  "maximum": 32
+                },
+                "q": {
+                  "type": "integer",
+                  "minimum": -32,
+                  "maximum": 32
+                }
+              },
+              "required": [
+                "c",
+                "p",
+                "q"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "terms"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

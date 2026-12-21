@@ -47,6 +47,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--allow-network", action="store_true")
     parser.add_argument("--provider-id", required=True, help="Must match manifest model.provider")
     parser.add_argument("--api-key-env", default="CALIBERR_API_KEY")
+    parser.add_argument(
+        "--tool-catalog", type=Path, help="Local catalog for a tool-assisted manifest"
+    )
     parser.add_argument("--sandbox-image", help="Immutable ID of the trusted Python Docker image")
     args = parser.parse_args(argv)
     if args.allow_network != bool(args.endpoint):
@@ -81,6 +84,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             args.output_dir,
             provider_factory=factory,
             sandbox_image=args.sandbox_image,
+            tool_catalog=args.tool_catalog,
         )
         print(encode_json(index))
         return (

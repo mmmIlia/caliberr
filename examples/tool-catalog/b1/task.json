@@ -1,0 +1,9 @@
+{
+  "id": "prof-b1-1vi",
+  "version": "1",
+  "condition": "На x>0 найдите F(x), если F′(x)=4x ln x и F(1)=0.",
+  "method_policy": {
+    "kind": "unrestricted",
+    "text": "Любой корректный метод."
+  }
+}
