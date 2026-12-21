@@ -56,6 +56,15 @@ from .scoring import (
     evaluate_scored,
     freeze_demo_rubric,
 )
+from .stages import (
+    GRADING_PROMPT,
+    StagedResult,
+    StageEvaluator,
+    StagePlan,
+    stage_inputs_fit,
+    stage_plan,
+    stage_plan_artifact,
+)
 from .tool_analysis import (
     ToolAnalysisResult,
     ToolBudget,
@@ -83,7 +92,7 @@ MAX_JOBS = 64
 MAX_GROUPS = 16
 FORMATS = {".txt": "text", ".tex": "latex"}
 ProviderFactory = Callable[[str, str], TextProvider]
-BatchMode = Literal["direct", "python-assisted", "tool-assisted"]
+BatchMode = Literal["direct", "python-assisted", "tool-assisted", "staged"]
 ToolSelection = tuple[str, str, str]
 
 
@@ -167,6 +176,7 @@ class Group:
     works: tuple[Work, ...]
     tools: tuple[Tool, ...]
     tool_profile: str | None
+    strategy: StagePlan | None
 
 
 @dataclass(frozen=True)
@@ -243,9 +253,14 @@ def _prepare_group(
     remaining_jobs: int,
     tools: tuple[Tool, ...],
     tool_profile: str | None,
+    strategy: StagePlan | None,
 ) -> Group:
     fields = "task rubric materials solutions"
-    raw = _obj(value, "/groups", fields if tool_profile is None else fields + " tools")
+    if strategy is not None:
+        fields += " tools stages tool_budget"
+    elif tool_profile is not None:
+        fields += " tools"
+    raw = _obj(value, "/groups", fields)
     task = _obj(
         load_json(_read(root, _relative(raw["task"]))),
         "/task",
@@ -298,7 +313,10 @@ def _prepare_group(
             "submission": {**dry_source, "hash": hash_json(dry_source), "interpretations": []},
         }
     )
-    if budget is not None:
+    if strategy is not None:
+        if not stage_inputs_fit(dry, message, strategy, tools):
+            raise BatchInputError("Shared context exceeds a stage input or trace budget")
+    elif budget is not None:
         config = validate_tool_request(ToolRequest(dry, budget), context=message)
         if not initial_tool_payload_fits(config, tools, context=message):
             raise BatchInputError("Shared context exceeds initial tool payload or trace budget")
@@ -330,7 +348,7 @@ def _prepare_group(
             (),
         )
         works.append(Work(path.stem, str(path), replace(dry, submission=submission), None))
-    return Group(snapshot, message, tuple(works), tools, tool_profile)
+    return Group(snapshot, message, tuple(works), tools, tool_profile, strategy)
 
 
 def _prepare(
@@ -360,11 +378,14 @@ def _directory_from_root(path: Path) -> Iterator[int]:
         os.close(fd)
 
 
-def _selections(group: JSONValue) -> tuple[ToolSelection, ...]:
-    raw = _obj(group, "/groups", "task rubric materials solutions tools")
+def _selections(group: JSONValue, *, staged: bool) -> tuple[ToolSelection, ...]:
+    fields = "task rubric materials solutions tools"
+    raw = _obj(group, "/groups", fields + " stages tool_budget" if staged else fields)
     selected = []
     names: set[str] = set()
-    for item in _array(raw["tools"], "/groups/tools", minimum=1, maximum=MAX_GROUP_TOOLS):
+    for item in _array(
+        raw["tools"], "/groups/tools", minimum=0 if staged else 1, maximum=MAX_GROUP_TOOLS
+    ):
         if type(item) is not dict or set(item) - {"name", "version", "config"}:
             raise InvalidContract("/groups/tools")
         name, version = tool_identity(item.get("name"), item.get("version"))
@@ -459,31 +480,33 @@ def _group_tools(
     return tuple(tools), canonical_json({**profile, "hash": hash_json(profile)})
 
 
+def _budget(value: JSONValue) -> ToolBudget:
+    fields = _obj(value, "/tool_budget", " ".join(ToolBudget.__dataclass_fields__))
+    return ToolBudget(**cast(dict[str, int], fields))
+
+
 def _load_manifest(
     root: int, name: str, tool: PythonTool | None, tool_catalog: Path | None
 ) -> PreparedBatch:
     value = load_json(_read(root, PurePosixPath(name)))
-    raw = _obj(value, "", "schema_version mode model timeout_ms tool_budget limits groups")
-    version = raw["schema_version"]
-    if type(version) is not int or version not in (1, 2):
+    if type(value) is not dict:
         raise InvalidContract("/schema_version")
-    if raw["mode"] not in (("direct", "python-assisted") if version == 1 else ("tool-assisted",)):
+    version = value.get("schema_version")
+    fields = "schema_version mode model timeout_ms limits groups"
+    modes = {1: ("direct", "python-assisted"), 2: ("tool-assisted",), 3: ("staged",)}
+    if type(version) is not int or version not in modes:
+        raise InvalidContract("/schema_version")
+    raw = _obj(value, "", fields if version == 3 else fields + " tool_budget")
+    if raw["mode"] not in modes[version]:
         raise InvalidContract("/mode")
     mode = cast(BatchMode, raw["mode"])
-    if (mode == "tool-assisted") != (tool_catalog is not None):
-        raise BatchInputError("Only tool-assisted mode requires --tool-catalog")
     model = _obj(raw["model"], "/model", "provider model max_input_bytes max_output_tokens")
-    model = {
-        **model,
-        "prompt_version": FILE_DIRECT_PROMPT if mode == "direct" else FILE_TOOL_PROMPT,
-    }
-    if (mode != "direct") != (tool is not None):
-        raise BatchInputError("Tool modes require --sandbox-image; direct mode forbids it")
+    prompt = {"direct": FILE_DIRECT_PROMPT, "staged": GRADING_PROMPT}.get(mode, FILE_TOOL_PROMPT)
+    model = {**model, "prompt_version": prompt}
     budget = None
-    if mode != "direct":
-        fields = _obj(raw["tool_budget"], "/tool_budget", " ".join(ToolBudget.__dataclass_fields__))
-        budget = ToolBudget(**cast(dict[str, int], fields))
-    elif raw["tool_budget"] is not None:
+    if mode in ("python-assisted", "tool-assisted"):
+        budget = _budget(raw["tool_budget"])
+    elif raw.get("tool_budget") is not None:
         raise InvalidContract("/tool_budget")
     limits = _obj(raw["limits"], "/limits", "max_calls max_output_tokens")
     calls, tokens = limits["max_calls"], limits["max_output_tokens"]
@@ -498,24 +521,55 @@ def _load_manifest(
     remaining = MAX_JOBS
     task_ids: set[str] = set()
     items = _array(raw["groups"], "/groups", minimum=1, maximum=MAX_GROUPS)
-    selections = tuple(_selections(item) if version == 2 else () for item in items)
+    selections = tuple(
+        _selections(item, staged=version == 3) if version > 1 else () for item in items
+    )
+    if mode == "staged":
+        has_tools = any(selections)
+        has_custom = any(name != PYTHON_NAME for group in selections for name, _, _ in group)
+    else:
+        has_tools = mode != "direct"
+        has_custom = mode == "tool-assisted"
+    if has_tools != (tool is not None):
+        raise BatchInputError("Provide --sandbox-image exactly when tools are selected")
+    if has_custom != (tool_catalog is not None):
+        raise BatchInputError("Provide --tool-catalog when required by the manifest")
     registrations = _load_catalog(tool_catalog, selections) if tool_catalog is not None else {}
+    upper_calls = upper_tokens = 0
+    per_reply = cast(int, model["max_output_tokens"])
     for item, selected in zip(items, selections, strict=True):
-        tools, profile = _group_tools(selected, registrations, tool)
+        strategy = None
+        if mode == "staged":
+            assert isinstance(item, dict)
+            strategy = stage_plan(item["stages"], _budget(item["tool_budget"]))
+            if not selected and any(stage.tools for stage in strategy.stages):
+                raise InvalidContract("/groups/tools")
+        tools, profile = _group_tools(
+            selected, registrations, None if mode == "staged" and not selected else tool
+        )
         group = _prepare_group(
-            root, item, model, raw["timeout_ms"], budget, remaining, tools, profile
+            root, item, model, raw["timeout_ms"], budget, remaining, tools, profile, strategy
         )
         if group.snapshot.bundle.id in task_ids:
             raise BatchInputError("Duplicate task ID")
         task_ids.add(group.snapshot.bundle.id)
         groups.append(group)
-        remaining -= len(group.works)
-    count = MAX_JOBS - remaining
-    upper_calls = count * (budget.max_rounds if budget else 1)
-    per_reply = cast(int, model["max_output_tokens"])
-    upper_tokens = count * (
-        min(budget.max_output_tokens_total, budget.max_rounds * per_reply) if budget else per_reply
-    )
+        count = len(group.works)
+        remaining -= count
+        budgets = (
+            tuple(stage.budget for stage in strategy.stages)
+            if strategy is not None
+            else (() if budget is None else (budget,))
+        )
+        upper_calls += count * (sum(limit.max_rounds for limit in budgets) if budgets else 1)
+        upper_tokens += count * (
+            sum(
+                min(limit.max_output_tokens_total, limit.max_rounds * per_reply)
+                for limit in budgets
+            )
+            if budgets
+            else per_reply
+        )
     if upper_calls > calls or upper_tokens > tokens:
         raise BatchInputError(
             f"Batch requires limits of at least {upper_calls} calls / {upper_tokens} requested output tokens"
@@ -554,7 +608,7 @@ class BatchIndex:
     results: tuple[FileResult, ...]
     sandbox_image: str | None
     status: Literal["running", "completed"] = "running"
-    schema_version: Literal[1] = 1
+    schema_version: Literal[1, 2] = 1
     authority: Literal["caller_provisional"] = "caller_provisional"
     official_release: Literal[False] = False
 
@@ -755,18 +809,32 @@ def _score_work(
     group: Group,
     request: EvaluationRequest,
     provider: TextProvider,
+    attempt: Path,
     keys: frozenset[str],
-) -> ScoredResult | ToolAnalysisResult:
+) -> ScoredResult | ToolAnalysisResult | StagedResult:
     assert isinstance(request.plan, ModelPlan)
+    tools = tuple(_GuardedTool(tool, keys) for tool in group.tools) if keys else group.tools
+    if group.strategy is not None:
+
+        def record_stage(kind: str) -> TextProvider:
+            directory = attempt / kind
+            directory.mkdir()
+            return _RecordingProvider(provider, directory, guarded_keys=keys)
+
+        evaluator_staged = StageEvaluator(
+            group.strategy, group.message, provider.id, record_stage, tools, request.plan
+        )
+        scored = evaluate_scored(
+            request, evaluator=evaluator_staged, demo_rubric=group.snapshot.rubric
+        )
+        return StagedResult(scored, tuple(evaluator_staged.runs), evaluator_staged.failure)
+    recording = _RecordingProvider(provider, attempt, guarded_keys=keys)
     if prepared.budget is None:
-        evaluator = ModelEvaluator(request.plan.model, provider, context=group.message)
+        evaluator = ModelEvaluator(request.plan.model, recording, context=group.message)
         return evaluate_scored(request, evaluator=evaluator, demo_rubric=group.snapshot.rubric)
-    tools = group.tools
-    if group.tool_profile is not None and keys:
-        tools = tuple(_GuardedTool(tool, keys) for tool in tools)
     return evaluate_tools(
         ToolRequest(request, prepared.budget),
-        provider=provider,
+        provider=recording,
         tools=tools,
         demo_rubric=group.snapshot.rubric,
         context=group.message,
@@ -827,7 +895,7 @@ def run_file_batch(
         "schema_version": 1,
         "tools": [entry.snapshot() for entry in prepared.catalog],
     }
-    guarded_keys = frozenset(keys) if prepared.mode == "tool-assisted" else frozenset()
+    guarded_keys = frozenset(keys) if prepared.mode in {"staged", "tool-assisted"} else frozenset()
     if keys:
         documents: list[JSONValue] = [load_json(prepared.manifest), catalog_snapshot]
         for group in prepared.groups:
@@ -841,7 +909,7 @@ def run_file_batch(
         ):
             raise BatchInputError("A provider credential appears in batch input")
 
-    if prepared.mode == "tool-assisted":
+    if tool_catalog is not None:
         _write_json(target / "tool-catalog.json", catalog_snapshot)
     index = BatchIndex(
         prepared.mode,
@@ -850,6 +918,7 @@ def run_file_batch(
         prepared.max_output_tokens,
         (),
         sandbox_image,
+        schema_version=2 if prepared.mode == "staged" else 1,
     )
     _json_file(target / "index.json", index)
     with (target / "manifest.json").open("x", encoding="utf-8") as stream:
@@ -862,6 +931,11 @@ def run_file_batch(
         profile = load_json(group.tool_profile) if group.tool_profile is not None else None
         if profile is not None:
             _write_json(directory / "tool-profile.json", profile)
+        strategy_hash = None
+        if group.strategy is not None:
+            strategy = stage_plan_artifact(group.strategy)
+            strategy_hash = str(strategy["hash"])
+            _write_json(directory / "stage-plan.json", strategy)
         for j, work in enumerate(group.works, start=1):
             attempt = directory / f"work-{j:02}"
             attempt.mkdir()
@@ -876,20 +950,25 @@ def run_file_batch(
                     attempt / "request.json",
                     ToolRequest(work.request, prepared.budget) if prepared.budget else work.request,
                 )
-                provider = _RecordingProvider(
-                    providers[context.bundle.id, work.id], attempt, guarded_keys=guarded_keys
+                result = _score_work(
+                    prepared,
+                    group,
+                    work.request,
+                    providers[context.bundle.id, work.id],
+                    attempt,
+                    guarded_keys,
                 )
-                result = _score_work(prepared, group, work.request, provider, guarded_keys)
-                scored = result.analysis if isinstance(result, ToolAnalysisResult) else result
+                if isinstance(result, (ToolAnalysisResult, StagedResult)):
+                    scored, execution_failure = result.analysis, result.failure
+                else:
+                    scored, execution_failure = result, None
                 if isinstance(scored.analysis, Rejected):
                     failure = scored.scoring_reason
                 else:
                     proposal = scored.analysis.proposal
                     if proposal.execution != "ok":
                         status = "technical_failure"
-                        failure = (
-                            result.failure if isinstance(result, ToolAnalysisResult) else None
-                        ) or proposal.failures[0].code
+                        failure = execution_failure or proposal.failures[0].code
                     else:
                         assert scored.scoring is not None
                         status = scored.scoring.completeness
@@ -905,9 +984,12 @@ def run_file_batch(
                 str((attempt / "report.json").relative_to(target)),
             )
             report = to_wire(SubmissionReport(identity, result))
+            assert isinstance(report, dict)
             if isinstance(profile, dict):
-                assert isinstance(report, dict)
                 report["tool_profile_hash"] = profile["hash"]
+            if strategy_hash is not None:
+                report["schema_version"] = 2
+                report["stage_plan_hash"] = strategy_hash
             _write_json(attempt / "report.json", report)
             index = replace(index, results=(*index.results, identity))
             _write_index(target, index)
@@ -919,7 +1001,7 @@ def run_file_batch(
 @dataclass(frozen=True)
 class SubmissionReport:
     submission: FileResult
-    result: ScoredResult | ToolAnalysisResult | None
+    result: ScoredResult | ToolAnalysisResult | StagedResult | None
     schema_version: Literal[1] = 1
     authority: Literal["caller_provisional"] = "caller_provisional"
     official_release: Literal[False] = False

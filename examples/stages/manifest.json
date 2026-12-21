@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "mode": "staged",
+  "model": {
+    "provider": "controlled",
+    "model": "controlled-1",
+    "max_input_bytes": 65536,
+    "max_output_tokens": 1024
+  },
+  "timeout_ms": 10000,
+  "limits": {
+    "max_calls": 12,
+    "max_output_tokens": 12288
+  },
+  "groups": [
+    {
+      "task": "slope/task.json",
+      "rubric": "slope/rubric.json",
+      "materials": [
+        "slope/reference.tex"
+      ],
+      "solutions": [
+        "slope/solutions/alternative.txt",
+        "slope/solutions/wrong-value.txt",
+        "slope/solutions/wrong-method.txt",
+        "slope/solutions/unknown.txt"
+      ],
+      "tools": [],
+      "stages": [
+        {
+          "kind": "decompose",
+          "tools": false
+        },
+        {
+          "kind": "analysis",
+          "tools": false
+        },
+        {
+          "kind": "grading",
+          "tools": false
+        }
+      ],
+      "tool_budget": {
+        "max_rounds": 3,
+        "max_tool_calls": 0,
+        "max_output_tokens_total": 3072,
+        "timeout_ms": 30000,
+        "tool_timeout_ms": 5000,
+        "trace_bytes": 262144
+      }
+    }
+  ]
+}
