@@ -1,6 +1,6 @@
 # ADR-0008 — файловый ввод и предварительная оценка по карте вызывающей стороны
 
-**Статус: Proposed.** [Issue #34](https://github.com/mmmIlia/caliberr/issues/34),
+**Статус: Accepted (21.12.2026).** [Issue #34](https://github.com/mmmIlia/caliberr/issues/34),
 FR-01/02/03/04/05/14/15/18 и локальная часть FR-16.
 
 Файловый адаптер версии 1 читает отдельные JSON задания и рубрики, а также UTF-8
