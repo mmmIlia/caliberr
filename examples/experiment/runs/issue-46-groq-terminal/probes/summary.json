@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "commit": "7b3155c66e33f19bf348063c7c18fde4a63bde87",
+  "plan_id": "sha256:fdbf0800acfa5bcb56a853524ef89ebdba286dca3bec8a0c1c08f21f467195c5",
+  "model": "openai/gpt-oss-120b",
+  "planned_order": [
+    "B-no-call",
+    "B-python"
+  ],
+  "max_calls": 3,
+  "max_output_tokens": 11264,
+  "probes": [
+    {
+      "probe": "B-no-call",
+      "passed": true,
+      "status": "complete",
+      "failure": null,
+      "score": "3.75",
+      "requests": 1,
+      "requested_output_tokens": 2048,
+      "reported_input_tokens": [
+        1294
+      ],
+      "reported_output_tokens": [
+        541
+      ],
+      "http_statuses": [
+        "ok"
+      ],
+      "tool_events": 0,
+      "elapsed_ms": 1471
+    },
+    {
+      "probe": "B-python",
+      "passed": true,
+      "status": "complete",
+      "failure": null,
+      "score": "3.75",
+      "requests": 2,
+      "requested_output_tokens": 9216,
+      "reported_input_tokens": [
+        1314,
+        1655
+      ],
+      "reported_output_tokens": [
+        370,
+        315
+      ],
+      "http_statuses": [
+        "ok",
+        "ok"
+      ],
+      "tool_events": 1,
+      "elapsed_ms": 2596
+    }
+  ],
+  "all_passed": true,
+  "elapsed_ms": 4068
+}

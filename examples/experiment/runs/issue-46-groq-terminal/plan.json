@@ -1,0 +1,4505 @@
+{
+  "schema_version": 1,
+  "config": {
+    "schema_version": 1,
+    "provenance": "live",
+    "arms": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "model": {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "max_input_bytes": 65536,
+      "max_output_tokens": 8192
+    },
+    "request_timeout_ms": 30000,
+    "work_timeout_ms": 120000,
+    "tool_timeout_ms": 8000,
+    "trace_bytes": 524288,
+    "rounds": {
+      "A": 1,
+      "B": 3,
+      "C": 2,
+      "D": 4,
+      "E": 2,
+      "F": 3
+    },
+    "tool_calls": 4,
+    "requested_tokens_per_work": 8192,
+    "aggregate_limits": {
+      "max_calls": 225,
+      "max_output_tokens": 737280
+    },
+    "endpoint": "https://api.groq.com/openai/v1/chat/completions"
+  },
+  "commit": "7b3155c66e33f19bf348063c7c18fde4a63bde87",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:802349eb033d816eb53b7a1a7351141ff4617b866bd7a68ef591061829b2a1a6"
+  },
+  "corpus": "analisi-p2-v2",
+  "freeze_hash": "sha256:7c6e576b5d0ccaeefac359f12ac8dd7859e0c99a8d36d54575d41a343fb780b3",
+  "sandbox_image": "sha256:fa21cdea870a8737777d99099bdc130d9133b2fd2c2196eea5d46edde2b0ce63",
+  "split_order": [
+    "dev",
+    "test"
+  ],
+  "pairs": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "A",
+      "C"
+    ],
+    [
+      "B",
+      "D"
+    ],
+    [
+      "C",
+      "D"
+    ],
+    [
+      "A",
+      "E"
+    ],
+    [
+      "C",
+      "F"
+    ],
+    [
+      "E",
+      "F"
+    ]
+  ],
+  "generation": {
+    "seed": null,
+    "temperature": null,
+    "stream": false,
+    "n": 1
+  },
+  "schedules": {
+    "dev": {
+      "A": {
+        "manifest_hash": "sha256:a85c50c0abfa5f4cd15c416f70d37576b2c8f99cfecc1c9b65856038d4e8cecf",
+        "max_calls": 3,
+        "max_output_tokens": 24576,
+        "groups": [
+          {
+            "task": "dev-series",
+            "context_hash": "sha256:bda7ab57312f4c84d3570b227956f7c6b6cbbbeadd6553a1958358550c2e9e6a",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "grading",
+                  "tools": false,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 8192,
+                    "timeout_ms": 120000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 1,
+                "max_tool_calls": 0,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "grading": "sha256:297195459bcd29a602151256cdfb90901b01beca43590a9cb0e11776b49898e3"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:2b7f58f673d8ebd991f249aac96f89950fb62d987af75a4a73c30f4c4cd9e6e9"
+            },
+            "tool_profile": null,
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:906ab42c91cde9d631b32f68c91079b82123718643d7727f8e758b853f82c1a2",
+                "request_hash": "sha256:5d00b30bf6687f2bf4793150ef6c09a42e7914484852e8a1aa24bb24fcc55167"
+              }
+            ]
+          },
+          {
+            "task": "dev-compact",
+            "context_hash": "sha256:f6a268c5c02e25f48a727130e8cf9bdcee24142528d6e17000b5f20f314da663",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "grading",
+                  "tools": false,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 8192,
+                    "timeout_ms": 120000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 1,
+                "max_tool_calls": 0,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "grading": "sha256:297195459bcd29a602151256cdfb90901b01beca43590a9cb0e11776b49898e3"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:2b7f58f673d8ebd991f249aac96f89950fb62d987af75a4a73c30f4c4cd9e6e9"
+            },
+            "tool_profile": null,
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:27d2532bf98df28abe13f56c3c39563ac78bccae69fcdbc7552eca53b3248dd6",
+                "request_hash": "sha256:d6df62bb11e5225e802a7634dfa1a0d13b5f8010afae43e7c13216cee677f808"
+              }
+            ]
+          },
+          {
+            "task": "dev-prob",
+            "context_hash": "sha256:8857a4602fa8ea06950a3bfd198ccea350a654b31f1f27489a355009067720c2",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "grading",
+                  "tools": false,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 8192,
+                    "timeout_ms": 120000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 1,
+                "max_tool_calls": 0,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "grading": "sha256:297195459bcd29a602151256cdfb90901b01beca43590a9cb0e11776b49898e3"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:2b7f58f673d8ebd991f249aac96f89950fb62d987af75a4a73c30f4c4cd9e6e9"
+            },
+            "tool_profile": null,
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:91f0d24fafab4d85ba0099ed6eece9f6b53c6d1b21bb69c7d1864a9fc333a121",
+                "request_hash": "sha256:af81c04a659dd11952daee99e185d2a2372f7dcf0f6e115c9ce998d0518a8737"
+              }
+            ]
+          }
+        ]
+      },
+      "B": {
+        "manifest_hash": "sha256:f11775321613e1d3adc44fdb06da50ec91223d067623aa012abe5d30d93565c0",
+        "max_calls": 9,
+        "max_output_tokens": 24576,
+        "groups": [
+          {
+            "task": "dev-series",
+            "context_hash": "sha256:bda7ab57312f4c84d3570b227956f7c6b6cbbbeadd6553a1958358550c2e9e6a",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "grading",
+                  "tools": true,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 3,
+                    "max_tool_calls": 4,
+                    "max_output_tokens_total": 8192,
+                    "timeout_ms": 120000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 3,
+                "max_tool_calls": 4,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "grading": "sha256:4656dc3bcf18de92ebfacde29aa6366ccec8dd7d1a2724b2b3333c61b66dcc8b"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:e534baf584e2cd99da63045ceea2e07732915c40c941a0879d9b3f979cc02f9a"
+            },
+            "tool_profile": {
+              "hash": "sha256:f26ae76cd4d4cb20e1c510cbf5ed5f83f460f417bab8be216453b5e860e3e342",
+              "sandbox_image": "sha256:fa21cdea870a8737777d99099bdc130d9133b2fd2c2196eea5d46edde2b0ce63",
+              "schema_version": 1,
+              "tools": [
+                {
+                  "config": null,
+                  "description": "Execute Python 3.12.13 with SymPy 1.14.0 and mpmath 1.3.0. Print results. Fresh isolated environment per call; no network, host files, credentials, package installation or persistent state. Check assumptions and the exact student expression: computation of another expression proves nothing about it.",
+                  "name": "python_execute",
+                  "output_bytes": 16384,
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "maxLength": 32768,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ],
+                    "type": "object"
+                  },
+                  "version": "1"
+                }
+              ]
+            },
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:906ab42c91cde9d631b32f68c91079b82123718643d7727f8e758b853f82c1a2",
+                "request_hash": "sha256:5d00b30bf6687f2bf4793150ef6c09a42e7914484852e8a1aa24bb24fcc55167"
+              }
+            ]
+          },
+          {
+            "task": "dev-compact",
+            "context_hash": "sha256:f6a268c5c02e25f48a727130e8cf9bdcee24142528d6e17000b5f20f314da663",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "grading",
+                  "tools": true,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 3,
+                    "max_tool_calls": 4,
+                    "max_output_tokens_total": 8192,
+                    "timeout_ms": 120000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 3,
+                "max_tool_calls": 4,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "grading": "sha256:4656dc3bcf18de92ebfacde29aa6366ccec8dd7d1a2724b2b3333c61b66dcc8b"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:e534baf584e2cd99da63045ceea2e07732915c40c941a0879d9b3f979cc02f9a"
+            },
+            "tool_profile": {
+              "hash": "sha256:f26ae76cd4d4cb20e1c510cbf5ed5f83f460f417bab8be216453b5e860e3e342",
+              "sandbox_image": "sha256:fa21cdea870a8737777d99099bdc130d9133b2fd2c2196eea5d46edde2b0ce63",
+              "schema_version": 1,
+              "tools": [
+                {
+                  "config": null,
+                  "description": "Execute Python 3.12.13 with SymPy 1.14.0 and mpmath 1.3.0. Print results. Fresh isolated environment per call; no network, host files, credentials, package installation or persistent state. Check assumptions and the exact student expression: computation of another expression proves nothing about it.",
+                  "name": "python_execute",
+                  "output_bytes": 16384,
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "maxLength": 32768,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ],
+                    "type": "object"
+                  },
+                  "version": "1"
+                }
+              ]
+            },
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:27d2532bf98df28abe13f56c3c39563ac78bccae69fcdbc7552eca53b3248dd6",
+                "request_hash": "sha256:d6df62bb11e5225e802a7634dfa1a0d13b5f8010afae43e7c13216cee677f808"
+              }
+            ]
+          },
+          {
+            "task": "dev-prob",
+            "context_hash": "sha256:8857a4602fa8ea06950a3bfd198ccea350a654b31f1f27489a355009067720c2",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "grading",
+                  "tools": true,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 3,
+                    "max_tool_calls": 4,
+                    "max_output_tokens_total": 8192,
+                    "timeout_ms": 120000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 3,
+                "max_tool_calls": 4,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "grading": "sha256:4656dc3bcf18de92ebfacde29aa6366ccec8dd7d1a2724b2b3333c61b66dcc8b"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:e534baf584e2cd99da63045ceea2e07732915c40c941a0879d9b3f979cc02f9a"
+            },
+            "tool_profile": {
+              "hash": "sha256:f26ae76cd4d4cb20e1c510cbf5ed5f83f460f417bab8be216453b5e860e3e342",
+              "sandbox_image": "sha256:fa21cdea870a8737777d99099bdc130d9133b2fd2c2196eea5d46edde2b0ce63",
+              "schema_version": 1,
+              "tools": [
+                {
+                  "config": null,
+                  "description": "Execute Python 3.12.13 with SymPy 1.14.0 and mpmath 1.3.0. Print results. Fresh isolated environment per call; no network, host files, credentials, package installation or persistent state. Check assumptions and the exact student expression: computation of another expression proves nothing about it.",
+                  "name": "python_execute",
+                  "output_bytes": 16384,
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "maxLength": 32768,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ],
+                    "type": "object"
+                  },
+                  "version": "1"
+                }
+              ]
+            },
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:91f0d24fafab4d85ba0099ed6eece9f6b53c6d1b21bb69c7d1864a9fc333a121",
+                "request_hash": "sha256:af81c04a659dd11952daee99e185d2a2372f7dcf0f6e115c9ce998d0518a8737"
+              }
+            ]
+          }
+        ]
+      },
+      "C": {
+        "manifest_hash": "sha256:8bbba09b08b6155d9ae0fab3c1d62a4099cf6331a32041c962ae6f47a825bbc0",
+        "max_calls": 6,
+        "max_output_tokens": 24576,
+        "groups": [
+          {
+            "task": "dev-series",
+            "context_hash": "sha256:bda7ab57312f4c84d3570b227956f7c6b6cbbbeadd6553a1958358550c2e9e6a",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "analysis",
+                  "tools": false,
+                  "prompt_version": "file-analysis-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 4096,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "grading",
+                  "tools": false,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 4096,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 2,
+                "max_tool_calls": 0,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "analysis": "sha256:4fdb8c67ae13e164646b32588f336b0bd6c9bf5b7596dbf6525bed1a022b7e10",
+                "grading": "sha256:297195459bcd29a602151256cdfb90901b01beca43590a9cb0e11776b49898e3"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:163fa92a50513bec2420c6d88e4f57d0697b1e8fe08299b8b1e6a497cd296e90"
+            },
+            "tool_profile": null,
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:906ab42c91cde9d631b32f68c91079b82123718643d7727f8e758b853f82c1a2",
+                "request_hash": "sha256:5d00b30bf6687f2bf4793150ef6c09a42e7914484852e8a1aa24bb24fcc55167"
+              }
+            ]
+          },
+          {
+            "task": "dev-compact",
+            "context_hash": "sha256:f6a268c5c02e25f48a727130e8cf9bdcee24142528d6e17000b5f20f314da663",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "analysis",
+                  "tools": false,
+                  "prompt_version": "file-analysis-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 4096,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "grading",
+                  "tools": false,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 4096,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 2,
+                "max_tool_calls": 0,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "analysis": "sha256:4fdb8c67ae13e164646b32588f336b0bd6c9bf5b7596dbf6525bed1a022b7e10",
+                "grading": "sha256:297195459bcd29a602151256cdfb90901b01beca43590a9cb0e11776b49898e3"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:163fa92a50513bec2420c6d88e4f57d0697b1e8fe08299b8b1e6a497cd296e90"
+            },
+            "tool_profile": null,
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:27d2532bf98df28abe13f56c3c39563ac78bccae69fcdbc7552eca53b3248dd6",
+                "request_hash": "sha256:d6df62bb11e5225e802a7634dfa1a0d13b5f8010afae43e7c13216cee677f808"
+              }
+            ]
+          },
+          {
+            "task": "dev-prob",
+            "context_hash": "sha256:8857a4602fa8ea06950a3bfd198ccea350a654b31f1f27489a355009067720c2",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "analysis",
+                  "tools": false,
+                  "prompt_version": "file-analysis-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 4096,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "grading",
+                  "tools": false,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 4096,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 2,
+                "max_tool_calls": 0,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "analysis": "sha256:4fdb8c67ae13e164646b32588f336b0bd6c9bf5b7596dbf6525bed1a022b7e10",
+                "grading": "sha256:297195459bcd29a602151256cdfb90901b01beca43590a9cb0e11776b49898e3"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:163fa92a50513bec2420c6d88e4f57d0697b1e8fe08299b8b1e6a497cd296e90"
+            },
+            "tool_profile": null,
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:91f0d24fafab4d85ba0099ed6eece9f6b53c6d1b21bb69c7d1864a9fc333a121",
+                "request_hash": "sha256:af81c04a659dd11952daee99e185d2a2372f7dcf0f6e115c9ce998d0518a8737"
+              }
+            ]
+          }
+        ]
+      },
+      "D": {
+        "manifest_hash": "sha256:2b92b1d93112166593b7566d422e85df0c1c930685154bc4f2446dd3ee681541",
+        "max_calls": 12,
+        "max_output_tokens": 24576,
+        "groups": [
+          {
+            "task": "dev-series",
+            "context_hash": "sha256:bda7ab57312f4c84d3570b227956f7c6b6cbbbeadd6553a1958358550c2e9e6a",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "analysis",
+                  "tools": false,
+                  "prompt_version": "file-analysis-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 2048,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "grading",
+                  "tools": true,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 3,
+                    "max_tool_calls": 4,
+                    "max_output_tokens_total": 6144,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 4,
+                "max_tool_calls": 4,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "analysis": "sha256:4fdb8c67ae13e164646b32588f336b0bd6c9bf5b7596dbf6525bed1a022b7e10",
+                "grading": "sha256:4656dc3bcf18de92ebfacde29aa6366ccec8dd7d1a2724b2b3333c61b66dcc8b"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:1f83df55ece8222d17d3d8cff51f453f768408d5627a894467f8401f807446fc"
+            },
+            "tool_profile": {
+              "hash": "sha256:f26ae76cd4d4cb20e1c510cbf5ed5f83f460f417bab8be216453b5e860e3e342",
+              "sandbox_image": "sha256:fa21cdea870a8737777d99099bdc130d9133b2fd2c2196eea5d46edde2b0ce63",
+              "schema_version": 1,
+              "tools": [
+                {
+                  "config": null,
+                  "description": "Execute Python 3.12.13 with SymPy 1.14.0 and mpmath 1.3.0. Print results. Fresh isolated environment per call; no network, host files, credentials, package installation or persistent state. Check assumptions and the exact student expression: computation of another expression proves nothing about it.",
+                  "name": "python_execute",
+                  "output_bytes": 16384,
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "maxLength": 32768,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ],
+                    "type": "object"
+                  },
+                  "version": "1"
+                }
+              ]
+            },
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:906ab42c91cde9d631b32f68c91079b82123718643d7727f8e758b853f82c1a2",
+                "request_hash": "sha256:5d00b30bf6687f2bf4793150ef6c09a42e7914484852e8a1aa24bb24fcc55167"
+              }
+            ]
+          },
+          {
+            "task": "dev-compact",
+            "context_hash": "sha256:f6a268c5c02e25f48a727130e8cf9bdcee24142528d6e17000b5f20f314da663",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "analysis",
+                  "tools": false,
+                  "prompt_version": "file-analysis-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 2048,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "grading",
+                  "tools": true,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 3,
+                    "max_tool_calls": 4,
+                    "max_output_tokens_total": 6144,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 4,
+                "max_tool_calls": 4,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "analysis": "sha256:4fdb8c67ae13e164646b32588f336b0bd6c9bf5b7596dbf6525bed1a022b7e10",
+                "grading": "sha256:4656dc3bcf18de92ebfacde29aa6366ccec8dd7d1a2724b2b3333c61b66dcc8b"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:1f83df55ece8222d17d3d8cff51f453f768408d5627a894467f8401f807446fc"
+            },
+            "tool_profile": {
+              "hash": "sha256:f26ae76cd4d4cb20e1c510cbf5ed5f83f460f417bab8be216453b5e860e3e342",
+              "sandbox_image": "sha256:fa21cdea870a8737777d99099bdc130d9133b2fd2c2196eea5d46edde2b0ce63",
+              "schema_version": 1,
+              "tools": [
+                {
+                  "config": null,
+                  "description": "Execute Python 3.12.13 with SymPy 1.14.0 and mpmath 1.3.0. Print results. Fresh isolated environment per call; no network, host files, credentials, package installation or persistent state. Check assumptions and the exact student expression: computation of another expression proves nothing about it.",
+                  "name": "python_execute",
+                  "output_bytes": 16384,
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "maxLength": 32768,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ],
+                    "type": "object"
+                  },
+                  "version": "1"
+                }
+              ]
+            },
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:27d2532bf98df28abe13f56c3c39563ac78bccae69fcdbc7552eca53b3248dd6",
+                "request_hash": "sha256:d6df62bb11e5225e802a7634dfa1a0d13b5f8010afae43e7c13216cee677f808"
+              }
+            ]
+          },
+          {
+            "task": "dev-prob",
+            "context_hash": "sha256:8857a4602fa8ea06950a3bfd198ccea350a654b31f1f27489a355009067720c2",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "analysis",
+                  "tools": false,
+                  "prompt_version": "file-analysis-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 2048,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "grading",
+                  "tools": true,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 3,
+                    "max_tool_calls": 4,
+                    "max_output_tokens_total": 6144,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 4,
+                "max_tool_calls": 4,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "analysis": "sha256:4fdb8c67ae13e164646b32588f336b0bd6c9bf5b7596dbf6525bed1a022b7e10",
+                "grading": "sha256:4656dc3bcf18de92ebfacde29aa6366ccec8dd7d1a2724b2b3333c61b66dcc8b"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:1f83df55ece8222d17d3d8cff51f453f768408d5627a894467f8401f807446fc"
+            },
+            "tool_profile": {
+              "hash": "sha256:f26ae76cd4d4cb20e1c510cbf5ed5f83f460f417bab8be216453b5e860e3e342",
+              "sandbox_image": "sha256:fa21cdea870a8737777d99099bdc130d9133b2fd2c2196eea5d46edde2b0ce63",
+              "schema_version": 1,
+              "tools": [
+                {
+                  "config": null,
+                  "description": "Execute Python 3.12.13 with SymPy 1.14.0 and mpmath 1.3.0. Print results. Fresh isolated environment per call; no network, host files, credentials, package installation or persistent state. Check assumptions and the exact student expression: computation of another expression proves nothing about it.",
+                  "name": "python_execute",
+                  "output_bytes": 16384,
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "maxLength": 32768,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ],
+                    "type": "object"
+                  },
+                  "version": "1"
+                }
+              ]
+            },
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:91f0d24fafab4d85ba0099ed6eece9f6b53c6d1b21bb69c7d1864a9fc333a121",
+                "request_hash": "sha256:af81c04a659dd11952daee99e185d2a2372f7dcf0f6e115c9ce998d0518a8737"
+              }
+            ]
+          }
+        ]
+      },
+      "E": {
+        "manifest_hash": "sha256:3497dbc6c99aab6719a70efb13bc2e7e4dfe15f886047ee7b77b856ad8458652",
+        "max_calls": 6,
+        "max_output_tokens": 24576,
+        "groups": [
+          {
+            "task": "dev-series",
+            "context_hash": "sha256:bda7ab57312f4c84d3570b227956f7c6b6cbbbeadd6553a1958358550c2e9e6a",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "decompose",
+                  "tools": false,
+                  "prompt_version": "file-decompose-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 4096,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "grading",
+                  "tools": false,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 4096,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 2,
+                "max_tool_calls": 0,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "decompose": "sha256:90c2ee08aa3a4b2a1d54d32abce3289a6118cb8d9fa4c7cc09b168e4aef89dee",
+                "grading": "sha256:297195459bcd29a602151256cdfb90901b01beca43590a9cb0e11776b49898e3"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:87c3c26ae832f7ab5eb84574788e0f50beaeb7512d5cd23726f8e8b752d14d86"
+            },
+            "tool_profile": null,
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:906ab42c91cde9d631b32f68c91079b82123718643d7727f8e758b853f82c1a2",
+                "request_hash": "sha256:5d00b30bf6687f2bf4793150ef6c09a42e7914484852e8a1aa24bb24fcc55167"
+              }
+            ]
+          },
+          {
+            "task": "dev-compact",
+            "context_hash": "sha256:f6a268c5c02e25f48a727130e8cf9bdcee24142528d6e17000b5f20f314da663",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "decompose",
+                  "tools": false,
+                  "prompt_version": "file-decompose-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 4096,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "grading",
+                  "tools": false,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 4096,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 2,
+                "max_tool_calls": 0,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "decompose": "sha256:90c2ee08aa3a4b2a1d54d32abce3289a6118cb8d9fa4c7cc09b168e4aef89dee",
+                "grading": "sha256:297195459bcd29a602151256cdfb90901b01beca43590a9cb0e11776b49898e3"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:87c3c26ae832f7ab5eb84574788e0f50beaeb7512d5cd23726f8e8b752d14d86"
+            },
+            "tool_profile": null,
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:27d2532bf98df28abe13f56c3c39563ac78bccae69fcdbc7552eca53b3248dd6",
+                "request_hash": "sha256:d6df62bb11e5225e802a7634dfa1a0d13b5f8010afae43e7c13216cee677f808"
+              }
+            ]
+          },
+          {
+            "task": "dev-prob",
+            "context_hash": "sha256:8857a4602fa8ea06950a3bfd198ccea350a654b31f1f27489a355009067720c2",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "decompose",
+                  "tools": false,
+                  "prompt_version": "file-decompose-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 4096,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "grading",
+                  "tools": false,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 4096,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 2,
+                "max_tool_calls": 0,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "decompose": "sha256:90c2ee08aa3a4b2a1d54d32abce3289a6118cb8d9fa4c7cc09b168e4aef89dee",
+                "grading": "sha256:297195459bcd29a602151256cdfb90901b01beca43590a9cb0e11776b49898e3"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:87c3c26ae832f7ab5eb84574788e0f50beaeb7512d5cd23726f8e8b752d14d86"
+            },
+            "tool_profile": null,
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:91f0d24fafab4d85ba0099ed6eece9f6b53c6d1b21bb69c7d1864a9fc333a121",
+                "request_hash": "sha256:af81c04a659dd11952daee99e185d2a2372f7dcf0f6e115c9ce998d0518a8737"
+              }
+            ]
+          }
+        ]
+      },
+      "F": {
+        "manifest_hash": "sha256:57f095fd53cbd7d8547291a03eba26f0abff6999fa63df1050b7a5f8e8538d67",
+        "max_calls": 9,
+        "max_output_tokens": 24576,
+        "groups": [
+          {
+            "task": "dev-series",
+            "context_hash": "sha256:bda7ab57312f4c84d3570b227956f7c6b6cbbbeadd6553a1958358550c2e9e6a",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "decompose",
+                  "tools": false,
+                  "prompt_version": "file-decompose-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 2730,
+                    "timeout_ms": 40000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "analysis",
+                  "tools": false,
+                  "prompt_version": "file-analysis-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 2731,
+                    "timeout_ms": 40000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "grading",
+                  "tools": false,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 2731,
+                    "timeout_ms": 40000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 3,
+                "max_tool_calls": 0,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "decompose": "sha256:90c2ee08aa3a4b2a1d54d32abce3289a6118cb8d9fa4c7cc09b168e4aef89dee",
+                "analysis": "sha256:4fdb8c67ae13e164646b32588f336b0bd6c9bf5b7596dbf6525bed1a022b7e10",
+                "grading": "sha256:297195459bcd29a602151256cdfb90901b01beca43590a9cb0e11776b49898e3"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:515f327a160403f65bfd6099c5aadb04f7df65ca34ae6fd6feb5c6412f2364e0"
+            },
+            "tool_profile": null,
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:906ab42c91cde9d631b32f68c91079b82123718643d7727f8e758b853f82c1a2",
+                "request_hash": "sha256:5d00b30bf6687f2bf4793150ef6c09a42e7914484852e8a1aa24bb24fcc55167"
+              }
+            ]
+          },
+          {
+            "task": "dev-compact",
+            "context_hash": "sha256:f6a268c5c02e25f48a727130e8cf9bdcee24142528d6e17000b5f20f314da663",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "decompose",
+                  "tools": false,
+                  "prompt_version": "file-decompose-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 2730,
+                    "timeout_ms": 40000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "analysis",
+                  "tools": false,
+                  "prompt_version": "file-analysis-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 2731,
+                    "timeout_ms": 40000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "grading",
+                  "tools": false,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 2731,
+                    "timeout_ms": 40000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 3,
+                "max_tool_calls": 0,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "decompose": "sha256:90c2ee08aa3a4b2a1d54d32abce3289a6118cb8d9fa4c7cc09b168e4aef89dee",
+                "analysis": "sha256:4fdb8c67ae13e164646b32588f336b0bd6c9bf5b7596dbf6525bed1a022b7e10",
+                "grading": "sha256:297195459bcd29a602151256cdfb90901b01beca43590a9cb0e11776b49898e3"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:515f327a160403f65bfd6099c5aadb04f7df65ca34ae6fd6feb5c6412f2364e0"
+            },
+            "tool_profile": null,
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:27d2532bf98df28abe13f56c3c39563ac78bccae69fcdbc7552eca53b3248dd6",
+                "request_hash": "sha256:d6df62bb11e5225e802a7634dfa1a0d13b5f8010afae43e7c13216cee677f808"
+              }
+            ]
+          },
+          {
+            "task": "dev-prob",
+            "context_hash": "sha256:8857a4602fa8ea06950a3bfd198ccea350a654b31f1f27489a355009067720c2",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "decompose",
+                  "tools": false,
+                  "prompt_version": "file-decompose-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 2730,
+                    "timeout_ms": 40000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "analysis",
+                  "tools": false,
+                  "prompt_version": "file-analysis-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 2731,
+                    "timeout_ms": 40000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "grading",
+                  "tools": false,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 2731,
+                    "timeout_ms": 40000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 3,
+                "max_tool_calls": 0,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "decompose": "sha256:90c2ee08aa3a4b2a1d54d32abce3289a6118cb8d9fa4c7cc09b168e4aef89dee",
+                "analysis": "sha256:4fdb8c67ae13e164646b32588f336b0bd6c9bf5b7596dbf6525bed1a022b7e10",
+                "grading": "sha256:297195459bcd29a602151256cdfb90901b01beca43590a9cb0e11776b49898e3"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:515f327a160403f65bfd6099c5aadb04f7df65ca34ae6fd6feb5c6412f2364e0"
+            },
+            "tool_profile": null,
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:91f0d24fafab4d85ba0099ed6eece9f6b53c6d1b21bb69c7d1864a9fc333a121",
+                "request_hash": "sha256:af81c04a659dd11952daee99e185d2a2372f7dcf0f6e115c9ce998d0518a8737"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "test": {
+      "A": {
+        "manifest_hash": "sha256:7a50c2678fc7f15aaf1f459660aea5021c32e346c45425ddb871a1b1713f3d12",
+        "max_calls": 12,
+        "max_output_tokens": 98304,
+        "groups": [
+          {
+            "task": "b1-int",
+            "context_hash": "sha256:f29dd2b63ac7440b9cf5d01cccd927bc12b5adc2fedfa90b62f05d7e229f86dc",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "grading",
+                  "tools": false,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 8192,
+                    "timeout_ms": 120000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 1,
+                "max_tool_calls": 0,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "grading": "sha256:297195459bcd29a602151256cdfb90901b01beca43590a9cb0e11776b49898e3"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:2b7f58f673d8ebd991f249aac96f89950fb62d987af75a4a73c30f4c4cd9e6e9"
+            },
+            "tool_profile": null,
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:ec6a61911e0b36dabef82707b12b2712c60d34dadeb8cea4d6108da4bbbd777a",
+                "request_hash": "sha256:b88e03526d914d11f248ffe028b0ba977b63fdb07e3a3478e40f62a5b570e2e5"
+              },
+              {
+                "id": "work-02",
+                "submission_hash": "sha256:9011cc66165d767abb6b659812caa1a5cfd8118138a726ccf7d7338456f2009d",
+                "request_hash": "sha256:97f09610c475c6275ffd191f4e349d6298bcd39261cade050087ac33308f888c"
+              },
+              {
+                "id": "work-03",
+                "submission_hash": "sha256:88a5b22ad302f7004081af80ea629d0a25237209716aa7dfe4db9e1d39ed2f87",
+                "request_hash": "sha256:24524c505f39958902492eebc02aaec536c3b50d36a3293a1f2a3ee4fba9b213"
+              },
+              {
+                "id": "work-04",
+                "submission_hash": "sha256:55da7a3804b7431c385389764302feb870b4d806869ab9ccff3f95a6e844d416",
+                "request_hash": "sha256:2c4883022751038d5140ab768bdfc61e917e597889a93d5ddd2de685b61cc938"
+              }
+            ]
+          },
+          {
+            "task": "ai-fun",
+            "context_hash": "sha256:2347b04e7e7a1867ba643694869fdd7fe725dac7099782c684f1392b1e58b484",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "grading",
+                  "tools": false,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 8192,
+                    "timeout_ms": 120000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 1,
+                "max_tool_calls": 0,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "grading": "sha256:297195459bcd29a602151256cdfb90901b01beca43590a9cb0e11776b49898e3"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:2b7f58f673d8ebd991f249aac96f89950fb62d987af75a4a73c30f4c4cd9e6e9"
+            },
+            "tool_profile": null,
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:0340671f0a2ec78f19647535648bbc68c16893106f91d36cd165c1489fa3dea6",
+                "request_hash": "sha256:1cab4687e67a61a0e4f264f124b667636adf3d5aeab98cc666abbfa7f3dcb645"
+              },
+              {
+                "id": "work-02",
+                "submission_hash": "sha256:bfb846e05436b713f1e21b220806a5850bcc27fb8a3f1d1f5c161e24e1945b77",
+                "request_hash": "sha256:0d9a23e1e57ffd987ae6ffe65a05bac21b69d507ed125102e7dc07e9c29a9511"
+              },
+              {
+                "id": "work-03",
+                "submission_hash": "sha256:6830f6b01226a067be6bb70187334fb71b17c36ab18aea39d3e76b54d38979be",
+                "request_hash": "sha256:f1c845d8587dbd533354d5820e376db24ff9dd6c54f2521d508fd875bc04e83f"
+              },
+              {
+                "id": "work-04",
+                "submission_hash": "sha256:b3634e18ee759bab37df1794cd1ca946f8f3f10261ea6591ee665b98b01a3e6d",
+                "request_hash": "sha256:12363c79b55f75fcb7aaf9087694d29e40adec1f9ee5f5d64557b97d29bf8195"
+              }
+            ]
+          },
+          {
+            "task": "aiv-complex",
+            "context_hash": "sha256:96aa9b853b41450cf9090cab4776fb8726e2537b7c34d7f1be41d62d25820f2c",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "grading",
+                  "tools": false,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 8192,
+                    "timeout_ms": 120000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 1,
+                "max_tool_calls": 0,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "grading": "sha256:297195459bcd29a602151256cdfb90901b01beca43590a9cb0e11776b49898e3"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:2b7f58f673d8ebd991f249aac96f89950fb62d987af75a4a73c30f4c4cd9e6e9"
+            },
+            "tool_profile": null,
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:14bd76cb4365bcff4c166d51a1eb58585513e616557f391822fcdab058e36caf",
+                "request_hash": "sha256:d9979b321c7f9489a85c8bd1cd2da10df66a7ec5e183959908ec5658110f0c84"
+              },
+              {
+                "id": "work-02",
+                "submission_hash": "sha256:3751ae3bf3194806b1bf66f5f8f374a96036da49fcfe8362524f16da3475270f",
+                "request_hash": "sha256:ae6d7f3464b131bfe6c76ea0c0ac814b15d3dae4adbe40be802f1065daa0b782"
+              },
+              {
+                "id": "work-03",
+                "submission_hash": "sha256:f440e28cd8711e4199e2c2a429f03b2b59d0916ad8be1a6355032ffb0bf0b3f0",
+                "request_hash": "sha256:f649274aa967dce669e08683b180d1c73277971c68ff0a9fbf8eef205856d47d"
+              },
+              {
+                "id": "work-04",
+                "submission_hash": "sha256:c01e3cd98109a2cd1225ad34e92f94d12d728aa7aa38e65f0cb03034054c095f",
+                "request_hash": "sha256:cd7efaac785199edb2ce4c6b8780e1671ddbaa5073a3416e927e26c5dd7fa192"
+              }
+            ]
+          }
+        ]
+      },
+      "B": {
+        "manifest_hash": "sha256:4b47d69d4d7ae8c7cd2e46245a28ceb7ab4615eda0d73c42a62ee27c4f0db49c",
+        "max_calls": 36,
+        "max_output_tokens": 98304,
+        "groups": [
+          {
+            "task": "b1-int",
+            "context_hash": "sha256:f29dd2b63ac7440b9cf5d01cccd927bc12b5adc2fedfa90b62f05d7e229f86dc",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "grading",
+                  "tools": true,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 3,
+                    "max_tool_calls": 4,
+                    "max_output_tokens_total": 8192,
+                    "timeout_ms": 120000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 3,
+                "max_tool_calls": 4,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "grading": "sha256:4656dc3bcf18de92ebfacde29aa6366ccec8dd7d1a2724b2b3333c61b66dcc8b"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:e534baf584e2cd99da63045ceea2e07732915c40c941a0879d9b3f979cc02f9a"
+            },
+            "tool_profile": {
+              "hash": "sha256:8917ea03f94686608de2c9dd1c442877a54dd00df876f95b912fdebcc9fb4eb3",
+              "sandbox_image": "sha256:fa21cdea870a8737777d99099bdc130d9133b2fd2c2196eea5d46edde2b0ce63",
+              "schema_version": 1,
+              "tools": [
+                {
+                  "config": null,
+                  "description": "Execute Python 3.12.13 with SymPy 1.14.0 and mpmath 1.3.0. Print results. Fresh isolated environment per call; no network, host files, credentials, package installation or persistent state. Check assumptions and the exact student expression: computation of another expression proves nothing about it.",
+                  "name": "python_execute",
+                  "output_bytes": 16384,
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "maxLength": 32768,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ],
+                    "type": "object"
+                  },
+                  "version": "1"
+                },
+                {
+                  "config": {
+                    "initial": "0",
+                    "integrand": [
+                      {
+                        "c": "4",
+                        "p": 1,
+                        "q": 1
+                      }
+                    ]
+                  },
+                  "metadata_hash": "sha256:e50a01289a915794a9f9b7599419e6fa30f5ee0dba70bbc5290715cbdb3213c0",
+                  "name": "check_antiderivative",
+                  "output_bytes": 8192,
+                  "source_hash": "sha256:bf33e8befdf181636cc0f116c0664b7540643834bc6cf15f46e12479a14143d2",
+                  "version": "1"
+                }
+              ]
+            },
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:ec6a61911e0b36dabef82707b12b2712c60d34dadeb8cea4d6108da4bbbd777a",
+                "request_hash": "sha256:b88e03526d914d11f248ffe028b0ba977b63fdb07e3a3478e40f62a5b570e2e5"
+              },
+              {
+                "id": "work-02",
+                "submission_hash": "sha256:9011cc66165d767abb6b659812caa1a5cfd8118138a726ccf7d7338456f2009d",
+                "request_hash": "sha256:97f09610c475c6275ffd191f4e349d6298bcd39261cade050087ac33308f888c"
+              },
+              {
+                "id": "work-03",
+                "submission_hash": "sha256:88a5b22ad302f7004081af80ea629d0a25237209716aa7dfe4db9e1d39ed2f87",
+                "request_hash": "sha256:24524c505f39958902492eebc02aaec536c3b50d36a3293a1f2a3ee4fba9b213"
+              },
+              {
+                "id": "work-04",
+                "submission_hash": "sha256:55da7a3804b7431c385389764302feb870b4d806869ab9ccff3f95a6e844d416",
+                "request_hash": "sha256:2c4883022751038d5140ab768bdfc61e917e597889a93d5ddd2de685b61cc938"
+              }
+            ]
+          },
+          {
+            "task": "ai-fun",
+            "context_hash": "sha256:2347b04e7e7a1867ba643694869fdd7fe725dac7099782c684f1392b1e58b484",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "grading",
+                  "tools": true,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 3,
+                    "max_tool_calls": 4,
+                    "max_output_tokens_total": 8192,
+                    "timeout_ms": 120000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 3,
+                "max_tool_calls": 4,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "grading": "sha256:4656dc3bcf18de92ebfacde29aa6366ccec8dd7d1a2724b2b3333c61b66dcc8b"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:e534baf584e2cd99da63045ceea2e07732915c40c941a0879d9b3f979cc02f9a"
+            },
+            "tool_profile": {
+              "hash": "sha256:f26ae76cd4d4cb20e1c510cbf5ed5f83f460f417bab8be216453b5e860e3e342",
+              "sandbox_image": "sha256:fa21cdea870a8737777d99099bdc130d9133b2fd2c2196eea5d46edde2b0ce63",
+              "schema_version": 1,
+              "tools": [
+                {
+                  "config": null,
+                  "description": "Execute Python 3.12.13 with SymPy 1.14.0 and mpmath 1.3.0. Print results. Fresh isolated environment per call; no network, host files, credentials, package installation or persistent state. Check assumptions and the exact student expression: computation of another expression proves nothing about it.",
+                  "name": "python_execute",
+                  "output_bytes": 16384,
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "maxLength": 32768,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ],
+                    "type": "object"
+                  },
+                  "version": "1"
+                }
+              ]
+            },
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:0340671f0a2ec78f19647535648bbc68c16893106f91d36cd165c1489fa3dea6",
+                "request_hash": "sha256:1cab4687e67a61a0e4f264f124b667636adf3d5aeab98cc666abbfa7f3dcb645"
+              },
+              {
+                "id": "work-02",
+                "submission_hash": "sha256:bfb846e05436b713f1e21b220806a5850bcc27fb8a3f1d1f5c161e24e1945b77",
+                "request_hash": "sha256:0d9a23e1e57ffd987ae6ffe65a05bac21b69d507ed125102e7dc07e9c29a9511"
+              },
+              {
+                "id": "work-03",
+                "submission_hash": "sha256:6830f6b01226a067be6bb70187334fb71b17c36ab18aea39d3e76b54d38979be",
+                "request_hash": "sha256:f1c845d8587dbd533354d5820e376db24ff9dd6c54f2521d508fd875bc04e83f"
+              },
+              {
+                "id": "work-04",
+                "submission_hash": "sha256:b3634e18ee759bab37df1794cd1ca946f8f3f10261ea6591ee665b98b01a3e6d",
+                "request_hash": "sha256:12363c79b55f75fcb7aaf9087694d29e40adec1f9ee5f5d64557b97d29bf8195"
+              }
+            ]
+          },
+          {
+            "task": "aiv-complex",
+            "context_hash": "sha256:96aa9b853b41450cf9090cab4776fb8726e2537b7c34d7f1be41d62d25820f2c",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "grading",
+                  "tools": true,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 3,
+                    "max_tool_calls": 4,
+                    "max_output_tokens_total": 8192,
+                    "timeout_ms": 120000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 3,
+                "max_tool_calls": 4,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "grading": "sha256:4656dc3bcf18de92ebfacde29aa6366ccec8dd7d1a2724b2b3333c61b66dcc8b"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:e534baf584e2cd99da63045ceea2e07732915c40c941a0879d9b3f979cc02f9a"
+            },
+            "tool_profile": {
+              "hash": "sha256:f26ae76cd4d4cb20e1c510cbf5ed5f83f460f417bab8be216453b5e860e3e342",
+              "sandbox_image": "sha256:fa21cdea870a8737777d99099bdc130d9133b2fd2c2196eea5d46edde2b0ce63",
+              "schema_version": 1,
+              "tools": [
+                {
+                  "config": null,
+                  "description": "Execute Python 3.12.13 with SymPy 1.14.0 and mpmath 1.3.0. Print results. Fresh isolated environment per call; no network, host files, credentials, package installation or persistent state. Check assumptions and the exact student expression: computation of another expression proves nothing about it.",
+                  "name": "python_execute",
+                  "output_bytes": 16384,
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "maxLength": 32768,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ],
+                    "type": "object"
+                  },
+                  "version": "1"
+                }
+              ]
+            },
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:14bd76cb4365bcff4c166d51a1eb58585513e616557f391822fcdab058e36caf",
+                "request_hash": "sha256:d9979b321c7f9489a85c8bd1cd2da10df66a7ec5e183959908ec5658110f0c84"
+              },
+              {
+                "id": "work-02",
+                "submission_hash": "sha256:3751ae3bf3194806b1bf66f5f8f374a96036da49fcfe8362524f16da3475270f",
+                "request_hash": "sha256:ae6d7f3464b131bfe6c76ea0c0ac814b15d3dae4adbe40be802f1065daa0b782"
+              },
+              {
+                "id": "work-03",
+                "submission_hash": "sha256:f440e28cd8711e4199e2c2a429f03b2b59d0916ad8be1a6355032ffb0bf0b3f0",
+                "request_hash": "sha256:f649274aa967dce669e08683b180d1c73277971c68ff0a9fbf8eef205856d47d"
+              },
+              {
+                "id": "work-04",
+                "submission_hash": "sha256:c01e3cd98109a2cd1225ad34e92f94d12d728aa7aa38e65f0cb03034054c095f",
+                "request_hash": "sha256:cd7efaac785199edb2ce4c6b8780e1671ddbaa5073a3416e927e26c5dd7fa192"
+              }
+            ]
+          }
+        ]
+      },
+      "C": {
+        "manifest_hash": "sha256:518e09ef276032be98283f94c879d5f52be39092ac71545fed1530ca2bcc6681",
+        "max_calls": 24,
+        "max_output_tokens": 98304,
+        "groups": [
+          {
+            "task": "b1-int",
+            "context_hash": "sha256:f29dd2b63ac7440b9cf5d01cccd927bc12b5adc2fedfa90b62f05d7e229f86dc",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "analysis",
+                  "tools": false,
+                  "prompt_version": "file-analysis-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 4096,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "grading",
+                  "tools": false,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 4096,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 2,
+                "max_tool_calls": 0,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "analysis": "sha256:4fdb8c67ae13e164646b32588f336b0bd6c9bf5b7596dbf6525bed1a022b7e10",
+                "grading": "sha256:297195459bcd29a602151256cdfb90901b01beca43590a9cb0e11776b49898e3"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:163fa92a50513bec2420c6d88e4f57d0697b1e8fe08299b8b1e6a497cd296e90"
+            },
+            "tool_profile": null,
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:ec6a61911e0b36dabef82707b12b2712c60d34dadeb8cea4d6108da4bbbd777a",
+                "request_hash": "sha256:b88e03526d914d11f248ffe028b0ba977b63fdb07e3a3478e40f62a5b570e2e5"
+              },
+              {
+                "id": "work-02",
+                "submission_hash": "sha256:9011cc66165d767abb6b659812caa1a5cfd8118138a726ccf7d7338456f2009d",
+                "request_hash": "sha256:97f09610c475c6275ffd191f4e349d6298bcd39261cade050087ac33308f888c"
+              },
+              {
+                "id": "work-03",
+                "submission_hash": "sha256:88a5b22ad302f7004081af80ea629d0a25237209716aa7dfe4db9e1d39ed2f87",
+                "request_hash": "sha256:24524c505f39958902492eebc02aaec536c3b50d36a3293a1f2a3ee4fba9b213"
+              },
+              {
+                "id": "work-04",
+                "submission_hash": "sha256:55da7a3804b7431c385389764302feb870b4d806869ab9ccff3f95a6e844d416",
+                "request_hash": "sha256:2c4883022751038d5140ab768bdfc61e917e597889a93d5ddd2de685b61cc938"
+              }
+            ]
+          },
+          {
+            "task": "ai-fun",
+            "context_hash": "sha256:2347b04e7e7a1867ba643694869fdd7fe725dac7099782c684f1392b1e58b484",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "analysis",
+                  "tools": false,
+                  "prompt_version": "file-analysis-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 4096,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "grading",
+                  "tools": false,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 4096,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 2,
+                "max_tool_calls": 0,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "analysis": "sha256:4fdb8c67ae13e164646b32588f336b0bd6c9bf5b7596dbf6525bed1a022b7e10",
+                "grading": "sha256:297195459bcd29a602151256cdfb90901b01beca43590a9cb0e11776b49898e3"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:163fa92a50513bec2420c6d88e4f57d0697b1e8fe08299b8b1e6a497cd296e90"
+            },
+            "tool_profile": null,
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:0340671f0a2ec78f19647535648bbc68c16893106f91d36cd165c1489fa3dea6",
+                "request_hash": "sha256:1cab4687e67a61a0e4f264f124b667636adf3d5aeab98cc666abbfa7f3dcb645"
+              },
+              {
+                "id": "work-02",
+                "submission_hash": "sha256:bfb846e05436b713f1e21b220806a5850bcc27fb8a3f1d1f5c161e24e1945b77",
+                "request_hash": "sha256:0d9a23e1e57ffd987ae6ffe65a05bac21b69d507ed125102e7dc07e9c29a9511"
+              },
+              {
+                "id": "work-03",
+                "submission_hash": "sha256:6830f6b01226a067be6bb70187334fb71b17c36ab18aea39d3e76b54d38979be",
+                "request_hash": "sha256:f1c845d8587dbd533354d5820e376db24ff9dd6c54f2521d508fd875bc04e83f"
+              },
+              {
+                "id": "work-04",
+                "submission_hash": "sha256:b3634e18ee759bab37df1794cd1ca946f8f3f10261ea6591ee665b98b01a3e6d",
+                "request_hash": "sha256:12363c79b55f75fcb7aaf9087694d29e40adec1f9ee5f5d64557b97d29bf8195"
+              }
+            ]
+          },
+          {
+            "task": "aiv-complex",
+            "context_hash": "sha256:96aa9b853b41450cf9090cab4776fb8726e2537b7c34d7f1be41d62d25820f2c",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "analysis",
+                  "tools": false,
+                  "prompt_version": "file-analysis-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 4096,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "grading",
+                  "tools": false,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 4096,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 2,
+                "max_tool_calls": 0,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "analysis": "sha256:4fdb8c67ae13e164646b32588f336b0bd6c9bf5b7596dbf6525bed1a022b7e10",
+                "grading": "sha256:297195459bcd29a602151256cdfb90901b01beca43590a9cb0e11776b49898e3"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:163fa92a50513bec2420c6d88e4f57d0697b1e8fe08299b8b1e6a497cd296e90"
+            },
+            "tool_profile": null,
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:14bd76cb4365bcff4c166d51a1eb58585513e616557f391822fcdab058e36caf",
+                "request_hash": "sha256:d9979b321c7f9489a85c8bd1cd2da10df66a7ec5e183959908ec5658110f0c84"
+              },
+              {
+                "id": "work-02",
+                "submission_hash": "sha256:3751ae3bf3194806b1bf66f5f8f374a96036da49fcfe8362524f16da3475270f",
+                "request_hash": "sha256:ae6d7f3464b131bfe6c76ea0c0ac814b15d3dae4adbe40be802f1065daa0b782"
+              },
+              {
+                "id": "work-03",
+                "submission_hash": "sha256:f440e28cd8711e4199e2c2a429f03b2b59d0916ad8be1a6355032ffb0bf0b3f0",
+                "request_hash": "sha256:f649274aa967dce669e08683b180d1c73277971c68ff0a9fbf8eef205856d47d"
+              },
+              {
+                "id": "work-04",
+                "submission_hash": "sha256:c01e3cd98109a2cd1225ad34e92f94d12d728aa7aa38e65f0cb03034054c095f",
+                "request_hash": "sha256:cd7efaac785199edb2ce4c6b8780e1671ddbaa5073a3416e927e26c5dd7fa192"
+              }
+            ]
+          }
+        ]
+      },
+      "D": {
+        "manifest_hash": "sha256:2428dcaff2e72ab4acd050f35d63cd459f9dc592d9e26ac68245b529fdcdb4df",
+        "max_calls": 48,
+        "max_output_tokens": 98304,
+        "groups": [
+          {
+            "task": "b1-int",
+            "context_hash": "sha256:f29dd2b63ac7440b9cf5d01cccd927bc12b5adc2fedfa90b62f05d7e229f86dc",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "analysis",
+                  "tools": false,
+                  "prompt_version": "file-analysis-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 2048,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "grading",
+                  "tools": true,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 3,
+                    "max_tool_calls": 4,
+                    "max_output_tokens_total": 6144,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 4,
+                "max_tool_calls": 4,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "analysis": "sha256:4fdb8c67ae13e164646b32588f336b0bd6c9bf5b7596dbf6525bed1a022b7e10",
+                "grading": "sha256:4656dc3bcf18de92ebfacde29aa6366ccec8dd7d1a2724b2b3333c61b66dcc8b"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:1f83df55ece8222d17d3d8cff51f453f768408d5627a894467f8401f807446fc"
+            },
+            "tool_profile": {
+              "hash": "sha256:8917ea03f94686608de2c9dd1c442877a54dd00df876f95b912fdebcc9fb4eb3",
+              "sandbox_image": "sha256:fa21cdea870a8737777d99099bdc130d9133b2fd2c2196eea5d46edde2b0ce63",
+              "schema_version": 1,
+              "tools": [
+                {
+                  "config": null,
+                  "description": "Execute Python 3.12.13 with SymPy 1.14.0 and mpmath 1.3.0. Print results. Fresh isolated environment per call; no network, host files, credentials, package installation or persistent state. Check assumptions and the exact student expression: computation of another expression proves nothing about it.",
+                  "name": "python_execute",
+                  "output_bytes": 16384,
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "maxLength": 32768,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ],
+                    "type": "object"
+                  },
+                  "version": "1"
+                },
+                {
+                  "config": {
+                    "initial": "0",
+                    "integrand": [
+                      {
+                        "c": "4",
+                        "p": 1,
+                        "q": 1
+                      }
+                    ]
+                  },
+                  "metadata_hash": "sha256:e50a01289a915794a9f9b7599419e6fa30f5ee0dba70bbc5290715cbdb3213c0",
+                  "name": "check_antiderivative",
+                  "output_bytes": 8192,
+                  "source_hash": "sha256:bf33e8befdf181636cc0f116c0664b7540643834bc6cf15f46e12479a14143d2",
+                  "version": "1"
+                }
+              ]
+            },
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:ec6a61911e0b36dabef82707b12b2712c60d34dadeb8cea4d6108da4bbbd777a",
+                "request_hash": "sha256:b88e03526d914d11f248ffe028b0ba977b63fdb07e3a3478e40f62a5b570e2e5"
+              },
+              {
+                "id": "work-02",
+                "submission_hash": "sha256:9011cc66165d767abb6b659812caa1a5cfd8118138a726ccf7d7338456f2009d",
+                "request_hash": "sha256:97f09610c475c6275ffd191f4e349d6298bcd39261cade050087ac33308f888c"
+              },
+              {
+                "id": "work-03",
+                "submission_hash": "sha256:88a5b22ad302f7004081af80ea629d0a25237209716aa7dfe4db9e1d39ed2f87",
+                "request_hash": "sha256:24524c505f39958902492eebc02aaec536c3b50d36a3293a1f2a3ee4fba9b213"
+              },
+              {
+                "id": "work-04",
+                "submission_hash": "sha256:55da7a3804b7431c385389764302feb870b4d806869ab9ccff3f95a6e844d416",
+                "request_hash": "sha256:2c4883022751038d5140ab768bdfc61e917e597889a93d5ddd2de685b61cc938"
+              }
+            ]
+          },
+          {
+            "task": "ai-fun",
+            "context_hash": "sha256:2347b04e7e7a1867ba643694869fdd7fe725dac7099782c684f1392b1e58b484",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "analysis",
+                  "tools": false,
+                  "prompt_version": "file-analysis-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 2048,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "grading",
+                  "tools": true,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 3,
+                    "max_tool_calls": 4,
+                    "max_output_tokens_total": 6144,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 4,
+                "max_tool_calls": 4,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "analysis": "sha256:4fdb8c67ae13e164646b32588f336b0bd6c9bf5b7596dbf6525bed1a022b7e10",
+                "grading": "sha256:4656dc3bcf18de92ebfacde29aa6366ccec8dd7d1a2724b2b3333c61b66dcc8b"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:1f83df55ece8222d17d3d8cff51f453f768408d5627a894467f8401f807446fc"
+            },
+            "tool_profile": {
+              "hash": "sha256:f26ae76cd4d4cb20e1c510cbf5ed5f83f460f417bab8be216453b5e860e3e342",
+              "sandbox_image": "sha256:fa21cdea870a8737777d99099bdc130d9133b2fd2c2196eea5d46edde2b0ce63",
+              "schema_version": 1,
+              "tools": [
+                {
+                  "config": null,
+                  "description": "Execute Python 3.12.13 with SymPy 1.14.0 and mpmath 1.3.0. Print results. Fresh isolated environment per call; no network, host files, credentials, package installation or persistent state. Check assumptions and the exact student expression: computation of another expression proves nothing about it.",
+                  "name": "python_execute",
+                  "output_bytes": 16384,
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "maxLength": 32768,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ],
+                    "type": "object"
+                  },
+                  "version": "1"
+                }
+              ]
+            },
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:0340671f0a2ec78f19647535648bbc68c16893106f91d36cd165c1489fa3dea6",
+                "request_hash": "sha256:1cab4687e67a61a0e4f264f124b667636adf3d5aeab98cc666abbfa7f3dcb645"
+              },
+              {
+                "id": "work-02",
+                "submission_hash": "sha256:bfb846e05436b713f1e21b220806a5850bcc27fb8a3f1d1f5c161e24e1945b77",
+                "request_hash": "sha256:0d9a23e1e57ffd987ae6ffe65a05bac21b69d507ed125102e7dc07e9c29a9511"
+              },
+              {
+                "id": "work-03",
+                "submission_hash": "sha256:6830f6b01226a067be6bb70187334fb71b17c36ab18aea39d3e76b54d38979be",
+                "request_hash": "sha256:f1c845d8587dbd533354d5820e376db24ff9dd6c54f2521d508fd875bc04e83f"
+              },
+              {
+                "id": "work-04",
+                "submission_hash": "sha256:b3634e18ee759bab37df1794cd1ca946f8f3f10261ea6591ee665b98b01a3e6d",
+                "request_hash": "sha256:12363c79b55f75fcb7aaf9087694d29e40adec1f9ee5f5d64557b97d29bf8195"
+              }
+            ]
+          },
+          {
+            "task": "aiv-complex",
+            "context_hash": "sha256:96aa9b853b41450cf9090cab4776fb8726e2537b7c34d7f1be41d62d25820f2c",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "analysis",
+                  "tools": false,
+                  "prompt_version": "file-analysis-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 2048,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "grading",
+                  "tools": true,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 3,
+                    "max_tool_calls": 4,
+                    "max_output_tokens_total": 6144,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 4,
+                "max_tool_calls": 4,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "analysis": "sha256:4fdb8c67ae13e164646b32588f336b0bd6c9bf5b7596dbf6525bed1a022b7e10",
+                "grading": "sha256:4656dc3bcf18de92ebfacde29aa6366ccec8dd7d1a2724b2b3333c61b66dcc8b"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:1f83df55ece8222d17d3d8cff51f453f768408d5627a894467f8401f807446fc"
+            },
+            "tool_profile": {
+              "hash": "sha256:f26ae76cd4d4cb20e1c510cbf5ed5f83f460f417bab8be216453b5e860e3e342",
+              "sandbox_image": "sha256:fa21cdea870a8737777d99099bdc130d9133b2fd2c2196eea5d46edde2b0ce63",
+              "schema_version": 1,
+              "tools": [
+                {
+                  "config": null,
+                  "description": "Execute Python 3.12.13 with SymPy 1.14.0 and mpmath 1.3.0. Print results. Fresh isolated environment per call; no network, host files, credentials, package installation or persistent state. Check assumptions and the exact student expression: computation of another expression proves nothing about it.",
+                  "name": "python_execute",
+                  "output_bytes": 16384,
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "maxLength": 32768,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ],
+                    "type": "object"
+                  },
+                  "version": "1"
+                }
+              ]
+            },
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:14bd76cb4365bcff4c166d51a1eb58585513e616557f391822fcdab058e36caf",
+                "request_hash": "sha256:d9979b321c7f9489a85c8bd1cd2da10df66a7ec5e183959908ec5658110f0c84"
+              },
+              {
+                "id": "work-02",
+                "submission_hash": "sha256:3751ae3bf3194806b1bf66f5f8f374a96036da49fcfe8362524f16da3475270f",
+                "request_hash": "sha256:ae6d7f3464b131bfe6c76ea0c0ac814b15d3dae4adbe40be802f1065daa0b782"
+              },
+              {
+                "id": "work-03",
+                "submission_hash": "sha256:f440e28cd8711e4199e2c2a429f03b2b59d0916ad8be1a6355032ffb0bf0b3f0",
+                "request_hash": "sha256:f649274aa967dce669e08683b180d1c73277971c68ff0a9fbf8eef205856d47d"
+              },
+              {
+                "id": "work-04",
+                "submission_hash": "sha256:c01e3cd98109a2cd1225ad34e92f94d12d728aa7aa38e65f0cb03034054c095f",
+                "request_hash": "sha256:cd7efaac785199edb2ce4c6b8780e1671ddbaa5073a3416e927e26c5dd7fa192"
+              }
+            ]
+          }
+        ]
+      },
+      "E": {
+        "manifest_hash": "sha256:44005e3451aaa65538cd2b5f1d3298c0458d1b5f28c4bca0af663c68cffb9256",
+        "max_calls": 24,
+        "max_output_tokens": 98304,
+        "groups": [
+          {
+            "task": "b1-int",
+            "context_hash": "sha256:f29dd2b63ac7440b9cf5d01cccd927bc12b5adc2fedfa90b62f05d7e229f86dc",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "decompose",
+                  "tools": false,
+                  "prompt_version": "file-decompose-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 4096,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "grading",
+                  "tools": false,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 4096,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 2,
+                "max_tool_calls": 0,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "decompose": "sha256:90c2ee08aa3a4b2a1d54d32abce3289a6118cb8d9fa4c7cc09b168e4aef89dee",
+                "grading": "sha256:297195459bcd29a602151256cdfb90901b01beca43590a9cb0e11776b49898e3"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:87c3c26ae832f7ab5eb84574788e0f50beaeb7512d5cd23726f8e8b752d14d86"
+            },
+            "tool_profile": null,
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:ec6a61911e0b36dabef82707b12b2712c60d34dadeb8cea4d6108da4bbbd777a",
+                "request_hash": "sha256:b88e03526d914d11f248ffe028b0ba977b63fdb07e3a3478e40f62a5b570e2e5"
+              },
+              {
+                "id": "work-02",
+                "submission_hash": "sha256:9011cc66165d767abb6b659812caa1a5cfd8118138a726ccf7d7338456f2009d",
+                "request_hash": "sha256:97f09610c475c6275ffd191f4e349d6298bcd39261cade050087ac33308f888c"
+              },
+              {
+                "id": "work-03",
+                "submission_hash": "sha256:88a5b22ad302f7004081af80ea629d0a25237209716aa7dfe4db9e1d39ed2f87",
+                "request_hash": "sha256:24524c505f39958902492eebc02aaec536c3b50d36a3293a1f2a3ee4fba9b213"
+              },
+              {
+                "id": "work-04",
+                "submission_hash": "sha256:55da7a3804b7431c385389764302feb870b4d806869ab9ccff3f95a6e844d416",
+                "request_hash": "sha256:2c4883022751038d5140ab768bdfc61e917e597889a93d5ddd2de685b61cc938"
+              }
+            ]
+          },
+          {
+            "task": "ai-fun",
+            "context_hash": "sha256:2347b04e7e7a1867ba643694869fdd7fe725dac7099782c684f1392b1e58b484",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "decompose",
+                  "tools": false,
+                  "prompt_version": "file-decompose-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 4096,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "grading",
+                  "tools": false,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 4096,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 2,
+                "max_tool_calls": 0,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "decompose": "sha256:90c2ee08aa3a4b2a1d54d32abce3289a6118cb8d9fa4c7cc09b168e4aef89dee",
+                "grading": "sha256:297195459bcd29a602151256cdfb90901b01beca43590a9cb0e11776b49898e3"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:87c3c26ae832f7ab5eb84574788e0f50beaeb7512d5cd23726f8e8b752d14d86"
+            },
+            "tool_profile": null,
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:0340671f0a2ec78f19647535648bbc68c16893106f91d36cd165c1489fa3dea6",
+                "request_hash": "sha256:1cab4687e67a61a0e4f264f124b667636adf3d5aeab98cc666abbfa7f3dcb645"
+              },
+              {
+                "id": "work-02",
+                "submission_hash": "sha256:bfb846e05436b713f1e21b220806a5850bcc27fb8a3f1d1f5c161e24e1945b77",
+                "request_hash": "sha256:0d9a23e1e57ffd987ae6ffe65a05bac21b69d507ed125102e7dc07e9c29a9511"
+              },
+              {
+                "id": "work-03",
+                "submission_hash": "sha256:6830f6b01226a067be6bb70187334fb71b17c36ab18aea39d3e76b54d38979be",
+                "request_hash": "sha256:f1c845d8587dbd533354d5820e376db24ff9dd6c54f2521d508fd875bc04e83f"
+              },
+              {
+                "id": "work-04",
+                "submission_hash": "sha256:b3634e18ee759bab37df1794cd1ca946f8f3f10261ea6591ee665b98b01a3e6d",
+                "request_hash": "sha256:12363c79b55f75fcb7aaf9087694d29e40adec1f9ee5f5d64557b97d29bf8195"
+              }
+            ]
+          },
+          {
+            "task": "aiv-complex",
+            "context_hash": "sha256:96aa9b853b41450cf9090cab4776fb8726e2537b7c34d7f1be41d62d25820f2c",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "decompose",
+                  "tools": false,
+                  "prompt_version": "file-decompose-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 4096,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "grading",
+                  "tools": false,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 4096,
+                    "timeout_ms": 60000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 2,
+                "max_tool_calls": 0,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "decompose": "sha256:90c2ee08aa3a4b2a1d54d32abce3289a6118cb8d9fa4c7cc09b168e4aef89dee",
+                "grading": "sha256:297195459bcd29a602151256cdfb90901b01beca43590a9cb0e11776b49898e3"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:87c3c26ae832f7ab5eb84574788e0f50beaeb7512d5cd23726f8e8b752d14d86"
+            },
+            "tool_profile": null,
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:14bd76cb4365bcff4c166d51a1eb58585513e616557f391822fcdab058e36caf",
+                "request_hash": "sha256:d9979b321c7f9489a85c8bd1cd2da10df66a7ec5e183959908ec5658110f0c84"
+              },
+              {
+                "id": "work-02",
+                "submission_hash": "sha256:3751ae3bf3194806b1bf66f5f8f374a96036da49fcfe8362524f16da3475270f",
+                "request_hash": "sha256:ae6d7f3464b131bfe6c76ea0c0ac814b15d3dae4adbe40be802f1065daa0b782"
+              },
+              {
+                "id": "work-03",
+                "submission_hash": "sha256:f440e28cd8711e4199e2c2a429f03b2b59d0916ad8be1a6355032ffb0bf0b3f0",
+                "request_hash": "sha256:f649274aa967dce669e08683b180d1c73277971c68ff0a9fbf8eef205856d47d"
+              },
+              {
+                "id": "work-04",
+                "submission_hash": "sha256:c01e3cd98109a2cd1225ad34e92f94d12d728aa7aa38e65f0cb03034054c095f",
+                "request_hash": "sha256:cd7efaac785199edb2ce4c6b8780e1671ddbaa5073a3416e927e26c5dd7fa192"
+              }
+            ]
+          }
+        ]
+      },
+      "F": {
+        "manifest_hash": "sha256:a34e261a071ebc3d84258125370c51efe3fe4f154b179c070fe39072091d2515",
+        "max_calls": 36,
+        "max_output_tokens": 98304,
+        "groups": [
+          {
+            "task": "b1-int",
+            "context_hash": "sha256:f29dd2b63ac7440b9cf5d01cccd927bc12b5adc2fedfa90b62f05d7e229f86dc",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "decompose",
+                  "tools": false,
+                  "prompt_version": "file-decompose-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 2730,
+                    "timeout_ms": 40000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "analysis",
+                  "tools": false,
+                  "prompt_version": "file-analysis-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 2731,
+                    "timeout_ms": 40000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "grading",
+                  "tools": false,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 2731,
+                    "timeout_ms": 40000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 3,
+                "max_tool_calls": 0,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "decompose": "sha256:90c2ee08aa3a4b2a1d54d32abce3289a6118cb8d9fa4c7cc09b168e4aef89dee",
+                "analysis": "sha256:4fdb8c67ae13e164646b32588f336b0bd6c9bf5b7596dbf6525bed1a022b7e10",
+                "grading": "sha256:297195459bcd29a602151256cdfb90901b01beca43590a9cb0e11776b49898e3"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:515f327a160403f65bfd6099c5aadb04f7df65ca34ae6fd6feb5c6412f2364e0"
+            },
+            "tool_profile": null,
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:ec6a61911e0b36dabef82707b12b2712c60d34dadeb8cea4d6108da4bbbd777a",
+                "request_hash": "sha256:b88e03526d914d11f248ffe028b0ba977b63fdb07e3a3478e40f62a5b570e2e5"
+              },
+              {
+                "id": "work-02",
+                "submission_hash": "sha256:9011cc66165d767abb6b659812caa1a5cfd8118138a726ccf7d7338456f2009d",
+                "request_hash": "sha256:97f09610c475c6275ffd191f4e349d6298bcd39261cade050087ac33308f888c"
+              },
+              {
+                "id": "work-03",
+                "submission_hash": "sha256:88a5b22ad302f7004081af80ea629d0a25237209716aa7dfe4db9e1d39ed2f87",
+                "request_hash": "sha256:24524c505f39958902492eebc02aaec536c3b50d36a3293a1f2a3ee4fba9b213"
+              },
+              {
+                "id": "work-04",
+                "submission_hash": "sha256:55da7a3804b7431c385389764302feb870b4d806869ab9ccff3f95a6e844d416",
+                "request_hash": "sha256:2c4883022751038d5140ab768bdfc61e917e597889a93d5ddd2de685b61cc938"
+              }
+            ]
+          },
+          {
+            "task": "ai-fun",
+            "context_hash": "sha256:2347b04e7e7a1867ba643694869fdd7fe725dac7099782c684f1392b1e58b484",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "decompose",
+                  "tools": false,
+                  "prompt_version": "file-decompose-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 2730,
+                    "timeout_ms": 40000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "analysis",
+                  "tools": false,
+                  "prompt_version": "file-analysis-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 2731,
+                    "timeout_ms": 40000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "grading",
+                  "tools": false,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 2731,
+                    "timeout_ms": 40000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 3,
+                "max_tool_calls": 0,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "decompose": "sha256:90c2ee08aa3a4b2a1d54d32abce3289a6118cb8d9fa4c7cc09b168e4aef89dee",
+                "analysis": "sha256:4fdb8c67ae13e164646b32588f336b0bd6c9bf5b7596dbf6525bed1a022b7e10",
+                "grading": "sha256:297195459bcd29a602151256cdfb90901b01beca43590a9cb0e11776b49898e3"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:515f327a160403f65bfd6099c5aadb04f7df65ca34ae6fd6feb5c6412f2364e0"
+            },
+            "tool_profile": null,
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:0340671f0a2ec78f19647535648bbc68c16893106f91d36cd165c1489fa3dea6",
+                "request_hash": "sha256:1cab4687e67a61a0e4f264f124b667636adf3d5aeab98cc666abbfa7f3dcb645"
+              },
+              {
+                "id": "work-02",
+                "submission_hash": "sha256:bfb846e05436b713f1e21b220806a5850bcc27fb8a3f1d1f5c161e24e1945b77",
+                "request_hash": "sha256:0d9a23e1e57ffd987ae6ffe65a05bac21b69d507ed125102e7dc07e9c29a9511"
+              },
+              {
+                "id": "work-03",
+                "submission_hash": "sha256:6830f6b01226a067be6bb70187334fb71b17c36ab18aea39d3e76b54d38979be",
+                "request_hash": "sha256:f1c845d8587dbd533354d5820e376db24ff9dd6c54f2521d508fd875bc04e83f"
+              },
+              {
+                "id": "work-04",
+                "submission_hash": "sha256:b3634e18ee759bab37df1794cd1ca946f8f3f10261ea6591ee665b98b01a3e6d",
+                "request_hash": "sha256:12363c79b55f75fcb7aaf9087694d29e40adec1f9ee5f5d64557b97d29bf8195"
+              }
+            ]
+          },
+          {
+            "task": "aiv-complex",
+            "context_hash": "sha256:96aa9b853b41450cf9090cab4776fb8726e2537b7c34d7f1be41d62d25820f2c",
+            "stage_plan": {
+              "schema_version": 1,
+              "stages": [
+                {
+                  "kind": "decompose",
+                  "tools": false,
+                  "prompt_version": "file-decompose-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 2730,
+                    "timeout_ms": 40000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "analysis",
+                  "tools": false,
+                  "prompt_version": "file-analysis-2",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 2731,
+                    "timeout_ms": 40000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                },
+                {
+                  "kind": "grading",
+                  "tools": false,
+                  "prompt_version": "file-grading-3",
+                  "budget": {
+                    "max_rounds": 1,
+                    "max_tool_calls": 0,
+                    "max_output_tokens_total": 2731,
+                    "timeout_ms": 40000,
+                    "tool_timeout_ms": 8000,
+                    "trace_bytes": 524288
+                  }
+                }
+              ],
+              "budget": {
+                "max_rounds": 3,
+                "max_tool_calls": 0,
+                "max_output_tokens_total": 8192,
+                "timeout_ms": 120000,
+                "tool_timeout_ms": 8000,
+                "trace_bytes": 524288
+              },
+              "prompt_hashes": {
+                "decompose": "sha256:90c2ee08aa3a4b2a1d54d32abce3289a6118cb8d9fa4c7cc09b168e4aef89dee",
+                "analysis": "sha256:4fdb8c67ae13e164646b32588f336b0bd6c9bf5b7596dbf6525bed1a022b7e10",
+                "grading": "sha256:297195459bcd29a602151256cdfb90901b01beca43590a9cb0e11776b49898e3"
+              },
+              "terminal_output": {
+                "type": "function",
+                "function": {
+                  "name": "submit_evaluation",
+                  "description": "Submit the final evaluation as criterion decisions. This ends grading.",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "decisions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "criterion_id": {
+                              "type": "string"
+                            },
+                            "level_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "rationale": {
+                              "type": "string"
+                            },
+                            "unresolved_reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "criterion_id",
+                            "level_id",
+                            "rationale",
+                            "unresolved_reason"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "decisions"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "hash": "sha256:515f327a160403f65bfd6099c5aadb04f7df65ca34ae6fd6feb5c6412f2364e0"
+            },
+            "tool_profile": null,
+            "works": [
+              {
+                "id": "work-01",
+                "submission_hash": "sha256:14bd76cb4365bcff4c166d51a1eb58585513e616557f391822fcdab058e36caf",
+                "request_hash": "sha256:d9979b321c7f9489a85c8bd1cd2da10df66a7ec5e183959908ec5658110f0c84"
+              },
+              {
+                "id": "work-02",
+                "submission_hash": "sha256:3751ae3bf3194806b1bf66f5f8f374a96036da49fcfe8362524f16da3475270f",
+                "request_hash": "sha256:ae6d7f3464b131bfe6c76ea0c0ac814b15d3dae4adbe40be802f1065daa0b782"
+              },
+              {
+                "id": "work-03",
+                "submission_hash": "sha256:f440e28cd8711e4199e2c2a429f03b2b59d0916ad8be1a6355032ffb0bf0b3f0",
+                "request_hash": "sha256:f649274aa967dce669e08683b180d1c73277971c68ff0a9fbf8eef205856d47d"
+              },
+              {
+                "id": "work-04",
+                "submission_hash": "sha256:c01e3cd98109a2cd1225ad34e92f94d12d728aa7aa38e65f0cb03034054c095f",
+                "request_hash": "sha256:cd7efaac785199edb2ce4c6b8780e1671ddbaa5073a3416e927e26c5dd7fa192"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "upper_bound": {
+    "max_calls": 225,
+    "max_output_tokens": 737280
+  },
+  "bounds_by_split": {
+    "dev": {
+      "max_calls": 45,
+      "max_output_tokens": 147456
+    },
+    "test": {
+      "max_calls": 180,
+      "max_output_tokens": 589824
+    }
+  },
+  "id": "sha256:fdbf0800acfa5bcb56a853524ef89ebdba286dca3bec8a0c1c08f21f467195c5"
+}

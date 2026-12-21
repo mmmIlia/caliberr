@@ -1,0 +1,5116 @@
+{
+  "schema_version": 1,
+  "plan_id": "sha256:fdbf0800acfa5bcb56a853524ef89ebdba286dca3bec8a0c1c08f21f467195c5",
+  "split": "dev",
+  "provenance": "live",
+  "arm_wall_ms": {
+    "A": 3922,
+    "B": 1658,
+    "C": 1019,
+    "D": 984,
+    "E": 2264,
+    "F": 972
+  },
+  "arms_not_selected": [],
+  "split_wall_ms": 10822,
+  "rows": [
+    {
+      "task_id": "dev-compact",
+      "submission_id": "work-01",
+      "submission_hash": "sha256:27d2532bf98df28abe13f56c3c39563ac78bccae69fcdbc7552eca53b3248dd6",
+      "context_hash": "sha256:f6a268c5c02e25f48a727130e8cf9bdcee24142528d6e17000b5f20f314da663",
+      "arms": {
+        "A": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "proof",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "The student correctly applies the Heine–Borel theorem, noting that [0,1] is closed and bounded, which directly establishes compactness in the standard metric on ℝ. This provides a complete and mathematically valid justification of the required result.",
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "2",
+          "max_total": "2",
+          "predicted_total": "2",
+          "exact": true,
+          "signed_error": "0",
+          "absolute_error": "0",
+          "normalized_error": "0",
+          "stages": [
+            {
+              "kind": "grading",
+              "prompt_version": "file-grading-3",
+              "elapsed_ms": 1519,
+              "failure": null,
+              "exchanges": [
+                {
+                  "request": "dev/A/group-02/work-01/grading/exchange-01.request.json",
+                  "response": "dev/A/group-02/work-01/grading/exchange-01.response.bin",
+                  "receipt": "dev/A/group-02/work-01/grading/exchange-01.meta.json",
+                  "requested_output_tokens": 8192,
+                  "prompt_tokens": 1006,
+                  "completion_tokens": 534,
+                  "elapsed_ms": 1517,
+                  "response_received": true,
+                  "status": "ok",
+                  "capture_reason": null,
+                  "finish_reason": "tool_calls",
+                  "provider_response_id": "chatcmpl-7fe6c565-eb46-422f-8fdb-9624fad44727",
+                  "provider_model": "openai/gpt-oss-120b",
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": "dev/A/group-02/work-01/report.json"
+        },
+        "B": {
+          "status": "technical_failure",
+          "criteria": [
+            {
+              "criterion_id": "proof",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "2",
+          "max_total": "2",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [
+            {
+              "kind": "grading",
+              "prompt_version": "file-grading-3",
+              "elapsed_ms": 295,
+              "failure": "provider_error",
+              "exchanges": [
+                {
+                  "request": "dev/B/group-02/work-01/grading/exchange-01.request.json",
+                  "response": "dev/B/group-02/work-01/grading/exchange-01.response.bin",
+                  "receipt": "dev/B/group-02/work-01/grading/exchange-01.meta.json",
+                  "requested_output_tokens": 2730,
+                  "prompt_tokens": null,
+                  "completion_tokens": null,
+                  "elapsed_ms": 293,
+                  "response_received": true,
+                  "status": "http_429",
+                  "capture_reason": null,
+                  "finish_reason": null,
+                  "provider_response_id": null,
+                  "provider_model": null,
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": "grading:provider_error",
+          "artifact": "dev/B/group-02/work-01/report.json"
+        },
+        "C": {
+          "status": "technical_failure",
+          "criteria": [
+            {
+              "criterion_id": "proof",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "2",
+          "max_total": "2",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [
+            {
+              "kind": "analysis",
+              "prompt_version": "file-analysis-2",
+              "elapsed_ms": 365,
+              "failure": "provider_error",
+              "exchanges": [
+                {
+                  "request": "dev/C/group-02/work-01/analysis/exchange-01.request.json",
+                  "response": "dev/C/group-02/work-01/analysis/exchange-01.response.bin",
+                  "receipt": "dev/C/group-02/work-01/analysis/exchange-01.meta.json",
+                  "requested_output_tokens": 4096,
+                  "prompt_tokens": null,
+                  "completion_tokens": null,
+                  "elapsed_ms": 363,
+                  "response_received": true,
+                  "status": "http_429",
+                  "capture_reason": null,
+                  "finish_reason": null,
+                  "provider_response_id": null,
+                  "provider_model": null,
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": "analysis:provider_error",
+          "artifact": "dev/C/group-02/work-01/report.json"
+        },
+        "D": {
+          "status": "technical_failure",
+          "criteria": [
+            {
+              "criterion_id": "proof",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "2",
+          "max_total": "2",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [
+            {
+              "kind": "analysis",
+              "prompt_version": "file-analysis-2",
+              "elapsed_ms": 327,
+              "failure": "provider_error",
+              "exchanges": [
+                {
+                  "request": "dev/D/group-02/work-01/analysis/exchange-01.request.json",
+                  "response": "dev/D/group-02/work-01/analysis/exchange-01.response.bin",
+                  "receipt": "dev/D/group-02/work-01/analysis/exchange-01.meta.json",
+                  "requested_output_tokens": 2048,
+                  "prompt_tokens": null,
+                  "completion_tokens": null,
+                  "elapsed_ms": 325,
+                  "response_received": true,
+                  "status": "http_429",
+                  "capture_reason": null,
+                  "finish_reason": null,
+                  "provider_response_id": null,
+                  "provider_model": null,
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": "analysis:provider_error",
+          "artifact": "dev/D/group-02/work-01/report.json"
+        },
+        "E": {
+          "status": "technical_failure",
+          "criteria": [
+            {
+              "criterion_id": "proof",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "2",
+          "max_total": "2",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [
+            {
+              "kind": "decompose",
+              "prompt_version": "file-decompose-2",
+              "elapsed_ms": 331,
+              "failure": "provider_error",
+              "exchanges": [
+                {
+                  "request": "dev/E/group-02/work-01/decompose/exchange-01.request.json",
+                  "response": "dev/E/group-02/work-01/decompose/exchange-01.response.bin",
+                  "receipt": "dev/E/group-02/work-01/decompose/exchange-01.meta.json",
+                  "requested_output_tokens": 4096,
+                  "prompt_tokens": null,
+                  "completion_tokens": null,
+                  "elapsed_ms": 329,
+                  "response_received": true,
+                  "status": "http_429",
+                  "capture_reason": null,
+                  "finish_reason": null,
+                  "provider_response_id": null,
+                  "provider_model": null,
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": "decompose:provider_error",
+          "artifact": "dev/E/group-02/work-01/report.json"
+        },
+        "F": {
+          "status": "technical_failure",
+          "criteria": [
+            {
+              "criterion_id": "proof",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "2",
+          "max_total": "2",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [
+            {
+              "kind": "decompose",
+              "prompt_version": "file-decompose-2",
+              "elapsed_ms": 325,
+              "failure": "provider_error",
+              "exchanges": [
+                {
+                  "request": "dev/F/group-02/work-01/decompose/exchange-01.request.json",
+                  "response": "dev/F/group-02/work-01/decompose/exchange-01.response.bin",
+                  "receipt": "dev/F/group-02/work-01/decompose/exchange-01.meta.json",
+                  "requested_output_tokens": 2730,
+                  "prompt_tokens": null,
+                  "completion_tokens": null,
+                  "elapsed_ms": 323,
+                  "response_received": true,
+                  "status": "http_429",
+                  "capture_reason": null,
+                  "finish_reason": null,
+                  "provider_response_id": null,
+                  "provider_model": null,
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": "decompose:provider_error",
+          "artifact": "dev/F/group-02/work-01/report.json"
+        },
+        "all_max": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "proof",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "2",
+          "max_total": "2",
+          "predicted_total": "2",
+          "exact": true,
+          "signed_error": "0",
+          "absolute_error": "0",
+          "normalized_error": "0",
+          "stages": [],
+          "provenance": "all_max"
+        }
+      }
+    },
+    {
+      "task_id": "dev-prob",
+      "submission_id": "work-01",
+      "submission_hash": "sha256:91f0d24fafab4d85ba0099ed6eece9f6b53c6d1b21bb69c7d1864a9fc333a121",
+      "context_hash": "sha256:8857a4602fa8ea06950a3bfd198ccea350a654b31f1f27489a355009067720c2",
+      "arms": {
+        "A": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "proof",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "The student correctly computed the probability of drawing two white balls as 1/3 by stating the first draw probability (2/3) and the conditional probability for the second draw (1/2) and multiplying them. This satisfies the requirement for a justified correct result.",
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "2",
+          "max_total": "2",
+          "predicted_total": "2",
+          "exact": true,
+          "signed_error": "0",
+          "absolute_error": "0",
+          "normalized_error": "0",
+          "stages": [
+            {
+              "kind": "grading",
+              "prompt_version": "file-grading-3",
+              "elapsed_ms": 1133,
+              "failure": null,
+              "exchanges": [
+                {
+                  "request": "dev/A/group-03/work-01/grading/exchange-01.request.json",
+                  "response": "dev/A/group-03/work-01/grading/exchange-01.response.bin",
+                  "receipt": "dev/A/group-03/work-01/grading/exchange-01.meta.json",
+                  "requested_output_tokens": 8192,
+                  "prompt_tokens": 1004,
+                  "completion_tokens": 477,
+                  "elapsed_ms": 1131,
+                  "response_received": true,
+                  "status": "ok",
+                  "capture_reason": null,
+                  "finish_reason": "tool_calls",
+                  "provider_response_id": "chatcmpl-f274c779-b254-41e6-9eed-80aa40fbb9d4",
+                  "provider_model": "openai/gpt-oss-120b",
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": "dev/A/group-03/work-01/report.json"
+        },
+        "B": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "proof",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "The student correctly identified the probability of drawing a white ball on the first draw as 2/3, then correctly gave the conditional probability of drawing a white ball on the second draw given the first was white as 1/2, and multiplied these to obtain the overall probability 1/3. This provides a complete and mathematically sound justification meeting the full‑credit requirements.",
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "2",
+          "max_total": "2",
+          "predicted_total": "2",
+          "exact": true,
+          "signed_error": "0",
+          "absolute_error": "0",
+          "normalized_error": "0",
+          "stages": [
+            {
+              "kind": "grading",
+              "prompt_version": "file-grading-3",
+              "elapsed_ms": 1056,
+              "failure": null,
+              "exchanges": [
+                {
+                  "request": "dev/B/group-03/work-01/grading/exchange-01.request.json",
+                  "response": "dev/B/group-03/work-01/grading/exchange-01.response.bin",
+                  "receipt": "dev/B/group-03/work-01/grading/exchange-01.meta.json",
+                  "requested_output_tokens": 2730,
+                  "prompt_tokens": 1140,
+                  "completion_tokens": 505,
+                  "elapsed_ms": 1054,
+                  "response_received": true,
+                  "status": "ok",
+                  "capture_reason": null,
+                  "finish_reason": "tool_calls",
+                  "provider_response_id": "chatcmpl-398b7496-6074-4860-a083-a336e028f265",
+                  "provider_model": "openai/gpt-oss-120b",
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": "dev/B/group-03/work-01/report.json"
+        },
+        "C": {
+          "status": "technical_failure",
+          "criteria": [
+            {
+              "criterion_id": "proof",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "2",
+          "max_total": "2",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [
+            {
+              "kind": "analysis",
+              "prompt_version": "file-analysis-2",
+              "elapsed_ms": 314,
+              "failure": "provider_error",
+              "exchanges": [
+                {
+                  "request": "dev/C/group-03/work-01/analysis/exchange-01.request.json",
+                  "response": "dev/C/group-03/work-01/analysis/exchange-01.response.bin",
+                  "receipt": "dev/C/group-03/work-01/analysis/exchange-01.meta.json",
+                  "requested_output_tokens": 4096,
+                  "prompt_tokens": null,
+                  "completion_tokens": null,
+                  "elapsed_ms": 313,
+                  "response_received": true,
+                  "status": "http_429",
+                  "capture_reason": null,
+                  "finish_reason": null,
+                  "provider_response_id": null,
+                  "provider_model": null,
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": "analysis:provider_error",
+          "artifact": "dev/C/group-03/work-01/report.json"
+        },
+        "D": {
+          "status": "technical_failure",
+          "criteria": [
+            {
+              "criterion_id": "proof",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "2",
+          "max_total": "2",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [
+            {
+              "kind": "analysis",
+              "prompt_version": "file-analysis-2",
+              "elapsed_ms": 322,
+              "failure": "provider_error",
+              "exchanges": [
+                {
+                  "request": "dev/D/group-03/work-01/analysis/exchange-01.request.json",
+                  "response": "dev/D/group-03/work-01/analysis/exchange-01.response.bin",
+                  "receipt": "dev/D/group-03/work-01/analysis/exchange-01.meta.json",
+                  "requested_output_tokens": 2048,
+                  "prompt_tokens": null,
+                  "completion_tokens": null,
+                  "elapsed_ms": 321,
+                  "response_received": true,
+                  "status": "http_429",
+                  "capture_reason": null,
+                  "finish_reason": null,
+                  "provider_response_id": null,
+                  "provider_model": null,
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": "analysis:provider_error",
+          "artifact": "dev/D/group-03/work-01/report.json"
+        },
+        "E": {
+          "status": "technical_failure",
+          "criteria": [
+            {
+              "criterion_id": "proof",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "2",
+          "max_total": "2",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [
+            {
+              "kind": "decompose",
+              "prompt_version": "file-decompose-2",
+              "elapsed_ms": 1209,
+              "failure": null,
+              "exchanges": [
+                {
+                  "request": "dev/E/group-03/work-01/decompose/exchange-01.request.json",
+                  "response": "dev/E/group-03/work-01/decompose/exchange-01.response.bin",
+                  "receipt": "dev/E/group-03/work-01/decompose/exchange-01.meta.json",
+                  "requested_output_tokens": 4096,
+                  "prompt_tokens": 774,
+                  "completion_tokens": 469,
+                  "elapsed_ms": 1206,
+                  "response_received": true,
+                  "status": "ok",
+                  "capture_reason": null,
+                  "finish_reason": "stop",
+                  "provider_response_id": "chatcmpl-1e9eeb76-9324-428b-b90b-e56ae09c38cc",
+                  "provider_model": "openai/gpt-oss-120b",
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": {
+                "assumptions": [
+                  "Извлечение без возвращения",
+                  "Равновероятный случайный выбор шара"
+                ],
+                "claims": [
+                  "Первая вероятность 2/3",
+                  "Условная вторая вероятность 1/2",
+                  "Произведение 1/3"
+                ],
+                "conclusions": [
+                  "Вероятность двух белых = 1/3"
+                ],
+                "limitations": null,
+                "transitions": [
+                  "условная",
+                  "произведение"
+                ]
+              }
+            },
+            {
+              "kind": "grading",
+              "prompt_version": "file-grading-3",
+              "elapsed_ms": 406,
+              "failure": "provider_error",
+              "exchanges": [
+                {
+                  "request": "dev/E/group-03/work-01/grading/exchange-01.request.json",
+                  "response": "dev/E/group-03/work-01/grading/exchange-01.response.bin",
+                  "receipt": "dev/E/group-03/work-01/grading/exchange-01.meta.json",
+                  "requested_output_tokens": 4096,
+                  "prompt_tokens": null,
+                  "completion_tokens": null,
+                  "elapsed_ms": 404,
+                  "response_received": true,
+                  "status": "http_429",
+                  "capture_reason": null,
+                  "finish_reason": null,
+                  "provider_response_id": null,
+                  "provider_model": null,
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": "grading:provider_error",
+          "artifact": "dev/E/group-03/work-01/report.json"
+        },
+        "F": {
+          "status": "technical_failure",
+          "criteria": [
+            {
+              "criterion_id": "proof",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "2",
+          "max_total": "2",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [
+            {
+              "kind": "decompose",
+              "prompt_version": "file-decompose-2",
+              "elapsed_ms": 325,
+              "failure": "provider_error",
+              "exchanges": [
+                {
+                  "request": "dev/F/group-03/work-01/decompose/exchange-01.request.json",
+                  "response": "dev/F/group-03/work-01/decompose/exchange-01.response.bin",
+                  "receipt": "dev/F/group-03/work-01/decompose/exchange-01.meta.json",
+                  "requested_output_tokens": 2730,
+                  "prompt_tokens": null,
+                  "completion_tokens": null,
+                  "elapsed_ms": 323,
+                  "response_received": true,
+                  "status": "http_429",
+                  "capture_reason": null,
+                  "finish_reason": null,
+                  "provider_response_id": null,
+                  "provider_model": null,
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": "decompose:provider_error",
+          "artifact": "dev/F/group-03/work-01/report.json"
+        },
+        "all_max": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "proof",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "2",
+          "max_total": "2",
+          "predicted_total": "2",
+          "exact": true,
+          "signed_error": "0",
+          "absolute_error": "0",
+          "normalized_error": "0",
+          "stages": [],
+          "provenance": "all_max"
+        }
+      }
+    },
+    {
+      "task_id": "dev-series",
+      "submission_id": "work-01",
+      "submission_hash": "sha256:906ab42c91cde9d631b32f68c91079b82123718643d7727f8e758b853f82c1a2",
+      "context_hash": "sha256:bda7ab57312f4c84d3570b227956f7c6b6cbbbeadd6553a1958358550c2e9e6a",
+      "arms": {
+        "A": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "proof",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "The student correctly recognized the series as telescoping, derived the partial sum S_N = 1 - 1/(N+1) and showed its limit as N→∞ is 1, providing a valid justification for convergence and the sum.",
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "2",
+          "max_total": "2",
+          "predicted_total": "2",
+          "exact": true,
+          "signed_error": "0",
+          "absolute_error": "0",
+          "normalized_error": "0",
+          "stages": [
+            {
+              "kind": "grading",
+              "prompt_version": "file-grading-3",
+              "elapsed_ms": 1258,
+              "failure": null,
+              "exchanges": [
+                {
+                  "request": "dev/A/group-01/work-01/grading/exchange-01.request.json",
+                  "response": "dev/A/group-01/work-01/grading/exchange-01.response.bin",
+                  "receipt": "dev/A/group-01/work-01/grading/exchange-01.meta.json",
+                  "requested_output_tokens": 8192,
+                  "prompt_tokens": 1018,
+                  "completion_tokens": 388,
+                  "elapsed_ms": 1254,
+                  "response_received": true,
+                  "status": "ok",
+                  "capture_reason": null,
+                  "finish_reason": "tool_calls",
+                  "provider_response_id": "chatcmpl-68a97de0-793c-4529-906b-a8953ca0ce36",
+                  "provider_model": "openai/gpt-oss-120b",
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": "dev/A/group-01/work-01/report.json"
+        },
+        "B": {
+          "status": "technical_failure",
+          "criteria": [
+            {
+              "criterion_id": "proof",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "2",
+          "max_total": "2",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [
+            {
+              "kind": "grading",
+              "prompt_version": "file-grading-3",
+              "elapsed_ms": 294,
+              "failure": "provider_error",
+              "exchanges": [
+                {
+                  "request": "dev/B/group-01/work-01/grading/exchange-01.request.json",
+                  "response": "dev/B/group-01/work-01/grading/exchange-01.response.bin",
+                  "receipt": "dev/B/group-01/work-01/grading/exchange-01.meta.json",
+                  "requested_output_tokens": 2730,
+                  "prompt_tokens": null,
+                  "completion_tokens": null,
+                  "elapsed_ms": 292,
+                  "response_received": true,
+                  "status": "http_429",
+                  "capture_reason": null,
+                  "finish_reason": null,
+                  "provider_response_id": null,
+                  "provider_model": null,
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": "grading:provider_error",
+          "artifact": "dev/B/group-01/work-01/report.json"
+        },
+        "C": {
+          "status": "technical_failure",
+          "criteria": [
+            {
+              "criterion_id": "proof",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "2",
+          "max_total": "2",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [
+            {
+              "kind": "analysis",
+              "prompt_version": "file-analysis-2",
+              "elapsed_ms": 326,
+              "failure": "provider_error",
+              "exchanges": [
+                {
+                  "request": "dev/C/group-01/work-01/analysis/exchange-01.request.json",
+                  "response": "dev/C/group-01/work-01/analysis/exchange-01.response.bin",
+                  "receipt": "dev/C/group-01/work-01/analysis/exchange-01.meta.json",
+                  "requested_output_tokens": 4096,
+                  "prompt_tokens": null,
+                  "completion_tokens": null,
+                  "elapsed_ms": 324,
+                  "response_received": true,
+                  "status": "http_429",
+                  "capture_reason": null,
+                  "finish_reason": null,
+                  "provider_response_id": null,
+                  "provider_model": null,
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": "analysis:provider_error",
+          "artifact": "dev/C/group-01/work-01/report.json"
+        },
+        "D": {
+          "status": "technical_failure",
+          "criteria": [
+            {
+              "criterion_id": "proof",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "2",
+          "max_total": "2",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [
+            {
+              "kind": "analysis",
+              "prompt_version": "file-analysis-2",
+              "elapsed_ms": 321,
+              "failure": "provider_error",
+              "exchanges": [
+                {
+                  "request": "dev/D/group-01/work-01/analysis/exchange-01.request.json",
+                  "response": "dev/D/group-01/work-01/analysis/exchange-01.response.bin",
+                  "receipt": "dev/D/group-01/work-01/analysis/exchange-01.meta.json",
+                  "requested_output_tokens": 2048,
+                  "prompt_tokens": null,
+                  "completion_tokens": null,
+                  "elapsed_ms": 319,
+                  "response_received": true,
+                  "status": "http_429",
+                  "capture_reason": null,
+                  "finish_reason": null,
+                  "provider_response_id": null,
+                  "provider_model": null,
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": "analysis:provider_error",
+          "artifact": "dev/D/group-01/work-01/report.json"
+        },
+        "E": {
+          "status": "technical_failure",
+          "criteria": [
+            {
+              "criterion_id": "proof",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "2",
+          "max_total": "2",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [
+            {
+              "kind": "decompose",
+              "prompt_version": "file-decompose-2",
+              "elapsed_ms": 306,
+              "failure": "provider_error",
+              "exchanges": [
+                {
+                  "request": "dev/E/group-01/work-01/decompose/exchange-01.request.json",
+                  "response": "dev/E/group-01/work-01/decompose/exchange-01.response.bin",
+                  "receipt": "dev/E/group-01/work-01/decompose/exchange-01.meta.json",
+                  "requested_output_tokens": 4096,
+                  "prompt_tokens": null,
+                  "completion_tokens": null,
+                  "elapsed_ms": 305,
+                  "response_received": true,
+                  "status": "http_429",
+                  "capture_reason": null,
+                  "finish_reason": null,
+                  "provider_response_id": null,
+                  "provider_model": null,
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": "decompose:provider_error",
+          "artifact": "dev/E/group-01/work-01/report.json"
+        },
+        "F": {
+          "status": "technical_failure",
+          "criteria": [
+            {
+              "criterion_id": "proof",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "2",
+          "max_total": "2",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [
+            {
+              "kind": "decompose",
+              "prompt_version": "file-decompose-2",
+              "elapsed_ms": 310,
+              "failure": "provider_error",
+              "exchanges": [
+                {
+                  "request": "dev/F/group-01/work-01/decompose/exchange-01.request.json",
+                  "response": "dev/F/group-01/work-01/decompose/exchange-01.response.bin",
+                  "receipt": "dev/F/group-01/work-01/decompose/exchange-01.meta.json",
+                  "requested_output_tokens": 2730,
+                  "prompt_tokens": null,
+                  "completion_tokens": null,
+                  "elapsed_ms": 308,
+                  "response_received": true,
+                  "status": "http_429",
+                  "capture_reason": null,
+                  "finish_reason": null,
+                  "provider_response_id": null,
+                  "provider_model": null,
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": "decompose:provider_error",
+          "artifact": "dev/F/group-01/work-01/report.json"
+        },
+        "all_max": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "proof",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "2",
+          "max_total": "2",
+          "predicted_total": "2",
+          "exact": true,
+          "signed_error": "0",
+          "absolute_error": "0",
+          "normalized_error": "0",
+          "stages": [],
+          "provenance": "all_max"
+        }
+      }
+    }
+  ],
+  "summary": {
+    "all": 3,
+    "arms": {
+      "A": {
+        "normalized_mae_on_complete": "0",
+        "normalized_mae_n": 3,
+        "coverage": {
+          "complete": 3,
+          "partial": 0,
+          "technical_failure": 0,
+          "input_rejected": 0,
+          "missing": 0,
+          "incomplete": 0
+        },
+        "exact_vector": {
+          "n": 3,
+          "denominator": 3,
+          "all": 3,
+          "rate": "1"
+        },
+        "exact_from_all": {
+          "n": 3,
+          "denominator": 3,
+          "all": 3,
+          "rate": "1"
+        },
+        "criterion_agreement": {
+          "n": 3,
+          "denominator": 3,
+          "all": 3,
+          "rate": "1"
+        },
+        "criterion_coverage": {
+          "n": 3,
+          "denominator": 3,
+          "all": 3,
+          "rate": "1"
+        },
+        "over": 0,
+        "under": 0,
+        "score_denominator": 3,
+        "works_with_tool_events": 0,
+        "cost": {
+          "transport_attempts_recorded": 3,
+          "requests_without_receipt": 0,
+          "responses_confirmed": 3,
+          "requested_output_tokens": 24576,
+          "reported_input_tokens": {
+            "sum_known": 3028,
+            "known": 3,
+            "all": 3
+          },
+          "reported_output_tokens": {
+            "sum_known": 1399,
+            "known": 3,
+            "all": 3
+          },
+          "provider_elapsed_ms": {
+            "sum_known": 3902,
+            "known": 3,
+            "all": 3
+          },
+          "stage_elapsed_ms": {
+            "sum_known": 3910,
+            "known": 3,
+            "all": 3
+          },
+          "tool_elapsed_ms": {
+            "sum_known": null,
+            "known": 0,
+            "all": 0
+          },
+          "provider_tool_requests": 0,
+          "tool_event_receipts": 0,
+          "checker_semantic_outcomes": {},
+          "tool_outcomes": []
+        },
+        "by_stage": {
+          "grading": {
+            "transport_attempts_recorded": 3,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 3,
+            "requested_output_tokens": 24576,
+            "reported_input_tokens": {
+              "sum_known": 3028,
+              "known": 3,
+              "all": 3
+            },
+            "reported_output_tokens": {
+              "sum_known": 1399,
+              "known": 3,
+              "all": 3
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 3902,
+              "known": 3,
+              "all": 3
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 3910,
+              "known": 3,
+              "all": 3
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          }
+        }
+      },
+      "B": {
+        "normalized_mae_on_complete": "0",
+        "normalized_mae_n": 1,
+        "coverage": {
+          "complete": 1,
+          "partial": 0,
+          "technical_failure": 2,
+          "input_rejected": 0,
+          "missing": 0,
+          "incomplete": 0
+        },
+        "exact_vector": {
+          "n": 1,
+          "denominator": 1,
+          "all": 3,
+          "rate": "1"
+        },
+        "exact_from_all": {
+          "n": 1,
+          "denominator": 3,
+          "all": 3,
+          "rate": "1/3"
+        },
+        "criterion_agreement": {
+          "n": 1,
+          "denominator": 1,
+          "all": 3,
+          "rate": "1"
+        },
+        "criterion_coverage": {
+          "n": 1,
+          "denominator": 3,
+          "all": 3,
+          "rate": "1/3"
+        },
+        "over": 0,
+        "under": 0,
+        "score_denominator": 1,
+        "works_with_tool_events": 0,
+        "cost": {
+          "transport_attempts_recorded": 3,
+          "requests_without_receipt": 0,
+          "responses_confirmed": 3,
+          "requested_output_tokens": 8190,
+          "reported_input_tokens": {
+            "sum_known": 1140,
+            "known": 1,
+            "all": 3
+          },
+          "reported_output_tokens": {
+            "sum_known": 505,
+            "known": 1,
+            "all": 3
+          },
+          "provider_elapsed_ms": {
+            "sum_known": 1639,
+            "known": 3,
+            "all": 3
+          },
+          "stage_elapsed_ms": {
+            "sum_known": 1645,
+            "known": 3,
+            "all": 3
+          },
+          "tool_elapsed_ms": {
+            "sum_known": null,
+            "known": 0,
+            "all": 0
+          },
+          "provider_tool_requests": 0,
+          "tool_event_receipts": 0,
+          "checker_semantic_outcomes": {},
+          "tool_outcomes": []
+        },
+        "by_stage": {
+          "grading": {
+            "transport_attempts_recorded": 3,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 3,
+            "requested_output_tokens": 8190,
+            "reported_input_tokens": {
+              "sum_known": 1140,
+              "known": 1,
+              "all": 3
+            },
+            "reported_output_tokens": {
+              "sum_known": 505,
+              "known": 1,
+              "all": 3
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 1639,
+              "known": 3,
+              "all": 3
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 1645,
+              "known": 3,
+              "all": 3
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          }
+        }
+      },
+      "C": {
+        "normalized_mae_on_complete": null,
+        "normalized_mae_n": 0,
+        "coverage": {
+          "complete": 0,
+          "partial": 0,
+          "technical_failure": 3,
+          "input_rejected": 0,
+          "missing": 0,
+          "incomplete": 0
+        },
+        "exact_vector": {
+          "n": 0,
+          "denominator": 0,
+          "all": 3,
+          "rate": null
+        },
+        "exact_from_all": {
+          "n": 0,
+          "denominator": 3,
+          "all": 3,
+          "rate": "0"
+        },
+        "criterion_agreement": {
+          "n": 0,
+          "denominator": 0,
+          "all": 3,
+          "rate": null
+        },
+        "criterion_coverage": {
+          "n": 0,
+          "denominator": 3,
+          "all": 3,
+          "rate": "0"
+        },
+        "over": 0,
+        "under": 0,
+        "score_denominator": 0,
+        "works_with_tool_events": 0,
+        "cost": {
+          "transport_attempts_recorded": 3,
+          "requests_without_receipt": 0,
+          "responses_confirmed": 3,
+          "requested_output_tokens": 12288,
+          "reported_input_tokens": {
+            "sum_known": null,
+            "known": 0,
+            "all": 3
+          },
+          "reported_output_tokens": {
+            "sum_known": null,
+            "known": 0,
+            "all": 3
+          },
+          "provider_elapsed_ms": {
+            "sum_known": 1000,
+            "known": 3,
+            "all": 3
+          },
+          "stage_elapsed_ms": {
+            "sum_known": 1005,
+            "known": 3,
+            "all": 3
+          },
+          "tool_elapsed_ms": {
+            "sum_known": null,
+            "known": 0,
+            "all": 0
+          },
+          "provider_tool_requests": 0,
+          "tool_event_receipts": 0,
+          "checker_semantic_outcomes": {},
+          "tool_outcomes": []
+        },
+        "by_stage": {
+          "analysis": {
+            "transport_attempts_recorded": 3,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 3,
+            "requested_output_tokens": 12288,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 3
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 3
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 1000,
+              "known": 3,
+              "all": 3
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 1005,
+              "known": 3,
+              "all": 3
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          }
+        }
+      },
+      "D": {
+        "normalized_mae_on_complete": null,
+        "normalized_mae_n": 0,
+        "coverage": {
+          "complete": 0,
+          "partial": 0,
+          "technical_failure": 3,
+          "input_rejected": 0,
+          "missing": 0,
+          "incomplete": 0
+        },
+        "exact_vector": {
+          "n": 0,
+          "denominator": 0,
+          "all": 3,
+          "rate": null
+        },
+        "exact_from_all": {
+          "n": 0,
+          "denominator": 3,
+          "all": 3,
+          "rate": "0"
+        },
+        "criterion_agreement": {
+          "n": 0,
+          "denominator": 0,
+          "all": 3,
+          "rate": null
+        },
+        "criterion_coverage": {
+          "n": 0,
+          "denominator": 3,
+          "all": 3,
+          "rate": "0"
+        },
+        "over": 0,
+        "under": 0,
+        "score_denominator": 0,
+        "works_with_tool_events": 0,
+        "cost": {
+          "transport_attempts_recorded": 3,
+          "requests_without_receipt": 0,
+          "responses_confirmed": 3,
+          "requested_output_tokens": 6144,
+          "reported_input_tokens": {
+            "sum_known": null,
+            "known": 0,
+            "all": 3
+          },
+          "reported_output_tokens": {
+            "sum_known": null,
+            "known": 0,
+            "all": 3
+          },
+          "provider_elapsed_ms": {
+            "sum_known": 965,
+            "known": 3,
+            "all": 3
+          },
+          "stage_elapsed_ms": {
+            "sum_known": 970,
+            "known": 3,
+            "all": 3
+          },
+          "tool_elapsed_ms": {
+            "sum_known": null,
+            "known": 0,
+            "all": 0
+          },
+          "provider_tool_requests": 0,
+          "tool_event_receipts": 0,
+          "checker_semantic_outcomes": {},
+          "tool_outcomes": []
+        },
+        "by_stage": {
+          "analysis": {
+            "transport_attempts_recorded": 3,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 3,
+            "requested_output_tokens": 6144,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 3
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 3
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 965,
+              "known": 3,
+              "all": 3
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 970,
+              "known": 3,
+              "all": 3
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          }
+        }
+      },
+      "E": {
+        "normalized_mae_on_complete": null,
+        "normalized_mae_n": 0,
+        "coverage": {
+          "complete": 0,
+          "partial": 0,
+          "technical_failure": 3,
+          "input_rejected": 0,
+          "missing": 0,
+          "incomplete": 0
+        },
+        "exact_vector": {
+          "n": 0,
+          "denominator": 0,
+          "all": 3,
+          "rate": null
+        },
+        "exact_from_all": {
+          "n": 0,
+          "denominator": 3,
+          "all": 3,
+          "rate": "0"
+        },
+        "criterion_agreement": {
+          "n": 0,
+          "denominator": 0,
+          "all": 3,
+          "rate": null
+        },
+        "criterion_coverage": {
+          "n": 0,
+          "denominator": 3,
+          "all": 3,
+          "rate": "0"
+        },
+        "over": 0,
+        "under": 0,
+        "score_denominator": 0,
+        "works_with_tool_events": 0,
+        "cost": {
+          "transport_attempts_recorded": 4,
+          "requests_without_receipt": 0,
+          "responses_confirmed": 4,
+          "requested_output_tokens": 16384,
+          "reported_input_tokens": {
+            "sum_known": 774,
+            "known": 1,
+            "all": 4
+          },
+          "reported_output_tokens": {
+            "sum_known": 469,
+            "known": 1,
+            "all": 4
+          },
+          "provider_elapsed_ms": {
+            "sum_known": 2244,
+            "known": 4,
+            "all": 4
+          },
+          "stage_elapsed_ms": {
+            "sum_known": 2252,
+            "known": 4,
+            "all": 4
+          },
+          "tool_elapsed_ms": {
+            "sum_known": null,
+            "known": 0,
+            "all": 0
+          },
+          "provider_tool_requests": 0,
+          "tool_event_receipts": 0,
+          "checker_semantic_outcomes": {},
+          "tool_outcomes": []
+        },
+        "by_stage": {
+          "decompose": {
+            "transport_attempts_recorded": 3,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 3,
+            "requested_output_tokens": 12288,
+            "reported_input_tokens": {
+              "sum_known": 774,
+              "known": 1,
+              "all": 3
+            },
+            "reported_output_tokens": {
+              "sum_known": 469,
+              "known": 1,
+              "all": 3
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 1840,
+              "known": 3,
+              "all": 3
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 1846,
+              "known": 3,
+              "all": 3
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "grading": {
+            "transport_attempts_recorded": 1,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 1,
+            "requested_output_tokens": 4096,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 404,
+              "known": 1,
+              "all": 1
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 406,
+              "known": 1,
+              "all": 1
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          }
+        }
+      },
+      "F": {
+        "normalized_mae_on_complete": null,
+        "normalized_mae_n": 0,
+        "coverage": {
+          "complete": 0,
+          "partial": 0,
+          "technical_failure": 3,
+          "input_rejected": 0,
+          "missing": 0,
+          "incomplete": 0
+        },
+        "exact_vector": {
+          "n": 0,
+          "denominator": 0,
+          "all": 3,
+          "rate": null
+        },
+        "exact_from_all": {
+          "n": 0,
+          "denominator": 3,
+          "all": 3,
+          "rate": "0"
+        },
+        "criterion_agreement": {
+          "n": 0,
+          "denominator": 0,
+          "all": 3,
+          "rate": null
+        },
+        "criterion_coverage": {
+          "n": 0,
+          "denominator": 3,
+          "all": 3,
+          "rate": "0"
+        },
+        "over": 0,
+        "under": 0,
+        "score_denominator": 0,
+        "works_with_tool_events": 0,
+        "cost": {
+          "transport_attempts_recorded": 3,
+          "requests_without_receipt": 0,
+          "responses_confirmed": 3,
+          "requested_output_tokens": 8190,
+          "reported_input_tokens": {
+            "sum_known": null,
+            "known": 0,
+            "all": 3
+          },
+          "reported_output_tokens": {
+            "sum_known": null,
+            "known": 0,
+            "all": 3
+          },
+          "provider_elapsed_ms": {
+            "sum_known": 954,
+            "known": 3,
+            "all": 3
+          },
+          "stage_elapsed_ms": {
+            "sum_known": 960,
+            "known": 3,
+            "all": 3
+          },
+          "tool_elapsed_ms": {
+            "sum_known": null,
+            "known": 0,
+            "all": 0
+          },
+          "provider_tool_requests": 0,
+          "tool_event_receipts": 0,
+          "checker_semantic_outcomes": {},
+          "tool_outcomes": []
+        },
+        "by_stage": {
+          "decompose": {
+            "transport_attempts_recorded": 3,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 3,
+            "requested_output_tokens": 8190,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 3
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 3
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 954,
+              "known": 3,
+              "all": 3
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 960,
+              "known": 3,
+              "all": 3
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          }
+        }
+      },
+      "all_max": {
+        "normalized_mae_on_complete": "0",
+        "normalized_mae_n": 3,
+        "coverage": {
+          "complete": 3,
+          "partial": 0,
+          "technical_failure": 0,
+          "input_rejected": 0,
+          "missing": 0,
+          "incomplete": 0
+        },
+        "exact_vector": {
+          "n": 3,
+          "denominator": 3,
+          "all": 3,
+          "rate": "1"
+        },
+        "exact_from_all": {
+          "n": 3,
+          "denominator": 3,
+          "all": 3,
+          "rate": "1"
+        },
+        "criterion_agreement": {
+          "n": 3,
+          "denominator": 3,
+          "all": 3,
+          "rate": "1"
+        },
+        "criterion_coverage": {
+          "n": 3,
+          "denominator": 3,
+          "all": 3,
+          "rate": "1"
+        },
+        "over": 0,
+        "under": 0,
+        "score_denominator": 3,
+        "works_with_tool_events": 0,
+        "cost": {
+          "transport_attempts_recorded": 0,
+          "requests_without_receipt": 0,
+          "responses_confirmed": 0,
+          "requested_output_tokens": 0,
+          "reported_input_tokens": {
+            "sum_known": null,
+            "known": 0,
+            "all": 0
+          },
+          "reported_output_tokens": {
+            "sum_known": null,
+            "known": 0,
+            "all": 0
+          },
+          "provider_elapsed_ms": {
+            "sum_known": null,
+            "known": 0,
+            "all": 0
+          },
+          "stage_elapsed_ms": {
+            "sum_known": null,
+            "known": 0,
+            "all": 0
+          },
+          "tool_elapsed_ms": {
+            "sum_known": null,
+            "known": 0,
+            "all": 0
+          },
+          "provider_tool_requests": 0,
+          "tool_event_receipts": 0,
+          "checker_semantic_outcomes": {},
+          "tool_outcomes": []
+        },
+        "by_stage": {}
+      }
+    },
+    "pairs": {
+      "B-A": {
+        "common_complete": 1,
+        "paired_normalized_mae": {
+          "A": "0",
+          "B": "0"
+        },
+        "paired_mae_n": 1,
+        "rescue": {
+          "n": 0,
+          "denominator": 1,
+          "all": 3,
+          "rate": "0"
+        },
+        "harm": {
+          "n": 0,
+          "denominator": 1,
+          "all": 3,
+          "rate": "0"
+        },
+        "coverage_transitions": {
+          "complete -> technical_failure": 2,
+          "complete -> complete": 1
+        }
+      },
+      "C-A": {
+        "common_complete": 0,
+        "paired_normalized_mae": {
+          "A": null,
+          "C": null
+        },
+        "paired_mae_n": 0,
+        "rescue": {
+          "n": 0,
+          "denominator": 0,
+          "all": 3,
+          "rate": null
+        },
+        "harm": {
+          "n": 0,
+          "denominator": 0,
+          "all": 3,
+          "rate": null
+        },
+        "coverage_transitions": {
+          "complete -> technical_failure": 3
+        }
+      },
+      "D-B": {
+        "common_complete": 0,
+        "paired_normalized_mae": {
+          "B": null,
+          "D": null
+        },
+        "paired_mae_n": 0,
+        "rescue": {
+          "n": 0,
+          "denominator": 0,
+          "all": 3,
+          "rate": null
+        },
+        "harm": {
+          "n": 0,
+          "denominator": 0,
+          "all": 3,
+          "rate": null
+        },
+        "coverage_transitions": {
+          "technical_failure -> technical_failure": 2,
+          "complete -> technical_failure": 1
+        }
+      },
+      "D-C": {
+        "common_complete": 0,
+        "paired_normalized_mae": {
+          "C": null,
+          "D": null
+        },
+        "paired_mae_n": 0,
+        "rescue": {
+          "n": 0,
+          "denominator": 0,
+          "all": 3,
+          "rate": null
+        },
+        "harm": {
+          "n": 0,
+          "denominator": 0,
+          "all": 3,
+          "rate": null
+        },
+        "coverage_transitions": {
+          "technical_failure -> technical_failure": 3
+        }
+      },
+      "E-A": {
+        "common_complete": 0,
+        "paired_normalized_mae": {
+          "A": null,
+          "E": null
+        },
+        "paired_mae_n": 0,
+        "rescue": {
+          "n": 0,
+          "denominator": 0,
+          "all": 3,
+          "rate": null
+        },
+        "harm": {
+          "n": 0,
+          "denominator": 0,
+          "all": 3,
+          "rate": null
+        },
+        "coverage_transitions": {
+          "complete -> technical_failure": 3
+        }
+      },
+      "F-C": {
+        "common_complete": 0,
+        "paired_normalized_mae": {
+          "C": null,
+          "F": null
+        },
+        "paired_mae_n": 0,
+        "rescue": {
+          "n": 0,
+          "denominator": 0,
+          "all": 3,
+          "rate": null
+        },
+        "harm": {
+          "n": 0,
+          "denominator": 0,
+          "all": 3,
+          "rate": null
+        },
+        "coverage_transitions": {
+          "technical_failure -> technical_failure": 3
+        }
+      },
+      "F-E": {
+        "common_complete": 0,
+        "paired_normalized_mae": {
+          "E": null,
+          "F": null
+        },
+        "paired_mae_n": 0,
+        "rescue": {
+          "n": 0,
+          "denominator": 0,
+          "all": 3,
+          "rate": null
+        },
+        "harm": {
+          "n": 0,
+          "denominator": 0,
+          "all": 3,
+          "rate": null
+        },
+        "coverage_transitions": {
+          "technical_failure -> technical_failure": 3
+        }
+      }
+    }
+  },
+  "by_task": {
+    "dev-compact": {
+      "all": 1,
+      "arms": {
+        "A": {
+          "normalized_mae_on_complete": "0",
+          "normalized_mae_n": 1,
+          "coverage": {
+            "complete": 1,
+            "partial": 0,
+            "technical_failure": 0,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "exact_from_all": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "criterion_agreement": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "criterion_coverage": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 1,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 1,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 1,
+            "requested_output_tokens": 8192,
+            "reported_input_tokens": {
+              "sum_known": 1006,
+              "known": 1,
+              "all": 1
+            },
+            "reported_output_tokens": {
+              "sum_known": 534,
+              "known": 1,
+              "all": 1
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 1517,
+              "known": 1,
+              "all": 1
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 1519,
+              "known": 1,
+              "all": 1
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "grading": {
+              "transport_attempts_recorded": 1,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 1,
+              "requested_output_tokens": 8192,
+              "reported_input_tokens": {
+                "sum_known": 1006,
+                "known": 1,
+                "all": 1
+              },
+              "reported_output_tokens": {
+                "sum_known": 534,
+                "known": 1,
+                "all": 1
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 1517,
+                "known": 1,
+                "all": 1
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 1519,
+                "known": 1,
+                "all": 1
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "B": {
+          "normalized_mae_on_complete": null,
+          "normalized_mae_n": 0,
+          "coverage": {
+            "complete": 0,
+            "partial": 0,
+            "technical_failure": 1,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "exact_from_all": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "criterion_agreement": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "criterion_coverage": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 0,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 1,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 1,
+            "requested_output_tokens": 2730,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 293,
+              "known": 1,
+              "all": 1
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 295,
+              "known": 1,
+              "all": 1
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "grading": {
+              "transport_attempts_recorded": 1,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 1,
+              "requested_output_tokens": 2730,
+              "reported_input_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "reported_output_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 293,
+                "known": 1,
+                "all": 1
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 295,
+                "known": 1,
+                "all": 1
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "C": {
+          "normalized_mae_on_complete": null,
+          "normalized_mae_n": 0,
+          "coverage": {
+            "complete": 0,
+            "partial": 0,
+            "technical_failure": 1,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "exact_from_all": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "criterion_agreement": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "criterion_coverage": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 0,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 1,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 1,
+            "requested_output_tokens": 4096,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 363,
+              "known": 1,
+              "all": 1
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 365,
+              "known": 1,
+              "all": 1
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "analysis": {
+              "transport_attempts_recorded": 1,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 1,
+              "requested_output_tokens": 4096,
+              "reported_input_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "reported_output_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 363,
+                "known": 1,
+                "all": 1
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 365,
+                "known": 1,
+                "all": 1
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "D": {
+          "normalized_mae_on_complete": null,
+          "normalized_mae_n": 0,
+          "coverage": {
+            "complete": 0,
+            "partial": 0,
+            "technical_failure": 1,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "exact_from_all": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "criterion_agreement": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "criterion_coverage": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 0,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 1,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 1,
+            "requested_output_tokens": 2048,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 325,
+              "known": 1,
+              "all": 1
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 327,
+              "known": 1,
+              "all": 1
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "analysis": {
+              "transport_attempts_recorded": 1,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 1,
+              "requested_output_tokens": 2048,
+              "reported_input_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "reported_output_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 325,
+                "known": 1,
+                "all": 1
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 327,
+                "known": 1,
+                "all": 1
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "E": {
+          "normalized_mae_on_complete": null,
+          "normalized_mae_n": 0,
+          "coverage": {
+            "complete": 0,
+            "partial": 0,
+            "technical_failure": 1,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "exact_from_all": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "criterion_agreement": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "criterion_coverage": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 0,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 1,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 1,
+            "requested_output_tokens": 4096,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 329,
+              "known": 1,
+              "all": 1
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 331,
+              "known": 1,
+              "all": 1
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "decompose": {
+              "transport_attempts_recorded": 1,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 1,
+              "requested_output_tokens": 4096,
+              "reported_input_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "reported_output_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 329,
+                "known": 1,
+                "all": 1
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 331,
+                "known": 1,
+                "all": 1
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "F": {
+          "normalized_mae_on_complete": null,
+          "normalized_mae_n": 0,
+          "coverage": {
+            "complete": 0,
+            "partial": 0,
+            "technical_failure": 1,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "exact_from_all": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "criterion_agreement": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "criterion_coverage": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 0,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 1,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 1,
+            "requested_output_tokens": 2730,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 323,
+              "known": 1,
+              "all": 1
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 325,
+              "known": 1,
+              "all": 1
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "decompose": {
+              "transport_attempts_recorded": 1,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 1,
+              "requested_output_tokens": 2730,
+              "reported_input_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "reported_output_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 323,
+                "known": 1,
+                "all": 1
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 325,
+                "known": 1,
+                "all": 1
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "all_max": {
+          "normalized_mae_on_complete": "0",
+          "normalized_mae_n": 1,
+          "coverage": {
+            "complete": 1,
+            "partial": 0,
+            "technical_failure": 0,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "exact_from_all": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "criterion_agreement": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "criterion_coverage": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 1,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 0,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 0,
+            "requested_output_tokens": 0,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "stage_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {}
+        }
+      },
+      "pairs": {
+        "B-A": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "A": null,
+            "B": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "complete -> technical_failure": 1
+          }
+        },
+        "C-A": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "A": null,
+            "C": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "complete -> technical_failure": 1
+          }
+        },
+        "D-B": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "B": null,
+            "D": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "technical_failure -> technical_failure": 1
+          }
+        },
+        "D-C": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "C": null,
+            "D": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "technical_failure -> technical_failure": 1
+          }
+        },
+        "E-A": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "A": null,
+            "E": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "complete -> technical_failure": 1
+          }
+        },
+        "F-C": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "C": null,
+            "F": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "technical_failure -> technical_failure": 1
+          }
+        },
+        "F-E": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "E": null,
+            "F": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "technical_failure -> technical_failure": 1
+          }
+        }
+      }
+    },
+    "dev-prob": {
+      "all": 1,
+      "arms": {
+        "A": {
+          "normalized_mae_on_complete": "0",
+          "normalized_mae_n": 1,
+          "coverage": {
+            "complete": 1,
+            "partial": 0,
+            "technical_failure": 0,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "exact_from_all": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "criterion_agreement": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "criterion_coverage": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 1,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 1,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 1,
+            "requested_output_tokens": 8192,
+            "reported_input_tokens": {
+              "sum_known": 1004,
+              "known": 1,
+              "all": 1
+            },
+            "reported_output_tokens": {
+              "sum_known": 477,
+              "known": 1,
+              "all": 1
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 1131,
+              "known": 1,
+              "all": 1
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 1133,
+              "known": 1,
+              "all": 1
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "grading": {
+              "transport_attempts_recorded": 1,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 1,
+              "requested_output_tokens": 8192,
+              "reported_input_tokens": {
+                "sum_known": 1004,
+                "known": 1,
+                "all": 1
+              },
+              "reported_output_tokens": {
+                "sum_known": 477,
+                "known": 1,
+                "all": 1
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 1131,
+                "known": 1,
+                "all": 1
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 1133,
+                "known": 1,
+                "all": 1
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "B": {
+          "normalized_mae_on_complete": "0",
+          "normalized_mae_n": 1,
+          "coverage": {
+            "complete": 1,
+            "partial": 0,
+            "technical_failure": 0,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "exact_from_all": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "criterion_agreement": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "criterion_coverage": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 1,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 1,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 1,
+            "requested_output_tokens": 2730,
+            "reported_input_tokens": {
+              "sum_known": 1140,
+              "known": 1,
+              "all": 1
+            },
+            "reported_output_tokens": {
+              "sum_known": 505,
+              "known": 1,
+              "all": 1
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 1054,
+              "known": 1,
+              "all": 1
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 1056,
+              "known": 1,
+              "all": 1
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "grading": {
+              "transport_attempts_recorded": 1,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 1,
+              "requested_output_tokens": 2730,
+              "reported_input_tokens": {
+                "sum_known": 1140,
+                "known": 1,
+                "all": 1
+              },
+              "reported_output_tokens": {
+                "sum_known": 505,
+                "known": 1,
+                "all": 1
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 1054,
+                "known": 1,
+                "all": 1
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 1056,
+                "known": 1,
+                "all": 1
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "C": {
+          "normalized_mae_on_complete": null,
+          "normalized_mae_n": 0,
+          "coverage": {
+            "complete": 0,
+            "partial": 0,
+            "technical_failure": 1,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "exact_from_all": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "criterion_agreement": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "criterion_coverage": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 0,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 1,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 1,
+            "requested_output_tokens": 4096,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 313,
+              "known": 1,
+              "all": 1
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 314,
+              "known": 1,
+              "all": 1
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "analysis": {
+              "transport_attempts_recorded": 1,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 1,
+              "requested_output_tokens": 4096,
+              "reported_input_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "reported_output_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 313,
+                "known": 1,
+                "all": 1
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 314,
+                "known": 1,
+                "all": 1
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "D": {
+          "normalized_mae_on_complete": null,
+          "normalized_mae_n": 0,
+          "coverage": {
+            "complete": 0,
+            "partial": 0,
+            "technical_failure": 1,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "exact_from_all": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "criterion_agreement": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "criterion_coverage": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 0,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 1,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 1,
+            "requested_output_tokens": 2048,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 321,
+              "known": 1,
+              "all": 1
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 322,
+              "known": 1,
+              "all": 1
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "analysis": {
+              "transport_attempts_recorded": 1,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 1,
+              "requested_output_tokens": 2048,
+              "reported_input_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "reported_output_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 321,
+                "known": 1,
+                "all": 1
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 322,
+                "known": 1,
+                "all": 1
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "E": {
+          "normalized_mae_on_complete": null,
+          "normalized_mae_n": 0,
+          "coverage": {
+            "complete": 0,
+            "partial": 0,
+            "technical_failure": 1,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "exact_from_all": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "criterion_agreement": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "criterion_coverage": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 0,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 2,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 2,
+            "requested_output_tokens": 8192,
+            "reported_input_tokens": {
+              "sum_known": 774,
+              "known": 1,
+              "all": 2
+            },
+            "reported_output_tokens": {
+              "sum_known": 469,
+              "known": 1,
+              "all": 2
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 1610,
+              "known": 2,
+              "all": 2
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 1615,
+              "known": 2,
+              "all": 2
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "decompose": {
+              "transport_attempts_recorded": 1,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 1,
+              "requested_output_tokens": 4096,
+              "reported_input_tokens": {
+                "sum_known": 774,
+                "known": 1,
+                "all": 1
+              },
+              "reported_output_tokens": {
+                "sum_known": 469,
+                "known": 1,
+                "all": 1
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 1206,
+                "known": 1,
+                "all": 1
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 1209,
+                "known": 1,
+                "all": 1
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            },
+            "grading": {
+              "transport_attempts_recorded": 1,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 1,
+              "requested_output_tokens": 4096,
+              "reported_input_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "reported_output_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 404,
+                "known": 1,
+                "all": 1
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 406,
+                "known": 1,
+                "all": 1
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "F": {
+          "normalized_mae_on_complete": null,
+          "normalized_mae_n": 0,
+          "coverage": {
+            "complete": 0,
+            "partial": 0,
+            "technical_failure": 1,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "exact_from_all": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "criterion_agreement": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "criterion_coverage": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 0,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 1,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 1,
+            "requested_output_tokens": 2730,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 323,
+              "known": 1,
+              "all": 1
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 325,
+              "known": 1,
+              "all": 1
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "decompose": {
+              "transport_attempts_recorded": 1,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 1,
+              "requested_output_tokens": 2730,
+              "reported_input_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "reported_output_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 323,
+                "known": 1,
+                "all": 1
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 325,
+                "known": 1,
+                "all": 1
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "all_max": {
+          "normalized_mae_on_complete": "0",
+          "normalized_mae_n": 1,
+          "coverage": {
+            "complete": 1,
+            "partial": 0,
+            "technical_failure": 0,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "exact_from_all": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "criterion_agreement": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "criterion_coverage": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 1,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 0,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 0,
+            "requested_output_tokens": 0,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "stage_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {}
+        }
+      },
+      "pairs": {
+        "B-A": {
+          "common_complete": 1,
+          "paired_normalized_mae": {
+            "A": "0",
+            "B": "0"
+          },
+          "paired_mae_n": 1,
+          "rescue": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "coverage_transitions": {
+            "complete -> complete": 1
+          }
+        },
+        "C-A": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "A": null,
+            "C": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "complete -> technical_failure": 1
+          }
+        },
+        "D-B": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "B": null,
+            "D": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "complete -> technical_failure": 1
+          }
+        },
+        "D-C": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "C": null,
+            "D": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "technical_failure -> technical_failure": 1
+          }
+        },
+        "E-A": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "A": null,
+            "E": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "complete -> technical_failure": 1
+          }
+        },
+        "F-C": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "C": null,
+            "F": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "technical_failure -> technical_failure": 1
+          }
+        },
+        "F-E": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "E": null,
+            "F": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "technical_failure -> technical_failure": 1
+          }
+        }
+      }
+    },
+    "dev-series": {
+      "all": 1,
+      "arms": {
+        "A": {
+          "normalized_mae_on_complete": "0",
+          "normalized_mae_n": 1,
+          "coverage": {
+            "complete": 1,
+            "partial": 0,
+            "technical_failure": 0,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "exact_from_all": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "criterion_agreement": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "criterion_coverage": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 1,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 1,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 1,
+            "requested_output_tokens": 8192,
+            "reported_input_tokens": {
+              "sum_known": 1018,
+              "known": 1,
+              "all": 1
+            },
+            "reported_output_tokens": {
+              "sum_known": 388,
+              "known": 1,
+              "all": 1
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 1254,
+              "known": 1,
+              "all": 1
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 1258,
+              "known": 1,
+              "all": 1
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "grading": {
+              "transport_attempts_recorded": 1,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 1,
+              "requested_output_tokens": 8192,
+              "reported_input_tokens": {
+                "sum_known": 1018,
+                "known": 1,
+                "all": 1
+              },
+              "reported_output_tokens": {
+                "sum_known": 388,
+                "known": 1,
+                "all": 1
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 1254,
+                "known": 1,
+                "all": 1
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 1258,
+                "known": 1,
+                "all": 1
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "B": {
+          "normalized_mae_on_complete": null,
+          "normalized_mae_n": 0,
+          "coverage": {
+            "complete": 0,
+            "partial": 0,
+            "technical_failure": 1,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "exact_from_all": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "criterion_agreement": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "criterion_coverage": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 0,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 1,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 1,
+            "requested_output_tokens": 2730,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 292,
+              "known": 1,
+              "all": 1
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 294,
+              "known": 1,
+              "all": 1
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "grading": {
+              "transport_attempts_recorded": 1,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 1,
+              "requested_output_tokens": 2730,
+              "reported_input_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "reported_output_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 292,
+                "known": 1,
+                "all": 1
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 294,
+                "known": 1,
+                "all": 1
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "C": {
+          "normalized_mae_on_complete": null,
+          "normalized_mae_n": 0,
+          "coverage": {
+            "complete": 0,
+            "partial": 0,
+            "technical_failure": 1,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "exact_from_all": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "criterion_agreement": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "criterion_coverage": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 0,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 1,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 1,
+            "requested_output_tokens": 4096,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 324,
+              "known": 1,
+              "all": 1
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 326,
+              "known": 1,
+              "all": 1
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "analysis": {
+              "transport_attempts_recorded": 1,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 1,
+              "requested_output_tokens": 4096,
+              "reported_input_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "reported_output_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 324,
+                "known": 1,
+                "all": 1
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 326,
+                "known": 1,
+                "all": 1
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "D": {
+          "normalized_mae_on_complete": null,
+          "normalized_mae_n": 0,
+          "coverage": {
+            "complete": 0,
+            "partial": 0,
+            "technical_failure": 1,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "exact_from_all": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "criterion_agreement": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "criterion_coverage": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 0,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 1,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 1,
+            "requested_output_tokens": 2048,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 319,
+              "known": 1,
+              "all": 1
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 321,
+              "known": 1,
+              "all": 1
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "analysis": {
+              "transport_attempts_recorded": 1,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 1,
+              "requested_output_tokens": 2048,
+              "reported_input_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "reported_output_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 319,
+                "known": 1,
+                "all": 1
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 321,
+                "known": 1,
+                "all": 1
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "E": {
+          "normalized_mae_on_complete": null,
+          "normalized_mae_n": 0,
+          "coverage": {
+            "complete": 0,
+            "partial": 0,
+            "technical_failure": 1,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "exact_from_all": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "criterion_agreement": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "criterion_coverage": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 0,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 1,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 1,
+            "requested_output_tokens": 4096,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 305,
+              "known": 1,
+              "all": 1
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 306,
+              "known": 1,
+              "all": 1
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "decompose": {
+              "transport_attempts_recorded": 1,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 1,
+              "requested_output_tokens": 4096,
+              "reported_input_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "reported_output_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 305,
+                "known": 1,
+                "all": 1
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 306,
+                "known": 1,
+                "all": 1
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "F": {
+          "normalized_mae_on_complete": null,
+          "normalized_mae_n": 0,
+          "coverage": {
+            "complete": 0,
+            "partial": 0,
+            "technical_failure": 1,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "exact_from_all": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "criterion_agreement": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "criterion_coverage": {
+            "n": 0,
+            "denominator": 1,
+            "all": 1,
+            "rate": "0"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 0,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 1,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 1,
+            "requested_output_tokens": 2730,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 1
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 308,
+              "known": 1,
+              "all": 1
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 310,
+              "known": 1,
+              "all": 1
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "decompose": {
+              "transport_attempts_recorded": 1,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 1,
+              "requested_output_tokens": 2730,
+              "reported_input_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "reported_output_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 308,
+                "known": 1,
+                "all": 1
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 310,
+                "known": 1,
+                "all": 1
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "all_max": {
+          "normalized_mae_on_complete": "0",
+          "normalized_mae_n": 1,
+          "coverage": {
+            "complete": 1,
+            "partial": 0,
+            "technical_failure": 0,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "exact_from_all": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "criterion_agreement": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "criterion_coverage": {
+            "n": 1,
+            "denominator": 1,
+            "all": 1,
+            "rate": "1"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 1,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 0,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 0,
+            "requested_output_tokens": 0,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "stage_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {}
+        }
+      },
+      "pairs": {
+        "B-A": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "A": null,
+            "B": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "complete -> technical_failure": 1
+          }
+        },
+        "C-A": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "A": null,
+            "C": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "complete -> technical_failure": 1
+          }
+        },
+        "D-B": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "B": null,
+            "D": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "technical_failure -> technical_failure": 1
+          }
+        },
+        "D-C": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "C": null,
+            "D": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "technical_failure -> technical_failure": 1
+          }
+        },
+        "E-A": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "A": null,
+            "E": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "complete -> technical_failure": 1
+          }
+        },
+        "F-C": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "C": null,
+            "F": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "technical_failure -> technical_failure": 1
+          }
+        },
+        "F-E": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "E": null,
+            "F": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 1,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "technical_failure -> technical_failure": 1
+          }
+        }
+      }
+    }
+  },
+  "review": {
+    "pair_disagreements": [
+      {
+        "task_id": "dev-compact",
+        "submission_id": "work-01",
+        "contrast": "B-A",
+        "kind": "disagreement",
+        "before": "dev/A/group-02/work-01/report.json",
+        "after": "dev/B/group-02/work-01/report.json",
+        "levels_before": [
+          "full"
+        ],
+        "levels_after": [
+          null
+        ]
+      },
+      {
+        "task_id": "dev-compact",
+        "submission_id": "work-01",
+        "contrast": "C-A",
+        "kind": "disagreement",
+        "before": "dev/A/group-02/work-01/report.json",
+        "after": "dev/C/group-02/work-01/report.json",
+        "levels_before": [
+          "full"
+        ],
+        "levels_after": [
+          null
+        ]
+      },
+      {
+        "task_id": "dev-compact",
+        "submission_id": "work-01",
+        "contrast": "E-A",
+        "kind": "disagreement",
+        "before": "dev/A/group-02/work-01/report.json",
+        "after": "dev/E/group-02/work-01/report.json",
+        "levels_before": [
+          "full"
+        ],
+        "levels_after": [
+          null
+        ]
+      },
+      {
+        "task_id": "dev-prob",
+        "submission_id": "work-01",
+        "contrast": "C-A",
+        "kind": "disagreement",
+        "before": "dev/A/group-03/work-01/report.json",
+        "after": "dev/C/group-03/work-01/report.json",
+        "levels_before": [
+          "full"
+        ],
+        "levels_after": [
+          null
+        ]
+      },
+      {
+        "task_id": "dev-prob",
+        "submission_id": "work-01",
+        "contrast": "D-B",
+        "kind": "disagreement",
+        "before": "dev/B/group-03/work-01/report.json",
+        "after": "dev/D/group-03/work-01/report.json",
+        "levels_before": [
+          "full"
+        ],
+        "levels_after": [
+          null
+        ]
+      },
+      {
+        "task_id": "dev-prob",
+        "submission_id": "work-01",
+        "contrast": "E-A",
+        "kind": "disagreement",
+        "before": "dev/A/group-03/work-01/report.json",
+        "after": "dev/E/group-03/work-01/report.json",
+        "levels_before": [
+          "full"
+        ],
+        "levels_after": [
+          null
+        ]
+      },
+      {
+        "task_id": "dev-series",
+        "submission_id": "work-01",
+        "contrast": "B-A",
+        "kind": "disagreement",
+        "before": "dev/A/group-01/work-01/report.json",
+        "after": "dev/B/group-01/work-01/report.json",
+        "levels_before": [
+          "full"
+        ],
+        "levels_after": [
+          null
+        ]
+      },
+      {
+        "task_id": "dev-series",
+        "submission_id": "work-01",
+        "contrast": "C-A",
+        "kind": "disagreement",
+        "before": "dev/A/group-01/work-01/report.json",
+        "after": "dev/C/group-01/work-01/report.json",
+        "levels_before": [
+          "full"
+        ],
+        "levels_after": [
+          null
+        ]
+      },
+      {
+        "task_id": "dev-series",
+        "submission_id": "work-01",
+        "contrast": "E-A",
+        "kind": "disagreement",
+        "before": "dev/A/group-01/work-01/report.json",
+        "after": "dev/E/group-01/work-01/report.json",
+        "levels_before": [
+          "full"
+        ],
+        "levels_after": [
+          null
+        ]
+      }
+    ],
+    "label_disagreements": [],
+    "tool_events": [],
+    "failures": [
+      {
+        "task_id": "dev-compact",
+        "submission_id": "work-01",
+        "arm": "B",
+        "status": "technical_failure",
+        "failure": "grading:provider_error",
+        "artifact": "dev/B/group-02/work-01/report.json"
+      },
+      {
+        "task_id": "dev-compact",
+        "submission_id": "work-01",
+        "arm": "C",
+        "status": "technical_failure",
+        "failure": "analysis:provider_error",
+        "artifact": "dev/C/group-02/work-01/report.json"
+      },
+      {
+        "task_id": "dev-compact",
+        "submission_id": "work-01",
+        "arm": "D",
+        "status": "technical_failure",
+        "failure": "analysis:provider_error",
+        "artifact": "dev/D/group-02/work-01/report.json"
+      },
+      {
+        "task_id": "dev-compact",
+        "submission_id": "work-01",
+        "arm": "E",
+        "status": "technical_failure",
+        "failure": "decompose:provider_error",
+        "artifact": "dev/E/group-02/work-01/report.json"
+      },
+      {
+        "task_id": "dev-compact",
+        "submission_id": "work-01",
+        "arm": "F",
+        "status": "technical_failure",
+        "failure": "decompose:provider_error",
+        "artifact": "dev/F/group-02/work-01/report.json"
+      },
+      {
+        "task_id": "dev-prob",
+        "submission_id": "work-01",
+        "arm": "C",
+        "status": "technical_failure",
+        "failure": "analysis:provider_error",
+        "artifact": "dev/C/group-03/work-01/report.json"
+      },
+      {
+        "task_id": "dev-prob",
+        "submission_id": "work-01",
+        "arm": "D",
+        "status": "technical_failure",
+        "failure": "analysis:provider_error",
+        "artifact": "dev/D/group-03/work-01/report.json"
+      },
+      {
+        "task_id": "dev-prob",
+        "submission_id": "work-01",
+        "arm": "E",
+        "status": "technical_failure",
+        "failure": "grading:provider_error",
+        "artifact": "dev/E/group-03/work-01/report.json"
+      },
+      {
+        "task_id": "dev-prob",
+        "submission_id": "work-01",
+        "arm": "F",
+        "status": "technical_failure",
+        "failure": "decompose:provider_error",
+        "artifact": "dev/F/group-03/work-01/report.json"
+      },
+      {
+        "task_id": "dev-series",
+        "submission_id": "work-01",
+        "arm": "B",
+        "status": "technical_failure",
+        "failure": "grading:provider_error",
+        "artifact": "dev/B/group-01/work-01/report.json"
+      },
+      {
+        "task_id": "dev-series",
+        "submission_id": "work-01",
+        "arm": "C",
+        "status": "technical_failure",
+        "failure": "analysis:provider_error",
+        "artifact": "dev/C/group-01/work-01/report.json"
+      },
+      {
+        "task_id": "dev-series",
+        "submission_id": "work-01",
+        "arm": "D",
+        "status": "technical_failure",
+        "failure": "analysis:provider_error",
+        "artifact": "dev/D/group-01/work-01/report.json"
+      },
+      {
+        "task_id": "dev-series",
+        "submission_id": "work-01",
+        "arm": "E",
+        "status": "technical_failure",
+        "failure": "decompose:provider_error",
+        "artifact": "dev/E/group-01/work-01/report.json"
+      },
+      {
+        "task_id": "dev-series",
+        "submission_id": "work-01",
+        "arm": "F",
+        "status": "technical_failure",
+        "failure": "decompose:provider_error",
+        "artifact": "dev/F/group-01/work-01/report.json"
+      }
+    ],
+    "subject_classification": "manual_review_required"
+  }
+}
