@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import stat
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
@@ -63,12 +64,27 @@ from .tool_analysis import (
     initial_tool_payload_fits,
     validate_tool_request,
 )
+from .tool_catalog import (
+    MAX_CATALOG_TOOLS,
+    MAX_GROUP_TOOLS,
+    MAX_SOURCE_BYTES,
+    PYTHON_NAME,
+    PYTHON_VERSION,
+    CatalogTool,
+    Registration,
+    freeze_config,
+    tool_identity,
+    validate_definition,
+)
+from .tool_contracts import Tool, ToolResult
 
 MAX_FILE_BYTES = 64 * 1024
 MAX_JOBS = 64
 MAX_GROUPS = 16
 FORMATS = {".txt": "text", ".tex": "latex"}
 ProviderFactory = Callable[[str, str], TextProvider]
+BatchMode = Literal["direct", "python-assisted", "tool-assisted"]
+ToolSelection = tuple[str, str, str]
 
 
 class BatchInputError(ValueError):
@@ -149,6 +165,8 @@ class Group:
     snapshot: GroupSnapshot
     message: str
     works: tuple[Work, ...]
+    tools: tuple[Tool, ...]
+    tool_profile: str | None
 
 
 @dataclass(frozen=True)
@@ -156,10 +174,11 @@ class PreparedBatch:
     manifest_hash: str
     manifest: str
     groups: tuple[Group, ...]
-    mode: Literal["direct", "python-assisted"]
+    mode: BatchMode
     budget: ToolBudget | None
     max_calls: int
     max_output_tokens: int
+    catalog: tuple[Registration, ...]
 
 
 def _scoring_map(bundle: AssessmentBundle, rubric_id: str, version: str) -> DemoRubric:
@@ -222,9 +241,11 @@ def _prepare_group(
     timeout: JSONValue,
     budget: ToolBudget | None,
     remaining_jobs: int,
-    tool: PythonTool | None,
+    tools: tuple[Tool, ...],
+    tool_profile: str | None,
 ) -> Group:
-    raw = _obj(value, "/groups", "task rubric materials solutions")
+    fields = "task rubric materials solutions"
+    raw = _obj(value, "/groups", fields if tool_profile is None else fields + " tools")
     task = _obj(
         load_json(_read(root, _relative(raw["task"]))),
         "/task",
@@ -279,8 +300,7 @@ def _prepare_group(
     )
     if budget is not None:
         config = validate_tool_request(ToolRequest(dry, budget), context=message)
-        assert tool is not None
-        if not initial_tool_payload_fits(config, tool, context=message):
+        if not initial_tool_payload_fits(config, tools, context=message):
             raise BatchInputError("Shared context exceeds initial tool payload or trace budget")
     else:
         assert isinstance(dry.plan, ModelPlan)
@@ -310,13 +330,15 @@ def _prepare_group(
             (),
         )
         works.append(Work(path.stem, str(path), replace(dry, submission=submission), None))
-    return Group(snapshot, message, tuple(works))
+    return Group(snapshot, message, tuple(works), tools, tool_profile)
 
 
-def _prepare(manifest: Path, tool: PythonTool | None) -> PreparedBatch:
+def _prepare(
+    manifest: Path, tool: PythonTool | None, tool_catalog: Path | None = None
+) -> PreparedBatch:
     manifest = manifest.absolute()
     with _directory_from_root(manifest.parent) as root:
-        return _load_manifest(root, manifest.name, tool)
+        return _load_manifest(root, manifest.name, tool, tool_catalog)
 
 
 def read_controlled_input(path: Path) -> str:
@@ -338,23 +360,127 @@ def _directory_from_root(path: Path) -> Iterator[int]:
         os.close(fd)
 
 
-def _load_manifest(root: int, name: str, tool: PythonTool | None) -> PreparedBatch:
+def _selections(group: JSONValue) -> tuple[ToolSelection, ...]:
+    raw = _obj(group, "/groups", "task rubric materials solutions tools")
+    selected = []
+    names: set[str] = set()
+    for item in _array(raw["tools"], "/groups/tools", minimum=1, maximum=MAX_GROUP_TOOLS):
+        if type(item) is not dict or set(item) - {"name", "version", "config"}:
+            raise InvalidContract("/groups/tools")
+        name, version = tool_identity(item.get("name"), item.get("version"))
+        config = item.get("config")
+        if name in names:
+            raise BatchInputError("Tool names must be distinct within each group")
+        if name == PYTHON_NAME and (version != PYTHON_VERSION or config is not None):
+            raise BatchInputError("python_execute requires version 1 and null configuration")
+        names.add(name)
+        selected.append((name, version, freeze_config(config)))
+    return tuple(selected)
+
+
+def _load_catalog(
+    path: Path, selections: tuple[tuple[ToolSelection, ...], ...]
+) -> dict[tuple[str, str], Registration]:
+    selected = {(name, version) for group in selections for name, version, _ in group}
+    selected.discard((PYTHON_NAME, PYTHON_VERSION))
+    path = path.absolute()
+    with _directory_from_root(path.parent) as root:
+        raw = _obj(
+            load_json(_read(root, PurePosixPath(path.name))), "/catalog", "schema_version tools"
+        )
+        if type(raw["schema_version"]) is not int or raw["schema_version"] != 1:
+            raise InvalidContract("/catalog/schema_version")
+        known: set[tuple[str, str]] = set()
+        sources: dict[PurePosixPath, str] = {}
+        registrations = {}
+        for item in _array(raw["tools"], "/tools", maximum=MAX_CATALOG_TOOLS):
+            name, version, description, schema, relative = validate_definition(item)
+            source_path = _relative(relative)
+            if source_path.suffix != ".py":
+                raise InvalidContract("/tools/source")
+            identity = (name, version)
+            if identity in known:
+                raise BatchInputError("Duplicate tool name and version in catalog")
+            known.add(identity)
+            if identity not in selected:
+                continue
+            if source_path not in sources:
+                source = _read(root, source_path, limit=MAX_SOURCE_BYTES)
+                if not source.strip() or "\x00" in source:
+                    raise InvalidContract("/tools/source")
+                sources[source_path] = source
+            registrations[identity] = Registration(
+                name, version, description, schema, str(source_path), sources[source_path]
+            )
+        if selected - known:
+            raise BatchInputError("Unknown tool name or version")
+        return registrations
+
+
+def _group_tools(
+    selected: tuple[ToolSelection, ...],
+    registrations: dict[tuple[str, str], Registration],
+    tool: PythonTool | None,
+) -> tuple[tuple[Tool, ...], str | None]:
+    if not selected:
+        return (() if tool is None else (tool,)), None
+    assert tool is not None
+    runtime = replace(tool, output_bytes=8192)
+    tools: list[Tool] = []
+    entries: list[JSONValue] = []
+    for name, version, config in selected:
+        if name == PYTHON_NAME:
+            tools.append(tool)
+            entries.append(
+                {
+                    "name": name,
+                    "version": version,
+                    "description": tool.description,
+                    "parameters": tool.parameters,
+                    "config": None,
+                    "output_bytes": tool.output_bytes,
+                }
+            )
+        else:
+            registration = registrations[name, version]
+            tools.append(CatalogTool(registration, config, runtime))
+            entries.append(
+                {
+                    **registration.reference(),
+                    "config": load_json(config),
+                    "output_bytes": runtime.output_bytes,
+                }
+            )
+    profile: dict[str, JSONValue] = {
+        "schema_version": 1,
+        "sandbox_image": tool.image,
+        "tools": entries,
+    }
+    return tuple(tools), canonical_json({**profile, "hash": hash_json(profile)})
+
+
+def _load_manifest(
+    root: int, name: str, tool: PythonTool | None, tool_catalog: Path | None
+) -> PreparedBatch:
     value = load_json(_read(root, PurePosixPath(name)))
     raw = _obj(value, "", "schema_version mode model timeout_ms tool_budget limits groups")
-    if type(raw["schema_version"]) is not int or raw["schema_version"] != 1:
+    version = raw["schema_version"]
+    if type(version) is not int or version not in (1, 2):
         raise InvalidContract("/schema_version")
-    if raw["mode"] not in ("direct", "python-assisted"):
+    if raw["mode"] not in (("direct", "python-assisted") if version == 1 else ("tool-assisted",)):
         raise InvalidContract("/mode")
-    mode = cast(Literal["direct", "python-assisted"], raw["mode"])
+    mode = cast(BatchMode, raw["mode"])
+    if (mode == "tool-assisted") != (tool_catalog is not None):
+        raise BatchInputError("Only tool-assisted mode requires --tool-catalog")
     model = _obj(raw["model"], "/model", "provider model max_input_bytes max_output_tokens")
     model = {
         **model,
         "prompt_version": FILE_DIRECT_PROMPT if mode == "direct" else FILE_TOOL_PROMPT,
     }
-    if (mode == "python-assisted") != (tool is not None):
-        raise BatchInputError("Only python-assisted mode requires --sandbox-image")
+    if (mode != "direct") != (tool is not None):
+        raise BatchInputError("Tool modes require --sandbox-image; direct mode forbids it")
     budget = None
-    if mode == "python-assisted":
+    if mode != "direct":
         fields = _obj(raw["tool_budget"], "/tool_budget", " ".join(ToolBudget.__dataclass_fields__))
         budget = ToolBudget(**cast(dict[str, int], fields))
     elif raw["tool_budget"] is not None:
@@ -371,8 +497,14 @@ def _load_manifest(root: int, name: str, tool: PythonTool | None) -> PreparedBat
     groups: list[Group] = []
     remaining = MAX_JOBS
     task_ids: set[str] = set()
-    for item in _array(raw["groups"], "/groups", minimum=1, maximum=MAX_GROUPS):
-        group = _prepare_group(root, item, model, raw["timeout_ms"], budget, remaining, tool)
+    items = _array(raw["groups"], "/groups", minimum=1, maximum=MAX_GROUPS)
+    selections = tuple(_selections(item) if version == 2 else () for item in items)
+    registrations = _load_catalog(tool_catalog, selections) if tool_catalog is not None else {}
+    for item, selected in zip(items, selections, strict=True):
+        tools, profile = _group_tools(selected, registrations, tool)
+        group = _prepare_group(
+            root, item, model, raw["timeout_ms"], budget, remaining, tools, profile
+        )
         if group.snapshot.bundle.id in task_ids:
             raise BatchInputError("Duplicate task ID")
         task_ids.add(group.snapshot.bundle.id)
@@ -396,6 +528,7 @@ def _load_manifest(root: int, name: str, tool: PythonTool | None) -> PreparedBat
         budget,
         upper_calls,
         upper_tokens,
+        tuple(registrations.values()),
     )
 
 
@@ -428,52 +561,118 @@ class BatchIndex:
 
 def _json_file(path: Path, value: object) -> None:
     # Each part has its own existing limits. The outer report can exceed a Core request.
+    _write_json(path, to_wire(value))
+
+
+def _write_json(path: Path, value: JSONValue) -> None:
     with path.open("x", encoding="utf-8") as stream:
-        json.dump(to_wire(value), stream, ensure_ascii=False, sort_keys=True, allow_nan=False)
+        json.dump(value, stream, ensure_ascii=False, sort_keys=True, allow_nan=False)
         stream.write("\n")
 
 
-def _contains_key(value: object, key: str, *, embedded_json: bool = False) -> bool:
+# Detect literal credentials and their JSON/Python hex escapes, including inside
+# source, arguments or output strings that themselves contain serialized JSON.
+_HEX_ESCAPE = re.compile(r"\\+(?:u([0-9a-fA-F]{4})|x([0-9a-fA-F]{2}))")
+
+
+def _text_contains_key(value: str, key: str, *, escaped: bool = False) -> bool:
+    return key in value or (
+        escaped
+        and "\\" in value
+        and (
+            json.dumps(key)[1:-1] in value
+            or key in _HEX_ESCAPE.sub(lambda match: chr(int(match[1] or match[2], 16)), value)
+        )
+    )
+
+
+def _contains_key(
+    value: object, key: str, *, embedded_json: bool = False, escaped: bool = False
+) -> bool:
     if isinstance(value, str):
-        return key in value
+        return _text_contains_key(value, key, escaped=escaped)
     if isinstance(value, list):
-        return any(_contains_key(item, key, embedded_json=embedded_json) for item in value)
+        return any(
+            _contains_key(item, key, embedded_json=embedded_json, escaped=escaped) for item in value
+        )
     if isinstance(value, dict):
         for name, item in value.items():
-            if key in name or _contains_key(item, key, embedded_json=embedded_json):
+            if _text_contains_key(name, key, escaped=escaped) or _contains_key(
+                item, key, embedded_json=embedded_json, escaped=escaped
+            ):
                 return True
             if embedded_json and name in ("content", "arguments") and isinstance(item, str):
                 try:
                     decoded = load_json(item)
                 except InvalidContract:
                     continue
-                if _contains_key(decoded, key):
+                if _contains_key(decoded, key, escaped=escaped):
                     return True
     return False
 
 
-def _reply_contains_key(raw: bytes, key: bytes) -> bool:
+@dataclass(frozen=True)
+class _GuardedTool:
+    tool: Tool
+    keys: frozenset[str]
+
+    @property
+    def name(self) -> str:
+        return self.tool.name
+
+    @property
+    def description(self) -> str:
+        return self.tool.description
+
+    @property
+    def parameters(self) -> JSONValue:
+        return self.tool.parameters
+
+    def execute(self, arguments: JSONValue, *, timeout_ms: int) -> ToolResult:
+        result = self.tool.execute(arguments, timeout_ms=timeout_ms)
+        if any(
+            _text_contains_key(stream, key, escaped=True)
+            for key in self.keys
+            for stream in (result.stdout, result.stderr)
+        ):
+            return replace(
+                result, status="invalid_output", stdout="", stderr="Credential in tool output"
+            )
+        return result
+
+
+def _reply_contains_key(raw: bytes, key: bytes, *, escaped: bool = False) -> bool:
     if not key:
         return False
     if key in raw:
         return True
     if len(raw) > MAX_JSON_BYTES:
         return False
+    if escaped and _text_contains_key(
+        raw.decode("utf-8", errors="replace"), key.decode(), escaped=True
+    ):
+        return True
     try:
         envelope = _provider_envelope(raw)
     except (InvalidContract, UnicodeError, RecursionError):
         return False
-    return _contains_key(envelope, key.decode("utf-8"), embedded_json=True)
+    return _contains_key(envelope, key.decode("utf-8"), embedded_json=True, escaped=escaped)
 
 
 class _RecordingProvider:
-    def __init__(self, provider: TextProvider, directory: Path) -> None:
+    def __init__(
+        self, provider: TextProvider, directory: Path, *, guarded_keys: frozenset[str] = frozenset()
+    ) -> None:
         self.provider = provider
         self.directory = directory
         self.calls = 0
-        self.key = (
-            provider.api_key.encode() if isinstance(provider, ChatCompletionsProvider) else b""
-        )
+        self.keys = tuple(key.encode() for key in guarded_keys)
+        self.guard_escaped = bool(guarded_keys)
+        if not self.keys and isinstance(provider, ChatCompletionsProvider) and provider.api_key:
+            self.keys = (provider.api_key.encode(),)
+
+    def _has_credential(self, raw: bytes) -> bool:
+        return any(_reply_contains_key(raw, key, escaped=self.guard_escaped) for key in self.keys)
 
     @property
     def id(self) -> str:
@@ -484,7 +683,12 @@ class _RecordingProvider:
         return origin_of(self.provider)
 
     def complete(self, payload: bytes, *, timeout_ms: int) -> bytes:
-        if self.key and self.key in payload:
+        credential_in_payload = (
+            self._has_credential(payload)
+            if self.guard_escaped
+            else any(key in payload for key in self.keys)
+        )
+        if credential_in_payload:
             raise AdapterError("Credential found in payload")
         self.calls += 1
         stem = self.directory / f"exchange-{self.calls:02}"
@@ -495,7 +699,7 @@ class _RecordingProvider:
         status = "error"
         try:
             raw = self.provider.complete(payload, timeout_ms=timeout_ms)
-            if type(raw) is bytes and _reply_contains_key(raw, self.key):
+            if type(raw) is bytes and self._has_credential(raw):
                 raw = None
                 raise AdapterError("Credential found in reply")
             status = "ok"
@@ -505,7 +709,7 @@ class _RecordingProvider:
             raise
         except HTTPProviderError as exc:
             status = f"http_{exc.status}"
-            if _reply_contains_key(exc.response, self.key):
+            if self._has_credential(exc.response):
                 raise AdapterError("Credential found in error reply") from None
             raw = exc.response
             raise
@@ -551,17 +755,19 @@ def _score_work(
     group: Group,
     request: EvaluationRequest,
     provider: TextProvider,
-    tool: PythonTool | None,
+    keys: frozenset[str],
 ) -> ScoredResult | ToolAnalysisResult:
     assert isinstance(request.plan, ModelPlan)
     if prepared.budget is None:
         evaluator = ModelEvaluator(request.plan.model, provider, context=group.message)
         return evaluate_scored(request, evaluator=evaluator, demo_rubric=group.snapshot.rubric)
-    assert tool is not None
+    tools = group.tools
+    if group.tool_profile is not None and keys:
+        tools = tuple(_GuardedTool(tool, keys) for tool in tools)
     return evaluate_tools(
         ToolRequest(request, prepared.budget),
         provider=provider,
-        tools=(tool,),
+        tools=tools,
         demo_rubric=group.snapshot.rubric,
         context=group.message,
     )
@@ -573,6 +779,7 @@ def run_file_batch(
     *,
     provider_factory: ProviderFactory,
     sandbox_image: str | None = None,
+    tool_catalog: Path | None = None,
 ) -> BatchIndex:
     """Prepare a bounded batch, then run one independent evaluation per file.
 
@@ -583,7 +790,7 @@ def run_file_batch(
     """
     try:
         tool = PythonTool(sandbox_image) if sandbox_image is not None else None
-        prepared = _prepare(manifest, tool)
+        prepared = _prepare(manifest, tool, tool_catalog)
         # Reject aliases and traversal before creating the output root.
         target = output_dir.absolute()
         if target != target.resolve(strict=False):
@@ -616,13 +823,26 @@ def run_file_batch(
             providers[task_id, work.id] = provider
             if isinstance(provider, ChatCompletionsProvider) and provider.api_key:
                 keys.add(provider.api_key)
+    catalog_snapshot: dict[str, JSONValue] = {
+        "schema_version": 1,
+        "tools": [entry.snapshot() for entry in prepared.catalog],
+    }
+    guarded_keys = frozenset(keys) if prepared.mode == "tool-assisted" else frozenset()
     if keys:
-        manifest_data = load_json(prepared.manifest)
+        documents: list[JSONValue] = [load_json(prepared.manifest), catalog_snapshot]
         for group in prepared.groups:
-            documents = [manifest_data, to_wire(group.snapshot), to_wire(group.works)]
-            if any(_contains_key(document, key) for key in keys for document in documents):
-                raise BatchInputError("A provider credential appears in batch input")
+            documents.extend((to_wire(group.snapshot), to_wire(group.works)))
+            if group.tool_profile is not None:
+                documents.append(load_json(group.tool_profile))
+        if any(
+            _contains_key(document, key, escaped=bool(guarded_keys))
+            for key in keys
+            for document in documents
+        ):
+            raise BatchInputError("A provider credential appears in batch input")
 
+    if prepared.mode == "tool-assisted":
+        _write_json(target / "tool-catalog.json", catalog_snapshot)
     index = BatchIndex(
         prepared.mode,
         prepared.manifest_hash,
@@ -639,6 +859,9 @@ def run_file_batch(
         directory = target / f"group-{i:02}"
         directory.mkdir()
         _json_file(directory / "context.json", group.snapshot)
+        profile = load_json(group.tool_profile) if group.tool_profile is not None else None
+        if profile is not None:
+            _write_json(directory / "tool-profile.json", profile)
         for j, work in enumerate(group.works, start=1):
             attempt = directory / f"work-{j:02}"
             attempt.mkdir()
@@ -653,8 +876,10 @@ def run_file_batch(
                     attempt / "request.json",
                     ToolRequest(work.request, prepared.budget) if prepared.budget else work.request,
                 )
-                provider = _RecordingProvider(providers[context.bundle.id, work.id], attempt)
-                result = _score_work(prepared, group, work.request, provider, tool)
+                provider = _RecordingProvider(
+                    providers[context.bundle.id, work.id], attempt, guarded_keys=guarded_keys
+                )
+                result = _score_work(prepared, group, work.request, provider, guarded_keys)
                 scored = result.analysis if isinstance(result, ToolAnalysisResult) else result
                 if isinstance(scored.analysis, Rejected):
                     failure = scored.scoring_reason
@@ -679,7 +904,11 @@ def run_file_batch(
                 failure,
                 str((attempt / "report.json").relative_to(target)),
             )
-            _json_file(attempt / "report.json", SubmissionReport(identity, result))
+            report = to_wire(SubmissionReport(identity, result))
+            if isinstance(profile, dict):
+                assert isinstance(report, dict)
+                report["tool_profile_hash"] = profile["hash"]
+            _write_json(attempt / "report.json", report)
             index = replace(index, results=(*index.results, identity))
             _write_index(target, index)
     index = replace(index, status="completed")

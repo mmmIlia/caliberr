@@ -18,6 +18,21 @@ from .codec import JSONValue
 from .tool_contracts import ToolResult, ToolStatus
 
 
+def _remove_container(name: str) -> bool:
+    deadline = time.monotonic() + 10
+    while (remaining := deadline - time.monotonic()) > 0:
+        cleanup = subprocess.run(
+            ["docker", "rm", "-f", name], capture_output=True, timeout=remaining, check=False
+        )
+        if cleanup.returncode == 0 or b"No such container" in cleanup.stderr:
+            return True
+        # --rm can win the race with forced removal. Confirm that its removal finishes.
+        if b"is already in progress" not in cleanup.stderr:
+            return False
+        time.sleep(min(0.05, remaining))
+    return False
+
+
 @dataclass(frozen=True)
 class PythonTool:
     image: str
@@ -186,10 +201,7 @@ class PythonTool:
                         pipe.close()
             # Killing the CLI alone does NOT kill its container or descendants.
             try:
-                cleanup = subprocess.run(
-                    ["docker", "rm", "-f", name], capture_output=True, timeout=10, check=False
-                )
-                if cleanup.returncode and b"No such container" not in cleanup.stderr:
+                if not _remove_container(name):
                     status = "unavailable"
             except (OSError, subprocess.TimeoutExpired):
                 status = "unavailable"

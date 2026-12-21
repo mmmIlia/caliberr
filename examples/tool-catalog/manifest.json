@@ -1,0 +1,80 @@
+{
+  "schema_version": 2,
+  "mode": "tool-assisted",
+  "model": {
+    "provider": "controlled",
+    "model": "controlled-1",
+    "max_input_bytes": 65536,
+    "max_output_tokens": 1024
+  },
+  "timeout_ms": 10000,
+  "tool_budget": {
+    "max_rounds": 2,
+    "max_tool_calls": 2,
+    "max_output_tokens_total": 2048,
+    "timeout_ms": 20000,
+    "tool_timeout_ms": 5000,
+    "trace_bytes": 262144
+  },
+  "limits": {
+    "max_calls": 10,
+    "max_output_tokens": 10240
+  },
+  "groups": [
+    {
+      "task": "b1/task.json",
+      "rubric": "b1/rubric.json",
+      "materials": [],
+      "solutions": [
+        "b1/solutions/correct.txt",
+        "b1/solutions/wrong-derivative.txt",
+        "b1/solutions/unsupported.txt"
+      ],
+      "tools": [
+        {
+          "name": "check_antiderivative",
+          "version": "1",
+          "config": {
+            "integrand": [
+              {
+                "c": "4",
+                "p": 1,
+                "q": 1
+              }
+            ],
+            "initial": "0"
+          }
+        }
+      ]
+    },
+    {
+      "task": "second/task.json",
+      "rubric": "second/rubric.json",
+      "materials": [],
+      "solutions": [
+        "second/solutions/split-correct.txt",
+        "second/solutions/wrong-initial.txt"
+      ],
+      "tools": [
+        {
+          "name": "check_antiderivative",
+          "version": "1",
+          "config": {
+            "integrand": [
+              {
+                "c": "3",
+                "p": 2,
+                "q": 1
+              }
+            ],
+            "initial": "1"
+          }
+        },
+        {
+          "name": "python_execute",
+          "version": "1"
+        }
+      ]
+    }
+  ]
+}
