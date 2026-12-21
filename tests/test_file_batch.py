@@ -27,6 +27,10 @@ class BatchTests(unittest.TestCase):
         self.root = Path(temp.name).resolve()
         self.data = self.root / "inputs"
         shutil.copytree(EXAMPLE, self.data)
+        # Deliberately mix CRLF and LF independently of Git checkout settings.
+        for relative in ("slope/reference.tex", "slope/solutions/a.txt"):
+            file = self.data / relative
+            file.write_bytes(file.read_bytes().replace(b"\n", b"\r\n", 1))
         self.manifest = self.data / "manifest.json"
         self.spec = json.loads(self.manifest.read_bytes())
         self.dialogues = {
