@@ -133,6 +133,9 @@ class ExperimentTests(unittest.TestCase):
             ["check_antiderivative", "python_execute"] * 2,
         )
 
+        self.assertTrue(result["review"]["label_disagreements"])
+        self.assertEqual(result["review"]["pair_disagreements"], [])
+
         def work(arm: str) -> Path:
             return self.output / "test" / arm / "group-01/work-01"
 

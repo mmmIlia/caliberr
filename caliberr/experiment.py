@@ -419,6 +419,19 @@ def _summary(report: dict[str, Any]) -> str:
             "",
         ]
     )
+    for event in report["review"]["tool_events"]:
+        artifact = event.get("artifact")
+        link = f" · [отчёт]({artifact.split('/', 1)[1]})" if artifact else ""
+        lines.append(
+            f"- {event['arm']} / {event['task_id']} / {event['submission_id']} · "
+            f"{event['stage']} · {event['name']} · {event['result']['status']}{link}"
+        )
+    for failure in report["review"]["failures"]:
+        lines.append(
+            f"- {failure['arm']} / {failure['task_id']} / {failure['submission_id']} · "
+            f"{failure['failure'] or failure['status']}"
+        )
+    lines.extend(["", "## Отчёты работ", ""])
     for row in report["rows"]:
         artifacts = ", ".join(
             f"[{name}]({value['artifact'].split('/', 1)[1]})"

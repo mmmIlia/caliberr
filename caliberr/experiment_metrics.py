@@ -113,7 +113,14 @@ def summarize(
         known = [c for o in outcomes for c in o["criteria"] if c["predicted_level"] is not None]
         stages = [s for o in outcomes for s in o["stages"]]
         criteria = sum(len(o["criteria"]) for o in outcomes)
+        normalized = [
+            Fraction(o["normalized_error"]) for o in complete if o["normalized_error"] is not None
+        ]
         arms[name] = {
+            "normalized_mae_on_complete": str(sum(normalized) / len(normalized))
+            if normalized
+            else None,
+            "normalized_mae_n": len(normalized),
             "coverage": dict.fromkeys(COVERAGE, 0) | dict(Counter(o["status"] for o in outcomes)),
             "exact_vector": _count(sum(o["exact"] for o in complete), len(complete), len(rows)),
             "exact_from_all": _count(sum(o["exact"] for o in complete), len(rows), len(rows)),
@@ -172,7 +179,7 @@ def summarize(
 
 
 def review_rows(rows: list[dict[str, Any]], pairs: list[list[str]]) -> dict[str, Any]:
-    disagreements, actions, failures = [], [], []
+    disagreements, label_disagreements, actions, failures = [], [], [], []
     for row in rows:
         identity = {k: row[k] for k in ("task_id", "submission_id")}
         for name, result in row["arms"].items():
@@ -188,6 +195,17 @@ def review_rows(rows: list[dict[str, Any]], pairs: list[list[str]]) -> dict[str,
                         "artifact": result.get("artifact"),
                     }
                 )
+            for criterion in result["criteria"]:
+                predicted = criterion["predicted_level"]
+                if predicted is not None and predicted != criterion["expected_level"]:
+                    label_disagreements.append(
+                        {
+                            **identity,
+                            "arm": name,
+                            "artifact": result.get("artifact"),
+                            **criterion,
+                        }
+                    )
             for stage in result["stages"]:
                 for event in stage["tools"]:
                     actions.append(
@@ -219,6 +237,7 @@ def review_rows(rows: list[dict[str, Any]], pairs: list[list[str]]) -> dict[str,
                 )
     return {
         "pair_disagreements": disagreements,
+        "label_disagreements": label_disagreements,
         "tool_events": actions,
         "failures": failures,
         "subject_classification": "manual_review_required",
