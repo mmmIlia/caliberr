@@ -335,6 +335,7 @@ class Dialogue:
         *,
         deadline: float | None = None,
         stop_on_tool_failure: bool = False,
+        record_tool: Callable[[ToolEvent], None] | None = None,
     ) -> tuple[Final | None, FailureCode | None]:
         definitions = tool_definitions(self.available)
         tools = {tool.name: tool for tool in self.available}
@@ -526,8 +527,15 @@ class Dialogue:
                         result = ToolResult("timeout", "", "", None, name, 0)
                     except AdapterError:
                         result = ToolResult("unavailable", "", "", None, name, 0)
-                    result_text = _result_text(result)
+                    try:
+                        result_text = _result_text(result)
+                    except (InvalidContract, UnicodeError, RecursionError):
+                        if record_tool is not None:
+                            record_tool(receipt)
+                        raise
                     event = ToolEvent(cid, name, arguments, result)
+                    if record_tool is not None:
+                        record_tool(event)
                     trace_size += _wire_size(event) - receipt_size
                     self.events[-1] = event
                     tool_failed |= result.status != "ok"

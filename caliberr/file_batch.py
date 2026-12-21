@@ -68,6 +68,7 @@ from .stages import (
 from .tool_analysis import (
     ToolAnalysisResult,
     ToolBudget,
+    ToolEvent,
     ToolRequest,
     evaluate_tools,
     initial_tool_payload_fits,
@@ -715,11 +716,17 @@ def _reply_contains_key(raw: bytes, key: bytes, *, escaped: bool = False) -> boo
 
 class _RecordingProvider:
     def __init__(
-        self, provider: TextProvider, directory: Path, *, guarded_keys: frozenset[str] = frozenset()
+        self,
+        provider: TextProvider,
+        directory: Path,
+        *,
+        guarded_keys: frozenset[str] = frozenset(),
+        staged: bool = False,
     ) -> None:
         self.provider = provider
         self.directory = directory
         self.calls = 0
+        self.staged = staged
         self.keys = tuple(key.encode() for key in guarded_keys)
         self.guard_escaped = bool(guarded_keys)
         if not self.keys and isinstance(provider, ChatCompletionsProvider) and provider.api_key:
@@ -750,20 +757,31 @@ class _RecordingProvider:
             stream.write(payload)
         started = monotonic()
         raw = None
+        received = False
+        capture_reason = "transport_error"
         status = "error"
         try:
             raw = self.provider.complete(payload, timeout_ms=timeout_ms)
-            if type(raw) is bytes and self._has_credential(raw):
+            received = type(raw) is bytes
+            capture_reason = "oversize" if received else "non_bytes_reply"
+            if received and self._has_credential(raw):
+                capture_reason = "credential_redacted"
                 raw = None
                 raise AdapterError("Credential found in reply")
             status = "ok"
             return raw
         except TimeoutError:
             status = "timeout"
+            capture_reason = "transport_timeout"
             raise
         except HTTPProviderError as exc:
+            if self.staged and exc.status is None and not exc.response:
+                raise
             status = f"http_{exc.status}"
+            received = True
+            capture_reason = "oversize"
             if self._has_credential(exc.response):
+                capture_reason = "credential_redacted"
                 raise AdapterError("Credential found in error reply") from None
             raw = exc.response
             raise
@@ -800,6 +818,9 @@ class _RecordingProvider:
                 "completion_tokens": completion_tokens,
                 "origin": to_wire(self.origin),
             }
+            if self.staged:
+                meta["response_received"] = received
+                meta["capture_reason"] = None if meta["response_saved"] else capture_reason
             with stem.with_suffix(".meta.json").open("x", encoding="utf-8") as stream:
                 stream.write(canonical_json(meta) + "\n")
 
@@ -819,10 +840,23 @@ def _score_work(
         def record_stage(kind: str) -> TextProvider:
             directory = attempt / kind
             directory.mkdir()
-            return _RecordingProvider(provider, directory, guarded_keys=keys)
+            return _RecordingProvider(provider, directory, guarded_keys=keys, staged=True)
+
+        events: dict[str, int] = {}
+
+        def record_tool(kind: str, event: ToolEvent) -> None:
+            number = events.get(kind, 0) + 1
+            _json_file(attempt / kind / f"tool-{number:02}.json", event)
+            events[kind] = number
 
         evaluator_staged = StageEvaluator(
-            group.strategy, group.message, provider.id, record_stage, tools, request.plan
+            group.strategy,
+            group.message,
+            provider.id,
+            record_stage,
+            tools,
+            request.plan,
+            record_tool=record_tool,
         )
         scored = evaluate_scored(
             request, evaluator=evaluator_staged, demo_rubric=group.snapshot.rubric
@@ -848,6 +882,7 @@ def run_file_batch(
     provider_factory: ProviderFactory,
     sandbox_image: str | None = None,
     tool_catalog: Path | None = None,
+    _expected: PreparedBatch | None = None,
 ) -> BatchIndex:
     """Prepare a bounded batch, then run one independent evaluation per file.
 
@@ -859,6 +894,8 @@ def run_file_batch(
     try:
         tool = PythonTool(sandbox_image) if sandbox_image is not None else None
         prepared = _prepare(manifest, tool, tool_catalog)
+        if _expected is not None and prepared != _expected:
+            raise BatchInputError("Prepared inputs differ from the approved run plan")
         # Reject aliases and traversal before creating the output root.
         target = output_dir.absolute()
         if target != target.resolve(strict=False):

@@ -33,6 +33,7 @@ caliberr-compare = "caliberr.comparison:main"
 caliberr-tools = "caliberr.tools_cli:main"
 caliberr-files = "caliberr.file_cli:main"
 caliberr-diagnostics = "caliberr.diagnostics:main"
+caliberr-experiment = "caliberr.experiment:main"
 
 [tool.setuptools.packages.find]
 include = ["caliberr"]

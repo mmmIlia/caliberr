@@ -184,11 +184,14 @@ class StageEvaluator:
         provider_for_stage: Callable[[StageKind], TextProvider],
         tools: tuple[Tool, ...],
         model: ModelPlan,
+        *,
+        record_tool: Callable[[StageKind, ToolEvent], None] | None = None,
     ) -> None:
         self.strategy = strategy
         self.context = context
         self.provider_for_stage = provider_for_stage
         self.tools = tools
+        self.record_tool = record_tool
         self.producer = Producer("model", provider_id, model.model.model)
         self.origin = AnalysisOrigin()
         self.runs: list[StageRun] = []
@@ -207,6 +210,11 @@ class StageEvaluator:
             provider = self.provider_for_stage(stage.kind)
             dialogue = Dialogue(provider, self.tools if stage.tools else ())
             parser = STAGE_DEFINITIONS[stage.kind].parse
+
+            def save_event(event: ToolEvent) -> None:
+                if self.record_tool is not None:
+                    self.record_tool(stage.kind, event)
+
             result, code = dialogue.run(
                 plan,
                 stage.budget,
@@ -214,6 +222,7 @@ class StageEvaluator:
                 lambda content: parser(content, request, self.producer),
                 deadline=min(deadline, started + stage.budget.timeout_ms / 1000),
                 stop_on_tool_failure=True,
+                record_tool=save_event,
             )
             self.origin = dialogue.origin
             candidate = result if isinstance(result, Candidate) else None
