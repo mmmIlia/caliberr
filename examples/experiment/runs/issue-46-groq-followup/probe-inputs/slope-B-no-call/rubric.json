@@ -1,0 +1,50 @@
+{
+  "id": "slope.rubric",
+  "version": "1",
+  "criteria": [
+    {
+      "id": "method",
+      "description": "Обоснование метода",
+      "max_points": "2.5",
+      "levels": [
+        {
+          "id": "zero",
+          "description": "Критерий явно не выполнен.",
+          "points": "0"
+        },
+        {
+          "id": "partial",
+          "description": "Рассуждение неполное.",
+          "points": "1.25"
+        },
+        {
+          "id": "full",
+          "description": "Критерий выполнен.",
+          "points": "2.5"
+        }
+      ]
+    },
+    {
+      "id": "value",
+      "description": "Обоснование результата",
+      "max_points": "1.25",
+      "levels": [
+        {
+          "id": "zero",
+          "description": "Критерий явно не выполнен.",
+          "points": "0"
+        },
+        {
+          "id": "partial",
+          "description": "Рассуждение неполное.",
+          "points": "0.5"
+        },
+        {
+          "id": "full",
+          "description": "Критерий выполнен.",
+          "points": "1.25"
+        }
+      ]
+    }
+  ]
+}
