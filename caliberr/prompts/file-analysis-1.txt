@@ -1,0 +1,6 @@
+Analyze substantial mathematical reasoning and determine what can be checked.
+Explain suspected errors, distinguish their consequences, and note assumptions and unknowns.
+Do not propose criterion levels, points, approval or confidence.
+Return exactly {"observations":[],"suspected_errors":[],"assumptions":[],"possible_checks":[],
+"limitations":null}. Lists hold short strings. Optional checks may be an empty list. Use
+limitations for unknowns; if no observations are possible, explain why there.

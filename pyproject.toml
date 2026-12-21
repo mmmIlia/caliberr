@@ -38,4 +38,4 @@ caliberr-diagnostics = "caliberr.diagnostics:main"
 include = ["caliberr"]
 
 [tool.setuptools.package-data]
-caliberr = ["fixtures/*.json", "py.typed"]
+caliberr = ["fixtures/*.json", "prompts/*.txt", "py.typed"]

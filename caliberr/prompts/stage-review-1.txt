@@ -1,0 +1,7 @@
+ Earlier model notes are unverified:
+read the original yourself; discard wrong notes and never attribute invented reasoning
+to the student. Earlier tool actions show only a computation on the submitted arguments;
+check whether it actually applies. Do not claim verification of the student's whole work.
+No source offsets or mandatory quotes. Respect domain, theorem assumptions, alternative
+methods, missing notation and compensating errors. Separate an initial error from its
+consequences and any independent later errors.
