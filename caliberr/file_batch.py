@@ -433,6 +433,39 @@ def _json_file(path: Path, value: object) -> None:
         stream.write("\n")
 
 
+def _contains_key(value: object, key: str, *, embedded_json: bool = False) -> bool:
+    if isinstance(value, str):
+        return key in value
+    if isinstance(value, list):
+        return any(_contains_key(item, key, embedded_json=embedded_json) for item in value)
+    if isinstance(value, dict):
+        for name, item in value.items():
+            if key in name or _contains_key(item, key, embedded_json=embedded_json):
+                return True
+            if embedded_json and name in ("content", "arguments") and isinstance(item, str):
+                try:
+                    decoded = load_json(item)
+                except InvalidContract:
+                    continue
+                if _contains_key(decoded, key):
+                    return True
+    return False
+
+
+def _reply_contains_key(raw: bytes, key: bytes) -> bool:
+    if not key:
+        return False
+    if key in raw:
+        return True
+    if len(raw) > MAX_JSON_BYTES:
+        return False
+    try:
+        envelope = _provider_envelope(raw)
+    except (InvalidContract, UnicodeError, RecursionError):
+        return False
+    return _contains_key(envelope, key.decode("utf-8"), embedded_json=True)
+
+
 class _RecordingProvider:
     def __init__(self, provider: TextProvider, directory: Path) -> None:
         self.provider = provider
@@ -462,7 +495,7 @@ class _RecordingProvider:
         status = "error"
         try:
             raw = self.provider.complete(payload, timeout_ms=timeout_ms)
-            if self.key and type(raw) is bytes and self.key in raw:
+            if type(raw) is bytes and _reply_contains_key(raw, self.key):
                 raw = None
                 raise AdapterError("Credential found in reply")
             status = "ok"
@@ -472,7 +505,7 @@ class _RecordingProvider:
             raise
         except HTTPProviderError as exc:
             status = f"http_{exc.status}"
-            if self.key and self.key in exc.response:
+            if _reply_contains_key(exc.response, self.key):
                 raise AdapterError("Credential found in error reply") from None
             raw = exc.response
             raise
@@ -584,12 +617,10 @@ def run_file_batch(
             if isinstance(provider, ChatCompletionsProvider) and provider.api_key:
                 keys.add(provider.api_key)
     if keys:
+        manifest_data = load_json(prepared.manifest)
         for group in prepared.groups:
-            documents = [prepared.manifest, group.message, canonical_json(to_wire(group.snapshot))]
-            documents.extend(
-                work.request.submission.text for work in group.works if work.request is not None
-            )
-            if any(key in document for key in keys for document in documents):
+            documents = [manifest_data, to_wire(group.snapshot), to_wire(group.works)]
+            if any(_contains_key(document, key) for key in keys for document in documents):
                 raise BatchInputError("A provider credential appears in batch input")
 
     index = BatchIndex(

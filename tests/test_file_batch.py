@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
@@ -216,6 +217,94 @@ class BatchTests(unittest.TestCase):
                 provider_factory=lambda *_: ChatCompletionsProvider("controlled", "", key),
             )
         self.assertEqual(list((self.root / "credential").iterdir()), [])
+
+    def test_discovered_credential_filename_is_rejected_before_provider_or_artifacts(self) -> None:
+        key = "dummy-identity-credential"
+        for name, content in ((key, b"valid"), ("rejected-" + key, b"\xff")):
+            with self.subTest(name=name):
+                source = self.data / "slope/solutions" / (name + ".txt")
+                source.write_bytes(content)
+                try:
+                    self.spec["limits"] = {"max_calls": 5, "max_output_tokens": 5120}
+                    self.save()
+                    output = self.root / ("valid" if content == b"valid" else "rejected")
+
+                    class Offline(ChatCompletionsProvider):
+                        def complete(self, payload: bytes, *, timeout_ms: int) -> bytes:
+                            raise AssertionError("Provider called before credential preflight")
+
+                    with self.assertRaisesRegex(BatchInputError, "credential appears") as caught:
+                        run_file_batch(
+                            self.manifest,
+                            output,
+                            provider_factory=lambda *_: Offline("controlled", "", key),
+                        )
+                    self.assertNotIn(key, str(caught.exception))
+                    self.assertEqual(list(output.iterdir()), [])
+                finally:
+                    source.unlink()
+
+    def test_escaped_reply_credential_is_neither_saved_nor_scored(self) -> None:
+        key = "dummy-reply-credential"
+        escaped = r"\u0064" + key[1:]
+        valid = self.dialogues["slope", "a"][0]
+        for mode in ("direct", "python"):
+            with self.subTest(mode=mode):
+                payload = json.loads(valid)
+                message = payload["choices"][0]["message"]
+                if mode == "direct":
+                    decisions = json.loads(message["content"])
+                    decisions["decisions"][0]["rationale"] = key
+                    message["content"] = json.dumps(decisions).replace(key, escaped)
+                else:
+                    self.manifest = self.data / "manifest-python.json"
+                    row = json.loads((self.data / "controlled-python.json").read_bytes())[
+                        "dialogues"
+                    ][0]
+                    payload = json.loads(row["responses"][0])
+                    arguments = payload["choices"][0]["message"]["tool_calls"][0]["function"]
+                    arguments["arguments"] = json.dumps({"code": key}).replace(key, escaped)
+                raw = json.dumps(payload).encode()
+                self.assertNotIn(key.encode(), raw)
+
+                output = self.root / mode
+
+                def provider(task: str, work: str) -> ChatCompletionsProvider:
+                    response = (
+                        raw if (task, work) == ("slope", "a") else self.dialogues[task, work][0]
+                    )
+                    return FixedReply("controlled", "", key, response=response)
+
+                @dataclass(frozen=True)
+                class FixedReply(ChatCompletionsProvider):
+                    response: bytes = b""
+
+                    def complete(self, payload: bytes, *, timeout_ms: int) -> bytes:
+                        return self.response
+
+                with patch(
+                    "caliberr.file_batch.PythonTool.execute",
+                    side_effect=AssertionError("Tool must not run"),
+                ):
+                    index = run_file_batch(
+                        self.manifest,
+                        output,
+                        provider_factory=provider,
+                        sandbox_image="sha256:" + "0" * 64 if mode == "python" else None,
+                    )
+                self.assertEqual(
+                    [row.status for row in index.results],
+                    ["technical_failure", "complete", "complete", "partial"],
+                )
+                workdir = output / "group-01/work-01"
+                self.assertFalse((workdir / "exchange-01.response.bin").exists())
+                meta = json.loads((workdir / "exchange-01.meta.json").read_bytes())
+                self.assertIsNone(meta["response_hash"])
+                report = json.loads((workdir / "report.json").read_bytes())["result"]
+                self.assertIsNone((report if mode == "direct" else report["analysis"])["scoring"])
+                for artifact in output.rglob("*"):
+                    if artifact.is_file():
+                        self.assertNotIn(key.encode(), artifact.read_bytes())
 
     def test_preflight_paths_collisions_limits_and_output(self) -> None:
         self.run_batch()
