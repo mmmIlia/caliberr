@@ -1,0 +1,7 @@
+
+No source offsets or mandatory quotes.
+Extract only substantial claims, transitions, explicit assumptions and conclusions.
+Do not fill gaps, correct formulas, judge correctness, suggest levels or award points.
+Return exactly {"claims":[],"transitions":[],"assumptions":[],"conclusions":[],
+"limitations":null}. Lists hold short strings. Use limitations for ambiguous/missing
+information; if nothing can be extracted, explain why there.

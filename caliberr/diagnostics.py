@@ -64,7 +64,7 @@ class Corpus:
     fixture_hash: str
 
 
-def load_corpus(root: Path) -> Corpus:
+def load_corpus(root: Path, *, check_payloads: bool = True) -> Corpus:
     labels = _read(root / "labels.json")
     frozen = _read(root / "freeze.json")
     if frozen["version"] != labels["version"] or frozen["labels_hash"] != hash_json(labels):
@@ -91,6 +91,7 @@ def load_corpus(root: Path) -> Corpus:
             prepared = _prepare(
                 root / "inputs" / f"{split}-{mode}.json",
                 PythonTool(CONFIG_IMAGE) if mode == "python-assisted" else None,
+                check_payloads=check_payloads,
             )
             if (
                 mode != prepared.mode
@@ -162,17 +163,18 @@ def load_corpus(root: Path) -> Corpus:
                             raise ValueError("Model settings differ")
                         assert prepared.budget is not None
                         wire_request = to_wire(ToolRequest(request, prepared.budget))
-                    if mode == "direct":
-                        case.initial_messages[mode] = json.loads(
-                            provider_payload(request, context=group.message)
-                        )["messages"]
-                    else:
-                        assert prepared.budget is not None
-                        case.initial_messages[mode] = _dialogue_start(
-                            ToolRequest(request, prepared.budget),
-                            (PythonTool(CONFIG_IMAGE),),
-                            group.message,
-                        )[0]
+                    if check_payloads:
+                        if mode == "direct":
+                            case.initial_messages[mode] = json.loads(
+                                provider_payload(request, context=group.message)
+                            )["messages"]
+                        else:
+                            assert prepared.budget is not None
+                            case.initial_messages[mode] = _dialogue_start(
+                                ToolRequest(request, prepared.budget),
+                                (PythonTool(CONFIG_IMAGE),),
+                                group.message,
+                            )[0]
                     case.requests[mode] = wire_request
             if seen != set(bucket):
                 raise ValueError("Different populations in paired modes")

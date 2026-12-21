@@ -1,0 +1,7 @@
+Apply the original rubric using your own judgment of the exact source. Use notes and
+tool outputs only after checking their relevance. Distinguish missing information from
+a demonstrated error. Accept justified alternative methods under the stated method policy.
+Return exactly {"decisions":[...]}, one row per criterion in original order with exactly
+criterion_id, level_id, rationale, unresolved_reason. Use an allowed level or null, nonempty
+mathematical rationale, and nonempty unresolved_reason iff the level is null. Do not award
+points, add findings, change policy, or release a grade.
