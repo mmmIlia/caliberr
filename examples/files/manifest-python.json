@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "mode": "python-assisted",
+  "model": {
+    "provider": "controlled",
+    "model": "controlled-1",
+    "max_input_bytes": 65536,
+    "max_output_tokens": 1024
+  },
+  "timeout_ms": 10000,
+  "tool_budget": {
+    "max_rounds": 2,
+    "max_tool_calls": 1,
+    "max_output_tokens_total": 2048,
+    "timeout_ms": 20000,
+    "tool_timeout_ms": 10000,
+    "trace_bytes": 262144
+  },
+  "limits": {
+    "max_calls": 8,
+    "max_output_tokens": 8192
+  },
+  "groups": [
+    {
+      "task": "slope/task.json",
+      "rubric": "slope/rubric.json",
+      "materials": [
+        "slope/reference.tex"
+      ],
+      "solutions": {
+        "directory": "slope/solutions"
+      }
+    },
+    {
+      "task": "residue/task.json",
+      "rubric": "residue/rubric.json",
+      "materials": [],
+      "solutions": [
+        "residue/solutions/a.txt",
+        "residue/solutions/b.tex"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "mode": "direct",
+  "model": {
+    "provider": "controlled",
+    "model": "controlled-1",
+    "max_input_bytes": 65536,
+    "max_output_tokens": 1024
+  },
+  "timeout_ms": 10000,
+  "tool_budget": null,
+  "limits": {
+    "max_calls": 4,
+    "max_output_tokens": 4096
+  },
+  "groups": [
+    {
+      "task": "slope/task.json",
+      "rubric": "slope/rubric.json",
+      "materials": [
+        "slope/reference.tex"
+      ],
+      "solutions": {
+        "directory": "slope/solutions"
+      }
+    },
+    {
+      "task": "residue/task.json",
+      "rubric": "residue/rubric.json",
+      "materials": [],
+      "solutions": [
+        "residue/solutions/a.txt",
+        "residue/solutions/b.tex"
+      ]
+    }
+  ]
+}

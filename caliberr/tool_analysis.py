@@ -22,7 +22,13 @@ from .codec import (
     to_wire,
     validate_request,
 )
-from .direct import TextProvider, _provider_envelope, bytes_hash
+from .direct import (
+    CONTEXT_INSTRUCTIONS,
+    FILE_TOOL_PROMPT,
+    TextProvider,
+    _provider_envelope,
+    bytes_hash,
+)
 from .models import (
     AdapterError,
     Candidate,
@@ -119,14 +125,15 @@ class ToolAnalysisResult:
     )
 
 
-def validate_tool_request(value: ToolRequest) -> ToolRequest:
+def validate_tool_request(value: ToolRequest, *, context: str | None = None) -> ToolRequest:
     if type(value) is not ToolRequest or value.schema_version != 5:
         raise InvalidContract()
     base = validate_request(value.request)
     if (
         isinstance(base, Rejected)
         or not isinstance(base.plan, ModelPlan)
-        or base.plan.model.prompt_version != PROMPT_VERSION
+        or base.plan.model.prompt_version
+        != (FILE_TOOL_PROMPT if context is not None else PROMPT_VERSION)
         or type(value.tools_enabled) is not bool
         or type(value.budget) is not ToolBudget
     ):
@@ -232,11 +239,90 @@ def _tokens(envelope: dict[str, object], name: str) -> int | None:
     return value if type(value) is int and 0 <= value <= 1000000 else None
 
 
+def _dialogue_start(
+    config: ToolRequest,
+    available: tuple[Tool, ...],
+    context: str | None,
+) -> tuple[list[JSONValue], list[JSONValue]]:
+    messages: list[JSONValue] = [
+        {
+            "role": "system",
+            "content": INSTRUCTIONS + (CONTEXT_INSTRUCTIONS if context is not None else ""),
+        },
+        {"role": "user", "content": canonical_json(to_wire(config))},
+    ]
+    if context is not None:
+        messages.append({"role": "user", "content": context})
+    definitions: list[JSONValue] = (
+        [
+            {
+                "type": "function",
+                "function": {
+                    "name": t.name,
+                    "description": t.description,
+                    "parameters": t.parameters,
+                },
+            }
+            for t in available
+        ]
+        if config.tools_enabled
+        else []
+    )
+    return messages, definitions
+
+
+def _dialogue_payload(
+    plan: ModelPlan,
+    messages: list[JSONValue],
+    definitions: list[JSONValue],
+    allowance: int,
+) -> bytes:
+    body: dict[str, JSONValue] = {
+        "model": plan.model.model,
+        "messages": messages,
+        "stream": False,
+        "n": 1,
+        "max_completion_tokens": allowance,
+    }
+    if definitions:
+        body.update({"tools": definitions, "tool_choice": "auto"})
+    else:
+        body["response_format"] = {"type": "json_object"}
+    return canonical_json(body).encode("utf-8")
+
+
+def _tool_allowance(plan: ModelPlan, tokens_left: int, rounds_left: int) -> int:
+    return min(plan.model.max_output_tokens, tokens_left, max(1, tokens_left // rounds_left))
+
+
+_TRACE_BASE_BYTES = len(canonical_json({"exchanges": [], "tools": []}).encode("utf-8"))
+
+
+def initial_tool_payload_fits(config: ToolRequest, tool: Tool, *, context: str) -> bool:
+    """Preflight common input before starting a file batch."""
+    plan, budget = config.request.plan, config.budget
+    assert isinstance(plan, ModelPlan)
+    messages, definitions = _dialogue_start(config, (tool,), context)
+    size = len(
+        _dialogue_payload(
+            plan,
+            messages,
+            definitions,
+            _tool_allowance(plan, budget.max_output_tokens_total, budget.max_rounds),
+        )
+    )
+    return (
+        size <= plan.model.max_input_bytes
+        and _TRACE_BASE_BYTES + max(size, 1024) <= budget.trace_bytes
+    )
+
+
 @dataclass
 class _ToolEvaluator:
     config: ToolRequest
     provider: TextProvider
     available: tuple[Tool, ...]
+    context: str | None = None
     exchanges: list[Exchange] = field(default_factory=list)
     events: list[ToolEvent] = field(default_factory=list)
     failure: str | None = None
@@ -251,26 +337,8 @@ class _ToolEvaluator:
     def __call__(self, request: EvaluationRequest) -> ModelOutcome:
         assert isinstance(request.plan, ModelPlan)
         plan, budget = request.plan, self.config.budget
-        messages: list[JSONValue] = [
-            {"role": "system", "content": INSTRUCTIONS},
-            {"role": "user", "content": canonical_json(to_wire(self.config))},
-        ]
+        messages, definitions = _dialogue_start(self.config, self.available, self.context)
         tools = {tool.name: tool for tool in self.available}
-        definitions: list[JSONValue] = (
-            [
-                {
-                    "type": "function",
-                    "function": {
-                        "name": t.name,
-                        "description": t.description,
-                        "parameters": t.parameters,
-                    },
-                }
-                for t in self.available
-            ]
-            if self.config.tools_enabled
-            else []
-        )
         deadline = time.monotonic() + budget.timeout_ms / 1000
         reserved_tokens = 0
         used_ids: set[str] = set()
@@ -278,7 +346,7 @@ class _ToolEvaluator:
         code: FailureCode | None = None
         tool_failed = False
         # Size of the complete serialized trace object, including array separators.
-        trace_size = len(canonical_json({"exchanges": [], "tools": []}).encode("utf-8"))
+        trace_size = _TRACE_BASE_BYTES
         first_payload_hash = bytes_hash(b"")
         for round_index in range(budget.max_rounds):
             remaining = int((deadline - time.monotonic()) * 1000)
@@ -286,25 +354,12 @@ class _ToolEvaluator:
             rounds_left = budget.max_rounds - round_index
             # Deterministic fair allocation, not usage-based credit or adaptive scheduling.
             # Reserve every requested token even when usage is absent/false/zero.
-            allowance = min(
-                plan.model.max_output_tokens, tokens_left, max(1, tokens_left // rounds_left)
-            )
+            allowance = _tool_allowance(plan, tokens_left, rounds_left)
             if remaining <= 0 or allowance <= 0:
                 self.failure, code = "dialogue_budget", "timeout"
                 break
-            body: dict[str, JSONValue] = {
-                "model": plan.model.model,
-                "messages": messages,
-                "stream": False,
-                "n": 1,
-                "max_completion_tokens": allowance,
-            }
-            if definitions:
-                body.update({"tools": definitions, "tool_choice": "auto"})
-            else:
-                body["response_format"] = {"type": "json_object"}
             try:
-                payload = canonical_json(body).encode("utf-8")
+                payload = _dialogue_payload(plan, messages, definitions, allowance)
             except InvalidContract:
                 self.failure, code = "context_or_trace_budget", "adapter_error"
                 break
@@ -494,7 +549,7 @@ class _ToolEvaluator:
                 hash_json(to_wire(candidate)) if candidate is not None else None,
                 first_payload_hash,
                 self.exchanges[-1].response_hash if self.exchanges else None,
-                PROMPT_VERSION,
+                plan.model.prompt_version,
             ),
         )
 
@@ -505,13 +560,14 @@ def evaluate_tools(
     provider: TextProvider,
     tools: tuple[Tool, ...] = (),
     demo_rubric: DemoRubric | None = None,
+    context: str | None = None,
 ) -> ToolAnalysisResult:
     """Same Core validation and Decimal mapping; tools are trusted explicit injection.
 
     Invalid API configuration raises InvalidContract before provider/tool effects.
     Operational failures produce an unscored needs_review result, never student zero.
     """
-    validate_tool_request(config)
+    validate_tool_request(config, context=context)
     assert isinstance(config.request.plan, ModelPlan)
     if provider.id != config.request.plan.model.provider:
         raise InvalidContract()
@@ -527,7 +583,7 @@ def evaluate_tools(
             raise InvalidContract()
         names.add(tool.name)
         canonical_json(tool.parameters)
-    evaluator = _ToolEvaluator(config, provider, tools)
+    evaluator = _ToolEvaluator(config, provider, tools, context)
     started = time.monotonic()
     analysis = evaluate_scored(config.request, evaluator=evaluator, demo_rubric=demo_rubric)
     return ToolAnalysisResult(

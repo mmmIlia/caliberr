@@ -1,0 +1,50 @@
+{
+  "id": "residue.rubric",
+  "version": "1",
+  "criteria": [
+    {
+      "id": "pole",
+      "description": "Обоснование метода",
+      "max_points": "1",
+      "levels": [
+        {
+          "id": "zero",
+          "description": "Критерий явно не выполнен.",
+          "points": "0"
+        },
+        {
+          "id": "partial",
+          "description": "Рассуждение неполное.",
+          "points": "0.25"
+        },
+        {
+          "id": "full",
+          "description": "Критерий выполнен.",
+          "points": "1"
+        }
+      ]
+    },
+    {
+      "id": "residue",
+      "description": "Обоснование результата",
+      "max_points": "3",
+      "levels": [
+        {
+          "id": "zero",
+          "description": "Критерий явно не выполнен.",
+          "points": "0"
+        },
+        {
+          "id": "partial",
+          "description": "Рассуждение неполное.",
+          "points": "1.5"
+        },
+        {
+          "id": "full",
+          "description": "Критерий выполнен.",
+          "points": "3"
+        }
+      ]
+    }
+  ]
+}
