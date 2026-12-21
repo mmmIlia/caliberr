@@ -6,14 +6,14 @@ from fractions import Fraction
 from typing import Any
 
 from .diagnostics import STATUSES, Case, _count
-from .experiment_audit import WorkAudit
+from .experiment_records import WorkRecords
 from .scoring import score_levels
 
 COVERAGE = (*STATUSES, "incomplete")
 
 
-def outcome(case: Case, status: str, audit: WorkAudit, **metadata: Any) -> dict[str, Any]:
-    score = audit.score
+def outcome(case: Case, status: str, records: WorkRecords, **metadata: Any) -> dict[str, Any]:
+    score = records.score
     criteria = [
         {
             "criterion_id": expected.criterion_id,
@@ -22,9 +22,9 @@ def outcome(case: Case, status: str, audit: WorkAudit, **metadata: Any) -> dict[
             "expected_points": expected.points,
             "predicted_level": score.criteria[i].level_id if score else None,
             "predicted_points": score.criteria[i].points if score else None,
-            "rationale": audit.decisions[i]["rationale"] if audit.decisions else None,
-            "unresolved_reason": audit.decisions[i]["unresolved_reason"]
-            if audit.decisions
+            "rationale": records.decisions[i]["rationale"] if records.decisions else None,
+            "unresolved_reason": records.decisions[i]["unresolved_reason"]
+            if records.decisions
             else None,
         }
         for i, expected in enumerate(case.score.criteria)
@@ -36,7 +36,6 @@ def outcome(case: Case, status: str, audit: WorkAudit, **metadata: Any) -> dict[
     maximum = Fraction(case.score.max_total)
     return {
         "status": status,
-        "verified": audit.verified,
         "criteria": criteria,
         "expected_total": expected_total,
         "max_total": case.score.max_total,
@@ -49,7 +48,7 @@ def outcome(case: Case, status: str, audit: WorkAudit, **metadata: Any) -> dict[
         "normalized_error": str(abs(difference) / maximum)
         if difference is not None and maximum
         else None,
-        "stages": audit.stages,
+        "stages": records.stages,
         **metadata,
     }
 
@@ -59,7 +58,7 @@ def all_max(case: Case) -> dict[str, Any]:
         max(c.levels, key=lambda level: Fraction(level.points)).id for c in case.rubric.criteria
     )
     return outcome(
-        case, "complete", WorkAudit(score=score_levels(case.rubric, levels)), provenance="all_max"
+        case, "complete", WorkRecords(score=score_levels(case.rubric, levels)), provenance="all_max"
     )
 
 
@@ -72,21 +71,28 @@ def _cost(stages: list[dict[str, Any]]) -> dict[str, Any]:
     receipts = [e for stage in stages for e in stage["exchanges"]]
     confirmed = [r for r in receipts if r["receipt"] is not None]
     tools = [t for stage in stages for t in stage["tools"]]
+    requested = [e["requested_output_tokens"] for e in receipts]
+    known_caps = [cap for cap in requested if cap is not None]
     tool_outcomes: Counter[tuple[str, str]] = Counter()
     for tool in tools:
         tool_outcomes[(tool["name"], tool["result"]["status"])] += 1
     checker_verdicts: Counter[str] = Counter()
     for tool in tools:
         if tool["name"] == "check_antiderivative" and tool["result"]["status"] == "ok":
-            data = json.loads(tool["result"]["stdout"])
+            try:
+                data = json.loads(tool["result"]["stdout"])
+            except (ValueError, RecursionError):
+                continue
             status = data.get("status") if isinstance(data, dict) else None
             if isinstance(status, str):
                 checker_verdicts[status] += 1
     return {
         "transport_attempts_recorded": len(confirmed),
-        "requests_without_receipt": len(receipts) - len(confirmed),
+        "requests_without_receipt": sum(
+            e["request"] is not None and e["receipt"] is None for e in receipts
+        ),
         "responses_confirmed": sum(e["response_received"] is True for e in receipts),
-        "requested_output_tokens": sum(e["requested_output_tokens"] for e in receipts),
+        "requested_output_tokens": sum(known_caps) if len(known_caps) == len(requested) else None,
         "reported_input_tokens": _aggregate([e["prompt_tokens"] for e in receipts]),
         "reported_output_tokens": _aggregate([e["completion_tokens"] for e in receipts]),
         "provider_elapsed_ms": _aggregate([e["elapsed_ms"] for e in receipts]),

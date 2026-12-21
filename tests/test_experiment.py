@@ -1,4 +1,4 @@
-"""P5 integration, offline integrity counterexamples and paired metric oracle."""
+"""P5 integration, archived execution records and paired metric oracle."""
 
 import io
 import json
@@ -6,20 +6,18 @@ import os
 import shutil
 import tempfile
 import unittest
-from contextlib import contextmanager, redirect_stdout
+from contextlib import ExitStack, redirect_stdout
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
 
 from caliberr.diagnostics import _read
-from caliberr.direct import bytes_hash
 from caliberr.experiment import comparison, main
-from caliberr.experiment_audit import audit_work
 from caliberr.experiment_metrics import summarize
 from caliberr.experiment_plan import prepare, verified_plan
-from caliberr.file_batch import _prepare, run_file_batch
-from caliberr.provenance import AnalysisOrigin
+from caliberr.experiment_records import read_execution
+from caliberr.file_batch import run_file_batch
 from caliberr.python_tool import PythonTool
 from caliberr.tool_contracts import ToolResult
 from caliberr.tools_cli import ScriptedDialogue
@@ -85,6 +83,20 @@ class ExperimentTests(unittest.TestCase):
                 )
             self.assertFalse((output / "dev").exists())
 
+        # Execution validates every arm, including the last test manifest, before transport.
+        late = output / "inputs/test-F.json"
+        manifest = _read(late)
+        manifest["model"]["model"] = "unplanned-model"
+        write(late, manifest)
+        with patch(
+            "caliberr.experiment.ChatCompletionsProvider", side_effect=AssertionError("network")
+        ):
+            self.assertEqual(
+                main(["--corpus", str(CORPUS), "--output", str(output), "run", "--split", "dev"]),
+                2,
+            )
+        self.assertFalse((output / "dev").exists())
+
         config = _read(CONFIG / "controlled.json")
         config["aggregate_limits"]["max_calls"] = 224
         path = self.root / "invalid.json"
@@ -94,7 +106,7 @@ class ExperimentTests(unittest.TestCase):
         self.assertFalse((self.output / "plan.json").exists())
 
     @unittest.skipUnless(IMAGE, "requires provisioned Docker sandbox")
-    def test_all_arms_run_and_offline_audit_rejects_tampering(self) -> None:
+    def test_all_arms_run_and_summarize_uses_saved_records(self) -> None:
         prepare(
             CORPUS,
             CONFIG / "controlled.json",
@@ -108,14 +120,19 @@ class ExperimentTests(unittest.TestCase):
         self.assertEqual(main([*self.cli_args, "run", "--split", "test"]), 0)
         self.assertEqual(main([*self.cli_args, "run", "--split", "test"]), 2)
         buf = io.StringIO()
-        plan, corpus, arms = verified_plan(CORPUS, self.output)
-        with (
-            patch("caliberr.python_tool.PythonTool.execute", side_effect=AssertionError("Docker")),
-            patch(
-                "caliberr.experiment.ChatCompletionsProvider", side_effect=AssertionError("network")
-            ),
-            redirect_stdout(buf),
-        ):
+        plan, corpus, _ = verified_plan(CORPUS, self.output, for_execution=False)
+        with ExitStack() as stack:
+            for name in (
+                "caliberr.stages.StageEvaluator.__call__",
+                "caliberr.scoring.evaluate_scored",
+                "caliberr.python_tool.PythonTool.execute",
+                "caliberr.experiment.ChatCompletionsProvider",
+                "caliberr.experiment.run_file_batch",
+                "caliberr.direct.provider_payload",
+                "caliberr.tool_analysis._dialogue_payload",
+            ):
+                stack.enter_context(patch(name, side_effect=AssertionError(name)))
+            stack.enter_context(redirect_stdout(buf))
             self.assertEqual(main([*self.cli_args, "summarize", "--split", "test"]), 0)
         self.assertEqual(
             buf.getvalue().encode(), (self.output / "test/comparison.json").read_bytes()
@@ -149,88 +166,53 @@ class ExperimentTests(unittest.TestCase):
         self.assertEqual(len(b_input["messages"]), 3)
         self.assertEqual(json.loads(d_input["messages"][3]["content"])["source_stage"], "analysis")
 
-        @contextmanager
-        def change(path: Path) -> Any:
-            original = path.read_bytes()
-            try:
-                yield
-            finally:
-                path.write_bytes(original)
+        row = next(
+            r for r in result["rows"] if (r["task_id"], r["submission_id"]) == ("b1-int", "work-01")
+        )
+        self.assertNotIn("verified", row["arms"]["D"])
+        self.assertIsNotNone(row["arms"]["D"]["stages"][0]["observations"])
+        self.assertEqual(populations["D"]["cost"]["transport_attempts_recorded"], 25)
+        self.assertEqual(populations["D"]["cost"]["tool_event_receipts"], 2)
 
-        def reject(path: Path, edit: Any, reason: str) -> None:
-            with change(path):
-                data = _read(path)
-                edit(data)
-                write(path, data)
-                with self.assertRaisesRegex(ValueError, reason):
-                    comparison(self.output, "test", plan, corpus, arms)
+        index_path = self.output / "test/D/index.json"
+        index = _read(index_path)
+        for extra in (index["results"][0], {**index["results"][0], "submission_id": "unplanned"}):
+            write(index_path, {**index, "results": [*index["results"], extra]})
+            with self.assertRaisesRegex(ValueError, "Duplicate or unexpected index identity"):
+                comparison(self.output, "test", plan, corpus)
+        write(index_path, index)
+        (d / "report.json").unlink()
+        unreadable = d.with_name("work-02")
+        (unreadable / "report.json").write_text("{", encoding="utf-8")
+        rows = comparison(self.output, "test", plan, corpus)["rows"]
+        affected = {r["submission_id"]: r["arms"]["D"] for r in rows if r["task_id"] == "b1-int"}
+        for work_id, failure in (("work-01", "missing_report"), ("work-02", "unreadable_report")):
+            work_result = affected[work_id]
+            self.assertEqual(
+                (work_result["status"], work_result["failure"]), ("incomplete", failure)
+            )
+            self.assertIsNone(work_result["predicted_total"])
+            self.assertTrue(work_result["stages"][0]["exchanges"])
+        self.assertEqual(len(affected["work-01"]["stages"][1]["tools"]), 2)
+        self.assertEqual(affected["work-03"]["status"], "complete")
 
-        reject(
-            d / "report.json",
-            lambda o: o["result"]["analysis"]["scoring"].update(total="0"),
-            "Saved grading",
+        # A stopped batch may have saved exchanges before its next index update.
+        index["results"] = index["results"][:2]
+        index["status"] = "running"
+        (index_path.parent / "arm.json").unlink()
+        (self.output / "test/run.json").unlink()
+        write(index_path, index)
+        rows = comparison(self.output, "test", plan, corpus)["rows"]
+        unindexed = next(
+            r["arms"]["D"]
+            for r in rows
+            if (r["task_id"], r["submission_id"]) == ("b1-int", "work-03")
         )
-        reject(
-            d / "report.json",
-            lambda o: o["result"]["stages"][0].update(observations_json="{}"),
-            "Saved observations",
+        self.assertEqual(
+            (unindexed["status"], unindexed["failure"]), ("incomplete", "unindexed_attempt")
         )
-        reject(d / "grading/exchange-01.meta.json", lambda o: o.update(prompt_tokens=999), "usage")
-        reject(
-            d / "request.json", lambda o: o["submission"].update(text="other"), "Changed assessment"
-        )
-        reject(
-            d.parent / "context.json",
-            lambda o: o["rubric"].update(version="other"),
-            "Changed context",
-        )
-        reject(
-            d.parent / "stage-plan.json",
-            lambda o: o["prompt_hashes"].update(grading="other"),
-            "Changed stage",
-        )
-        reject(
-            d.parent / "tool-profile.json", lambda o: o.update(hash="other"), "Changed tool-profile"
-        )
-        reject(d / "grading/tool-01.json", lambda o: o.update(call_id="other"), "Changed tool call")
-        reject(
-            self.output / "test/D/index.json",
-            lambda o: o["results"].append(o["results"][0]),
-            "Duplicate",
-        )
-        reject(self.output / "test/D/index.json", lambda o: o["results"].pop(), "missing work")
-        for stage, number, field in (
-            ("analysis", 1, "model"),
-            ("grading", 1, "handoff"),
-            ("grading", 2, "tool_history"),
-        ):
-            stem = d / stage / f"exchange-{number:02}"
-            raw, meta = stem.with_suffix(".request.json"), stem.with_suffix(".meta.json")
-            with change(raw), change(meta):
-                body, receipt = _read(raw), _read(meta)
-                if field == "model":
-                    body["model"] = "other"
-                else:
-                    body["messages"][-1]["content"] = "altered"
-                write(raw, body)
-                receipt["payload_hash"] = bytes_hash(raw.read_bytes())
-                write(meta, receipt)
-                with self.assertRaisesRegex(ValueError, "Changed stage payload"):
-                    comparison(self.output, "test", plan, corpus, arms)
-        raw = d / "grading/exchange-02.response.bin"
-        meta = raw.with_name("exchange-02.meta.json")
-        with change(raw), change(meta):
-            updated = _read(raw)
-            message = updated["choices"][0]["message"]
-            candidate = json.loads(message["content"])
-            candidate["decisions"][0]["rationale"] = "Changed final rationale"
-            message["content"] = json.dumps(candidate)
-            write(raw, updated)
-            receipt = _read(meta)
-            receipt["response_hash"] = bytes_hash(raw.read_bytes())
-            write(meta, receipt)
-            with self.assertRaisesRegex(ValueError, "Changed exchange response hash"):
-                comparison(self.output, "test", plan, corpus, arms)
+        self.assertTrue(unindexed["stages"][-1]["exchanges"])
+        self.assertIsNone(unindexed["predicted_total"])
 
     def test_cross_stage_tool_history_timeout_and_interrupted_work(self) -> None:
         fixtures = ROOT / "examples/stages"
@@ -240,7 +222,6 @@ class ExperimentTests(unittest.TestCase):
             (row["task_id"], row["submission_id"]): tuple(x.encode() for x in row["responses"])
             for row in data["dialogues"]
         }
-        batch = _prepare(manifest, PythonTool(FAKE_IMAGE))
         with patch.object(
             PythonTool,
             "execute",
@@ -257,15 +238,17 @@ class ExperimentTests(unittest.TestCase):
             )
         path = self.output / "group-01/work-02"
         result = _read(path / "report.json")["result"]
-        group = batch.groups[0]
-        audit = audit_work(self.output, path, group, group.works[1], AnalysisOrigin(), result)
-        self.assertTrue(audit.verified)
-        self.assertEqual(audit.stages[1]["tools"][0]["result"]["stdout"], "12\n")
+        strategy = _read(path.parent / "stage-plan.json")
+        records = read_execution(self.output, path, strategy, result)
+        self.assertEqual(records.stages[1]["tools"][0]["result"]["stdout"], "12\n")
+        self.assertIsNotNone(records.stages[1]["observations"])
+        grading = _read(path / "grading/exchange-01.request.json")
+        actions = json.loads(grading["messages"][-1]["content"])
+        self.assertEqual(actions["actions"], records.stages[1]["tools"])
         receipt = path / "grading/exchange-02.meta.json"
         receipt.unlink()
         (path / "report.json").unlink()
-        interrupted = audit_work(self.output, path, group, group.works[1], AnalysisOrigin(), None)
-        self.assertIsNone(interrupted.score)
+        interrupted = read_execution(self.output, path, strategy, None)
         self.assertEqual(interrupted.stages[-1]["exchanges"][-1]["status"], "interrupted")
         self.assertEqual(interrupted.stages[-1]["exchanges"][-1]["requested_output_tokens"], 1024)
         self.assertEqual(len(interrupted.stages[-1]["tools"]), 1)
@@ -282,15 +265,9 @@ class ExperimentTests(unittest.TestCase):
             provider_factory=lambda *_: Timeout("controlled", ()),
         )
         attempt = timeout_dir / "group-01/work-01"
-        failed = audit_work(
-            timeout_dir,
-            attempt,
-            group,
-            group.works[0],
-            AnalysisOrigin(),
-            _read(attempt / "report.json")["result"],
-        )
-        self.assertIsNone(failed.score)
+        failed_result = _read(attempt / "report.json")["result"]
+        self.assertIsNone(failed_result["analysis"]["scoring"])
+        failed = read_execution(timeout_dir, attempt, strategy, failed_result)
         (exchange,) = failed.stages[0]["exchanges"]
         self.assertEqual(exchange["capture_reason"], "transport_timeout")
         self.assertIsNone(exchange["response"])
@@ -320,12 +297,11 @@ class ExperimentTests(unittest.TestCase):
                 "controlled", (json.dumps(response).encode(),)
             ),
         )
-        (group,) = _prepare(manifest, None).groups
         attempt = self.output / "group-01/work-01"
         report = _read(attempt / "report.json")["result"]
-        audited = audit_work(self.output, attempt, group, group.works[0], AnalysisOrigin(), report)
-        self.assertIsNone(audited.score)
-        (stage,) = audited.stages
+        self.assertIsNone(report["analysis"]["scoring"])
+        strategy = _read(attempt.parent / "stage-plan.json")
+        (stage,) = read_execution(self.output, attempt, strategy, report).stages
         (exchange,) = stage["exchanges"]
         self.assertEqual(exchange["trace_capture"], "hash_only")
         self.assertTrue(exchange["response_received"])

@@ -9,15 +9,14 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
-from .codec import InvalidContract, load_json, to_wire
+from .codec import InvalidContract
 from .diagnostics import Case, Corpus, Identity, _read, _write
 from .direct import ChatCompletionsProvider, TextProvider
-from .experiment_audit import audit_work, expect
 from .experiment_metrics import all_max, outcome, review_rows, summarize
 from .experiment_plan import SPLITS, Arm, prepare, verified_plan
+from .experiment_records import expect, read_execution, read_grading
 from .file_batch import BatchInputError, run_file_batch
 from .provenance import AnalysisOrigin
-from .stages import stage_plan_artifact
 from .tools_cli import ScriptedDialogue
 
 
@@ -91,34 +90,27 @@ def _controlled(
 def _arm_rows(
     output: Path,
     directory: Path,
-    arm: Arm,
+    schedule: dict[str, Any],
+    image: str | None,
     cases: dict[Identity, Case],
     origin: AnalysisOrigin,
     plan_id: str,
 ) -> tuple[dict[Identity, dict[str, Any]], int | None]:
-    batch = arm.batch
-    expected_manifest = load_json(batch.manifest)
-    results: dict[Identity, dict[str, Any]] = {}
-    if directory.exists():
-        expect(directory.resolve() == directory, "Aliased arm output")
     index_path = directory / "index.json"
     index = _read(index_path) if index_path.exists() else None
     if index is not None:
         expect(
             index["schema_version"] == 2
             and index["mode"] == "staged"
-            and index["manifest_hash"] == batch.manifest_hash
-            and index["sandbox_image"] == arm.image
-            and index["max_calls"] == batch.max_calls
-            and index["max_output_tokens"] == batch.max_output_tokens
+            and index["manifest_hash"] == schedule["manifest_hash"]
+            and index["sandbox_image"] == image
+            and index["max_calls"] == schedule["max_calls"]
+            and index["max_output_tokens"] == schedule["max_output_tokens"]
             and index["status"] in ("running", "completed")
             and index["authority"] == "caller_provisional"
             and index["official_release"] is False,
             "Arm index differs from experiment plan",
         )
-        manifest = directory / "manifest.json"
-        if index["status"] == "completed" or manifest.exists():
-            expect(_read(manifest) == expected_manifest, "Changed output manifest")
     lock_path = directory / "arm.json"
     lock = _read(lock_path) if lock_path.exists() else None
     if lock is not None:
@@ -138,107 +130,75 @@ def _arm_rows(
                 identity in cases and identity not in rows, "Duplicate or unexpected index identity"
             )
             rows[identity] = record
-    if index is not None and index["status"] == "completed":
-        expect(set(rows) == set(cases), "Completed arm has missing work")
-    catalog = directory / "tool-catalog.json"
-    if catalog.exists() or (index is not None and arm.catalog is not None):
-        expect(
-            arm.catalog is not None
-            and _read(catalog)
-            == {
-                "schema_version": 1,
-                "tools": [entry.snapshot() for entry in batch.catalog],
-            },
-            "Saved tool catalog differs",
-        )
-    expected_groups = {f"group-{i:02}" for i in range(1, len(batch.groups) + 1)}
-    expect(
-        {p.name for p in directory.glob("group-*")} <= expected_groups, "Unexpected group artifacts"
-    )
-    for g, group in enumerate(batch.groups, start=1):
-        task = group.snapshot.bundle.id
-        group_path = directory / f"group-{g:02}"
-        assert group.strategy is not None
-        strategy = stage_plan_artifact(group.strategy)
-        profile = load_json(group.tool_profile) if group.tool_profile else None
-        profile_hash = profile["hash"] if isinstance(profile, dict) else None
-        if group_path.exists():
-            expect(group_path.resolve() == group_path, "Aliased group directory")
-            for filename, value in (
-                ("context.json", to_wire(group.snapshot)),
-                ("stage-plan.json", strategy),
-                ("tool-profile.json", profile),
-            ):
-                artifact = group_path / filename
-                if artifact.exists():
-                    expect(value is not None and _read(artifact) == value, f"Changed {filename}")
-                elif value is not None:
-                    expect(not any(group_path.glob("work-*")), f"Missing {filename}")
-        expected_works = {f"work-{i:02}" for i in range(1, len(group.works) + 1)}
-        expect(
-            {p.name for p in group_path.glob("work-*")} <= expected_works,
-            "Unexpected work artifacts",
-        )
-        for w, work in enumerate(group.works, start=1):
-            ident = (task, work.id)
+
+    results = {}
+    for g, group in enumerate(schedule["groups"], start=1):
+        task = group["task"]
+        strategy = group["stage_plan"]
+        profile = group["tool_profile"]
+        for w, work in enumerate(group["works"], start=1):
+            ident = (task, work["id"])
             case = cases[ident]
-            path = group_path / f"work-{w:02}"
+            path = directory / f"group-{g:02}" / f"work-{w:02}"
             report = path / "report.json"
             row = rows.get(ident)
-            saved = _read(report) if report.exists() else None
-            if saved is not None:
-                saved_row = saved["submission"]
-                expect(
-                    saved["schema_version"] == 2
-                    and saved["stage_plan_hash"] == strategy["hash"]
-                    and saved.get("tool_profile_hash") == profile_hash
-                    and saved["authority"] == "caller_provisional"
-                    and saved["official_release"] is False
-                    and saved["mathematical_verification"] == "not_established"
-                    and saved_row["report"] == report.relative_to(directory).as_posix()
-                    and (saved_row["task_id"], saved_row["submission_id"]) == ident
-                    and saved_row["task_version"] == group.snapshot.bundle.version
-                    and (
-                        saved_row["context_hash"],
-                        saved_row["submission_hash"],
-                        saved_row["source_path"],
-                    )
-                    == (case.context_hash, case.submission_hash, case.source_path)
-                    and (row is None or saved_row == row),
-                    "Saved work identity, authority or profile differs",
-                )
-                if row is None:
+            issue = None
+            saved = None
+            if report.is_file():
+                try:
+                    document = _read(report)
+                    saved_row = document["submission"]
                     expect(
-                        index is not None and index["status"] == "running",
-                        "Unindexed report outside running batch",
+                        document["schema_version"] == 2
+                        and document["stage_plan_hash"] == strategy["hash"]
+                        and document.get("tool_profile_hash")
+                        == (profile["hash"] if profile else None)
+                        and document["authority"] == "caller_provisional"
+                        and document["official_release"] is False
+                        and saved_row["report"] == report.relative_to(directory).as_posix()
+                        and (saved_row["task_id"], saved_row["submission_id"]) == ident
+                        and (
+                            saved_row["context_hash"],
+                            saved_row["submission_hash"],
+                            saved_row["source_path"],
+                        )
+                        == (case.context_hash, case.submission_hash, case.source_path)
+                        and (row is None or saved_row == row),
+                        "Saved report identity or configuration differs",
                     )
-                expect(saved["result"]["kind"] == "staged_result", "Unexpected work result")
+                    saved = document["result"]
+                    expect(
+                        isinstance(saved, dict) and saved["kind"] == "staged_result",
+                        "Unreadable staged result",
+                    )
+                except (KeyError, TypeError, ValueError, OSError, InvalidContract, RecursionError):
+                    saved = None
+                    issue = "unreadable_report"
             elif row is not None:
-                raise ValueError("Missing indexed work report")
-            audit = audit_work(
-                output, path, group, work, origin, saved["result"] if saved is not None else None
-            )
-            status: str
-            if row is not None:
-                assert saved is not None
-                status = (
-                    audit.score.completeness if audit.score is not None else "technical_failure"
-                )
-                expect(
-                    row["status"] == status and row["failure"] == saved["result"]["failure"],
-                    "Saved work status differs from outcome",
-                )
-            else:
-                status = "incomplete" if path.exists() else "missing"
-                audit.score, audit.decisions, audit.verified = None, [], False
+                issue = "missing_report"
+
+            records = read_execution(output, path, strategy, saved)
+            status = "incomplete" if path.exists() or row is not None else "missing"
+            failure = issue
+            if row is not None and saved is not None:
+                try:
+                    read_grading(records, saved, case, row["status"])
+                except (KeyError, TypeError, ValueError, InvalidContract):
+                    failure = "unreadable_grading"
+                else:
+                    status, failure = row["status"], row.get("failure")
+            elif status == "incomplete" and failure is None:
+                failure = "unindexed_attempt"
             results[ident] = outcome(
                 case,
                 status,
-                audit,
+                records,
                 provenance=origin.kind,
-                failure=row["failure"] if row else None,
-                artifact=report.relative_to(output).as_posix() if saved is not None else None,
+                failure=failure,
+                artifact=report.relative_to(output).as_posix() if report.is_file() else None,
             )
+            if records.issues:
+                results[ident]["data_issues"] = records.issues
     return results, lock["wall_ms"] if lock is not None else None
 
 
@@ -247,7 +207,6 @@ def comparison(
     split: str,
     plan: dict[str, Any],
     corpus: Corpus,
-    arms: dict[tuple[str, str], Arm],
 ) -> dict[str, Any]:
     names = plan["config"]["arms"]
     provenance = plan["config"]["provenance"]
@@ -262,7 +221,8 @@ def comparison(
         indexed[name], elapsed[name] = _arm_rows(
             output,
             output / split / name,
-            arms[split, name],
+            plan["schedules"][split][name],
+            plan["sandbox_image"] if name in "BD" else None,
             corpus.cases[split],
             origin,
             plan["id"],
@@ -324,8 +284,16 @@ def _run(
     if split == "test":
         dev_path = output / "dev/run.json"
         expect(dev_path.is_file(), "Complete dev once on this plan before test")
-        dev = comparison(output, "dev", plan, corpus, arms)
-        expect(dev["split_wall_ms"] is not None, "Dev has no finished run receipt")
+        dev = comparison(output, "dev", plan, corpus)
+        expect(
+            dev["split_wall_ms"] is not None
+            and all(
+                row["arms"][name]["status"] not in ("missing", "incomplete")
+                for row in dev["rows"]
+                for name in config["arms"]
+            ),
+            "Dev has incomplete execution records",
+        )
     transport = None
     fixture = None
     if live:
@@ -378,7 +346,7 @@ def _run(
             "wall_ms": int((time.monotonic() - started) * 1000),
         },
     )
-    report = comparison(output, split, plan, corpus, arms)
+    report = comparison(output, split, plan, corpus)
     _write(destination / "comparison.json", report)
     (destination / "summary.md").write_text(_summary(report), encoding="utf-8")
 
@@ -486,13 +454,15 @@ def main(argv: Sequence[str] | None = None) -> int:
                 )
             )
         else:
-            plan, corpus, arms = verified_plan(args.corpus, output)
+            plan, corpus, arms = verified_plan(
+                args.corpus, output, for_execution=args.command == "run"
+            )
             if args.command == "run":
                 _run(args, output, plan, corpus, arms)
             else:
                 print(
                     json.dumps(
-                        comparison(output, args.split, plan, corpus, arms),
+                        comparison(output, args.split, plan, corpus),
                         ensure_ascii=False,
                         indent=2,
                         allow_nan=False,

@@ -255,6 +255,8 @@ def _prepare_group(
     tools: tuple[Tool, ...],
     tool_profile: str | None,
     strategy: StagePlan | None,
+    *,
+    check_payloads: bool,
 ) -> Group:
     fields = "task rubric materials solutions"
     if strategy is not None:
@@ -314,17 +316,18 @@ def _prepare_group(
             "submission": {**dry_source, "hash": hash_json(dry_source), "interpretations": []},
         }
     )
-    if strategy is not None:
-        if not stage_inputs_fit(dry, message, strategy, tools):
-            raise BatchInputError("Shared context exceeds a stage input or trace budget")
-    elif budget is not None:
-        config = validate_tool_request(ToolRequest(dry, budget), context=message)
-        if not initial_tool_payload_fits(config, tools, context=message):
-            raise BatchInputError("Shared context exceeds initial tool payload or trace budget")
-    else:
-        assert isinstance(dry.plan, ModelPlan)
-        if len(provider_payload(dry, context=message)) > dry.plan.model.max_input_bytes:
-            raise BatchInputError("Shared context exceeds max_input_bytes")
+    if check_payloads:
+        if strategy is not None:
+            if not stage_inputs_fit(dry, message, strategy, tools):
+                raise BatchInputError("Shared context exceeds a stage input or trace budget")
+        elif budget is not None:
+            config = validate_tool_request(ToolRequest(dry, budget), context=message)
+            if not initial_tool_payload_fits(config, tools, context=message):
+                raise BatchInputError("Shared context exceeds initial tool payload or trace budget")
+        else:
+            assert isinstance(dry.plan, ModelPlan)
+            if len(provider_payload(dry, context=message)) > dry.plan.model.max_input_bytes:
+                raise BatchInputError("Shared context exceeds max_input_bytes")
 
     solutions = _solutions(root, raw["solutions"])
     if len(solutions) > remaining_jobs:
@@ -353,11 +356,17 @@ def _prepare_group(
 
 
 def _prepare(
-    manifest: Path, tool: PythonTool | None, tool_catalog: Path | None = None
+    manifest: Path,
+    tool: PythonTool | None,
+    tool_catalog: Path | None = None,
+    *,
+    check_payloads: bool = True,
 ) -> PreparedBatch:
     manifest = manifest.absolute()
     with _directory_from_root(manifest.parent) as root:
-        return _load_manifest(root, manifest.name, tool, tool_catalog)
+        return _load_manifest(
+            root, manifest.name, tool, tool_catalog, check_payloads=check_payloads
+        )
 
 
 def read_controlled_input(path: Path) -> str:
@@ -487,7 +496,12 @@ def _budget(value: JSONValue) -> ToolBudget:
 
 
 def _load_manifest(
-    root: int, name: str, tool: PythonTool | None, tool_catalog: Path | None
+    root: int,
+    name: str,
+    tool: PythonTool | None,
+    tool_catalog: Path | None,
+    *,
+    check_payloads: bool,
 ) -> PreparedBatch:
     value = load_json(_read(root, PurePosixPath(name)))
     if type(value) is not dict:
@@ -549,7 +563,16 @@ def _load_manifest(
             selected, registrations, None if mode == "staged" and not selected else tool
         )
         group = _prepare_group(
-            root, item, model, raw["timeout_ms"], budget, remaining, tools, profile, strategy
+            root,
+            item,
+            model,
+            raw["timeout_ms"],
+            budget,
+            remaining,
+            tools,
+            profile,
+            strategy,
+            check_payloads=check_payloads,
         )
         if group.snapshot.bundle.id in task_ids:
             raise BatchInputError("Duplicate task ID")

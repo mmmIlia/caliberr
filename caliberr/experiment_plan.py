@@ -127,8 +127,8 @@ def _package() -> dict[str, str]:
     return {"version": version("caliberr"), "source_hash": hash_json(sources)}
 
 
-def _frozen(root: Path) -> Corpus:
-    corpus = load_corpus(root)
+def _frozen(root: Path, *, check_payloads: bool = True) -> Corpus:
+    corpus = load_corpus(root, check_payloads=check_payloads)
     if corpus.freeze_hash != FREEZE or [len(corpus.cases[s]) for s in SPLITS] != [3, 12]:
         raise ValueError("Expected the frozen 3-dev/12-test P2 corpus")
     return corpus
@@ -190,6 +190,8 @@ def _verified(
     output: Path,
     config: dict[str, Any],
     image: str | None,
+    *,
+    check_payloads: bool = True,
 ) -> tuple[dict[tuple[str, str], Arm], dict[str, Any]]:
     arms = {}
     schedules: dict[str, Any] = {}
@@ -206,7 +208,12 @@ def _verified(
                 raise ValueError(f"{split}/{name}: changed arm manifest")
             sandbox = image if name in "BD" else None
             catalog = output / "catalog/catalog.json" if name in "BD" and split == "test" else None
-            batch = _prepare(manifest, PythonTool(sandbox) if sandbox else None, catalog)
+            batch = _prepare(
+                manifest,
+                PythonTool(sandbox) if sandbox else None,
+                catalog,
+                check_payloads=check_payloads,
+            )
             seen: set[Identity] = set()
             contexts = []
             for group in batch.groups:
@@ -232,7 +239,12 @@ def _verified(
                         to_wire(group.snapshot) != case.snapshot
                         or wire["submission"] != original["submission"]
                         or work.path != case.source_path
-                        or not stage_inputs_fit(request, group.message, group.strategy, group.tools)
+                        or (
+                            check_payloads
+                            and not stage_inputs_fit(
+                                request, group.message, group.strategy, group.tools
+                            )
+                        )
                     ):
                         raise ValueError(f"{split}/{name}: changed or oversized input")
                     works.append(
@@ -336,7 +348,7 @@ def prepare(
 
 
 def verified_plan(
-    root: Path, output: Path
+    root: Path, output: Path, *, for_execution: bool = True
 ) -> tuple[dict[str, Any], Corpus, dict[tuple[str, str], Arm]]:
     plan = _read(output / "plan.json")
     if plan["schema_version"] != 1 or re.fullmatch(r"[a-f0-9]{40}", plan["commit"]) is None:
@@ -347,11 +359,13 @@ def verified_plan(
         raise ValueError("Experiment plan hash differs")
     config = plan["config"]
     _config(config)
-    corpus = _frozen(root)
-    arms, schedule = _verified(root, corpus, output, config, plan["sandbox_image"])
+    corpus = _frozen(root, check_payloads=for_execution)
+    arms, schedule = _verified(
+        root, corpus, output, config, plan["sandbox_image"], check_payloads=for_execution
+    )
     if (
-        (plan["corpus"], plan["freeze_hash"], plan["package"])
-        != (corpus.version, corpus.freeze_hash, _package())
+        (plan["corpus"], plan["freeze_hash"]) != (corpus.version, corpus.freeze_hash)
+        or (for_execution and plan["package"] != _package())
         or any(plan[k] != entry for k, entry in schedule.items())
         or plan["split_order"] != list(SPLITS)
         or plan["pairs"] != [list(p) for p in PAIRS if set(p) <= set(config["arms"])]
