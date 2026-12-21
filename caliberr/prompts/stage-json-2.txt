@@ -1,0 +1,2 @@
+Return the final answer as one JSON object matching the contract for this stage.
+Write raw JSON with no Markdown, code fences, or surrounding text.

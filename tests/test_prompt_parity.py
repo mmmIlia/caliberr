@@ -5,6 +5,7 @@ import shutil
 import tempfile
 import unittest
 from dataclasses import replace
+from functools import partial
 from pathlib import Path
 from unittest.mock import patch
 
@@ -79,12 +80,15 @@ def snapshot() -> dict[str, list[str]]:
             spec["groups"][0]["solutions"] = ["slope/solutions/wrong-value.txt"]
             manifest.write_text(json.dumps(spec))
             output = root / f"run{suffix}"
-            with patch.object(
-                PythonTool,
-                "execute",
-                side_effect=(
-                    ToolResult("ok", "12\n", "", 0, IMAGE, 10),
-                    ToolResult("ok", "6\n", "", 0, IMAGE, 11),
+            with (
+                patch("caliberr.file_batch._prepare", partial(_prepare, legacy_stage_prompts=True)),
+                patch.object(
+                    PythonTool,
+                    "execute",
+                    side_effect=(
+                        ToolResult("ok", "12\n", "", 0, IMAGE, 10),
+                        ToolResult("ok", "6\n", "", 0, IMAGE, 11),
+                    ),
                 ),
             ):
                 run_file_batch(

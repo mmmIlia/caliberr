@@ -11,13 +11,16 @@ from .codec import InvalidContract, JSONValue, _array, _obj, load_json
 from .models import Candidate, EvaluationRequest, Producer
 from .tool_analysis import _candidate
 
-GRADING_PROMPT = "file-grading-1"
+LEGACY_GRADING_PROMPT = "file-grading-1"
+GRADING_PROMPT = "file-grading-2"
 StageKind = Literal["decompose", "analysis", "grading"]
 MAX_STAGE_OUTPUT_BYTES = 8192
 
 _COMMON = prompt_text("stage-common-1")
 _MATHEMATICAL_REVIEW = prompt_text("stage-review-1")
-_TOOLS = prompt_text("stage-tools-1")
+_LEGACY_TOOLS = prompt_text("stage-tools-1")
+_JSON = prompt_text("stage-json-2")
+_TOOLS = prompt_text("stage-tools-2")
 
 
 def _observations(content: object, fields: str) -> JSONValue:
@@ -61,13 +64,13 @@ class StageDefinition:
 
 STAGE_DEFINITIONS: dict[StageKind, StageDefinition] = {
     "decompose": StageDefinition(
-        "file-decompose-1",
+        "file-decompose-2",
         prompt_text("file-decompose-1"),
         False,
         _decompose,
     ),
     "analysis": StageDefinition(
-        "file-analysis-1",
+        "file-analysis-2",
         prompt_text("file-analysis-1"),
         True,
         _analyze,
@@ -81,6 +84,9 @@ STAGE_DEFINITIONS: dict[StageKind, StageDefinition] = {
 }
 
 
-def stage_prompt(kind: StageKind, tools: bool) -> str:
+def stage_prompt(kind: StageKind, tools: bool, *, legacy: bool = False) -> str:
     review = _MATHEMATICAL_REVIEW if kind in ("analysis", "grading") else ""
-    return _COMMON + review + STAGE_DEFINITIONS[kind].instructions + (_TOOLS if tools else "")
+    base = _COMMON + review + STAGE_DEFINITIONS[kind].instructions
+    if legacy:
+        return base + (_LEGACY_TOOLS if tools else "")
+    return base + _JSON + (_TOOLS if tools else "")

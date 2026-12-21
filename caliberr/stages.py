@@ -58,7 +58,7 @@ class StagePlan:
     budget: ToolBudget
 
 
-def stage_plan(value: JSONValue, budget: ToolBudget) -> StagePlan:
+def stage_plan(value: JSONValue, budget: ToolBudget, *, legacy: bool = False) -> StagePlan:
     """Reserve each stage's full capacity up front. No transfer or usage refunds."""
     validate_tool_budget(budget)
     selected: dict[StageKind, bool] = {}
@@ -117,12 +117,15 @@ def stage_plan(value: JSONValue, budget: ToolBudget) -> StagePlan:
             budget.tool_timeout_ms,
             budget.trace_bytes,
         )
-        stages.append(Stage(kind, uses_tools, STAGE_DEFINITIONS[kind].version, limit))
+        version = f"file-{kind}-1" if legacy else STAGE_DEFINITIONS[kind].version
+        stages.append(Stage(kind, uses_tools, version, limit))
     return StagePlan(tuple(stages), budget)
 
 
 def _prompt(stage: Stage) -> str:
-    return stage_prompt(stage.kind, stage.tools)
+    return stage_prompt(
+        stage.kind, stage.tools, legacy=stage.prompt_version == f"file-{stage.kind}-1"
+    )
 
 
 def _messages(

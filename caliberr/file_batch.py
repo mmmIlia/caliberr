@@ -56,6 +56,7 @@ from .scoring import (
     evaluate_scored,
     freeze_demo_rubric,
 )
+from .stage_definitions import LEGACY_GRADING_PROMPT
 from .stages import (
     GRADING_PROMPT,
     StagedResult,
@@ -361,11 +362,17 @@ def _prepare(
     tool_catalog: Path | None = None,
     *,
     check_payloads: bool = True,
+    legacy_stage_prompts: bool = False,
 ) -> PreparedBatch:
     manifest = manifest.absolute()
     with _directory_from_root(manifest.parent) as root:
         return _load_manifest(
-            root, manifest.name, tool, tool_catalog, check_payloads=check_payloads
+            root,
+            manifest.name,
+            tool,
+            tool_catalog,
+            check_payloads=check_payloads,
+            legacy_stage_prompts=legacy_stage_prompts,
         )
 
 
@@ -502,6 +509,7 @@ def _load_manifest(
     tool_catalog: Path | None,
     *,
     check_payloads: bool,
+    legacy_stage_prompts: bool,
 ) -> PreparedBatch:
     value = load_json(_read(root, PurePosixPath(name)))
     if type(value) is not dict:
@@ -516,7 +524,8 @@ def _load_manifest(
         raise InvalidContract("/mode")
     mode = cast(BatchMode, raw["mode"])
     model = _obj(raw["model"], "/model", "provider model max_input_bytes max_output_tokens")
-    prompt = {"direct": FILE_DIRECT_PROMPT, "staged": GRADING_PROMPT}.get(mode, FILE_TOOL_PROMPT)
+    grading = LEGACY_GRADING_PROMPT if legacy_stage_prompts else GRADING_PROMPT
+    prompt = {"direct": FILE_DIRECT_PROMPT, "staged": grading}.get(mode, FILE_TOOL_PROMPT)
     model = {**model, "prompt_version": prompt}
     budget = None
     if mode in ("python-assisted", "tool-assisted"):
@@ -556,7 +565,9 @@ def _load_manifest(
         strategy = None
         if mode == "staged":
             assert isinstance(item, dict)
-            strategy = stage_plan(item["stages"], _budget(item["tool_budget"]))
+            strategy = stage_plan(
+                item["stages"], _budget(item["tool_budget"]), legacy=legacy_stage_prompts
+            )
             if not selected and any(stage.tools for stage in strategy.stages):
                 raise InvalidContract("/groups/tools")
         tools, profile = _group_tools(

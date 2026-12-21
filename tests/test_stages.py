@@ -13,7 +13,7 @@ from typing import Any
 from unittest.mock import patch
 
 from caliberr.codec import hash_json
-from caliberr.direct import ChatCompletionsProvider, bytes_hash
+from caliberr.direct import ChatCompletionsProvider, HTTPProviderError, bytes_hash
 from caliberr.file_batch import BatchIndex, BatchInputError, ProviderFactory, run_file_batch
 from caliberr.python_tool import PythonTool
 from caliberr.tool_contracts import ToolResult
@@ -201,6 +201,73 @@ class StageTests(unittest.TestCase):
                 self.assertIn(instruction, prompts[stage])
         self.assertIn("Explain suspected errors", prompts["analysis"])
         self.assertIn("Apply the original rubric", prompts["grading"])
+
+    def test_json_mode_and_tool_mode_use_explicit_final_response_instructions(self) -> None:
+        self.group["solutions"] = ["slope/solutions/alternative.txt"]
+        base = self.run_batch("json-mode")
+        (path,) = self.attempts("json-mode", base)
+        no_tools = []
+        for stage in ALL:
+            payload = self.payload(path, stage)
+            self.assertEqual(payload["response_format"], {"type": "json_object"})
+            self.assertNotIn("tools", payload)
+            system = payload["messages"][0]["content"]
+            self.assertIn("Return the final answer as one JSON object", system)
+            self.assertIn("no Markdown", system)
+            no_tools.append(system)
+        plan = read(path.parent.parent / "stage-plan.json")
+        self.assertEqual(
+            [s["prompt_version"] for s in plan["stages"]],
+            ["file-decompose-2", "file-analysis-2", "file-grading-2"],
+        )
+
+        self.options(ALL, {"grading"})
+        tools = self.run_batch("tool-mode", image=FAKE_IMAGE)
+        (path,) = self.attempts("tool-mode", tools)
+        payload = self.payload(path, "grading")
+        self.assertEqual(payload["tool_choice"], "auto")
+        self.assertNotIn("response_format", payload)
+        prompt = payload["messages"][0]["content"]
+        self.assertTrue(prompt.startswith(no_tools[-1]))
+        self.assertIn("exactly a function name declared", prompt)
+        self.assertIn("assistant message content", prompt)
+        result = read(path)["result"]
+        self.assertEqual(result["analysis"]["scoring"]["total"], "3.75")
+        self.assertEqual(result["stages"][-1]["tools"], [])
+
+    def test_unknown_tool_and_http_400_cannot_produce_a_grade(self) -> None:
+        self.options(("grading",), {"grading"})
+        self.group["solutions"] = ["slope/solutions/alternative.txt"]
+        self.dialogues["slope", "alternative"] = (tool_call("json", {}),)
+        with patch.object(PythonTool, "execute", side_effect=AssertionError("Ran unknown tool")):
+            index = self.run_batch("unknown", image=FAKE_IMAGE)
+        (path,) = self.attempts("unknown", index)
+        self.assertEqual(index.results[0].status, "technical_failure")
+        self.assertIsNone(read(path)["result"]["analysis"]["scoring"])
+
+        class Rejected(ScriptedDialogue):
+            def complete(self, payload: bytes, *, timeout_ms: int) -> bytes:
+                raise HTTPProviderError(
+                    400,
+                    wire(
+                        {
+                            "error": {
+                                "code": "tool_use_failed",
+                                "failed_generation": '{"decisions":[]}',
+                            }
+                        }
+                    ),
+                )
+
+        index = self.run_batch(
+            "http-400", image=FAKE_IMAGE, factory=lambda *_: Rejected("controlled", ())
+        )
+        (path,) = self.attempts("http-400", index)
+        self.assertEqual(index.results[0].failure, "grading:provider_error")
+        self.assertIsNone(read(path)["result"]["analysis"]["scoring"])
+        receipt = read(path.parent / "grading/exchange-01.meta.json")
+        self.assertEqual(receipt["status"], "http_400")
+        self.assertTrue(receipt["response_saved"])
 
     def test_api_cli_exact_original_data_provenance_and_final_scoring(self) -> None:
         index = self.run_batch("api")
