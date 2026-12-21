@@ -152,7 +152,8 @@ def evaluate(request: EvaluationRequest, *, evaluator: DirectEvaluator) -> Evalu
                 + (
                     "; experimental no-spans: no source references"
                     if isinstance(request.plan, ModelPlan)
-                    and request.plan.model.prompt_version == "direct-2-no-spans"
+                    and request.plan.model.prompt_version
+                    in ("direct-2-no-spans", "file-direct-1", "file-tool-1")
                     else ""
                 ),
             )

@@ -49,12 +49,12 @@ def run(image: str, output: Path) -> None:
         assert isinstance(config.request.plan, ModelPlan)
         raw = json.loads((path / "dialogue.json").read_text(encoding="utf-8"))["responses"]
         responses = tuple(s.encode("utf-8") for s in raw)
-        kwargs = {"demo_rubric": limit_demo_rubric()} if path.name == "L-A1" else {}
+        rubric = limit_demo_rubric() if path.name == "L-A1" else None
         enabled = evaluate_tools(
             config,
             provider=ScriptedDialogue(config.request.plan.model.provider, responses),
             tools=(tool,),
-            **kwargs,
+            demo_rubric=rubric,
         )
         assert enabled.failure is None
         assert (
@@ -78,7 +78,7 @@ def run(image: str, output: Path) -> None:
             disabled_config,
             provider=ScriptedDialogue(config.request.plan.model.provider, (responses[-1],)),
             tools=(tool,),
-            **kwargs,
+            demo_rubric=rubric,
         )
         assert disabled.tools == () and disabled.failure is None
         target = output / path.name
