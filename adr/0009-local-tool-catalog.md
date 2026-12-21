@@ -1,6 +1,6 @@
 # ADR-0009 — локальный каталог инструментов для файловых групп
 
-**Статус: Proposed.** [Issue #38](https://github.com/mmmIlia/caliberr/issues/38),
+**Статус: Accepted (21.12.2026), согласовано владельцем после независимого ревью PR #39.** [Issue #38](https://github.com/mmmIlia/caliberr/issues/38),
 P3-AC01–05, FR-05/08/15, AC-03/04/18/20/21.
 
 Файловый манифест v2 добавляет явный режим `tool-assisted`. Вызывающая сторона
