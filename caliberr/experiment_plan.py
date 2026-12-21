@@ -13,7 +13,7 @@ from .direct import bytes_hash
 from .file_batch import PreparedBatch, _prepare, _relative, read_controlled_input
 from .models import ModelPlan
 from .python_tool import PythonTool
-from .stage_definitions import LEGACY_GRADING_PROMPT
+from .stage_definitions import CONTENT_GRADING_PROMPT, GRADING_PROMPT, LEGACY_GRADING_PROMPT
 from .stages import stage_inputs_fit, stage_plan_artifact
 
 ARMS = {
@@ -193,7 +193,7 @@ def _verified(
     image: str | None,
     *,
     check_payloads: bool = True,
-    legacy_stage_prompts: bool = False,
+    grading_version: str = GRADING_PROMPT,
 ) -> tuple[dict[tuple[str, str], Arm], dict[str, Any]]:
     arms = {}
     schedules: dict[str, Any] = {}
@@ -215,7 +215,7 @@ def _verified(
                 PythonTool(sandbox) if sandbox else None,
                 catalog,
                 check_payloads=check_payloads,
-                legacy_stage_prompts=legacy_stage_prompts,
+                grading_version=grading_version,
             )
             seen: set[Identity] = set()
             contexts = []
@@ -372,7 +372,9 @@ def verified_plan(
         config,
         plan["sandbox_image"],
         check_payloads=for_execution,
-        legacy_stage_prompts=not for_execution and grading_version == LEGACY_GRADING_PROMPT,
+        grading_version=grading_version
+        if not for_execution and grading_version in (LEGACY_GRADING_PROMPT, CONTENT_GRADING_PROMPT)
+        else GRADING_PROMPT,
     )
     if (
         (plan["corpus"], plan["freeze_hash"]) != (corpus.version, corpus.freeze_hash)

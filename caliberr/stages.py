@@ -28,7 +28,12 @@ from .models import (
 from .provenance import AnalysisOrigin
 from .scoring import ScoredResult
 from .stage_definitions import GRADING_PROMPT as GRADING_PROMPT
-from .stage_definitions import STAGE_DEFINITIONS, stage_prompt
+from .stage_definitions import (
+    LEGACY_GRADING_PROMPT,
+    STAGE_DEFINITIONS,
+    SUBMIT_EVALUATION,
+    stage_prompt,
+)
 from .stage_definitions import StageKind as StageKind
 from .tool_analysis import (
     Dialogue,
@@ -58,7 +63,12 @@ class StagePlan:
     budget: ToolBudget
 
 
-def stage_plan(value: JSONValue, budget: ToolBudget, *, legacy: bool = False) -> StagePlan:
+def stage_plan(
+    value: JSONValue,
+    budget: ToolBudget,
+    *,
+    grading_version: str = GRADING_PROMPT,
+) -> StagePlan:
     """Reserve each stage's full capacity up front. No transfer or usage refunds."""
     validate_tool_budget(budget)
     selected: dict[StageKind, bool] = {}
@@ -117,15 +127,17 @@ def stage_plan(value: JSONValue, budget: ToolBudget, *, legacy: bool = False) ->
             budget.tool_timeout_ms,
             budget.trace_bytes,
         )
-        version = f"file-{kind}-1" if legacy else STAGE_DEFINITIONS[kind].version
+        version = STAGE_DEFINITIONS[kind].version
+        if kind == "grading":
+            version = grading_version
+        elif grading_version == LEGACY_GRADING_PROMPT:
+            version = f"file-{kind}-1"
         stages.append(Stage(kind, uses_tools, version, limit))
     return StagePlan(tuple(stages), budget)
 
 
 def _prompt(stage: Stage) -> str:
-    return stage_prompt(
-        stage.kind, stage.tools, legacy=stage.prompt_version == f"file-{stage.kind}-1"
-    )
+    return stage_prompt(stage.kind, stage.tools, stage.prompt_version)
 
 
 def _messages(
@@ -151,6 +163,7 @@ def stage_inputs_fit(
             stage.budget,
             _messages(request, context, stage, []),
             tools if stage.tools else (),
+            terminal=SUBMIT_EVALUATION if stage.prompt_version == GRADING_PROMPT else None,
         )
         for stage in strategy.stages
     )
@@ -226,6 +239,7 @@ class StageEvaluator:
                 deadline=min(deadline, started + stage.budget.timeout_ms / 1000),
                 stop_on_tool_failure=True,
                 record_tool=save_event,
+                terminal=SUBMIT_EVALUATION if stage.prompt_version == GRADING_PROMPT else None,
             )
             self.origin = dialogue.origin
             candidate = result if isinstance(result, Candidate) else None
@@ -293,4 +307,6 @@ def stage_plan_artifact(strategy: StagePlan) -> dict[str, JSONValue]:
             stage.kind: bytes_hash(_prompt(stage).encode()) for stage in strategy.stages
         },
     }
+    if strategy.stages[-1].prompt_version == GRADING_PROMPT:
+        plan["terminal_output"] = SUBMIT_EVALUATION.definition()
     return {**plan, "hash": hash_json(plan)}

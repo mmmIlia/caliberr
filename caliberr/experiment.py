@@ -17,6 +17,7 @@ from .experiment_plan import SPLITS, Arm, prepare, verified_plan
 from .experiment_records import expect, read_execution, read_grading
 from .file_batch import BatchInputError, run_file_batch
 from .provenance import AnalysisOrigin
+from .stage_definitions import SUBMIT_EVALUATION
 from .tools_cli import ScriptedDialogue
 
 
@@ -83,6 +84,20 @@ def _controlled(
         responses.append(raw.encode())
     else:
         final["model"] = model
+        choice = final["choices"][0]
+        if choice["finish_reason"] == "stop":
+            message = choice["message"]
+            arguments = message["content"]
+            if isinstance(arguments, str):
+                choice["finish_reason"] = "tool_calls"
+                message["content"] = None
+                message["tool_calls"] = [
+                    {
+                        "id": "submit-final",
+                        "type": "function",
+                        "function": {"name": SUBMIT_EVALUATION.name, "arguments": arguments},
+                    }
+                ]
         responses.append(json.dumps(final, ensure_ascii=False).encode())
     return ScriptedDialogue("controlled", tuple(responses))
 

@@ -259,11 +259,32 @@ def tool_definitions(available: tuple[Tool, ...]) -> list[JSONValue]:
     ]
 
 
+@dataclass(frozen=True)
+class TerminalOutput:
+    """A native function whose arguments are the final stage result."""
+
+    name: str
+    description: str
+    parameters: JSONValue
+
+    def definition(self) -> JSONValue:
+        return {
+            "type": "function",
+            "function": {
+                "name": self.name,
+                "description": self.description,
+                "parameters": self.parameters,
+            },
+        }
+
+
 def _dialogue_payload(
     plan: ModelPlan,
     messages: list[JSONValue],
     definitions: list[JSONValue],
     allowance: int,
+    *,
+    terminal: TerminalOutput | None = None,
 ) -> bytes:
     body: dict[str, JSONValue] = {
         "model": plan.model.model,
@@ -272,7 +293,9 @@ def _dialogue_payload(
         "n": 1,
         "max_completion_tokens": allowance,
     }
-    if definitions:
+    if terminal is not None:
+        body.update({"tools": [*definitions, terminal.definition()], "tool_choice": "required"})
+    elif definitions:
         body.update({"tools": definitions, "tool_choice": "auto"})
     else:
         body["response_format"] = {"type": "json_object"}
@@ -297,26 +320,66 @@ def initial_tool_payload_fits(
 
 
 def dialogue_input_fits(
-    plan: ModelPlan, budget: ToolBudget, messages: list[JSONValue], tools: tuple[Tool, ...]
+    plan: ModelPlan,
+    budget: ToolBudget,
+    messages: list[JSONValue],
+    tools: tuple[Tool, ...],
+    *,
+    terminal: TerminalOutput | None = None,
 ) -> bool:
-    return _initial_payload_fits(plan, budget, messages, tool_definitions(tools))
+    return _initial_payload_fits(plan, budget, messages, tool_definitions(tools), terminal=terminal)
 
 
 def _initial_payload_fits(
-    plan: ModelPlan, budget: ToolBudget, messages: list[JSONValue], definitions: list[JSONValue]
+    plan: ModelPlan,
+    budget: ToolBudget,
+    messages: list[JSONValue],
+    definitions: list[JSONValue],
+    *,
+    terminal: TerminalOutput | None = None,
 ) -> bool:
+    if terminal is not None and (budget.max_rounds == 1 or budget.max_tool_calls == 0):
+        definitions = []
     size = len(
         _dialogue_payload(
             plan,
             messages,
             definitions,
             _tool_allowance(plan, budget.max_output_tokens_total, budget.max_rounds),
+            terminal=terminal,
         )
     )
     return (
         size <= plan.model.max_input_bytes
         and _TRACE_BASE_BYTES + max(size, 1024) <= budget.trace_bytes
     )
+
+
+def _tool_batch(
+    calls: list[object], tools: dict[str, Tool], terminal_name: str | None, used_ids: set[str]
+) -> list[tuple[str, str, str, JSONValue]]:
+    # Validate the whole batch before effects; duplicate/missing IDs are fatal.
+    batch: list[tuple[str, str, str, JSONValue]] = []
+    for call in calls:
+        if type(call) is not dict or set(call) != {"id", "type", "function"}:
+            raise InvalidContract()
+        cid, func = call["id"], call["function"]
+        if (
+            type(cid) is not str
+            or re.fullmatch(r"[A-Za-z0-9_-]{1,128}", cid) is None
+            or cid in used_ids
+            or call["type"] != "function"
+            or type(func) is not dict
+            or set(func) != {"name", "arguments"}
+            or type(func["name"]) is not str
+            or (func["name"] != terminal_name and func["name"] not in tools)
+            or type(func["arguments"]) is not str
+        ):
+            raise InvalidContract()
+        args = load_json(func["arguments"])
+        used_ids.add(cid)
+        batch.append((cid, func["name"], func["arguments"], args))
+    return batch
 
 
 @dataclass
@@ -342,9 +405,13 @@ class Dialogue:
         deadline: float | None = None,
         stop_on_tool_failure: bool = False,
         record_tool: Callable[[ToolEvent], None] | None = None,
+        terminal: TerminalOutput | None = None,
     ) -> tuple[Final | None, FailureCode | None]:
         definitions = tool_definitions(self.available)
         tools = {tool.name: tool for tool in self.available}
+        terminal_name = terminal.name if terminal is not None else None
+        if terminal_name in tools:
+            raise InvalidContract("/tools/name")
         local_deadline = time.monotonic() + budget.timeout_ms / 1000
         deadline = min(deadline, local_deadline) if deadline is not None else local_deadline
         used_ids: set[str] = set()
@@ -363,8 +430,19 @@ class Dialogue:
             if remaining <= 0 or allowance <= 0:
                 self.failure, code = "dialogue_budget", "timeout"
                 break
+            math_available = terminal is None or (
+                rounds_left > 1
+                and tokens_left > allowance
+                and len(self.events) < budget.max_tool_calls
+            )
             try:
-                payload = _dialogue_payload(plan, messages, definitions, allowance)
+                payload = _dialogue_payload(
+                    plan,
+                    messages,
+                    definitions if math_available else [],
+                    allowance,
+                    terminal=terminal,
+                )
             except InvalidContract:
                 self.failure, code = "context_or_trace_budget", "adapter_error"
                 break
@@ -450,8 +528,26 @@ class Dialogue:
                 self.failure, code = "dialogue_timeout", "timeout"
                 break
             try:
-                if finish == "stop" and message.get("tool_calls") is None:
+                batch: list[tuple[str, str, str, JSONValue]] = []
+                if terminal is None and finish == "stop" and message.get("tool_calls") is None:
                     final = parse_final(message.get("content"))
+                else:
+                    calls = message.get("tool_calls")
+                    if (
+                        finish != "tool_calls"
+                        or type(calls) is not list
+                        or not calls
+                        or len(calls) > max(1, budget.max_tool_calls - len(self.events))
+                    ):
+                        raise InvalidContract()
+                    batch = _tool_batch(
+                        calls, tools if math_available else {}, terminal_name, used_ids
+                    )
+                    if any(name == terminal_name for _, name, _, _ in batch):
+                        if len(batch) != 1 or message.get("content") not in (None, ""):
+                            raise InvalidContract()
+                        final = parse_final(batch[0][2])
+                if final is not None:
                     if time.monotonic() >= deadline:
                         final = None
                         self.failure, code = "dialogue_timeout", "timeout"
@@ -459,36 +555,8 @@ class Dialogue:
                         final = None
                         self.failure, code = "tool_failure_during_dialogue", "adapter_error"
                     break
-                calls = message.get("tool_calls")
-                if (
-                    finish != "tool_calls"
-                    or not definitions
-                    or type(calls) is not list
-                    or not calls
-                    or len(calls) + len(self.events) > budget.max_tool_calls
-                ):
+                if not batch or len(batch) + len(self.events) > budget.max_tool_calls:
                     raise InvalidContract()
-                # Validate the WHOLE batch before effects; duplicate/missing IDs are fatal.
-                batch: list[tuple[str, str, str, JSONValue]] = []
-                for call in calls:
-                    if type(call) is not dict or set(call) != {"id", "type", "function"}:
-                        raise InvalidContract()
-                    cid, func = call["id"], call["function"]
-                    if (
-                        type(cid) is not str
-                        or re.fullmatch(r"[A-Za-z0-9_-]{1,128}", cid) is None
-                        or cid in used_ids
-                        or call["type"] != "function"
-                        or type(func) is not dict
-                        or set(func) != {"name", "arguments"}
-                        or type(func["name"]) is not str
-                        or func["name"] not in tools
-                        or type(func["arguments"]) is not str
-                    ):
-                        raise InvalidContract()
-                    args = load_json(func["arguments"])
-                    used_ids.add(cid)
-                    batch.append((cid, func["name"], func["arguments"], args))
                 # Do not execute a tool if no subsequent model exchange is affordable.
                 if rounds_left == 1 or self.requested_tokens >= budget.max_output_tokens_total:
                     self.failure, code = "no_final_within_budget", "adapter_error"

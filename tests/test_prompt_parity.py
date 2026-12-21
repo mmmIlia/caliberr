@@ -75,13 +75,23 @@ def snapshot() -> dict[str, list[str]]:
                 for row in fixture["dialogues"]
                 if row["submission_id"] == "wrong-value"
             )
+            # The terminal is last, so removing its wrapper does not change any request.
+            final = json.loads(replies[-1])
+            choice = final["choices"][0]
+            message = choice["message"]
+            message["content"] = message.pop("tool_calls")[0]["function"]["arguments"]
+            choice["finish_reason"] = "stop"
+            replies[-1] = json.dumps(final, ensure_ascii=False)
             manifest = source / f"manifest{suffix}.json"
             spec = json.loads(manifest.read_bytes())
             spec["groups"][0]["solutions"] = ["slope/solutions/wrong-value.txt"]
             manifest.write_text(json.dumps(spec))
             output = root / f"run{suffix}"
             with (
-                patch("caliberr.file_batch._prepare", partial(_prepare, legacy_stage_prompts=True)),
+                patch(
+                    "caliberr.file_batch._prepare",
+                    partial(_prepare, grading_version="file-grading-1"),
+                ),
                 patch.object(
                     PythonTool,
                     "execute",

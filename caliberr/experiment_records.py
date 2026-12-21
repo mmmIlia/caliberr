@@ -8,6 +8,7 @@ from .codec import MAX_JSON_BYTES, MAX_MODEL_OUTPUT_TOKENS, InvalidContract, loa
 from .diagnostics import Case, _read
 from .direct import _provider_envelope
 from .scoring import DemoScore, score_levels
+from .stage_definitions import SUBMIT_EVALUATION
 
 
 def expect(condition: bool, message: str) -> None:
@@ -87,7 +88,14 @@ def _exchange(
         "finish_reason": choice.get("finish_reason"),
         "provider_response_id": envelope.get("id"),
         "provider_model": envelope.get("model"),
-        "tool_requests": len(calls) if isinstance(calls, list) else 0,
+        "tool_requests": sum(
+            isinstance(call, dict)
+            and isinstance(call.get("function"), dict)
+            and call["function"].get("name") != SUBMIT_EVALUATION.name
+            for call in calls
+        )
+        if isinstance(calls, list)
+        else 0,
         "trace_capture": trace.get("capture"),
     }
 

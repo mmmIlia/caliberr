@@ -162,7 +162,7 @@ class ExperimentTests(unittest.TestCase):
         self.assertEqual(a_input["messages"][1:3], b_input["messages"][1:3])
         self.assertEqual(b_input["messages"][:3], d_input["messages"][:3])
         self.assertEqual(b_input["tools"], d_input["tools"])
-        self.assertEqual(d_input["tool_choice"], "auto")
+        self.assertEqual(d_input["tool_choice"], "required")
         self.assertEqual(len(b_input["messages"]), 3)
         self.assertEqual(json.loads(d_input["messages"][3]["content"])["source_stage"], "analysis")
 

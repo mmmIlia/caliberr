@@ -59,6 +59,10 @@ def tool_call(name: str, args: dict[str, Any], cid: str = "test-call") -> bytes:
     )
 
 
+def names(payload: dict[str, Any]) -> list[str]:
+    return [item["function"]["name"] for item in payload.get("tools", [])]
+
+
 class StageTests(unittest.TestCase):
     def setUp(self) -> None:
         temp = tempfile.TemporaryDirectory()
@@ -167,7 +171,10 @@ class StageTests(unittest.TestCase):
                     index.max_output_tokens,
                 )
                 for i, stage in enumerate(kinds):
-                    self.assertNotIn("tools", self.payload(path, stage))
+                    self.assertEqual(
+                        names(self.payload(path, stage)),
+                        ["submit_evaluation"] if stage == "grading" else [],
+                    )
                     data = [
                         json.loads(msg["content"])
                         for msg in self.payload(path, stage)["messages"][1:]
@@ -206,31 +213,35 @@ class StageTests(unittest.TestCase):
         self.group["solutions"] = ["slope/solutions/alternative.txt"]
         base = self.run_batch("json-mode")
         (path,) = self.attempts("json-mode", base)
-        no_tools = []
-        for stage in ALL:
+        for stage in ("decompose", "analysis"):
             payload = self.payload(path, stage)
             self.assertEqual(payload["response_format"], {"type": "json_object"})
             self.assertNotIn("tools", payload)
             system = payload["messages"][0]["content"]
             self.assertIn("Return the final answer as one JSON object", system)
             self.assertIn("no Markdown", system)
-            no_tools.append(system)
         plan = read(path.parent.parent / "stage-plan.json")
         self.assertEqual(
             [s["prompt_version"] for s in plan["stages"]],
-            ["file-decompose-2", "file-analysis-2", "file-grading-2"],
+            ["file-decompose-2", "file-analysis-2", "file-grading-3"],
         )
 
+        terminal_only = self.payload(path, "grading")
+        self.assertEqual(names(terminal_only), ["submit_evaluation"])
+        self.assertEqual(terminal_only["tools"], [plan["terminal_output"]])
+        self.assertEqual(terminal_only["tool_choice"], "required")
+        self.assertNotIn("response_format", terminal_only)
         self.options(ALL, {"grading"})
         tools = self.run_batch("tool-mode", image=FAKE_IMAGE)
         (path,) = self.attempts("tool-mode", tools)
         payload = self.payload(path, "grading")
-        self.assertEqual(payload["tool_choice"], "auto")
+        self.assertEqual(payload["tool_choice"], "required")
         self.assertNotIn("response_format", payload)
+        self.assertEqual(names(payload), ["python_execute", "submit_evaluation"])
+        self.assertEqual(payload["tools"][-1], terminal_only["tools"][0])
         prompt = payload["messages"][0]["content"]
-        self.assertTrue(prompt.startswith(no_tools[-1]))
-        self.assertIn("exactly a function name declared", prompt)
-        self.assertIn("assistant message content", prompt)
+        self.assertTrue(prompt.startswith(terminal_only["messages"][0]["content"]))
+        self.assertIn("Computation is optional", prompt)
         result = read(path)["result"]
         self.assertEqual(result["analysis"]["scoring"]["total"], "3.75")
         self.assertEqual(result["stages"][-1]["tools"], [])
@@ -262,7 +273,7 @@ class StageTests(unittest.TestCase):
         }
         for name, (entry, accepted) in cases.items():
             with self.subTest(name=name):
-                raw = reply({"decisions": [decision, entry]})
+                raw = tool_call("submit_evaluation", {"decisions": [decision, entry]})
                 self.dialogues["slope", "alternative"] = (raw,)
                 index = self.run_batch(name)
                 (path,) = self.attempts(name, index)
@@ -279,6 +290,48 @@ class StageTests(unittest.TestCase):
                 else:
                     self.assertEqual(index.results[0].status, "technical_failure")
                     self.assertIsNone(result["analysis"]["scoring"])
+
+    def test_terminal_batch_is_exclusive_and_reserves_the_last_round(self) -> None:
+        self.options(("grading",), {"grading"})
+        self.group["solutions"] = ["slope/solutions/alternative.txt"]
+        terminal = self.dialogues["slope", "alternative"][-1]
+        math = tool_call("python_execute", {"code": "print(12)"})
+
+        def calls(raw: bytes) -> list[Any]:
+            return list(json.loads(raw)["choices"][0]["message"]["tool_calls"])
+
+        self.group["tool_budget"]["max_tool_calls"] = 2
+        for name, response in (
+            ("mixed", reply(reason="tool_calls", calls=calls(math) + calls(terminal))),
+            ("duplicate", reply(reason="tool_calls", calls=calls(terminal) * 2)),
+            ("content", reply({"decisions": []})),
+            ("malformed", tool_call("submit_evaluation", {"decisions": "invalid"})),
+        ):
+            self.dialogues["slope", "alternative"] = (response,)
+            with patch.object(
+                PythonTool, "execute", side_effect=AssertionError("Unexpected computation")
+            ):
+                index = self.run_batch(name, image=FAKE_IMAGE)
+            (path,) = self.attempts(name, index)
+            result = read(path)["result"]
+            self.assertEqual(index.results[0].status, "technical_failure")
+            self.assertIsNone(result["analysis"]["scoring"])
+            self.assertEqual(result["stages"][0]["tools"], [])
+            self.assertEqual(len(result["stages"][0]["exchanges"]), 1)
+
+        self.dialogues["slope", "alternative"] = (
+            math,
+            tool_call("python_execute", {"code": "print(12)"}, "last-math"),
+        )
+        with patch.object(
+            PythonTool, "execute", return_value=ToolResult("ok", "12\n", "", 0, FAKE_IMAGE, 1)
+        ) as compute:
+            index = self.run_batch("last", image=FAKE_IMAGE)
+        (path,) = self.attempts("last", index)
+        compute.assert_called_once()
+        self.assertEqual(names(self.payload(path, "grading", 2)), ["submit_evaluation"])
+        self.assertEqual(index.results[0].status, "technical_failure")
+        self.assertIsNone(read(path)["result"]["analysis"]["scoring"])
 
     def test_unknown_tool_and_http_400_cannot_produce_a_grade(self) -> None:
         self.options(("grading",), {"grading"})
@@ -685,9 +738,18 @@ class StageTests(unittest.TestCase):
                 for run in result["stages"]:
                     kind = run["kind"]
                     payload = self.payload(path, kind)
-                    self.assertEqual("tools" in payload, kind in enabled)
+                    expected_names = (["python_execute"] if kind in enabled else []) + (
+                        ["submit_evaluation"] if kind == "grading" else []
+                    )
+                    self.assertEqual(names(payload), expected_names)
                     if kind in enabled:
-                        self.assertEqual(payload["tool_choice"], "auto")
+                        self.assertEqual(
+                            payload["tool_choice"], "required" if kind == "grading" else "auto"
+                        )
+                        if kind == "grading":
+                            self.assertEqual(
+                                names(self.payload(path, kind, 2)), ["submit_evaluation"]
+                            )
                         (event,) = run["tools"]
                         follow = self.payload(path, kind, 2)["messages"][-1]
                         self.assertEqual(follow["role"], "tool")
@@ -779,7 +841,9 @@ class StageTests(unittest.TestCase):
             tool_call("check_antiderivative", {"terms": True}),
             *self.dialogues[bad],
         )
-        self.dialogues[good] = (self.dialogues[good][0], notes, self.dialogues[good][-1])
+        old_final = json.loads(self.dialogues[good][-1])["choices"][0]["message"]["content"]
+        final = tool_call("submit_evaluation", json.loads(old_final), "submit-final")
+        self.dialogues[good] = (self.dialogues[good][0], notes, final)
         index = self.run_batch("catalog", image=IMAGE, catalog=self.data / "catalog/catalog.json")
         correct, broken = self.attempts("catalog", index)
         profile = read(correct.parents[1] / "tool-profile.json")
@@ -789,7 +853,7 @@ class StageTests(unittest.TestCase):
         summary = json.loads(event["result"]["stdout"])
         self.assertTrue(summary["derivative_matches"])
         self.assertEqual(result["analysis"]["scoring"]["total"], "3.75")
-        self.assertNotIn("tools", self.payload(correct, "grading"))
+        self.assertEqual(names(self.payload(correct, "grading")), ["submit_evaluation"])
         broken_result = read(broken)["result"]
         self.assertEqual(
             broken_result["stages"][0]["tools"][0]["result"]["status"], "invalid_arguments"
