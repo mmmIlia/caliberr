@@ -1,0 +1,113 @@
+"""Exact checks for the formulas written in the twelve work files."""
+
+import sympy as s
+
+Q = s.Rational
+
+# Real branch x > 1 for the logarithms in all three primitives.
+x = s.symbols("x", real=True)
+u = x + 1
+q = u**2 + 4
+p = 5*x**4 + 2*x**3 + 8*x**2 - 106*x - 101
+r = p/((x-1)**2*q**2)
+pole = 2/(x-1) - 3/(x-1)**2
+rest = (-2*u+4)/q + (-2*u+16)/q**2
+assert p.subs(x, 1) == -192 and s.diff(p, x).subs(x, 1) == -64
+assert (p/q**2).subs(x, 1) == -3 and s.diff(p/q**2, x).subs(x, 1) == 2
+assert s.cancel(r-pole-rest) == 0
+assert s.expand(s.cancel((r-pole)*q**2)) == -2*x**3-2*x**2-8*x+24
+assert s.cancel(rest - s.diff((2*u+1)/q, x) - (-2*u+6)/q) == 0
+assert s.cancel(16/q**2 - s.diff(2*u/q, x) - 2/q) == 0
+h = 3/(x-1) + (2*u+1)/q + 2*s.log(x-1) - s.log(q) + 3*s.atan(u/2)
+h2 = Q(46, 13) - s.log(13) + 3*s.atan(Q(3, 2))
+assert s.simplify(h.subs(x, 2)-h2) == 0
+assert s.cancel(s.diff(h, x)-r) == 0  # work-02; also work-01 final
+assert s.cancel(s.diff(s.log((x-1)**2/q), x) - (2/(x-1)-2*u/q)) == 0
+single_error = h - s.atan(u/2)
+assert s.cancel(s.diff(single_error, x)-r) == s.cancel(-2/q)  # work-03
+assert s.simplify(single_error.subs(x, 2)-(h2-s.atan(Q(3, 2)))) == 0
+changed = pole + rest + 4*u/q**2  # work-01 asserted decomposition
+assert s.cancel(changed-r) == s.cancel(4*u/q**2)
+assert s.cancel(s.diff(1/q, x) - 2*u/q**2) == s.cancel(-4*u/q**2)
+assert s.cancel(((-2*u+4)*q + 2*u + 16) - (-2*u**3+4*u**2-6*u+32)) == 0
+print("integral work-01/02/03: polar coefficients, primitive residuals, compensation and normalization")
+
+# Exact Taylor coefficients. Work-05's polynomials are audited even where its
+# error bound gives no right to use the highest displayed coefficients.
+t = s.symbols("t", real=True)
+def trunc(expr, order):
+    return s.series(expr, t, 0, order).removeO().expand()
+
+log_poly = t-t**2/2+t**3/6-t**4/12+t**5/24
+factor = 1-t-t**2/2+5*t**3/6+13*t**4/24
+assert trunc(s.log(1+s.sin(t)), 6) == log_poly
+assert trunc(s.exp(-t)/(1+t**2), 5) == factor
+assert trunc(s.sec(t)-s.tan(t), 5) == s.diff(log_poly, t)
+assert trunc(s.sin(t)**3/3, 6) == t**3/3-t**5/6
+assert trunc(-s.sin(t)**2/2-s.sin(t)**4/4, 6) == -t**2/2-t**4/12
+base = t-3*t**2/2+t**3/6
+for log_terms, factor_terms, product, sixth in (
+    (log_poly, factor, base+5*t**4/6+t**5/6, -Q(103, 36)),  # work-06
+    (log_poly+t**5/6, factor, base+5*t**4/6+t**5/3, -Q(115, 36)),  # work-04
+    (log_poly-t**4/2, factor-t**4, base+t**4/3-t**5/3, -Q(13, 36)),  # work-05
+):
+    assert trunc(log_terms*factor_terms, 6) == product
+    assert trunc(product*product.subs(t, -t), 7) == -t**2+23*t**4/12+sixth*t**6
+g = s.exp(-t)*s.log(1+s.sin(t))/(1+t**2)
+assert trunc(g, 6) == base+5*t**4/6+t**5/6
+print("taylor work-04/05/06: composing, mixed coefficients, cancellations and false sixth coefficients")
+
+# Each probe sign certifies an interval together with the complete factorization
+# and continuity there. Branches for limits use the true real log(abs(x)).
+f = 24*x**3+78*x**2-72*x-204*s.log(s.Abs(x))-24/x**2
+df = 72*x**2+156*x-72-204/x+48/x**3
+f_positive = f.xreplace({s.Abs(x): x})
+f_negative = f.xreplace({s.Abs(x): -x})
+assert all(s.cancel(s.diff(branch, x)-df) == 0 for branch in (f_positive, f_negative))
+numer = (x+2)*(x+1)*(3*x+2)*(2*x-1)*(x-1)
+assert s.expand(numer) == 6*x**5+13*x**4-6*x**3-17*x**2+4
+assert s.cancel(x**3*df-12*numer) == 0
+points = (-2, -1, -Q(2, 3), Q(1, 2), 1)
+assert set(s.roots(numer, x).items()) == {(point, 1) for point in points}
+probes = (-3, -Q(3, 2), -Q(4, 5), -Q(1, 2), Q(1, 4), Q(3, 4), 2)
+assert [s.sign(df.subs(x, z)) for z in probes] == [1, -1, 1, -1, 1, -1, 1]
+assert [s.sign(numer.subs(x, z)) for z in probes] == [-1, 1, -1, 1, 1, -1, 1]
+values = [f.subs(x, z) for z in points]
+assert values == [
+    258-204*s.log(2), 102, Q(194, 9)-204*s.log(Q(2, 3)), -Q(219, 2)+204*s.log(2), 6,
+]
+assert Q(584, 9)-204*s.log(Q(2, 3))-values[2] == Q(130, 3)  # work-07
+assert s.expand_log(values[0]-values[2], force=True) == Q(2128, 9)-204*s.log(3)
+assert Q(2128, 9)-204*Q(10, 9) == Q(88, 9)  # strict bound proved in work-08
+assert s.simplify(30-values[-1]) == 24  # work-09 omitted the inverse-square term
+assert s.limit(f_negative, x, -s.oo) == -s.oo
+assert s.limit(f_positive, x, s.oo) == s.oo
+assert s.limit(f_negative, x, 0, dir="-") == -s.oo
+assert s.limit(f_positive, x, 0, dir="+") == -s.oo
+print("extrema work-07/08/09: five roots, exact signs, values, comparison and four limits")
+
+# x > 0. Check the original ODE, not only the equation in the transformed variable.
+xp = s.symbols("xp", positive=True)
+rhs = -t**2*s.cos(t)-5*t*s.sin(t)+t+4*s.cos(t)
+h = -t**2*s.sin(t)+t**2/2+3*t*s.cos(t)+s.sin(t)
+j = -t**3*s.sin(t)+t**3/3+2*t**2*s.cos(t)
+assert s.expand(s.diff(h, t)-rhs) == 0 and h.subs(t, 0) == 0
+assert s.expand(s.diff(j, t)-t*rhs) == 0 and j.subs(t, 0) == 0
+correct = 2-t+t**2*s.cos(t)+t*s.sin(t)+t**3/6
+assert s.expand(2-t+t*h-j-correct) == 0
+h_bad, j_bad = h-s.sin(t), j-t**2*s.cos(t)
+assert s.expand(s.diff(h_bad, t)-rhs) == -s.cos(t)
+assert s.expand(s.diff(j_bad, t)-t*rhs) == t**2*s.sin(t)-2*t*s.cos(t)
+bad = 2-t+2*t**2*s.cos(t)+t**3/6
+assert s.expand(2-t+t*h_bad-j_bad-bad) == 0
+for v, derivative_at_one, residual in (
+    (correct+4*t, 7, 0),  # work-10
+    (bad, 3, -3*t*s.sin(t)-t**2*s.cos(t)),  # work-11
+    (correct, 3, 0),  # work-12
+):
+    y = xp**2*v.subs(t, s.log(xp))
+    lhs = s.diff(y, xp, 2)-3*s.diff(y, xp)/xp+4*y/xp**2
+    assert s.simplify(lhs-(rhs+residual).subs(t, s.log(xp))) == 0
+    assert y.subs(xp, 1) == 2 and s.diff(y, xp).subs(xp, 1) == derivative_at_one
+assert s.limit(xp**2*(1-s.log(xp)**3), xp, 0, dir="+") == 0
+print("euler work-10/11/12: kernel integrals, three original residuals, initial data and boundary bound")
