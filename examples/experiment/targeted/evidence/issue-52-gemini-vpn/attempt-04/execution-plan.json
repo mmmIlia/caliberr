@@ -1,0 +1,17 @@
+{
+  "parent": "sha256:19a695874ab7120d28f1f02247283b513fd1002a6e3297df2ecf01422bcb9f04",
+  "commit": "bffe5496851babfb797a450546e7980998ce1a7a",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:93728dcab21ee6bc66fc2e0f488d49ec6dc1a15b267be419fb64228443052a1e"
+  },
+  "deadlines_ms": {
+    "http_timeout_ms": 300000,
+    "dialogue_timeout_ms": 1240000
+  },
+  "stop_after_transport_failures": 2,
+  "transport": "curl",
+  "pair_every_accepted_a": true,
+  "network_snapshot": "owner reports changed VPN; keep current network route",
+  "id": "sha256:9d647ce4f78c8427fff9d71d923cfb7d539a707dbcc2ec79cab370ace324d1cf"
+}

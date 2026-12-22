@@ -1,0 +1,72 @@
+{
+  "commit": "bffe5496851babfb797a450546e7980998ce1a7a",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:93728dcab21ee6bc66fc2e0f488d49ec6dc1a15b267be419fb64228443052a1e"
+  },
+  "manifest_hash": "sha256:f6be16779613a5618c377765c56010378d2000965f94f2ce95fe79f145fc3d4c",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+  "prompt_version": "file-grading-4",
+  "max_calls": 1,
+  "max_requested_output_tokens": 8192,
+  "limits_per_minute": {
+    "requests": 15,
+    "input_tokens": 250000
+  },
+  "cases": {
+    "extrema": {
+      "submission": "work-08",
+      "kind": "Правильное точное сравнение с рациональной оценкой логарифма.",
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "request_hash": "sha256:eb9328a9ede6de88a63361cb747874b4bf47dca29635b40434d1b68185d56631",
+      "payload_hash": "sha256:c6f99ced2f3b0ecf5e4bf9d10e2184845db6e048db39e5c1a71d0f9eaf6b470a",
+      "payload_bytes": 9478,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:2cf9de3a8a9dcf55118be4ec96f18c891c83f9baf793d03511d82427a63ea8a8",
+      "estimated_input_tokens": 10224,
+      "prompt_hash": "sha256:aa3f7e3bdd9cddcae3e2e785e7890c3e81ece0de8c445666b5bc006d3ccec366",
+      "rubric_hash": "sha256:165ea3f72ea56a0083715e8cfa7697408c0be278a4f3a15ceba71737a9c9390f",
+      "submission_hash": "sha256:bcdfc6d04c361e44743a0a4adf6d2969bab890aa12dd44848489c77d01b4b582"
+    }
+  },
+  "min_request_spacing_ms": 4050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "extrema"
+    ],
+    "cap": 8192,
+    "image": null,
+    "stress_work": "work-08",
+    "gemini": {
+      "model": "gemini-3.5-flash-lite",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      "effort": "medium",
+      "rpm": 15,
+      "input_tpm": 250000,
+      "rpd": 500,
+      "max_rounds": 48,
+      "max_sends": 60,
+      "output_per_round": 8192,
+      "backoff_seconds": [
+        30,
+        60
+      ]
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:cacedafd1b912b560fbe783b9193c28e2d7fdd8bac61da52ea715cc59f8e377f"
+}

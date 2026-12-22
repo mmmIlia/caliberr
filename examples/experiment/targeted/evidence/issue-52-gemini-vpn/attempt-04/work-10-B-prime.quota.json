@@ -1,0 +1,26 @@
+{
+  "id": "sha256:c8e8d9b133418c074d934487cb8448bd0e3754a38a07e2547ab1fb2cc207a9b8",
+  "wall_ms": 300030,
+  "finished_unix": 1797973599,
+  "attempts": [
+    {
+      "route": "work-10-B-prime",
+      "transport": "curl",
+      "round": 2,
+      "send": 2,
+      "wire_hash": "sha256:c3da6253e18a599816ce278abb8c67311ea66916380d858ce3e0b29789b86fc0",
+      "status": "timeout_unknown",
+      "sent_unix_ms": 1797973298603,
+      "requested": 8192,
+      "input_accounted": 13316,
+      "wait_ms": 0,
+      "vpn_recovery": true,
+      "transport_ms": 300020
+    }
+  ],
+  "wait_ms": 0,
+  "stop_reason": null,
+  "remaining_requests": 38,
+  "remaining_daily_requests": 478,
+  "logical_rounds": 15
+}
