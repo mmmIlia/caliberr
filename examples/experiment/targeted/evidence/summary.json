@@ -1,0 +1,288 @@
+{
+  "plan_id": "sha256:f6f8c9e85edd0eac53bc11f6e688b15a0b3d94efd3ce021e6d93fa8f4a5bec67",
+  "rows": [
+    {
+      "task": "rational",
+      "kind": "computational",
+      "status": "technical_failure",
+      "expected_total": "6",
+      "total": null,
+      "expected_levels": [
+        "part",
+        "part",
+        "full",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "fraction",
+        "integration",
+        "verify",
+        "initial"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_error",
+      "report": "group-01/work-01/report.json"
+    },
+    {
+      "task": "cutoff",
+      "kind": "logical",
+      "status": "missing",
+      "expected_total": "6",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "zero"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "zeros",
+        "cases",
+        "ordinary",
+        "cutoff"
+      ],
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "failure": null,
+      "report": null
+    },
+    {
+      "task": "resonance",
+      "kind": "computational",
+      "status": "missing",
+      "expected_total": "8",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "residual",
+        "initial"
+      ],
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "failure": null,
+      "report": null
+    },
+    {
+      "task": "waiting-ode",
+      "kind": "logical",
+      "status": "missing",
+      "expected_total": "8",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "shape",
+        "branches",
+        "glue",
+        "complete"
+      ],
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "failure": null,
+      "report": null
+    },
+    {
+      "task": "reciprocal",
+      "kind": "computational",
+      "status": "missing",
+      "expected_total": "7",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "full",
+        "part",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "substitution",
+        "stationary",
+        "signs",
+        "global"
+      ],
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "failure": null,
+      "report": null
+    },
+    {
+      "task": "endpoint-series",
+      "kind": "logical",
+      "status": "missing",
+      "expected_total": "6",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "zero"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "first",
+        "sum",
+        "formal",
+        "onesided"
+      ],
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "failure": null,
+      "report": null
+    },
+    {
+      "task": "trig-angle",
+      "kind": "computational",
+      "status": "missing",
+      "expected_total": "8",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "reduction",
+        "branch",
+        "derivative",
+        "value"
+      ],
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "failure": null,
+      "report": null
+    },
+    {
+      "task": "boundary-mass",
+      "kind": "logical",
+      "status": "missing",
+      "expected_total": "3",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "part",
+        "zero",
+        "zero"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "scale",
+        "limit",
+        "point",
+        "uniform"
+      ],
+      "rationales": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "failure": null,
+      "report": null
+    }
+  ],
+  "quota": {
+    "id": "sha256:f6f8c9e85edd0eac53bc11f6e688b15a0b3d94efd3ce021e6d93fa8f4a5bec67",
+    "wall_ms": 4674,
+    "attempts": [
+      {
+        "status": "http_400",
+        "requested": 4096,
+        "reported": null,
+        "charged": 12995,
+        "wait_ms": 0,
+        "transport_ms": 4661
+      }
+    ],
+    "wait_ms": 0,
+    "stop_reason": "First substantive request failed at the provider",
+    "remaining_requests": 7,
+    "remaining_tokens": 187005,
+    "remaining_requested_output_tokens": 28672
+  }
+}
