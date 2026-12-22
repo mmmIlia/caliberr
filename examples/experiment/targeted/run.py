@@ -28,12 +28,20 @@ from caliberr.tool_analysis import _dialogue_payload, _tool_allowance, tool_defi
 ROOT = Path(__file__).resolve().parent
 MANIFEST = ROOT / "inputs/manifest.json"
 MODEL = "openai/gpt-oss-20b"
+PHASE_THREE_MODEL = "openai/gpt-oss-120b"
 ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
 GOLD = ROOT / "gold.json"
 QWEN = "qwen/qwen3.8-27b"
 RETRY_REQUESTS = 8
 RETRY_OUTPUT = 46400
 PHASE_TWO = {"rational": "B-prime", "reciprocal": "B-prime", "cutoff": "C", "endpoint-series": "C"}
+PHASE_THREE = {
+    **PHASE_TWO,
+    "trig-angle": "B-prime",
+    "waiting-ode": "C",
+    "resonance": "B-prime",
+    "boundary-mass": "C",
+}
 B_PRIME_PATH = ROOT / "tool-delegation-1.txt"
 B_PRIME_REPAIR_PATH = ROOT / "tool-delegation-2.txt"
 ANALYSIS_PROPERTIES: dict[str, JSONValue] = {
@@ -61,7 +69,12 @@ PACE_SECONDS = 61
 
 
 def wire_payload(
-    payload: bytes, effort: str | None, *, delegate: bool = False, repair: bool = False
+    payload: bytes,
+    effort: str | None,
+    *,
+    delegate: bool = False,
+    repair: bool = False,
+    phase_three: bool = False,
 ) -> bytes:
     if effort is None:
         return payload
@@ -80,7 +93,7 @@ def wire_payload(
             expect(
                 optional in prompt and "Computation is optional." in prompt, "Stock prompt changed"
             )
-            delegation = B_PRIME_REPAIR_PATH if repair else B_PRIME_PATH
+            delegation = B_PRIME_REPAIR_PATH if repair or phase_three else B_PRIME_PATH
             prompt = prompt.replace("Computation is optional.", "").replace(
                 optional,
                 delegation.read_text(encoding="utf-8") + "Keep the actual student expression and\n",
@@ -119,19 +132,24 @@ def selected_manifest(settings: dict[str, Any] | None) -> Iterator[Path]:
     source["model"]["model"] = settings["model"]
     cap = settings["cap"]
     source["model"]["max_output_tokens"] = cap
+    phase_three = settings.get("phase_three", False)
     for group in source["groups"]:
         group["tool_budget"]["max_output_tokens_total"] = cap
+        if phase_three:
+            group["tool_budget"]["timeout_ms"] = 600000
         if settings.get("phase_two"):
             task = Path(group["task"]).parent.name
-            tools = PHASE_TWO[task] == "B-prime"
-            group["tool_budget"].update(max_rounds=2, max_tool_calls=int(tools), timeout_ms=360000)
+            tools = (PHASE_THREE if phase_three else PHASE_TWO)[task] == "B-prime"
+            group["tool_budget"].update(max_rounds=2, max_tool_calls=int(tools))
+            if not phase_three:
+                group["tool_budget"]["timeout_ms"] = 360000
             if tools:
                 group["tools"] = [{"name": "python_execute", "version": "1"}]
                 group["stages"] = [{"kind": "grading", "tools": True}]
             else:
                 group["stages"] = [{"kind": "analysis", "tools": False}, *group["stages"]]
     rounds = 2 if settings.get("phase_two") else 1
-    if rounds == 2:
+    if rounds == 2 or phase_three:
         source["timeout_ms"] = 120000
     source["limits"] = {"max_calls": rounds * len(tasks), "max_output_tokens": cap * len(tasks)}
     with tempfile.NamedTemporaryFile(dir=MANIFEST.parent, suffix=".json") as manifest:
@@ -146,6 +164,8 @@ def preflight(
 ) -> tuple[PreparedBatch, dict[str, Any]]:
     paired = bool(settings and settings.get("phase_two"))
     repair = bool(settings and settings.get("repair"))
+    phase_three = bool(settings and settings.get("phase_three"))
+    routes = PHASE_THREE if phase_three else PHASE_TWO
     sandbox = settings.get("image") if paired and settings else None
     batch = _prepare(manifest, PythonTool(sandbox) if sandbox else None, None)
     gold = _read(GOLD)
@@ -165,7 +185,7 @@ def preflight(
         stages = group.strategy.stages
         stage = stages[0]
         (work,) = group.works
-        delegate = paired and PHASE_TWO[task] == "B-prime"
+        delegate = paired and routes[task] == "B-prime"
         expected_stages = (
             (("analysis", False), ("grading", False))
             if paired and not delegate
@@ -204,6 +224,7 @@ def preflight(
             settings["effort"] if settings else None,
             delegate=delegate,
             repair=repair and paired,
+            phase_three=phase_three,
         )
         estimate = (len(wire) + 2) // 3 + 256
         if settings and model == MODEL and settings["effort"] == "low" and not paired:
@@ -244,7 +265,7 @@ def preflight(
             cases[task]["wire_hash"] = bytes_hash(wire)
             cases[task]["estimated_input_tokens"] = estimate
         if paired:
-            cases[task]["strategy"] = PHASE_TWO[task]
+            cases[task]["strategy"] = routes[task]
     expect(
         set(cases) == (set(settings["tasks"]) if settings else set(gold)),
         "Gold and scheduled population differ",
@@ -260,6 +281,25 @@ def prepare(
     prior: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     expect(re.fullmatch(r"[a-f0-9]{40}", commit) is not None, "Expected an exact Git commit")
+    phase_three = bool(settings and settings.get("phase_three"))
+    receipts = prior or []
+    initial_daily = daily
+    attempts = [attempt for receipt in receipts for attempt in receipt["attempts"]]
+    if phase_three:
+        assert settings is not None
+        for index, receipt in enumerate(receipts):
+            expect(
+                receipt["phase_three_initial_daily"] == initial_daily
+                and receipt["phase_three_cap"] == settings["cap"]
+                and receipt["phase_three_prior_ids"] == [p["id"] for p in receipts[:index]]
+                and not receipt["stop_reason"],
+                "Phase 3 requires the complete quota chain, the same cap and no transport stop",
+            )
+        daily = {
+            "remaining_requests": initial_daily["remaining_requests"] - len(attempts),
+            "remaining_tokens": initial_daily["remaining_tokens"]
+            - sum(a["charged"] for a in attempts),
+        }
     with selected_manifest(settings) as manifest:
         batch, cases = preflight(manifest, settings)
     expect(0 < batch.max_calls <= daily["remaining_requests"] <= 100, "Insufficient daily requests")
@@ -284,9 +324,46 @@ def prepare(
     }
     if settings:
         paired = bool(settings.get("phase_two"))
-        attempts = [attempt for receipt in prior or [] for attempt in receipt["attempts"]]
         repair = bool(settings.get("repair"))
-        if paired and repair:
+        if phase_three:
+            cap = settings["cap"]
+            # Reserve the most expensive admissible second exchange. The minute
+            # check bounds its wire length, even when the response has no usage.
+            second_reservation = 3 * (MINUTE_TOKENS - cap // 2 - 256) + 512 + cap // 2
+            if paired:
+                paired_reservation = next(iter(cases.values()))["daily_reservation"]
+                reserve_calls, reserve_output = 2, cap
+                reserve_daily = paired_reservation + second_reservation
+                plan["delegation_hash"] = bytes_hash(B_PRIME_REPAIR_PATH.read_bytes())
+            else:
+                (task,) = cases
+                strategy = PHASE_THREE[task]
+                paired_settings = {
+                    **settings,
+                    "phase_two": True,
+                    "image": settings["image"] if strategy == "B-prime" else None,
+                }
+                with selected_manifest(paired_settings) as paired_manifest:
+                    _, paired_cases = preflight(paired_manifest, paired_settings)
+                plan["possible_pair"] = paired_cases[task]
+                reserve_calls, reserve_output = 3, 2 * cap
+                reserve_daily = (
+                    cases[task]["daily_reservation"]
+                    + paired_cases[task]["daily_reservation"]
+                    + second_reservation
+                )
+            expect(
+                reserve_calls + len(attempts) <= 12
+                and reserve_output + sum(a["requested"] for a in attempts) <= 58000
+                and reserve_calls <= daily["remaining_requests"]
+                and reserve_daily <= daily["remaining_tokens"],
+                f"Phase 3 needs {reserve_calls} calls and a conservative daily reserve of "
+                f"{reserve_daily} tokens for this work",
+            )
+            plan["phase_three_initial_daily"] = initial_daily
+            plan["phase_three_prior_ids"] = [receipt["id"] for receipt in receipts]
+            plan["reserved_daily_tokens"] = reserve_daily
+        elif paired and repair:
             delegation = B_PRIME_REPAIR_PATH
             plan["delegation_hash"] = bytes_hash(delegation.read_bytes())
         elif paired:
@@ -299,12 +376,13 @@ def prepare(
                 "Phase 2 requires one plan for exactly four pairs",
             )
             plan["delegation_hash"] = bytes_hash(B_PRIME_PATH.read_bytes())
-        expect(
-            batch.max_calls + len(attempts) <= RETRY_REQUESTS
-            and batch.max_output_tokens + sum(a["requested"] for a in attempts)
-            <= (29000 if repair else RETRY_OUTPUT),
-            "Continuation would exceed the shared authorization",
-        )
+        if not phase_three:
+            expect(
+                batch.max_calls + len(attempts) <= RETRY_REQUESTS
+                and batch.max_output_tokens + sum(a["requested"] for a in attempts)
+                <= (29000 if repair else RETRY_OUTPUT),
+                "Continuation would exceed the shared authorization",
+            )
         plan["settings"] = settings
         plan["prior_calls"] = len(attempts)
         plan["prior_requested_output"] = sum(a["requested"] for a in attempts)
@@ -339,12 +417,15 @@ class PairedGroq(DiagnosticGroq):
     """Keep the original recorder and persist the actual body at the send boundary."""
 
     repair: bool = False
+    phase_three: bool = False
+    paired: bool = True
 
     def complete(self, payload: bytes, *, timeout_ms: int) -> bytes:
         assert self.wire_file is not None and self.quota is not None
         messages = load_json(payload.decode("utf-8"))
         assert isinstance(messages, dict)
-        delegate = PHASE_TWO[self.task] == "B-prime"
+        routes = PHASE_THREE if self.phase_three else PHASE_TWO
+        delegate = self.paired and routes[self.task] == "B-prime"
         if not delegate:
             stage = "grading" if "tools" in messages else "analysis"
         else:
@@ -352,8 +433,14 @@ class PairedGroq(DiagnosticGroq):
         directory = self.wire_file.parent / stage
         ordinal = len(list(directory.glob("exchange-*.request.json")))
         stem = directory / f"exchange-{ordinal:02}"
-        wire = wire_payload(payload, self.effort, delegate=delegate, repair=self.repair)
-        first = stage == "analysis" or (PHASE_TWO[self.task] == "B-prime" and ordinal == 1)
+        wire = wire_payload(
+            payload,
+            self.effort,
+            delegate=delegate,
+            repair=self.repair,
+            phase_three=self.phase_three,
+        )
+        first = not self.paired or stage == "analysis" or (delegate and ordinal == 1)
         if first:
             expect(bytes_hash(wire) == self.planned_hash, f"{self.task}: initial request differs")
         requested = messages["max_completion_tokens"]
@@ -371,7 +458,7 @@ class PairedGroq(DiagnosticGroq):
             raise AdapterError("Request exceeds estimated minute quota")
         now = time.monotonic()
         delay = (
-            max(0.0, self.quota.last_sent + PACE_SECONDS - now)
+            max(0.0, self.quota.last_sent + PACE_SECONDS + (0.1 if self.phase_three else 0) - now)
             if self.quota.last_sent is not None
             else 0
         )
@@ -381,15 +468,22 @@ class PairedGroq(DiagnosticGroq):
         self.quota._wait(delay)
         remaining = timeout_ms - int((time.monotonic() - now) * 1000)
 
+        sent_unix_ms = None
+
         def send(body: bytes, ms: int) -> bytes:
+            nonlocal sent_unix_ms
             with stem.with_suffix(".wire.json").open("xb") as recorded:
                 recorded.write(body)
+            sent_unix_ms = int(time.time() * 1000)
             return ChatCompletionsProvider.complete(self, body, timeout_ms=ms)
 
         try:
             return self.quota.complete(send, wire, remaining)
         finally:
-            _write(stem.with_suffix(".pacing.json"), {"wait_ms_before_quota": int(delay * 1000)})
+            pacing = {"wait_ms_before_quota": int(delay * 1000)}
+            if self.phase_three and sent_unix_ms is not None:
+                pacing["sent_unix_ms"] = sent_unix_ms
+            _write(stem.with_suffix(".pacing.json"), pacing)
 
 
 def run(plan: dict[str, Any], approved: str, output: Path) -> None:
@@ -408,8 +502,9 @@ def run_batch(plan: dict[str, Any], output: Path, manifest: Path) -> None:
     paired = bool(settings and settings.get("phase_two"))
     sandbox_image = settings["image"] if settings and paired else None
     repair = bool(settings and settings.get("repair"))
+    phase_three = bool(settings and settings.get("phase_three"))
     if paired:
-        delegation = B_PRIME_REPAIR_PATH if repair else B_PRIME_PATH
+        delegation = B_PRIME_REPAIR_PATH if repair or phase_three else B_PRIME_PATH
         expect(
             plan["delegation_hash"] == bytes_hash(delegation.read_bytes()), "Instruction differs"
         )
@@ -440,9 +535,11 @@ def run_batch(plan: dict[str, Any], output: Path, manifest: Path) -> None:
             task,
             settings["effort"],
             cases[task]["wire_hash"],
-            work / "wire.json" if paired else work / "grading/exchange-01.wire.json",
+            work / "wire.json" if paired or phase_three else work / "grading/exchange-01.wire.json",
         )
-        return PairedGroq(*common, repair=repair) if paired else DiagnosticGroq(*common)
+        if paired or phase_three:
+            return PairedGroq(*common, repair=repair, phase_three=phase_three, paired=paired)
+        return DiagnosticGroq(*common)
 
     def before_work() -> None:
         if settings is None and len(quota.attempts) == 1 and quota.attempts[0]["status"] != "ok":
@@ -453,6 +550,14 @@ def run_batch(plan: dict[str, Any], output: Path, manifest: Path) -> None:
         elif settings:
             quota._wait(plan["not_before_unix"] - time.time())
 
+    phase_three_receipt = {}
+    if phase_three:
+        assert settings is not None
+        phase_three_receipt = {
+            "phase_three_initial_daily": plan["phase_three_initial_daily"],
+            "phase_three_prior_ids": plan["phase_three_prior_ids"],
+            "phase_three_cap": settings["cap"],
+        }
     started = time.monotonic()
     try:
         run_file_batch(
@@ -472,6 +577,7 @@ def run_batch(plan: dict[str, Any], output: Path, manifest: Path) -> None:
                 "id": plan["id"],
                 "wall_ms": int((time.monotonic() - started) * 1000),
                 **({"finished_unix": int(time.time()) + 1} if settings else {}),
+                **phase_three_receipt,
                 **quota.record(),
             },
         )
@@ -521,9 +627,19 @@ def main() -> None:
     freeze.add_argument("--remaining-tokens", type=int, required=True)
     freeze.add_argument(
         "--profile",
-        choices=("gpt-low", "qwen", "paired", "repair-gpt", "repair-qwen", "repair-qwen-a"),
+        choices=(
+            "gpt-low",
+            "qwen",
+            "paired",
+            "repair-gpt",
+            "repair-qwen",
+            "repair-qwen-a",
+            "phase3-a",
+            "phase3-paired",
+        ),
     )
-    freeze.add_argument("--tasks", choices=tuple(PHASE_TWO), nargs="+")
+    freeze.add_argument("--tasks", choices=tuple(PHASE_THREE), nargs="+")
+    freeze.add_argument("--cap", type=int)
     freeze.add_argument("--sandbox-image")
     freeze.add_argument("--estimated-input-tokens", type=int)
     freeze.add_argument("--estimated-wire-hash")
@@ -539,7 +655,24 @@ def main() -> None:
     if args.action == "prepare":
         settings = None
         prior = [_read(path) for path in args.prior_quota]
-        if args.profile == "paired":
+        if args.profile in {"phase3-a", "phase3-paired"}:
+            expect(args.tasks and len(args.tasks) == 1, "Phase 3 freezes one work per plan")
+            expect(
+                args.cap is not None and 2 <= args.cap <= 5800 and args.cap % 2 == 0,
+                "Phase 3 requires an even output cap up to 5800",
+            )
+            uses_python = PHASE_THREE[args.tasks[0]] == "B-prime"
+            expect(not uses_python or args.sandbox_image, "A pinned Python sandbox is required")
+            settings = {
+                "model": PHASE_THREE_MODEL,
+                "effort": "low",
+                "cap": args.cap,
+                "tasks": args.tasks,
+                "phase_two": args.profile == "phase3-paired",
+                "phase_three": True,
+                "image": args.sandbox_image if uses_python else None,
+            }
+        elif args.profile == "paired":
             expect(args.sandbox_image is not None, "A pinned Python sandbox is required")
             settings = {
                 "model": MODEL,
@@ -553,8 +686,10 @@ def main() -> None:
             gpt = args.profile == "repair-gpt"
             paired = args.profile != "repair-qwen-a"
             expect(
-                bool(args.tasks) and len(set(args.tasks)) == len(args.tasks),
-                "Choose distinct tasks",
+                bool(args.tasks)
+                and len(set(args.tasks)) == len(args.tasks)
+                and set(args.tasks) <= set(PHASE_TWO),
+                "Choose distinct phase 2 tasks",
             )
             if not gpt:
                 expect(len(args.tasks) == 1, "Qwen fallback runs one work per plan")
