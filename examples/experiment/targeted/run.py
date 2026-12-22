@@ -66,6 +66,20 @@ ANALYSIS_FORMAT: JSONValue = {
 }
 MINUTE_TOKENS = 8000
 PACE_SECONDS = 61
+PHASE_FOUR_ORDER = (
+    "rational",
+    "cutoff",
+    "reciprocal",
+    "endpoint-series",
+    "resonance",
+    "waiting-ode",
+    "trig-angle",
+    "boundary-mass",
+)
+PHASE_FOUR_CAPS = {"A": 4800, "B-prime": 9000, "C": 7200}
+PHASE_FOUR_MAX_CALLS = 28
+PHASE_FOUR_MAX_OUTPUT = 103200
+
 FINAL_PHASE_CAP = 4800
 FINAL_FOLLOWUP_RESERVE = 7200
 FINAL_PHASE_ROUTES = (("rational", True), ("endpoint-series", False), ("endpoint-series", True))
@@ -134,9 +148,13 @@ def selected_manifest(settings: dict[str, Any] | None) -> Iterator[Path]:
     expect(len(source["groups"]) == len(tasks), "Unknown or duplicate task")
     source["model"]["model"] = settings["model"]
     cap = settings["cap"]
-    source["model"]["max_output_tokens"] = cap
+    per_reply = cap
+    if settings.get("phase_four") and settings.get("phase_two"):
+        (task,) = settings["tasks"]
+        per_reply = cap // (3 if PHASE_THREE[task] == "B-prime" else 2)
+    source["model"]["max_output_tokens"] = per_reply
     phase_three = settings.get("phase_three", False)
-    closing = settings.get("close_phase_three", False)
+    closing = settings.get("close_phase_three", False) or settings.get("phase_four", False)
     rounds = 1
     for group in source["groups"]:
         group["tool_budget"]["max_output_tokens_total"] = cap
@@ -172,7 +190,7 @@ def preflight(
     paired = bool(settings and settings.get("phase_two"))
     repair = bool(settings and settings.get("repair"))
     phase_three = bool(settings and settings.get("phase_three"))
-    closing = bool(settings and settings.get("close_phase_three"))
+    closing = bool(settings and (settings.get("close_phase_three") or settings.get("phase_four")))
     routes = PHASE_THREE if phase_three else PHASE_TWO
     sandbox = settings.get("image") if paired and settings else None
     batch = _prepare(manifest, PythonTool(sandbox) if sandbox else None, None)
@@ -215,7 +233,13 @@ def preflight(
             "Expected the approved Groq model",
         )
         expect(
-            group.strategy.budget.max_output_tokens_total == request.plan.model.max_output_tokens,
+            group.strategy.budget.max_output_tokens_total
+            == request.plan.model.max_output_tokens
+            * (
+                sum(item.budget.max_rounds for item in stages)
+                if settings and settings.get("phase_four")
+                else 1
+            ),
             "Mismatched output limits",
         )
         cap = _tool_allowance(
@@ -321,7 +345,8 @@ def prepare(
     initial_daily = daily
     attempts = [attempt for receipt in receipts for attempt in receipt["attempts"]]
     closing = bool(settings and settings.get("close_phase_three"))
-    if phase_three:
+    phase_four = bool(settings and settings.get("phase_four"))
+    if phase_three and not phase_four:
         assert settings is not None
         for index, receipt in enumerate(receipts):
             expect(
@@ -339,7 +364,8 @@ def prepare(
         }
     with selected_manifest(settings) as manifest:
         batch, cases = preflight(manifest, settings)
-    expect(0 < batch.max_calls <= daily["remaining_requests"] <= 100, "Insufficient daily requests")
+    admitted_calls = 1 if phase_four else batch.max_calls
+    expect(0 < admitted_calls <= daily["remaining_requests"] <= 100, "Insufficient daily requests")
     expect(
         sum(c["daily_reservation"] for c in cases.values()) <= daily["remaining_tokens"] <= 200000,
         "Insufficient conservative daily token allowance",
@@ -362,7 +388,10 @@ def prepare(
     if settings:
         paired = bool(settings.get("phase_two"))
         repair = bool(settings.get("repair"))
-        if closing:
+        if phase_four:
+            if paired:
+                plan["delegation_hash"] = bytes_hash(B_PRIME_REPAIR_PATH.read_bytes())
+        elif closing:
             step = len(receipts)
             expect(step < len(FINAL_PHASE_ROUTES), "Closing phase already attempted")
             task, expected_paired = FINAL_PHASE_ROUTES[step]
@@ -576,7 +605,9 @@ class PairedGroq(DiagnosticGroq):
             _write(stem.with_suffix(".pacing.json"), pacing)
 
 
-def run(plan: dict[str, Any], approved: str, output: Path) -> None:
+def run(
+    plan: dict[str, Any], approved: str, output: Path, *, shared_quota: _FreeQuota | None = None
+) -> None:
     expect(plan["id"] == approved, "Use the exact preflight plan ID")
     expect(
         plan["id"] == hash_json({k: v for k, v in plan.items() if k != "id"}),
@@ -584,16 +615,19 @@ def run(plan: dict[str, Any], approved: str, output: Path) -> None:
     )
     expect(plan["package"] == _package(), "Installed package differs from the plan")
     with selected_manifest(plan.get("settings")) as manifest:
-        run_batch(plan, output, manifest)
+        run_batch(plan, output, manifest, shared_quota=shared_quota)
 
 
-def run_batch(plan: dict[str, Any], output: Path, manifest: Path) -> None:
+def run_batch(
+    plan: dict[str, Any], output: Path, manifest: Path, *, shared_quota: _FreeQuota | None = None
+) -> None:
     settings = plan.get("settings")
     paired = bool(settings and settings.get("phase_two"))
     sandbox_image = settings["image"] if settings and paired else None
     repair = bool(settings and settings.get("repair"))
     phase_three = bool(settings and settings.get("phase_three"))
     closing = bool(settings and settings.get("close_phase_three"))
+    phase_four = bool(settings and settings.get("phase_four"))
     if paired:
         delegation = B_PRIME_REPAIR_PATH if repair or phase_three else B_PRIME_PATH
         expect(
@@ -610,7 +644,11 @@ def run_batch(plan: dict[str, Any], output: Path, manifest: Path) -> None:
     )
     key = os.environ.get("GROQ_API_KEY", "")
     expect(bool(key) and all(33 <= ord(c) <= 126 for c in key), "Missing Groq key")
-    quota = _FreeQuota(plan["daily"], batch.max_calls, batch.max_output_tokens, cache_aware=closing)
+    expect(phase_four == (shared_quota is not None), "Phase 4 uses one shared quota")
+    quota = shared_quota or _FreeQuota(
+        plan["daily"], batch.max_calls, batch.max_output_tokens, cache_aware=closing
+    )
+    prior_attempts, prior_wait = len(quota.attempts), quota.wait_ms
     groups = {task: i for i, task in enumerate(cases, start=1)}
 
     def provider(task: str, _: str) -> _FreeGroq:
@@ -643,13 +681,13 @@ def run_batch(plan: dict[str, Any], output: Path, manifest: Path) -> None:
         if settings is None and len(quota.attempts) == 1 and quota.attempts[0]["status"] != "ok":
             quota.reason = "First substantive request failed at the provider"
         quota.before_work()
-        if quota.last_sent is not None and not paired:
+        if quota.last_sent is not None and not paired and not phase_four:
             quota._wait(quota.last_sent + PACE_SECONDS - time.monotonic())
-        elif settings:
+        elif settings and not phase_four:
             quota._wait(plan["not_before_unix"] - time.time())
 
     phase_three_receipt = {}
-    if phase_three:
+    if phase_three and not phase_four:
         assert settings is not None
         phase_three_receipt = {
             "phase_three_initial_daily": plan["phase_three_initial_daily"],
@@ -674,6 +712,11 @@ def run_batch(plan: dict[str, Any], output: Path, manifest: Path) -> None:
     except _QuotaStop:
         pass
     finally:
+        quota_record = quota.record()
+        if phase_four:
+            quota_record.update(
+                attempts=quota.attempts[prior_attempts:], wait_ms=quota.wait_ms - prior_wait
+            )
         _write(
             output.with_suffix(".quota.json"),
             {
@@ -681,7 +724,7 @@ def run_batch(plan: dict[str, Any], output: Path, manifest: Path) -> None:
                 "wall_ms": int((time.monotonic() - started) * 1000),
                 **({"finished_unix": int(time.time()) + 1} if settings else {}),
                 **phase_three_receipt,
-                **quota.record(),
+                **quota_record,
             },
         )
 
@@ -720,10 +763,81 @@ def summarize(plan: dict[str, Any], output: Path) -> dict[str, Any]:
     return {"plan_id": plan["id"], "rows": rows, "quota": _read(output.with_suffix(".quota.json"))}
 
 
+def run_phase_four(output: Path, commit: str, image: str, daily: dict[str, int]) -> None:
+    expect(not output.exists(), "Phase 4 already attempted")
+    expect(
+        _package()
+        == _read(ROOT / "evidence/phase-three-closeout/rational-paired.plan.json")["package"],
+        "Installed package differs from the previous 120B run",
+    )
+    output.mkdir()
+    plans = {}
+    for task in PHASE_FOUR_ORDER:
+        paired = PHASE_THREE[task]
+        for arm in ("A", paired):
+            settings = {
+                "phase_four": True,
+                "phase_three": True,
+                "phase_two": arm != "A",
+                "model": PHASE_THREE_MODEL,
+                "effort": "medium",
+                "tasks": [task],
+                "cap": PHASE_FOUR_CAPS[arm],
+                "image": image if arm == "B-prime" else None,
+            }
+            plans[task, arm] = prepare(output / f"{task}-{arm}.plan.json", commit, daily, settings)
+
+    quota = _FreeQuota(daily, PHASE_FOUR_MAX_CALLS, PHASE_FOUR_MAX_OUTPUT, cache_aware=True)
+    records = {}
+    started = time.monotonic()
+    try:
+        for task in PHASE_FOUR_ORDER:
+            if quota.reason:
+                break
+            route = PHASE_THREE[task]
+            records[task] = {"paired_route": route, "paired_status": "A_not_complete"}
+            for arm in ("A", route):
+                plan = plans[task, arm]
+                attempt = output / f"{task}-{arm}"
+                run(plan, plan["id"], attempt, shared_quota=quota)
+                summary = summarize(plan, attempt)
+                _write(attempt.with_suffix(".summary.json"), summary)
+                (row,) = summary["rows"]
+                records[task][arm] = row
+                if arm == "A":
+                    if row["status"] != "complete":
+                        break
+                    if row["levels"] == row["expected_levels"]:
+                        records[task]["paired_status"] = "A_matches_gold"
+                        break
+                    records[task]["paired_status"] = "stopped" if quota.reason else "attempted"
+                    if quota.reason:
+                        break
+    finally:
+        _write(
+            output / "experiment.json",
+            {
+                "commit": commit,
+                "order": list(PHASE_FOUR_ORDER),
+                "caps": PHASE_FOUR_CAPS,
+                "initial_daily": daily,
+                "wall_ms": int((time.monotonic() - started) * 1000),
+                "cases": records,
+                **quota.record(),
+            },
+        )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--plan", type=Path, required=True)
+    parser.add_argument("--plan", type=Path)
     actions = parser.add_subparsers(dest="action", required=True)
+    phase_four = actions.add_parser("phase4")
+    phase_four.add_argument("--commit", required=True)
+    phase_four.add_argument("--sandbox-image", required=True)
+    phase_four.add_argument("--remaining-requests", type=int, required=True)
+    phase_four.add_argument("--remaining-tokens", type=int, required=True)
+    phase_four.add_argument("--output", type=Path, required=True)
     freeze = actions.add_parser("prepare")
     freeze.add_argument("--commit", required=True)
     freeze.add_argument("--remaining-requests", type=int, required=True)
@@ -756,6 +870,19 @@ def main() -> None:
     offline.add_argument("--output", type=Path, required=True)
     offline.add_argument("--summary", type=Path, required=True)
     args = parser.parse_args()
+    if args.action == "phase4":
+        run_phase_four(
+            args.output,
+            args.commit,
+            args.sandbox_image,
+            {
+                "remaining_requests": args.remaining_requests,
+                "remaining_tokens": args.remaining_tokens,
+            },
+        )
+        return
+    if args.plan is None:
+        parser.error("--plan is required")
     if args.action == "prepare":
         settings = None
         prior = [_read(path) for path in args.prior_quota]
