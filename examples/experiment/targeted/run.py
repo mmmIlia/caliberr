@@ -151,11 +151,14 @@ def wire_payload(
     return canonical_json(body).encode()
 
 
-def gemini_wire(payload: bytes, effort: str) -> bytes:
+def content_wire(payload: bytes, effort: str, *, reasoning_format: str | None = None) -> bytes:
     body = load_json(payload.decode("utf-8"))
     assert isinstance(body, dict)
     body["reasoning_effort"] = effort
-    body["max_tokens"] = body.pop("max_completion_tokens")
+    if reasoning_format is None:
+        body["max_tokens"] = body.pop("max_completion_tokens")
+    else:
+        body["reasoning_format"] = reasoning_format
     if "tools" not in body:
         body["response_format"] = {
             "type": "json_schema",
@@ -237,7 +240,9 @@ def preflight(
     routes = PHASE_THREE if phase_three else PHASE_TWO
     sandbox = settings.get("image") if paired and settings else None
     gemini = bool(settings and settings.get("gemini"))
-    grading_version = STRICT_CONTENT_GRADING_PROMPT if gemini else GRADING_PROMPT
+    qwen = settings.get("qwen_content") if settings else None
+    content = gemini or bool(qwen)
+    grading_version = STRICT_CONTENT_GRADING_PROMPT if content else GRADING_PROMPT
     batch = _prepare(
         manifest, PythonTool(sandbox) if sandbox else None, grading_version=grading_version
     )
@@ -299,11 +304,15 @@ def preflight(
             _messages(request, group.message, stage, []),
             tool_definitions(group.tools),
             cap,
-            terminal=SUBMIT_EVALUATION if stage.kind == "grading" and not gemini else None,
+            terminal=SUBMIT_EVALUATION if stage.kind == "grading" and not content else None,
         )
         wire = (
-            gemini_wire(payload, settings["effort"])
-            if settings and gemini
+            content_wire(
+                payload,
+                settings["effort"],
+                reasoning_format=qwen["reasoning_format"] if qwen else None,
+            )
+            if settings and content
             else wire_payload(
                 payload,
                 settings["effort"] if settings else None,
@@ -325,7 +334,7 @@ def preflight(
             )
             estimate = settings["estimated_input_tokens"]
             expect(type(estimate) is int and estimate > 0, "Invalid Qwen input token estimate")
-        if check_minute and not gemini:
+        if check_minute and not content:
             expect(cap + estimate <= MINUTE_TOKENS, f"{task}: exceeds estimated TPM")
         label = gold[task]
         if work_id:
@@ -354,7 +363,7 @@ def preflight(
         if settings:
             cases[task]["wire_hash"] = bytes_hash(wire)
             cases[task]["estimated_input_tokens"] = estimate
-        if gemini:
+        if content:
             messages = _messages(request, group.message, stage, [])
             assert isinstance(messages[0], dict) and isinstance(messages[0]["content"], str)
             cases[task].update(
@@ -362,8 +371,12 @@ def preflight(
                 rubric_hash=hash_json(to_wire(group.snapshot.rubric)),
                 submission_hash=request.submission.hash,
             )
-            del cases[task]["daily_reservation"]
-            cases[task]["estimated_input_tokens"] = len(wire) + 256
+            if gemini:
+                del cases[task]["daily_reservation"]
+                cases[task]["estimated_input_tokens"] = len(wire) + 256
+            elif qwen:
+                cases[task]["daily_reservation"] = estimate + cap
+                cases[task]["first_wire_admitted"] = estimate + cap <= qwen["tpm"]
         if paired:
             cases[task]["strategy"] = "B-prime" if work_id else routes[task]
     expect(
@@ -480,6 +493,13 @@ def prepare(
                 min_request_spacing_ms=(60000 + config["rpm"] - 1) // config["rpm"] + 50,
             )
             del plan["daily"]
+        elif config := settings.get("qwen_content"):
+            plan.update(
+                endpoint=config["endpoint"],
+                prompt_version=STRICT_CONTENT_GRADING_PROMPT,
+                limits_per_minute={"requests": config["rpm"], "tokens": config["tpm"]},
+                min_request_spacing_seconds=config["spacing_seconds"],
+            )
         elif phase_four:
             if paired:
                 plan["delegation_hash"] = bytes_hash(B_PRIME_REPAIR_PATH.read_bytes())
@@ -778,12 +798,15 @@ class GeminiQuota:
         }
 
 
-def _gemini_curl(provider: ChatCompletionsProvider, wire: bytes, timeout_ms: int) -> bytes:
+def _content_curl(
+    provider: ChatCompletionsProvider, wire: bytes, timeout_ms: int, limits: Path | None = None
+) -> bytes:
     # Match the successful direct HTTP/1.1 request. The key goes through stdin.
     with tempfile.TemporaryDirectory() as temporary:
         directory = Path(temporary)
         request = directory / "request.json"
         response = directory / "response.bin"
+        headers = directory / "headers"
         request.write_bytes(wire)
         seconds = timeout_ms / 1000
         try:
@@ -811,6 +834,7 @@ def _gemini_curl(provider: ChatCompletionsProvider, wire: bytes, timeout_ms: int
                     str(response),
                     "--max-filesize",
                     "131072",
+                    *(["--dump-header", str(headers)] if limits is not None else []),
                     "--write-out",
                     "%{http_code}",
                     provider.endpoint,
@@ -825,6 +849,23 @@ def _gemini_curl(provider: ChatCompletionsProvider, wire: bytes, timeout_ms: int
         except OSError as exc:
             raise AdapterError("curl unavailable") from exc
         raw = response.read_bytes() if response.exists() else b""
+        if limits is not None and headers.exists():
+            quota_headers = {}
+            for line in headers.read_text(errors="replace").splitlines():
+                name, _, value = line.partition(":")
+                name, value = name.lower(), value.strip()
+                if (
+                    name
+                    in {
+                        "x-ratelimit-limit-requests",
+                        "x-ratelimit-remaining-requests",
+                        "x-ratelimit-limit-tokens",
+                        "x-ratelimit-remaining-tokens",
+                    }
+                    and value.isdigit()
+                ):
+                    quota_headers[name] = int(value)
+            _write(limits, quota_headers)
     if result.returncode == 28:
         raise TimeoutError()
     status = int(result.stdout) if result.stdout.isdigit() else 0
@@ -833,6 +874,109 @@ def _gemini_curl(provider: ChatCompletionsProvider, wire: bytes, timeout_ms: int
     if status != 200:
         raise HTTPProviderError(status or None, raw)
     return raw
+
+
+@dataclass(frozen=True, kw_only=True)
+class QwenContentProvider(_FreeGroq):
+    profile: dict[str, Any]
+    grading: Path
+    first_hash: str
+
+    def complete(self, payload: bytes, *, timeout_ms: int) -> bytes:
+        assert self.quota is not None
+        ordinal = len(list(self.grading.glob("exchange-*.request.json")))
+        stem = self.grading / f"exchange-{ordinal:02}"
+        wire = content_wire(
+            payload, self.profile["effort"], reasoning_format=self.profile["reasoning_format"]
+        )
+        if ordinal == 1:
+            expect(bytes_hash(wire) == self.first_hash, "First Qwen wire differs from plan")
+        requested = self.profile["output_per_round"]
+        body = load_json(wire.decode())
+        assert isinstance(body, dict) and body["max_completion_tokens"] == requested
+        reserve = (len(wire) + 2) // 3 + 256 + requested
+        if reserve > self.profile["tpm"]:
+            _write(
+                stem.with_suffix(".admission.json"),
+                {
+                    "reason": "estimated_tpm_exceeded",
+                    "estimated_total_tokens": reserve,
+                    "wire_hash": bytes_hash(wire),
+                },
+            )
+            raise AdapterError("Full Qwen request exceeds estimated TPM")
+        if reserve > self.quota.tokens_left or self.quota.calls_left <= 0:
+            self.quota.reason = "Free Qwen daily or experiment budget exhausted"
+            _write(
+                stem.with_suffix(".admission.json"),
+                {
+                    "reason": self.quota.reason,
+                    "estimated_total_tokens": reserve,
+                },
+            )
+            raise AdapterError(self.quota.reason)
+        delay = (
+            0.0
+            if self.quota.last_sent is None
+            else max(0.0, self.quota.last_sent + self.profile["spacing_seconds"] - time.monotonic())
+        )
+        if delay * 1000 + 30000 >= timeout_ms:
+            raise TimeoutError()
+        self.quota._wait(delay)
+        sent = None
+
+        def send(body: bytes, remaining_ms: int) -> bytes:
+            nonlocal sent
+            stem.with_suffix(".wire.json").write_bytes(body)
+            sent = int(time.time() * 1000)
+            return _content_curl(self, body, remaining_ms, stem.with_suffix(".limits.json"))
+
+        try:
+            return self.quota.complete(send, wire, timeout_ms - int(delay * 1000))
+        except HTTPProviderError as exc:
+            if exc.status in (None, 503):
+                self.quota.reason = None  # The runner counts consecutive transport losses.
+            if exc.status in (400, 422):
+                raw = exc.response.lower()
+                if any(
+                    term in raw
+                    for term in (
+                        b"response_format",
+                        b"reasoning_effort",
+                        b"reasoning_format",
+                        b"model_not_found",
+                    )
+                ):
+                    self.quota.reason = (
+                        f"Groq rejected the configured Qwen protocol (HTTP {exc.status})"
+                    )
+            raise
+        except TimeoutError:
+            self.quota.reason = None
+            raise
+        finally:
+            _write(
+                stem.with_suffix(".pacing.json"),
+                {
+                    "wait_ms_before_quota": int(delay * 1000),
+                    "sent_unix_ms": sent,
+                },
+            )
+            limits = stem.with_suffix(".limits.json")
+            if limits.exists():
+                snapshot = _read(limits)
+                maximum = snapshot.get("x-ratelimit-limit-requests")
+                tpm = snapshot.get("x-ratelimit-limit-tokens")
+                if (
+                    maximum is not None
+                    and maximum != self.profile["rpd"]
+                    or tpm is not None
+                    and tpm != self.profile["tpm"]
+                ):
+                    self.quota.reason = "Groq response limits differ from the approved Free profile"
+                remaining = snapshot.get("x-ratelimit-remaining-requests")
+                if remaining is not None:
+                    self.quota.calls_left = min(self.quota.calls_left, remaining)
 
 
 @dataclass(frozen=True)
@@ -916,7 +1060,7 @@ class GeminiProvider(ChatCompletionsProvider):
     route: str
 
     def complete(self, payload: bytes, *, timeout_ms: int) -> bytes:
-        wire = gemini_wire(payload, self.effort)
+        wire = content_wire(payload, self.effort)
         ordinal = len(list(self.directory.glob("exchange-*.request.json")))
         stem = self.directory / f"exchange-{ordinal:02}"
         wire_hash = bytes_hash(wire)
@@ -1027,7 +1171,7 @@ class GeminiProvider(ChatCompletionsProvider):
             self.quota.rounds.add(key)
             try:
                 raw = (
-                    _gemini_curl(self, wire, timeout)
+                    _content_curl(self, wire, timeout)
                     if self.quota.use_curl
                     else ChatCompletionsProvider.complete(self, wire, timeout_ms=timeout)
                 )
@@ -1128,7 +1272,8 @@ def run_batch(
     closing = bool(settings and settings.get("close_phase_three"))
     phase_four = bool(settings and settings.get("phase_four"))
     gemini = bool(settings and settings.get("gemini"))
-    if paired and not gemini:
+    qwen = settings.get("qwen_content") if settings else None
+    if paired and not (gemini or qwen):
         delegation = B_PRIME_REPAIR_PATH if repair or phase_three else B_PRIME_PATH
         expect(
             plan["delegation_hash"] == bytes_hash(delegation.read_bytes()), "Instruction differs"
@@ -1171,6 +1316,17 @@ def run_batch(
                 initial_hash=cases[task]["wire_hash"],
             )
         assert isinstance(quota, _FreeQuota)
+        if qwen:
+            return QwenContentProvider(
+                "groq",
+                plan["endpoint"],
+                key,
+                True,
+                quota,
+                profile=qwen,
+                grading=work / "grading",
+                first_hash=cases[task]["wire_hash"],
+            )
         common = (
             "groq",
             ENDPOINT,
@@ -1236,7 +1392,7 @@ def run_batch(
             _expected=batch,
             _before_work=before_work,
             _restore_tools=restore_tools if prefix is not None else None,
-            grading_version=STRICT_CONTENT_GRADING_PROMPT if gemini else GRADING_PROMPT,
+            grading_version=STRICT_CONTENT_GRADING_PROMPT if gemini or qwen else GRADING_PROMPT,
             _execution_timeouts_ms=(
                 (quota.execution["dialogue_timeout_ms"], quota.execution["http_timeout_ms"])
                 if isinstance(quota, GeminiQuota) and quota.execution
@@ -1855,6 +2011,136 @@ def _run_gemini_attempt(
         )
 
 
+def run_qwen(
+    output: Path,
+    commit: str,
+    image: str,
+    profile: dict[str, Any],
+    daily: dict[str, int],
+) -> None:
+    expect(
+        profile["provider"] == "groq"
+        and profile["model"] == QWEN
+        and profile["endpoint"] == ENDPOINT
+        and profile["transport"] == "curl"
+        and (profile["effort"], profile["reasoning_format"]) == ("low", "hidden")
+        and profile["output_per_round"] == 3000
+        and profile["spacing_seconds"] >= 61
+        and (profile["rpm"], profile["rpd"], profile["tpm"], profile["tpd"])
+        == (10, 100, 8000, 200000)
+        and (profile["max_rounds"], profile["max_sends"]) == (48, 60)
+        and (profile["pilot_rounds"], profile["pilot_sends"]) == (8, 10)
+        and 0 < daily["remaining_requests"] <= profile["rpd"]
+        and 0 < daily["remaining_tokens"] <= profile["tpd"],
+        "Expected the approved Groq Free Qwen profile and daily allowance",
+    )
+    expect(not output.exists(), "Use a fresh directory for this independent experiment")
+    output.mkdir()
+    order = ("work-10", *(work for work in STRESS_ORDER if work != "work-10"))
+    task_for = {
+        Path(solution).stem: Path(group["task"]).parent.name
+        for group in _read(STRESS_ROOT / "inputs/manifest.json")["groups"]
+        for solution in group["solutions"]
+    }
+    plans = {}
+    for work in order:
+        for arm, rounds in (("A", 1), ("B-prime", 3)):
+            name = f"{work}-{arm}"
+            settings = {
+                "phase_four": True,
+                "phase_three": True,
+                "phase_two": rounds > 1,
+                "model": profile["model"],
+                "effort": profile["effort"],
+                "tasks": [task_for[work]],
+                "cap": profile["output_per_round"] * rounds,
+                "image": image if rounds > 1 else None,
+                "stress_work": work,
+                "qwen_content": profile,
+            }
+            plans[name] = prepare(output / f"{name}.plan.json", commit, daily, settings)
+    experiment: dict[str, Any] = {
+        "commit": commit,
+        "order": list(order),
+        "profile": profile,
+        "initial_daily": daily,
+        "plans": {name: plan["id"] for name, plan in plans.items()},
+    }
+    experiment["id"] = hash_json(experiment)
+    _write(output / "plan.json", experiment)
+    quota = _FreeQuota(
+        daily,
+        profile["max_rounds"],
+        profile["max_rounds"] * profile["output_per_round"],
+        cache_aware=True,
+    )
+    rows: dict[str, Any] = {}
+    statuses: dict[str, str] = {}
+    gate = None
+    consecutive_transport_failures = 0
+    started = time.monotonic()
+    try:
+        for work in order:
+            if quota.reason:
+                break
+            if gate is None and work not in order[:2]:
+                quota.reason = "Pilot ended without an accepted pair containing a real Python call"
+                break
+            for arm in ("A", "B-prime"):
+                name = f"{work}-{arm}"
+                if arm == "B-prime" and rows.get(f"{work}-A", {}).get("status") != "complete":
+                    statuses[name] = "no_complete_A"
+                    continue
+                route = plans[name]
+                if quota.reason:
+                    break
+                if gate is None:
+                    used = len(quota.attempts)
+                    if used >= min(profile["pilot_rounds"], profile["pilot_sends"]):
+                        quota.reason = "Pilot request ceiling reached"
+                        break
+                attempts_before = len(quota.attempts)
+                run(route, route["id"], output / name, shared_quota=quota)
+                summary = summarize(route, output / name)
+                _write(output / f"{name}.summary.json", summary)
+                (row,) = summary["rows"]
+                rows[name] = row
+                statuses[name] = row["status"]
+                if len(quota.attempts) != attempts_before:
+                    unavailable = quota.attempts[-1]["status"] in (
+                        "unknown",
+                        "http_None",
+                        "http_503",
+                    )
+                    consecutive_transport_failures = (
+                        consecutive_transport_failures + 1 if unavailable else 0
+                    )
+                    if consecutive_transport_failures >= 2:
+                        quota.reason = "Two consecutive grading routes unavailable"
+                if arm == "B-prime" and row["status"] == "complete" and gate is None:
+                    report = _read(output / name / row["report"])
+                    if any(
+                        tool["result"]["status"] == "ok"
+                        for stage in report["result"]["stages"]
+                        for tool in stage["tools"]
+                    ):
+                        gate = work
+                        print(f"Pilot passed on {work}", flush=True)
+                print(f"{name}: {row['status']} {row['total']}", flush=True)
+    finally:
+        _write(
+            output / "experiment.json",
+            {
+                **experiment,
+                "cases": rows,
+                "statuses": statuses,
+                "pilot_passed_on": gate,
+                "wall_ms": int((time.monotonic() - started) * 1000),
+                **quota.record(),
+            },
+        )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path)
@@ -1877,6 +2163,13 @@ def main() -> None:
     gemini.add_argument("--import-503", type=Path)
     gemini.add_argument("--transport", choices=("curl", "urllib"), default="urllib")
     gemini.add_argument("--resume-pairs", action="store_true")
+    qwen = actions.add_parser("qwen-stress")
+    qwen.add_argument("--commit", required=True)
+    qwen.add_argument("--sandbox-image", required=True)
+    qwen.add_argument("--profile", type=Path, required=True)
+    qwen.add_argument("--output", type=Path, required=True)
+    qwen.add_argument("--remaining-requests", type=int, required=True)
+    qwen.add_argument("--remaining-tokens", type=int, required=True)
     freeze = actions.add_parser("prepare")
     freeze.add_argument("--commit", required=True)
     freeze.add_argument("--remaining-requests", type=int, required=True)
@@ -1909,6 +2202,18 @@ def main() -> None:
     offline.add_argument("--output", type=Path, required=True)
     offline.add_argument("--summary", type=Path, required=True)
     args = parser.parse_args()
+    if args.action == "qwen-stress":
+        run_qwen(
+            args.output,
+            args.commit,
+            args.sandbox_image,
+            _read(args.profile),
+            {
+                "remaining_requests": args.remaining_requests,
+                "remaining_tokens": args.remaining_tokens,
+            },
+        )
+        return
     if args.action == "gemini":
         run_gemini(
             args.output,
