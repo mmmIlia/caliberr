@@ -56,7 +56,7 @@ from .scoring import (
     evaluate_scored,
     freeze_demo_rubric,
 )
-from .stage_definitions import STRICT_CONTENT_GRADING_PROMPT, SUBMIT_EVALUATION
+from .stage_definitions import CONTENT_GRADING_VERSIONS, SUBMIT_EVALUATION
 from .stages import (
     GRADING_PROMPT,
     StagedResult,
@@ -563,7 +563,7 @@ def _load_manifest(
     for item, selected in zip(items, selections, strict=True):
         strategy = None
         if mode == "staged":
-            if grading_version in (GRADING_PROMPT, STRICT_CONTENT_GRADING_PROMPT) and any(
+            if grading_version in (GRADING_PROMPT, *CONTENT_GRADING_VERSIONS) and any(
                 selection[0] == SUBMIT_EVALUATION.name for selection in selected
             ):
                 raise InvalidContract("/groups/tools")
@@ -940,7 +940,7 @@ def run_file_batch(
         tool = PythonTool(sandbox_image) if sandbox_image is not None else None
         prepared = _prepare(manifest, tool, tool_catalog, grading_version=grading_version)
         if _execution_timeouts_ms is not None and (
-            grading_version != STRICT_CONTENT_GRADING_PROMPT
+            grading_version not in CONTENT_GRADING_VERSIONS
             or not 1 <= _execution_timeouts_ms[1] <= _execution_timeouts_ms[0] <= 3_300_000
             or any(
                 group.strategy is None or len(group.strategy.stages) != 1

@@ -428,6 +428,7 @@ class Dialogue:
         terminal: TerminalOutput | None = None,
         reserve_final_round: bool = False,
         exchange_timeout_ms: int | None = None,
+        recover_execution_errors: bool = False,
     ) -> tuple[Final | None, FailureCode | None]:
         definitions = tool_definitions(self.available)
         gemini_history = reserve_final_round and plan.model.provider == "gemini"
@@ -644,7 +645,9 @@ class Dialogue:
                         record_tool(event)
                     trace_size += _wire_size(event) - receipt_size
                     self.events[-1] = event
-                    tool_failed |= result.status != "ok"
+                    tool_failed |= result.status != "ok" and not (
+                        recover_execution_errors and result.status == "execution_error"
+                    )
                     if time.monotonic() >= deadline:
                         self.failure, code = "dialogue_timeout", "timeout"
                         break

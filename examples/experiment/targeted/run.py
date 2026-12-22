@@ -31,7 +31,9 @@ from caliberr.models import AdapterError, ModelPlan
 from caliberr.python_tool import PythonTool
 from caliberr.scoring import score_levels
 from caliberr.stage_definitions import (
+    CONTENT_GRADING_VERSIONS,
     GRADING_PROMPT,
+    RECOVERABLE_GRADING_PROMPT,
     STRICT_CONTENT_GRADING_PROMPT,
     SUBMIT_EVALUATION,
 )
@@ -242,7 +244,13 @@ def preflight(
     gemini = bool(settings and settings.get("gemini"))
     qwen = settings.get("qwen_content") if settings else None
     content = gemini or bool(qwen)
-    grading_version = STRICT_CONTENT_GRADING_PROMPT if content else GRADING_PROMPT
+    grading_version = (
+        qwen.get("grading_version", STRICT_CONTENT_GRADING_PROMPT)
+        if qwen
+        else STRICT_CONTENT_GRADING_PROMPT
+        if content
+        else GRADING_PROMPT
+    )
     batch = _prepare(
         manifest, PythonTool(sandbox) if sandbox else None, grading_version=grading_version
     )
@@ -500,7 +508,7 @@ def prepare(
         elif config := settings.get("qwen_content"):
             plan.update(
                 endpoint=config["endpoint"],
-                prompt_version=STRICT_CONTENT_GRADING_PROMPT,
+                prompt_version=config.get("grading_version", STRICT_CONTENT_GRADING_PROMPT),
                 limits_per_minute={
                     "requests": config["rpm"],
                     "tokens": config["tpm"],
@@ -1451,7 +1459,7 @@ def run_batch(
             _expected=batch,
             _before_work=before_work,
             _restore_tools=restore_tools if prefix is not None else None,
-            grading_version=STRICT_CONTENT_GRADING_PROMPT if gemini or qwen else GRADING_PROMPT,
+            grading_version=plan["prompt_version"],
             _execution_timeouts_ms=(
                 (quota.execution["dialogue_timeout_ms"], quota.execution["http_timeout_ms"])
                 if isinstance(quota, GeminiQuota) and quota.execution
@@ -2077,8 +2085,11 @@ def run_qwen(
     profile: dict[str, Any],
     daily: dict[str, int],
 ) -> None:
+    grading_version = profile.get("grading_version", STRICT_CONTENT_GRADING_PROMPT)
+    recover = grading_version == RECOVERABLE_GRADING_PROMPT
     expect(
-        profile["provider"] == "groq"
+        grading_version in CONTENT_GRADING_VERSIONS
+        and profile["provider"] == "groq"
         and profile["model"] == QWEN
         and profile["endpoint"] == ENDPOINT
         and profile["transport"] == "curl"
@@ -2145,24 +2156,34 @@ def run_qwen(
     rows: dict[str, Any] = {}
     statuses: dict[str, str] = {}
     gate = None
+    gate_reason = None
+    pilot_works = 3 if recover else 2
     consecutive_transport_failures = 0
     started = time.monotonic()
     try:
         for work in order:
             if quota.reason:
                 break
-            if gate is None and work not in order[:2]:
-                quota.reason = "Pilot ended without an accepted pair containing a real Python call"
+            if gate is None and work not in order[:pilot_works]:
+                quota.reason = (
+                    "First three works had neither a complete pair nor a complete B-prime with successful Python"
+                    if recover
+                    else "Pilot ended without an accepted pair containing a real Python call"
+                )
                 break
             for arm in ("A", "B-prime"):
                 name = f"{work}-{arm}"
-                if arm == "B-prime" and rows.get(f"{work}-A", {}).get("status") != "complete":
+                if (
+                    not recover
+                    and arm == "B-prime"
+                    and rows.get(f"{work}-A", {}).get("status") != "complete"
+                ):
                     statuses[name] = "no_complete_A"
                     continue
                 route = plans[name]
                 if quota.reason:
                     break
-                if gate is None:
+                if gate is None and not recover:
                     used = len(quota.attempts)
                     if used >= min(profile["pilot_rounds"], profile["pilot_sends"]):
                         quota.reason = "Pilot request ceiling reached"
@@ -2187,13 +2208,20 @@ def run_qwen(
                         quota.reason = "Two consecutive grading routes unavailable"
                 if arm == "B-prime" and row["status"] == "complete" and gate is None:
                     report = _read(output / name / row["report"])
-                    if any(
+                    python_ok = any(
                         tool["result"]["status"] == "ok"
                         for stage in report["result"]["stages"]
                         for tool in stage["tools"]
-                    ):
+                    )
+                    pair = rows.get(f"{work}-A", {}).get("status") == "complete"
+                    if python_ok or (recover and pair):
                         gate = work
-                        print(f"Pilot passed on {work}", flush=True)
+                        gate_reason = (
+                            "successful_python"
+                            if python_ok
+                            else "complete_pair_without_successful_python"
+                        )
+                        print(f"Pilot passed on {work}: {gate_reason}", flush=True)
                 print(f"{name}: {row['status']} {row['total']}", flush=True)
     finally:
         _write(
@@ -2203,6 +2231,7 @@ def run_qwen(
                 "cases": rows,
                 "statuses": statuses,
                 "pilot_passed_on": gate,
+                **({"pilot_gate_reason": gate_reason} if recover else {}),
                 "wall_ms": int((time.monotonic() - started) * 1000),
                 **quota.record(),
             },

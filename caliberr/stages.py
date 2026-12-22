@@ -27,14 +27,15 @@ from .models import (
 )
 from .provenance import AnalysisOrigin
 from .scoring import ScoredResult
-from .stage_definitions import GRADING_PROMPT as GRADING_PROMPT
 from .stage_definitions import (
+    CONTENT_GRADING_VERSIONS,
     LEGACY_GRADING_PROMPT,
+    RECOVERABLE_GRADING_PROMPT,
     STAGE_DEFINITIONS,
-    STRICT_CONTENT_GRADING_PROMPT,
     SUBMIT_EVALUATION,
     stage_prompt,
 )
+from .stage_definitions import GRADING_PROMPT as GRADING_PROMPT
 from .stage_definitions import StageKind as StageKind
 from .tool_analysis import (
     Dialogue,
@@ -253,7 +254,8 @@ class StageEvaluator:
                 stop_on_tool_failure=True,
                 record_tool=save_event,
                 terminal=SUBMIT_EVALUATION if stage.prompt_version == GRADING_PROMPT else None,
-                reserve_final_round=stage.prompt_version == STRICT_CONTENT_GRADING_PROMPT,
+                reserve_final_round=stage.prompt_version in CONTENT_GRADING_VERSIONS,
+                recover_execution_errors=stage.prompt_version == RECOVERABLE_GRADING_PROMPT,
                 exchange_timeout_ms=exchange_timeout,
             )
             self.origin = dialogue.origin
