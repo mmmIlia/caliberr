@@ -93,6 +93,39 @@ class ExperimentTests(unittest.TestCase):
                     work_numbers,
                 )
 
+    def test_cache_aware_quota_credits_only_valid_cache_and_keeps_unknown_reserve(self) -> None:
+        payload = b'{"max_completion_tokens":100}'
+        estimate = (len(payload) + 2) // 3 + 256 + 100
+        for cached, charged in ((120, 130), (201, 250), (True, 250), (None, 250)):
+            quota = _FreeQuota(
+                {"remaining_requests": 1, "remaining_tokens": 1000}, 1, 100, cache_aware=True
+            )
+            response = json.dumps(
+                {
+                    "usage": {
+                        "prompt_tokens": 200,
+                        "completion_tokens": 50,
+                        "prompt_tokens_details": {"cached_tokens": cached},
+                    }
+                }
+            ).encode()
+            quota.complete(lambda body, timeout: response, payload, 30000)
+            self.assertEqual(quota.attempts[0]["reported"], 250)
+            self.assertEqual(quota.attempts[0]["charged"], charged)
+            self.assertEqual(quota.minute_debt, 250)
+
+        quota = _FreeQuota(
+            {"remaining_requests": 1, "remaining_tokens": 1000}, 1, 100, cache_aware=True
+        )
+
+        def reject(body: bytes, timeout: int) -> bytes:
+            raise HTTPProviderError(400, b'{"error":{"message":"tool arguments"}}')
+
+        with self.assertRaises(HTTPProviderError):
+            quota.complete(reject, payload, 30000)
+        self.assertIsNone(quota.attempts[0]["reported"])
+        self.assertEqual(quota.tokens_left, 1000 - estimate)
+
     def test_free_quota_credits_usage_and_stops_without_retry(self) -> None:
         quota = _FreeQuota({"remaining_requests": 2, "remaining_tokens": 20000}, 2, 8192)
         payload = b'{"max_completion_tokens":4096}'

@@ -312,6 +312,20 @@ class CatalogTests(unittest.TestCase):
                     self.assertEqual(events[1]["result"]["stdout"], "1\n")
 
     @unittest.skipUnless(IMAGE, "requires provisioned Docker sandbox")
+    def test_python_displays_the_final_expression_once(self) -> None:
+        sandbox = PythonTool(IMAGE)
+        for source, expected in (
+            ('import sympy as s\nx = s.Symbol("x")\ns.expand((x + 1)**2)', "x**2 + 2*x + 1\n"),
+            ("print(4)", "4\n"),
+            ("items = []\n(items.append(1), len(items))[1]", "1\n"),
+            ("None", ""),
+            ("x = 2", ""),
+        ):
+            with self.subTest(source=source):
+                result = sandbox.execute({"code": source}, timeout_ms=8000)
+                self.assertEqual((result.status, result.stdout), ("ok", expected))
+
+    @unittest.skipUnless(IMAGE, "requires provisioned Docker sandbox")
     def test_frozen_source_and_profile_changes_do_not_change_context_identity(self) -> None:
         self.spec["groups"] = [self.spec["groups"][0]]
         self.spec["groups"][0]["solutions"] = ["b1/solutions/correct.txt"]

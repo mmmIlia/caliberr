@@ -41,3 +41,5 @@ python -I run.py --plan /tmp/targeted-plan.json summarize --output /tmp/targeted
 [Ограниченное продолжение фазы 2](evidence/phase-two-continuation/README.md) фиксирует две коррекции формата, повторные отказы GPT-OSS-20B и отдельную резервную пару Qwen.
 
 [Фаза 3 · GPT-OSS-120B low](evidence/phase-three/README.md) содержит сопоставление маршрутов по прежнему корпусу, планы и фактические обмены.
+
+[Завершение фазы 3](evidence/phase-three-closeout/README.md) фиксирует revised B′ для rational и прямую оценку endpoint-series.

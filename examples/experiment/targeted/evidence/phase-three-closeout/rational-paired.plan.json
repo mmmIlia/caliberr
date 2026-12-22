@@ -1,0 +1,76 @@
+{
+  "commit": "320a6d27ed33493d400cee6a5fc1e585171bc3d3",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:adfb9d0dd18d768a791c3dd5c9918196d2a1edf4822cbef3842c689b9a92185d"
+  },
+  "manifest_hash": "sha256:a24ef64b58b4999528abbda241c3ae8c7caf62cfc6a7b39644dbf66224e295c8",
+  "gold_hash": "sha256:63d42699db10c4efd69ed6b5a52e36ca9e6c1cde0ebbcf5f88c008ed679ac8b4",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-3",
+  "max_calls": 3,
+  "max_requested_output_tokens": 4800,
+  "daily": {
+    "remaining_requests": 59,
+    "remaining_tokens": 41741
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "rational": {
+      "submission": "solution",
+      "kind": "computational",
+      "criteria": [
+        "fraction",
+        "integration",
+        "verify",
+        "initial"
+      ],
+      "request_hash": "sha256:6f3591602ecfe29771a800341d5817efd57f82007e97d07940496b8f1920eba7",
+      "payload_hash": "sha256:8c3f0a8c7ed3844764a842fb171b6e99ae907b1801221558670a427a3946a421",
+      "payload_bytes": 9078,
+      "max_completion_tokens": 1600,
+      "daily_reservation": 5128,
+      "wire_hash": "sha256:45741b02ebc0ded7aae6679a7b07850b1fa2912e51d26822ed4e0fbe1b2de021",
+      "estimated_input_tokens": 3528,
+      "strategy": "B-prime"
+    }
+  },
+  "delegation_hash": "sha256:4700eb0922fe018ab036f0eab8cfeffa53ad65a3f889b82ef74723b4e0f96e98",
+  "phase_three_initial_daily": {
+    "remaining_requests": 59,
+    "remaining_tokens": 41741
+  },
+  "phase_three_prior_ids": [],
+  "closing_step": 0,
+  "reserved_calls": 6,
+  "reserved_requested_output": 14400,
+  "closing_reserves": {
+    "rational-paired": 19528,
+    "endpoint-series-a": 7969,
+    "endpoint-series-paired": 12485
+  },
+  "reserved_daily_tokens": 39982,
+  "protected_daily_tokens": 20454,
+  "settings": {
+    "model": "openai/gpt-oss-120b",
+    "effort": "low",
+    "cap": 4800,
+    "tasks": [
+      "rational"
+    ],
+    "phase_two": true,
+    "phase_three": true,
+    "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+    "close_phase_three": true,
+    "closing_image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4"
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:07f67234f9f9ee31f311715775d1648407d4fa0757654115d73cab17b9081a15"
+}
