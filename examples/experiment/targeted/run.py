@@ -37,6 +37,7 @@ from caliberr.stage_definitions import (
 )
 from caliberr.stages import _messages
 from caliberr.tool_analysis import _dialogue_payload, _tool_allowance, tool_definitions
+from caliberr.tool_contracts import Tool, ToolResult
 
 ROOT = Path(__file__).resolve().parent
 MANIFEST = ROOT / "inputs/manifest.json"
@@ -719,6 +720,8 @@ class GeminiQuota:
         self.execution: dict[str, int] | None = None
         self.use_curl = False
         self.saved_work10: tuple[bytes, bytes] | None = None
+        self.prefix: SavedPrefix | None = None
+        self.recover_once: set[tuple[str, int]] = set()
         self.prior = prior
         self.calls_left = config["max_sends"] - len(prior)
         self.daily_left = remaining_daily
@@ -832,6 +835,78 @@ def _gemini_curl(provider: ChatCompletionsProvider, wire: bytes, timeout_ms: int
     return raw
 
 
+@dataclass(frozen=True)
+class SavedPrefix:
+    """The successful first tool exchange and the exact unsatisfied second request."""
+
+    source: Path
+    initial: bytes
+    reply: bytes
+    continuation: bytes
+    event: dict[str, Any]
+
+
+def _saved_prefix(source: Path, case: dict[str, Any], entries: list[dict[str, Any]]) -> SavedPrefix:
+    grading = source / "group-01/work-01/grading"
+    first, second = grading / "exchange-01", grading / "exchange-02"
+    initial = first.with_suffix(".wire.json").read_bytes()
+    reply = first.with_suffix(".response.bin").read_bytes()
+    continuation = second.with_suffix(".wire.json").read_bytes()
+    initial_meta = _read(first.with_suffix(".meta.json"))
+    final_meta = _read(second.with_suffix(".meta.json"))
+    event = _read(grading / "tool-01.json")
+    first_reply = _read(first.with_suffix(".response.bin"))
+    message = first_reply["choices"][0]["message"]
+    (call,) = message["tool_calls"]
+    final_messages = _read(second.with_suffix(".wire.json"))["messages"]
+    history_tool = final_messages[-1]
+    report = _read(source / "group-01/work-01/report.json")
+    expect(
+        bytes_hash(initial) == case["wire_hash"] == entries[0]["wire_hash"]
+        and initial_meta["response_hash"] == bytes_hash(reply)
+        and entries[1]["wire_hash"] == bytes_hash(continuation)
+        and bytes_hash(second.with_suffix(".request.json").read_bytes())
+        == final_meta["payload_hash"]
+        and not final_meta["response_saved"]
+        and event["result"]["status"] == "ok"
+        and report["result"]["stages"][0]["tools"] == [event]
+        and len(final_messages) == 5
+        and final_messages[-2] == message
+        and call["id"] == event["call_id"] == history_tool["tool_call_id"]
+        and call["function"]["name"] == event["name"] == history_tool["name"] == "python_execute"
+        and call["function"]["arguments"] == event["arguments"]
+        and load_json(history_tool["content"]) == event["result"],
+        "Saved B-prime prefix does not match its original response, computation and continuation",
+    )
+    return SavedPrefix(source, initial, reply, continuation, event)
+
+
+@dataclass
+class _RestoredPython:
+    original: Tool
+    event: dict[str, Any]
+    returned: bool = False
+
+    @property
+    def name(self) -> str:
+        return self.original.name
+
+    @property
+    def description(self) -> str:
+        return self.original.description
+
+    @property
+    def parameters(self) -> JSONValue:
+        return self.original.parameters
+
+    def execute(self, arguments: JSONValue, *, timeout_ms: int) -> ToolResult:
+        if self.returned:
+            return self.original.execute(arguments, timeout_ms=timeout_ms)
+        expect(arguments == load_json(self.event["arguments"]), "Saved Python arguments differ")
+        self.returned = True
+        return ToolResult(**self.event["result"])
+
+
 @dataclass(frozen=True, kw_only=True)
 class GeminiProvider(ChatCompletionsProvider):
     quota: GeminiQuota
@@ -852,8 +927,26 @@ class GeminiProvider(ChatCompletionsProvider):
             expect(ordinal == 1 and wire == saved[0], "External Gemini wire differs from plan")
             stem.with_suffix(".wire.json").write_bytes(wire)
             return saved[1]
+        prefix = self.quota.prefix
+        if prefix is not None:
+            if ordinal == 1:
+                expect(wire == prefix.initial, "Saved first B-prime wire differs")
+                stem.with_suffix(".wire.json").write_bytes(wire)
+                _write(
+                    stem.with_suffix(".restored.json"),
+                    {
+                        "origin": "saved_live_prefix",
+                        "response_hash": bytes_hash(prefix.reply),
+                        "tool": prefix.event,
+                        "source": prefix.source.parent.name,
+                    },
+                )
+                return prefix.reply
+            if ordinal == 2:
+                expect(wire == prefix.continuation, "Reconstructed B-prime continuation differs")
         key = (self.route, ordinal)
         previous = [entry for entry in self.quota.prior if (entry["route"], entry["round"]) == key]
+        one_resend = key in self.quota.recover_once
         last_work04 = (
             self.route == "work-04-A"
             and ordinal == 1
@@ -863,7 +956,11 @@ class GeminiProvider(ChatCompletionsProvider):
         )
         expect(
             all(entry["wire_hash"] == wire_hash for entry in previous)
-            and (last_work04 or all(entry["status"] == "http_503" for entry in previous)),
+            and (
+                one_resend
+                or last_work04
+                or all(entry["status"] == "http_503" for entry in previous)
+            ),
             "Only an authorized identical request may be resent",
         )
         if (
@@ -877,12 +974,13 @@ class GeminiProvider(ChatCompletionsProvider):
         backoff = self.quota.config["backoff_seconds"]
         next_send = (
             previous[-1]["sent_unix_ms"] / 1000 + backoff[len(previous) - 1]
-            if 0 < len(previous) <= len(backoff)
+            if not one_resend and 0 < len(previous) <= len(backoff)
             else 0
         )
         outgoing = load_json(wire.decode())
         assert isinstance(outgoing, dict)
-        for number in range(len(previous) + 1, len(backoff) + 2):
+        final_send = len(previous) + 1 if one_resend else len(backoff) + 1
+        for number in range(len(previous) + 1, final_send + 1):
             wait = max(0.0, next_send - time.time())
             remaining = int((deadline - time.monotonic()) * 1000)
             try:
@@ -917,6 +1015,8 @@ class GeminiProvider(ChatCompletionsProvider):
                 "input_accounted": estimate,
                 "wait_ms": remaining - timeout,
             }
+            if one_resend:
+                receipt["vpn_recovery"] = True
             # A crash during HTTP leaves an unknown dispatch, conservatively counted.
             with send.with_suffix(".dispatch.json").open("x", encoding="utf-8") as file:
                 file.write(canonical_json(receipt) + "\n")
@@ -943,7 +1043,7 @@ class GeminiProvider(ChatCompletionsProvider):
                 ):
                     send.with_suffix(".response.bin").write_bytes(exc.response)
                     receipt["response_hash"] = bytes_hash(exc.response)
-                    if number <= len(backoff):
+                    if number < final_send:
                         next_send = time.time() + backoff[number - 1]
                         continue
                 if exc.status not in (503, None) and (
@@ -1118,6 +1218,14 @@ def run_batch(
             close_phase_three=True,
             closing_step=plan["closing_step"],
         )
+    prefix = quota.prefix if isinstance(quota, GeminiQuota) else None
+
+    def restore_tools(tools: tuple[Tool, ...]) -> tuple[Tool, ...]:
+        assert prefix is not None
+        (python,) = tools
+        expect(python.name == "python_execute", "Saved prefix requires the original Python tool")
+        return (_RestoredPython(python, prefix.event),)
+
     started = time.monotonic()
     try:
         run_file_batch(
@@ -1127,6 +1235,7 @@ def run_batch(
             sandbox_image=sandbox_image,
             _expected=batch,
             _before_work=before_work,
+            _restore_tools=restore_tools if prefix is not None else None,
             grading_version=STRICT_CONTENT_GRADING_PROMPT if gemini else GRADING_PROMPT,
             _execution_timeouts_ms=(
                 (quota.execution["dialogue_timeout_ms"], quota.execution["http_timeout_ms"])
@@ -1345,6 +1454,8 @@ def run_gemini(
     remaining_daily: int,
     *,
     legacy: Path | None = None,
+    transport: str = "urllib",
+    resume_pairs: bool = False,
 ) -> None:
     fields = {
         "model",
@@ -1393,7 +1504,9 @@ def run_gemini(
     # Disallow concurrent attempts against one physical-send budget.
     with (root / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        _run_gemini_attempt(root, commit, image, config, remaining_daily, legacy)
+        _run_gemini_attempt(
+            root, commit, image, config, remaining_daily, legacy, transport, resume_pairs
+        )
 
 
 def _run_gemini_attempt(
@@ -1403,6 +1516,8 @@ def _run_gemini_attempt(
     config: dict[str, Any],
     remaining_daily: int,
     legacy: Path | None,
+    transport: str,
+    resume_pairs: bool,
 ) -> None:
     execution = {key: config[key] for key in ("http_timeout_ms", "dialogue_timeout_ms")}
     config = {key: value for key, value in config.items() if key not in execution}
@@ -1517,6 +1632,7 @@ def _run_gemini_attempt(
             }
         )
     rows: dict[str, Any] = {}
+    report_sources: dict[str, Path] = {}
     for previous in previous_runs:
         for path in sorted(previous.rglob("*.dispatch.json")):
             dispatch = _read(path)
@@ -1546,6 +1662,7 @@ def _run_gemini_attempt(
                 "Saved Gemini result differs from the frozen route",
             )
             rows[name] = _read(path)["rows"][0]
+            report_sources[name] = previous / name
     direct_exchange = root / "direct-work10"
     saved_work10 = None
     if direct_exchange.exists():
@@ -1590,14 +1707,20 @@ def _run_gemini_attempt(
     prior.sort(key=lambda entry: (entry["sent_unix_ms"], entry["send"]))
     quota = GeminiQuota(config, remaining_daily, prior)
     quota.execution = execution
-    quota.use_curl = direct_exchange.exists()
+    quota.use_curl = transport == "curl"
     execution_plan = {
         "parent": saved["id"],
         "commit": commit,
         "package": _package(),
         "deadlines_ms": execution,
         "stop_after_transport_failures": 2,
-        "transport": "curl" if quota.use_curl else "urllib",
+        "transport": transport,
+        "pair_every_accepted_a": resume_pairs,
+        **(
+            {"network_snapshot": "owner reports changed VPN; keep current network route"}
+            if resume_pairs
+            else {}
+        ),
     }
     _write(output / "execution-plan.json", {**execution_plan, "id": hash_json(execution_plan)})
     if saved_work10 is not None:
@@ -1616,78 +1739,106 @@ def _run_gemini_attempt(
         entry["round"] == 0 and entry["status"] == "http_200" for entry in prior
     )
     order = (*STRESS_ORDER[1:], STRESS_ORDER[0]) if recovery_order else STRESS_ORDER
+    scheduled = [(work, arm) for work in order for arm in arms]
+    if resume_pairs:
+        priority = [(work, "B-prime") for work in ("work-10", "work-07", "work-11")]
+        scheduled = priority + [
+            pair
+            for pair in [(work, arm) for work in STRESS_ORDER for arm in arms]
+            if pair not in priority
+        ]
     try:
-        for work in order:
-            for arm in arms:
-                name = f"{work}-{arm}"
-                if arm == "B-prime":
-                    direct = rows.get(f"{work}-A")
-                    if not direct or direct["status"] != "complete":
-                        statuses[name] = "no_complete_A"
-                        continue
-                    if direct["levels"] == direct["expected_levels"]:
-                        statuses[name] = "A_matches_gold"
-                        continue
-                route_prior = [entry for entry in prior if entry["route"] == name]
-                if name in rows and rows[name]["status"] == "complete":
-                    statuses[name] = "complete"
+        for work, arm in scheduled:
+            name = f"{work}-{arm}"
+            if arm == "B-prime":
+                direct = rows.get(f"{work}-A")
+                if not direct or direct["status"] != "complete":
+                    statuses[name] = "no_complete_A"
                     continue
-                # A 503-only first round has no assistant output or executed tool.
-                # All other sent routes remain final or explicitly incomplete.
-                recover_work04 = (
-                    name == "work-04-A"
-                    and len(route_prior) == 2
-                    and route_prior[0]["status"] == "http_503"
-                    and route_prior[1]["status"] in {"unknown", "timeout_unknown"}
-                    and any(item["status"] == "ok" for item in quota.attempts)
+                if not resume_pairs and direct["levels"] == direct["expected_levels"]:
+                    statuses[name] = "A_matches_gold"
+                    continue
+            route_prior = [entry for entry in prior if entry["route"] == name]
+            if name in rows and rows[name]["status"] == "complete":
+                statuses[name] = "complete"
+                continue
+            prefix = None
+            recover = (
+                resume_pairs
+                and route_prior
+                and not any(entry.get("vpn_recovery") for entry in route_prior)
+            )
+            recover_first = (
+                recover
+                and arm == "A"
+                and work in {"work-04", "work-03", "work-09", "work-06"}
+                and all(entry["round"] == 1 and entry["status"] != "ok" for entry in route_prior)
+            )
+            if (
+                recover
+                and arm == "B-prime"
+                and len(route_prior) == 2
+                and [(entry["round"], entry["status"]) for entry in route_prior]
+                == [(1, "ok"), (2, "timeout_unknown")]
+                and name in report_sources
+                and rows[name]["failure"] == "grading:provider_timeout"
+            ):
+                case = next(iter(plans[name]["cases"].values()))
+                prefix = _saved_prefix(report_sources[name], case, route_prior)
+            recover_work04 = bool(recover_first or prefix)
+            if (
+                route_prior
+                and not recover_work04
+                and not (
+                    len(route_prior) <= len(config["backoff_seconds"])
+                    and all(
+                        entry["round"] == 1 and entry["status"] == "http_503"
+                        for entry in route_prior
+                    )
                 )
-                if (
-                    route_prior
-                    and not recover_work04
-                    and not (
-                        len(route_prior) <= len(config["backoff_seconds"])
-                        and all(
-                            entry["round"] == 1 and entry["status"] == "http_503"
-                            for entry in route_prior
-                        )
-                    )
-                ):
-                    statuses[name] = (
-                        "incomplete_dialogue"
-                        if arm == "B-prime"
-                        and any(entry["status"] == "ok" for entry in route_prior)
-                        and (name not in rows or route_prior[-1]["status"] != "ok")
-                        else ("unknown_dispatch" if name not in rows else rows[name]["status"])
-                    )
-                    continue
-                if quota.reason:
-                    statuses[name] = "not_sent"
-                    continue
-                plan = plans[name]
-                run(plan, plan["id"], output / name, shared_quota=quota)
-                summary = summarize(plan, output / name)
-                _write(output / f"{name}.summary.json", summary)
-                rows[name] = summary["rows"][0]
-                sent = summary["quota"]["attempts"]
-                if sent:
-                    unavailable = sent[-1]["status"] in (
-                        "http_503",
-                        "http_None",
-                        "timeout_unknown",
-                        "transport_unknown",
-                    )
-                    quota.transport_failures = quota.transport_failures + 1 if unavailable else 0
-                    if quota.transport_failures >= 2:
-                        quota.reason = "Two consecutive grading routes unavailable"
+            ):
                 statuses[name] = (
-                    "not_sent"
-                    if not sent
-                    else "incomplete_dialogue"
+                    "incomplete_dialogue"
                     if arm == "B-prime"
-                    and (sent[-1]["status"] != "ok" or quota.reason is not None)
-                    and any(item["status"] == "ok" for item in sent)
-                    else rows[name]["status"]
+                    and any(entry["status"] == "ok" for entry in route_prior)
+                    and (name not in rows or route_prior[-1]["status"] != "ok")
+                    else ("unknown_dispatch" if name not in rows else rows[name]["status"])
                 )
+                continue
+            if quota.reason:
+                statuses[name] = "not_sent"
+                continue
+            plan = plans[name]
+            quota.prefix = prefix
+            if recover_work04:
+                quota.recover_once.add((name, 2 if prefix is not None else 1))
+            try:
+                run(plan, plan["id"], output / name, shared_quota=quota)
+            finally:
+                quota.prefix = None
+            summary = summarize(plan, output / name)
+            _write(output / f"{name}.summary.json", summary)
+            rows[name] = summary["rows"][0]
+            sent = summary["quota"]["attempts"]
+            if sent:
+                unavailable = sent[-1]["status"] in (
+                    "http_503",
+                    "http_None",
+                    "timeout_unknown",
+                    "transport_unknown",
+                )
+                quota.transport_failures = quota.transport_failures + 1 if unavailable else 0
+                if quota.transport_failures >= 2:
+                    quota.reason = "Two consecutive grading routes unavailable"
+            statuses[name] = (
+                "not_sent"
+                if not sent
+                else "incomplete_dialogue"
+                if arm == "B-prime"
+                and (sent[-1]["status"] != "ok" or quota.reason is not None)
+                and any(item["status"] == "ok" for item in sent)
+                else rows[name]["status"]
+            )
     finally:
         _write(
             output / "experiment.json",
@@ -1724,6 +1875,8 @@ def main() -> None:
     gemini.add_argument("--profile", type=Path, required=True)
     gemini.add_argument("--output", type=Path, required=True)
     gemini.add_argument("--import-503", type=Path)
+    gemini.add_argument("--transport", choices=("curl", "urllib"), default="urllib")
+    gemini.add_argument("--resume-pairs", action="store_true")
     freeze = actions.add_parser("prepare")
     freeze.add_argument("--commit", required=True)
     freeze.add_argument("--remaining-requests", type=int, required=True)
@@ -1764,6 +1917,8 @@ def main() -> None:
             _read(args.profile),
             args.remaining_requests,
             legacy=args.import_503,
+            transport=args.transport,
+            resume_pairs=args.resume_pairs,
         )
         return
     if args.action == "phase4":

@@ -870,9 +870,11 @@ def _score_work(
     attempt: Path,
     keys: frozenset[str],
     execution_timeouts_ms: tuple[int, int] | None,
+    restore_tools: Callable[[tuple[Tool, ...]], tuple[Tool, ...]] | None,
 ) -> ScoredResult | ToolAnalysisResult | StagedResult:
     assert isinstance(request.plan, ModelPlan)
-    tools = tuple(_GuardedTool(tool, keys) for tool in group.tools) if keys else group.tools
+    selected = restore_tools(group.tools) if restore_tools is not None else group.tools
+    tools = tuple(_GuardedTool(tool, keys) for tool in selected) if keys else selected
     if group.strategy is not None:
 
         def record_stage(kind: str) -> TextProvider:
@@ -925,6 +927,7 @@ def run_file_batch(
     _before_work: Callable[[], None] | None = None,
     grading_version: str = GRADING_PROMPT,
     _execution_timeouts_ms: tuple[int, int] | None = None,
+    _restore_tools: Callable[[tuple[Tool, ...]], tuple[Tool, ...]] | None = None,
 ) -> BatchIndex:
     """Prepare a bounded batch, then run one independent evaluation per file.
 
@@ -1048,6 +1051,7 @@ def run_file_batch(
                     attempt,
                     guarded_keys,
                     _execution_timeouts_ms,
+                    _restore_tools,
                 )
                 if isinstance(result, (ToolAnalysisResult, StagedResult)):
                     scored, execution_failure = result.analysis, result.failure
