@@ -31,6 +31,7 @@ from .stage_definitions import GRADING_PROMPT as GRADING_PROMPT
 from .stage_definitions import (
     LEGACY_GRADING_PROMPT,
     STAGE_DEFINITIONS,
+    STRICT_CONTENT_GRADING_PROMPT,
     SUBMIT_EVALUATION,
     stage_prompt,
 )
@@ -240,6 +241,7 @@ class StageEvaluator:
                 stop_on_tool_failure=True,
                 record_tool=save_event,
                 terminal=SUBMIT_EVALUATION if stage.prompt_version == GRADING_PROMPT else None,
+                reserve_final_round=stage.prompt_version == STRICT_CONTENT_GRADING_PROMPT,
             )
             self.origin = dialogue.origin
             candidate = result if isinstance(result, Candidate) else None

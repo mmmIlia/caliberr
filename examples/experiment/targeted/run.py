@@ -11,9 +11,14 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from caliberr.codec import JSONValue, canonical_json, hash_json, load_json, to_wire
+from caliberr.codec import InvalidContract, JSONValue, canonical_json, hash_json, load_json, to_wire
 from caliberr.diagnostics import _read, _write
-from caliberr.direct import ChatCompletionsProvider, bytes_hash
+from caliberr.direct import (
+    ChatCompletionsProvider,
+    HTTPProviderError,
+    _provider_envelope,
+    bytes_hash,
+)
 from caliberr.experiment import _FreeGroq, _FreeQuota, _QuotaStop
 from caliberr.experiment_plan import _package
 from caliberr.experiment_records import expect
@@ -21,7 +26,11 @@ from caliberr.file_batch import PreparedBatch, _prepare, run_file_batch
 from caliberr.models import AdapterError, ModelPlan
 from caliberr.python_tool import PythonTool
 from caliberr.scoring import score_levels
-from caliberr.stage_definitions import GRADING_PROMPT, SUBMIT_EVALUATION
+from caliberr.stage_definitions import (
+    GRADING_PROMPT,
+    STRICT_CONTENT_GRADING_PROMPT,
+    SUBMIT_EVALUATION,
+)
 from caliberr.stages import _messages
 from caliberr.tool_analysis import _dialogue_payload, _tool_allowance, tool_definitions
 
@@ -30,6 +39,9 @@ MANIFEST = ROOT / "inputs/manifest.json"
 MODEL = "openai/gpt-oss-20b"
 PHASE_THREE_MODEL = "openai/gpt-oss-120b"
 ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+GEMINI_CAPS = {"A": 8192, "B-prime": 24576}
 GOLD = ROOT / "gold.json"
 STRESS_ROOT = ROOT.parent / "stress-v1"
 STRESS_ORDER = tuple(f"work-{number:02}" for number in (4, 10, 3, 7, 5, 1, 11, 9, 6, 12, 2, 8))
@@ -137,6 +149,23 @@ def wire_payload(
     return canonical_json(body).encode()
 
 
+def gemini_wire(payload: bytes) -> bytes:
+    body = load_json(payload.decode("utf-8"))
+    assert isinstance(body, dict)
+    body["reasoning_effort"] = "medium"
+    body["max_tokens"] = body.pop("max_completion_tokens")
+    if "tools" not in body:
+        body["response_format"] = {
+            "type": "json_schema",
+            "json_schema": {
+                "name": "criterion_decisions",
+                "strict": True,
+                "schema": SUBMIT_EVALUATION.parameters,
+            },
+        }
+    return canonical_json(body).encode()
+
+
 @contextmanager
 def selected_manifest(settings: dict[str, Any] | None) -> Iterator[Path]:
     if settings is None:
@@ -155,6 +184,8 @@ def selected_manifest(settings: dict[str, Any] | None) -> Iterator[Path]:
         group["solutions"] = [path for path in group["solutions"] if Path(path).stem == work_id]
         expect(len(group["solutions"]) == 1, "Unknown or duplicate stress work")
     source["model"]["model"] = settings["model"]
+    if settings.get("gemini"):
+        source["model"]["provider"] = "gemini"
     cap = settings["cap"]
     per_reply = cap
     if settings.get("phase_four") and settings.get("phase_two"):
@@ -203,7 +234,11 @@ def preflight(
     closing = bool(settings and (settings.get("close_phase_three") or settings.get("phase_four")))
     routes = PHASE_THREE if phase_three else PHASE_TWO
     sandbox = settings.get("image") if paired and settings else None
-    batch = _prepare(manifest, PythonTool(sandbox) if sandbox else None, None)
+    gemini = bool(settings and settings.get("gemini"))
+    grading_version = STRICT_CONTENT_GRADING_PROMPT if gemini else GRADING_PROMPT
+    batch = _prepare(
+        manifest, PythonTool(sandbox) if sandbox else None, grading_version=grading_version
+    )
     work_id = settings.get("stress_work") if settings else None
     gold = _read(gold_path(settings))
     model = settings["model"] if settings else MODEL
@@ -231,7 +266,7 @@ def preflight(
         request = work.request
         expect(
             tuple((item.kind, item.tools) for item in stages) == expected_stages
-            and stages[-1].prompt_version == GRADING_PROMPT
+            and stages[-1].prompt_version == grading_version
             and tuple(tool.name for tool in group.tools)
             == (("python_execute",) if delegate else ())
             and sum(item.budget.max_rounds for item in stages)
@@ -240,8 +275,9 @@ def preflight(
         )
         assert request is not None and isinstance(request.plan, ModelPlan)
         expect(
-            (request.plan.model.provider, request.plan.model.model) == ("groq", model),
-            "Expected the approved Groq model",
+            (request.plan.model.provider, request.plan.model.model)
+            == ("gemini" if gemini else "groq", model),
+            "Expected the approved provider and model",
         )
         expect(
             group.strategy.budget.max_output_tokens_total
@@ -261,14 +297,18 @@ def preflight(
             _messages(request, group.message, stage, []),
             tool_definitions(group.tools),
             cap,
-            terminal=SUBMIT_EVALUATION if stage.kind == "grading" else None,
+            terminal=SUBMIT_EVALUATION if stage.kind == "grading" and not gemini else None,
         )
-        wire = wire_payload(
-            payload,
-            settings["effort"] if settings else None,
-            delegate=delegate,
-            repair=repair and paired,
-            phase_three=phase_three,
+        wire = (
+            gemini_wire(payload)
+            if gemini
+            else wire_payload(
+                payload,
+                settings["effort"] if settings else None,
+                delegate=delegate,
+                repair=repair and paired,
+                phase_three=phase_three,
+            )
         )
         estimate = (len(wire) + 2) // 3 + 256
         if settings and model == MODEL and settings["effort"] == "low" and not paired:
@@ -283,7 +323,7 @@ def preflight(
             )
             estimate = settings["estimated_input_tokens"]
             expect(type(estimate) is int and estimate > 0, "Invalid Qwen input token estimate")
-        if check_minute:
+        if check_minute and not gemini:
             expect(cap + estimate <= MINUTE_TOKENS, f"{task}: exceeds estimated TPM")
         label = gold[task]
         if work_id:
@@ -312,6 +352,16 @@ def preflight(
         if settings:
             cases[task]["wire_hash"] = bytes_hash(wire)
             cases[task]["estimated_input_tokens"] = estimate
+        if gemini:
+            messages = _messages(request, group.message, stage, [])
+            assert isinstance(messages[0], dict) and isinstance(messages[0]["content"], str)
+            cases[task].update(
+                prompt_hash=bytes_hash(messages[0]["content"].encode()),
+                rubric_hash=hash_json(to_wire(group.snapshot.rubric)),
+                submission_hash=request.submission.hash,
+            )
+            del cases[task]["daily_reservation"]
+            cases[task]["estimated_input_tokens"] = len(wire) + 256
         if paired:
             cases[task]["strategy"] = "B-prime" if work_id else routes[task]
     expect(
@@ -383,8 +433,12 @@ def prepare(
         }
     with selected_manifest(settings) as manifest:
         batch, cases = preflight(manifest, settings)
+    gemini = bool(settings and settings.get("gemini"))
     admitted_calls = 1 if phase_four else batch.max_calls
-    expect(0 < admitted_calls <= daily["remaining_requests"] <= 100, "Insufficient daily requests")
+    if not gemini:
+        expect(
+            0 < admitted_calls <= daily["remaining_requests"] <= 100, "Insufficient daily requests"
+        )
     # Stress plans describe possible routes. The shared meter admits only the next actual call.
     if not (settings and settings.get("stress_work")):
         expect(
@@ -411,7 +465,20 @@ def prepare(
     if settings:
         paired = bool(settings.get("phase_two"))
         repair = bool(settings.get("repair"))
-        if phase_four:
+        if gemini:
+            del plan["min_request_spacing_seconds"]
+            plan.update(
+                endpoint=GEMINI_ENDPOINT,
+                prompt_version=STRICT_CONTENT_GRADING_PROMPT,
+                limits_per_minute={
+                    "requests": daily["requests_per_minute"],
+                    "input_tokens": daily["input_tokens_per_minute"],
+                },
+                min_request_spacing_ms=(60000 + daily["requests_per_minute"] - 1)
+                // daily["requests_per_minute"]
+                + 50,
+            )
+        elif phase_four:
             if paired:
                 plan["delegation_hash"] = bytes_hash(B_PRIME_REPAIR_PATH.read_bytes())
         elif closing:
@@ -641,8 +708,143 @@ class PairedGroq(DiagnosticGroq):
             _write(stem.with_suffix(".pacing.json"), pacing)
 
 
+class GeminiQuota:
+    """One Free run, with a rolling input-token window and no retries."""
+
+    def __init__(self, daily: dict[str, int]) -> None:
+        self.calls_left = min(48, daily["remaining_requests"])
+        self.rpm = daily["requests_per_minute"]
+        self.tpm = daily["input_tokens_per_minute"]
+        self.wait_ms = 0
+        self.last_sent: float | None = None
+        self.reason: str | None = None
+        self.attempts: list[dict[str, Any]] = []
+        self.window: list[tuple[float, int]] = []
+        self.bad_requests = 0
+
+    def before_work(self) -> None:
+        if self.reason:
+            raise _QuotaStop(self.reason)
+
+    def admit(self, estimate: int, timeout_ms: int) -> int:
+        if not self.calls_left:
+            self.reason = "Free Gemini request allowance exhausted"
+        if estimate > self.tpm:
+            self.reason = "Full request exceeds configured Gemini input TPM"
+        if self.reason:
+            raise AdapterError(self.reason)
+        started = time.monotonic()
+        while True:
+            now = time.monotonic()
+            self.window = [(sent, accounted) for sent, accounted in self.window if now - sent < 60]
+            delay = 0.0 if self.last_sent is None else self.last_sent + 60 / self.rpm + 0.05 - now
+            if sum(accounted for _, accounted in self.window) + estimate > self.tpm:
+                delay = max(delay, self.window[0][0] + 60.05 - now)
+            if delay <= 0:
+                return timeout_ms - int((now - started) * 1000)
+            if (now - started + delay + 30) * 1000 >= timeout_ms:
+                self.reason = "Gemini quota wait would exhaust the request deadline"
+                raise AdapterError(self.reason)
+            time.sleep(delay)
+            self.wait_ms += int(delay * 1000)
+
+    def record(self) -> dict[str, Any]:
+        return {
+            "attempts": self.attempts,
+            "wait_ms": self.wait_ms,
+            "stop_reason": self.reason,
+            "remaining_requests": self.calls_left,
+        }
+
+
+@dataclass(frozen=True, kw_only=True)
+class GeminiProvider(ChatCompletionsProvider):
+    quota: GeminiQuota
+    directory: Path
+    initial_hash: str
+
+    def complete(self, payload: bytes, *, timeout_ms: int) -> bytes:
+        wire = gemini_wire(payload)
+        ordinal = len(list(self.directory.glob("exchange-*.request.json")))
+        stem = self.directory / f"exchange-{ordinal:02}"
+        if ordinal == 1:
+            expect(bytes_hash(wire) == self.initial_hash, "Initial Gemini wire differs from plan")
+        estimate = len(wire) + 256
+        try:
+            timeout = self.quota.admit(estimate, timeout_ms)
+        except AdapterError:
+            _write(
+                stem.with_suffix(".admission.json"),
+                {
+                    "reason": self.quota.reason,
+                    "input_reserve": estimate,
+                },
+            )
+            raise
+        stem.with_suffix(".wire.json").write_bytes(wire)
+        sent = time.monotonic()
+        self.quota.last_sent = sent
+        self.quota.calls_left -= 1
+        outgoing = load_json(wire.decode())
+        assert isinstance(outgoing, dict)
+        receipt: dict[str, Any] = {
+            "status": "transport_failure",
+            "sent_unix_ms": int(time.time() * 1000),
+            "requested": outgoing["max_tokens"],
+            "input_accounted": estimate,
+            "wait_ms": timeout_ms - timeout,
+        }
+        try:
+            raw = ChatCompletionsProvider.complete(self, wire, timeout_ms=timeout)
+            self.quota.bad_requests = 0
+            receipt["status"] = "ok"
+            try:
+                envelope = _provider_envelope(raw)
+            except InvalidContract:
+                envelope = None
+            if isinstance(envelope, dict):
+                receipt["reported_model"] = envelope.get("model")
+                usage = envelope.get("usage")
+                if isinstance(usage, dict):
+                    for key in ("prompt_tokens", "completion_tokens"):
+                        value = usage.get(key)
+                        if type(value) is int and value >= 0:
+                            receipt[key] = value
+                    for parent, key in (
+                        ("prompt_tokens_details", "cached_tokens"),
+                        ("completion_tokens_details", "reasoning_tokens"),
+                    ):
+                        details = usage.get(parent)
+                        value = details.get(key) if isinstance(details, dict) else None
+                        if type(value) is int and value >= 0:
+                            receipt[key] = value
+                    if "prompt_tokens" in receipt:
+                        receipt["input_accounted"] = receipt["prompt_tokens"]
+                        if receipt["prompt_tokens"] > estimate:
+                            self.quota.reason = "Gemini input usage exceeded the reserved bound"
+            return raw
+        except HTTPProviderError as exc:
+            receipt["status"] = f"http_{exc.status}"
+            self.quota.bad_requests = self.quota.bad_requests + 1 if exc.status == 400 else 0
+            if exc.status != 400 or self.quota.bad_requests >= 2:
+                self.quota.reason = f"Stopped after Gemini returned HTTP {exc.status}"
+            raise
+        except (AdapterError, TimeoutError):
+            self.quota.reason = "Gemini transport unavailable"
+            raise
+        finally:
+            self.quota.window.append((sent, receipt["input_accounted"]))
+            receipt["transport_ms"] = int((time.monotonic() - sent) * 1000)
+            self.quota.attempts.append(receipt)
+            _write(stem.with_suffix(".pacing.json"), receipt)
+
+
 def run(
-    plan: dict[str, Any], approved: str, output: Path, *, shared_quota: _FreeQuota | None = None
+    plan: dict[str, Any],
+    approved: str,
+    output: Path,
+    *,
+    shared_quota: _FreeQuota | GeminiQuota | None = None,
 ) -> None:
     expect(plan["id"] == approved, "Use the exact preflight plan ID")
     expect(
@@ -655,7 +857,11 @@ def run(
 
 
 def run_batch(
-    plan: dict[str, Any], output: Path, manifest: Path, *, shared_quota: _FreeQuota | None = None
+    plan: dict[str, Any],
+    output: Path,
+    manifest: Path,
+    *,
+    shared_quota: _FreeQuota | GeminiQuota | None = None,
 ) -> None:
     settings = plan.get("settings")
     paired = bool(settings and settings.get("phase_two"))
@@ -664,7 +870,8 @@ def run_batch(
     phase_three = bool(settings and settings.get("phase_three"))
     closing = bool(settings and settings.get("close_phase_three"))
     phase_four = bool(settings and settings.get("phase_four"))
-    if paired:
+    gemini = bool(settings and settings.get("gemini"))
+    if paired and not gemini:
         delegation = B_PRIME_REPAIR_PATH if repair or phase_three else B_PRIME_PATH
         expect(
             plan["delegation_hash"] == bytes_hash(delegation.read_bytes()), "Instruction differs"
@@ -678,8 +885,9 @@ def run_batch(
     expect(
         not output.exists() and not output.with_suffix(".quota.json").exists(), "Already attempted"
     )
-    key = os.environ.get("GROQ_API_KEY", "")
-    expect(bool(key) and all(33 <= ord(c) <= 126 for c in key), "Missing Groq key")
+    key_var = "GEMINI_API_KEY" if gemini else "GROQ_API_KEY"
+    key = os.environ.get(key_var, "")
+    expect(bool(key) and all(33 <= ord(c) <= 126 for c in key), f"Missing {key_var}")
     expect(phase_four == (shared_quota is not None), "Phase 4 uses one shared quota")
     quota = shared_quota or _FreeQuota(
         plan["daily"], batch.max_calls, batch.max_output_tokens, cache_aware=closing
@@ -687,10 +895,23 @@ def run_batch(
     prior_attempts, prior_wait = len(quota.attempts), quota.wait_ms
     groups = {task: i for i, task in enumerate(cases, start=1)}
 
-    def provider(task: str, _: str) -> _FreeGroq:
+    def provider(task: str, _: str) -> ChatCompletionsProvider:
         if settings is None:
+            assert isinstance(quota, _FreeQuota)
             return _FreeGroq("groq", ENDPOINT, key, True, quota)
         work = output / f"group-{groups[task]:02}/work-01"
+        if gemini:
+            assert isinstance(quota, GeminiQuota)
+            return GeminiProvider(
+                "gemini",
+                GEMINI_ENDPOINT,
+                key,
+                True,
+                quota=quota,
+                directory=work / "grading",
+                initial_hash=cases[task]["wire_hash"],
+            )
+        assert isinstance(quota, _FreeQuota)
         common = (
             "groq",
             ENDPOINT,
@@ -718,6 +939,8 @@ def run_batch(
         if settings is None and len(quota.attempts) == 1 and quota.attempts[0]["status"] != "ok":
             quota.reason = "First substantive request failed at the provider"
         quota.before_work()
+        if isinstance(quota, GeminiQuota):
+            return
         if quota.last_sent is not None and not paired and not phase_four:
             quota._wait(quota.last_sent + PACE_SECONDS - time.monotonic())
         elif settings and not phase_four:
@@ -745,6 +968,7 @@ def run_batch(
             sandbox_image=sandbox_image,
             _expected=batch,
             _before_work=before_work,
+            grading_version=STRICT_CONTENT_GRADING_PROMPT if gemini else GRADING_PROMPT,
         )
     except _QuotaStop:
         pass
@@ -814,10 +1038,12 @@ def run_phase_four(
     stress: bool = False,
     works: list[str] | None = None,
     prior_a: Path | None = None,
+    gemini: bool = False,
 ) -> None:
     expect(not output.exists(), "Phase 4 already attempted")
     expect(
-        _package()
+        gemini
+        or _package()
         == _read(ROOT / "evidence/phase-three-closeout/rational-paired.plan.json")["package"],
         "Installed package differs from the previous 120B run",
     )
@@ -826,8 +1052,12 @@ def run_phase_four(
         prior_a is None or (stress and works is not None and len(works) == 1),
         "Select one work for --prior-a",
     )
-    expect(0 < daily["remaining_requests"] <= 100, "Invalid daily request allowance")
-    expect(0 < daily["remaining_tokens"] <= 200000, "Invalid daily token allowance")
+    if gemini:
+        expect(stress and all(value > 0 for value in daily.values()), "Invalid Gemini profile")
+    else:
+        expect(0 < daily["remaining_requests"] <= 100, "Invalid daily request allowance")
+        expect(0 < daily["remaining_tokens"] <= 200000, "Invalid daily token allowance")
+    caps = GEMINI_CAPS if gemini else PHASE_FOUR_CAPS
     task_for = (
         {
             Path(solution).stem: Path(group["task"]).parent.name
@@ -852,14 +1082,17 @@ def run_phase_four(
                 "phase_four": True,
                 "phase_three": True,
                 "phase_two": arm != "A",
-                "model": PHASE_THREE_MODEL,
+                "model": GEMINI_MODEL if gemini else PHASE_THREE_MODEL,
                 "effort": "medium",
                 "tasks": [task],
-                "cap": PHASE_FOUR_CAPS[arm],
+                "cap": caps[arm],
                 "image": image if arm == "B-prime" else None,
             }
             if stress:
                 settings["stress_work"] = work
+            if gemini:
+                settings["gemini"] = True
+            elif stress:
                 with selected_manifest(settings) as manifest:
                     _, cases = preflight(manifest, settings, check_minute=False)
                 # Select the largest admissible cap from the actual first wire body.
@@ -872,11 +1105,15 @@ def run_phase_four(
                 settings["cap"] = per_reply * rounds
             plans[work, arm] = prepare(output / f"{work}-{arm}.plan.json", commit, daily, settings)
 
-    quota = _FreeQuota(
-        daily,
-        50 if stress else PHASE_FOUR_MAX_CALLS,
-        183600 if stress else PHASE_FOUR_MAX_OUTPUT,
-        cache_aware=True,
+    quota = (
+        GeminiQuota(daily)
+        if gemini
+        else _FreeQuota(
+            daily,
+            50 if stress else PHASE_FOUR_MAX_CALLS,
+            183600 if stress else PHASE_FOUR_MAX_OUTPUT,
+            cache_aware=True,
+        )
     )
     records: dict[str, Any] = {}
     started = time.monotonic()
@@ -939,7 +1176,7 @@ def run_phase_four(
             {
                 "commit": commit,
                 "order": list(order),
-                "caps": PHASE_FOUR_CAPS,
+                "caps": caps,
                 "initial_daily": daily,
                 "wall_ms": int((time.monotonic() - started) * 1000),
                 "cases": records,
@@ -961,6 +1198,15 @@ def main() -> None:
     phase_four.add_argument("--stress-v1", action="store_true")
     phase_four.add_argument("--work", choices=STRESS_ORDER, nargs="+")
     phase_four.add_argument("--prior-a", type=Path)
+    gemini = actions.add_parser("gemini")
+    gemini.add_argument("--commit", required=True)
+    gemini.add_argument("--sandbox-image", required=True)
+    gemini.add_argument("--remaining-requests", type=int, required=True)
+    gemini.add_argument("--requests-per-minute", type=int, required=True)
+    gemini.add_argument("--input-tokens-per-minute", type=int, required=True)
+    gemini.add_argument("--output", type=Path, required=True)
+    gemini.add_argument("--work", choices=STRESS_ORDER, nargs="+")
+    gemini.add_argument("--prior-a", type=Path)
     freeze = actions.add_parser("prepare")
     freeze.add_argument("--commit", required=True)
     freeze.add_argument("--remaining-requests", type=int, required=True)
@@ -993,6 +1239,22 @@ def main() -> None:
     offline.add_argument("--output", type=Path, required=True)
     offline.add_argument("--summary", type=Path, required=True)
     args = parser.parse_args()
+    if args.action == "gemini":
+        run_phase_four(
+            args.output,
+            args.commit,
+            args.sandbox_image,
+            {
+                "remaining_requests": args.remaining_requests,
+                "requests_per_minute": args.requests_per_minute,
+                "input_tokens_per_minute": args.input_tokens_per_minute,
+            },
+            stress=True,
+            works=args.work,
+            prior_a=args.prior_a,
+            gemini=True,
+        )
+        return
     if args.action == "phase4":
         run_phase_four(
             args.output,

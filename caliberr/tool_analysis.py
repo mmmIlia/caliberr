@@ -356,12 +356,32 @@ def _initial_payload_fits(
 
 
 def _tool_batch(
-    calls: list[object], tools: dict[str, Tool], terminal_name: str | None, used_ids: set[str]
+    calls: list[object],
+    tools: dict[str, Tool],
+    terminal_name: str | None,
+    used_ids: set[str],
+    *,
+    gemini_history: bool = False,
 ) -> list[tuple[str, str, str, JSONValue]]:
     # Validate the whole batch before effects; duplicate/missing IDs are fatal.
     batch: list[tuple[str, str, str, JSONValue]] = []
     for call in calls:
-        if type(call) is not dict or set(call) != {"id", "type", "function"}:
+        if type(call) is not dict:
+            raise InvalidContract()
+        fields = {"id", "type", "function"}
+        if gemini_history and "extra_content" in call:
+            extra = call["extra_content"]
+            if (
+                type(extra) is not dict
+                or set(extra) != {"google"}
+                or type(google := extra["google"]) is not dict
+                or set(google) != {"thought_signature"}
+                or type(google["thought_signature"]) is not str
+                or not google["thought_signature"]
+            ):
+                raise InvalidContract()
+            fields.add("extra_content")
+        if set(call) != fields:
             raise InvalidContract()
         cid, func = call["id"], call["function"]
         if (
@@ -406,8 +426,10 @@ class Dialogue:
         stop_on_tool_failure: bool = False,
         record_tool: Callable[[ToolEvent], None] | None = None,
         terminal: TerminalOutput | None = None,
+        reserve_final_round: bool = False,
     ) -> tuple[Final | None, FailureCode | None]:
         definitions = tool_definitions(self.available)
+        gemini_history = reserve_final_round and plan.model.provider == "gemini"
         tools = {tool.name: tool for tool in self.available}
         terminal_name = terminal.name if terminal is not None else None
         if terminal_name in tools:
@@ -430,7 +452,7 @@ class Dialogue:
             if remaining <= 0 or allowance <= 0:
                 self.failure, code = "dialogue_budget", "timeout"
                 break
-            math_available = terminal is None or (
+            math_available = (terminal is None and not reserve_final_round) or (
                 rounds_left > 1
                 and tokens_left > allowance
                 and len(self.events) < budget.max_tool_calls
@@ -471,7 +493,10 @@ class Dialogue:
                     raw = None
                     raise InvalidContract()
                 parsed = _provider_envelope(raw)
-                if type(parsed) is not dict or parsed.get("model") != plan.model.model:
+                allowed_models = {plan.model.model}
+                if gemini_history:
+                    allowed_models.add("models/" + plan.model.model)
+                if type(parsed) is not dict or parsed.get("model") not in tuple(allowed_models):
                     raise InvalidContract()
                 envelope = parsed
                 choices = envelope.get("choices")
@@ -541,7 +566,11 @@ class Dialogue:
                     ):
                         raise InvalidContract()
                     batch = _tool_batch(
-                        calls, tools if math_available else {}, terminal_name, used_ids
+                        calls,
+                        tools if math_available else {},
+                        terminal_name,
+                        used_ids,
+                        gemini_history=gemini_history,
                     )
                     if any(name == terminal_name for _, name, _, _ in batch):
                         if len(batch) != 1 or message.get("content") not in (None, ""):
@@ -619,7 +648,14 @@ class Dialogue:
                     if tool_failed and stop_on_tool_failure:
                         self.failure, code = "tool_failure_during_dialogue", "adapter_error"
                         break
-                    messages.append({"role": "tool", "tool_call_id": cid, "content": result_text})
+                    tool_message: dict[str, JSONValue] = {
+                        "role": "tool",
+                        "tool_call_id": cid,
+                        "content": result_text,
+                    }
+                    if gemini_history:
+                        tool_message["name"] = name
+                    messages.append(tool_message)
             except (InvalidContract, UnicodeError, RecursionError):
                 self.failure, code = "invalid_tool_call_or_final", "malformed_reply"
                 break

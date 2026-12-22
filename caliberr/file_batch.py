@@ -56,7 +56,7 @@ from .scoring import (
     evaluate_scored,
     freeze_demo_rubric,
 )
-from .stage_definitions import SUBMIT_EVALUATION
+from .stage_definitions import STRICT_CONTENT_GRADING_PROMPT, SUBMIT_EVALUATION
 from .stages import (
     GRADING_PROMPT,
     StagedResult,
@@ -563,7 +563,7 @@ def _load_manifest(
     for item, selected in zip(items, selections, strict=True):
         strategy = None
         if mode == "staged":
-            if grading_version == GRADING_PROMPT and any(
+            if grading_version in (GRADING_PROMPT, STRICT_CONTENT_GRADING_PROMPT) and any(
                 selection[0] == SUBMIT_EVALUATION.name for selection in selected
             ):
                 raise InvalidContract("/groups/tools")
@@ -921,6 +921,7 @@ def run_file_batch(
     tool_catalog: Path | None = None,
     _expected: PreparedBatch | None = None,
     _before_work: Callable[[], None] | None = None,
+    grading_version: str = GRADING_PROMPT,
 ) -> BatchIndex:
     """Prepare a bounded batch, then run one independent evaluation per file.
 
@@ -931,7 +932,7 @@ def run_file_batch(
     """
     try:
         tool = PythonTool(sandbox_image) if sandbox_image is not None else None
-        prepared = _prepare(manifest, tool, tool_catalog)
+        prepared = _prepare(manifest, tool, tool_catalog, grading_version=grading_version)
         if _expected is not None and prepared != _expected:
             raise BatchInputError("Prepared inputs differ from the approved run plan")
         # Reject aliases and traversal before creating the output root.
