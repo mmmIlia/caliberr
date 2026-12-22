@@ -4,6 +4,7 @@ import argparse
 import fcntl
 import os
 import re
+import subprocess
 import tempfile
 import time
 from collections.abc import Iterator
@@ -716,6 +717,8 @@ class GeminiQuota:
     ) -> None:
         self.config = config
         self.execution: dict[str, int] | None = None
+        self.use_curl = False
+        self.saved_work10: tuple[bytes, bytes] | None = None
         self.prior = prior
         self.calls_left = config["max_sends"] - len(prior)
         self.daily_left = remaining_daily
@@ -772,6 +775,63 @@ class GeminiQuota:
         }
 
 
+def _gemini_curl(provider: ChatCompletionsProvider, wire: bytes, timeout_ms: int) -> bytes:
+    # Match the successful direct HTTP/1.1 request. The key goes through stdin.
+    with tempfile.TemporaryDirectory() as temporary:
+        directory = Path(temporary)
+        request = directory / "request.json"
+        response = directory / "response.bin"
+        request.write_bytes(wire)
+        seconds = timeout_ms / 1000
+        try:
+            result = subprocess.run(
+                [
+                    "/usr/bin/curl",
+                    "--config",
+                    "-",
+                    "--silent",
+                    "--show-error",
+                    "--http1.1",
+                    "--noproxy",
+                    "*",
+                    "--connect-timeout",
+                    str(min(15, seconds)),
+                    "--max-time",
+                    str(seconds),
+                    "--request",
+                    "POST",
+                    "-H",
+                    "Content-Type: application/json",
+                    "--data-binary",
+                    "@" + str(request),
+                    "--output",
+                    str(response),
+                    "--max-filesize",
+                    "131072",
+                    "--write-out",
+                    "%{http_code}",
+                    provider.endpoint,
+                ],
+                input=f'header = "Authorization: Bearer {provider.api_key}"\n'.encode(),
+                capture_output=True,
+                timeout=seconds + 1,
+                check=False,
+            )
+        except subprocess.TimeoutExpired as exc:
+            raise TimeoutError() from exc
+        except OSError as exc:
+            raise AdapterError("curl unavailable") from exc
+        raw = response.read_bytes() if response.exists() else b""
+    if result.returncode == 28:
+        raise TimeoutError()
+    status = int(result.stdout) if result.stdout.isdigit() else 0
+    if result.returncode != 0:
+        raise HTTPProviderError(status or None, raw)
+    if status != 200:
+        raise HTTPProviderError(status or None, raw)
+    return raw
+
+
 @dataclass(frozen=True, kw_only=True)
 class GeminiProvider(ChatCompletionsProvider):
     quota: GeminiQuota
@@ -787,6 +847,11 @@ class GeminiProvider(ChatCompletionsProvider):
         wire_hash = bytes_hash(wire)
         if ordinal == 1:
             expect(wire_hash == self.initial_hash, "Initial Gemini wire differs from plan")
+        saved = self.quota.saved_work10
+        if self.route == "work-10-A" and saved is not None:
+            expect(ordinal == 1 and wire == saved[0], "External Gemini wire differs from plan")
+            stem.with_suffix(".wire.json").write_bytes(wire)
+            return saved[1]
         key = (self.route, ordinal)
         previous = [entry for entry in self.quota.prior if (entry["route"], entry["round"]) == key]
         last_work04 = (
@@ -842,6 +907,7 @@ class GeminiProvider(ChatCompletionsProvider):
             send = stem.with_name(f"{stem.name}-send-{number:02}")
             receipt: dict[str, Any] = {
                 "route": self.route,
+                "transport": "curl" if self.quota.use_curl else "urllib",
                 "round": ordinal,
                 "send": number,
                 "wire_hash": wire_hash,
@@ -860,7 +926,11 @@ class GeminiProvider(ChatCompletionsProvider):
             self.quota.daily_left -= 1
             self.quota.rounds.add(key)
             try:
-                raw = ChatCompletionsProvider.complete(self, wire, timeout_ms=timeout)
+                raw = (
+                    _gemini_curl(self, wire, timeout)
+                    if self.quota.use_curl
+                    else ChatCompletionsProvider.complete(self, wire, timeout_ms=timeout)
+                )
                 self.quota.bad_requests = 0
                 receipt["status"] = "ok"
                 self._account_usage(raw, receipt, estimate)
@@ -1476,17 +1546,70 @@ def _run_gemini_attempt(
                 "Saved Gemini result differs from the frozen route",
             )
             rows[name] = _read(path)["rows"][0]
+    direct_exchange = root / "direct-work10"
+    saved_work10 = None
+    if direct_exchange.exists():
+        wire = (direct_exchange / "request.json").read_bytes()
+        reply = (direct_exchange / "response.bin").read_bytes()
+        timing = _read(direct_exchange / "timing.json")
+        case = next(iter(plans["work-10-A"]["cases"].values()))
+        expect(
+            bytes_hash(wire) == case["wire_hash"]
+            and timing["http"] == 200
+            and timing["upload_bytes"] == len(wire)
+            and int((direct_exchange / "curl-exit.txt").read_text()) == 0,
+            "Direct work-10 exchange differs from the frozen request or failed",
+        )
+        envelope = _provider_envelope(reply)
+        expect(isinstance(envelope, dict), "Direct work-10 response is invalid")
+        assert isinstance(envelope, dict)
+        usage = envelope.get("usage")
+        usage = usage if isinstance(usage, dict) else {}
+        prior.append(
+            {
+                "route": "work-10-A",
+                "round": 1,
+                "send": 2,
+                "transport": "direct_curl",
+                "wire_hash": bytes_hash(wire),
+                "response_hash": bytes_hash(reply),
+                "sent_unix_ms": int((direct_exchange / "sent-unix.txt").read_text()) * 1000,
+                "status": "ok",
+                "requested": case["max_completion_tokens"],
+                "input_accounted": usage.get("prompt_tokens", len(wire) + 256),
+                "transport_ms": round(float(timing["total"]) * 1000),
+                **{
+                    key: usage[key]
+                    for key in ("prompt_tokens", "completion_tokens")
+                    if key in usage
+                },
+            }
+        )
+        if rows.get("work-10-A", {}).get("status") != "complete":
+            saved_work10 = (wire, reply)
     prior.sort(key=lambda entry: (entry["sent_unix_ms"], entry["send"]))
     quota = GeminiQuota(config, remaining_daily, prior)
     quota.execution = execution
+    quota.use_curl = direct_exchange.exists()
     execution_plan = {
         "parent": saved["id"],
         "commit": commit,
         "package": _package(),
         "deadlines_ms": execution,
         "stop_after_transport_failures": 2,
+        "transport": "curl" if quota.use_curl else "urllib",
     }
     _write(output / "execution-plan.json", {**execution_plan, "id": hash_json(execution_plan)})
+    if saved_work10 is not None:
+        plan = plans["work-10-A"]
+        quota.saved_work10 = saved_work10
+        run(plan, plan["id"], output / "work-10-A", shared_quota=quota)
+        quota.saved_work10 = None
+        summary = summarize(plan, output / "work-10-A")
+        _write(output / "work-10-A.summary.json", summary)
+        (accepted,) = summary["rows"]
+        expect(accepted["status"] == "complete", "Direct work-10 assessment was not accepted")
+        rows["work-10-A"] = accepted
     started = time.monotonic()
     statuses: dict[str, str] = {}
     recovery_order = any(entry["route"] == "work-04-A" for entry in prior) and any(
