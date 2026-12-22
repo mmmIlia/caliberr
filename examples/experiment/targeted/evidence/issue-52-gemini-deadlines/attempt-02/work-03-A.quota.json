@@ -1,0 +1,24 @@
+{
+  "id": "sha256:964adbb5bfd95473473855d177636cda6119d0ef87b4f11618b3f872c7a09808",
+  "wall_ms": 139318,
+  "finished_unix": 1797969007,
+  "attempts": [
+    {
+      "route": "work-03-A",
+      "round": 1,
+      "send": 1,
+      "wire_hash": "sha256:af85dbbd27979446485b2854efde871da7272b94e4daaff2adfc5123c3f77182",
+      "status": "http_None",
+      "sent_unix_ms": 1797968867563,
+      "requested": 8192,
+      "input_accounted": 9227,
+      "wait_ms": 0,
+      "transport_ms": 139311
+    }
+  ],
+  "wait_ms": 0,
+  "stop_reason": null,
+  "remaining_requests": 55,
+  "remaining_daily_requests": 495,
+  "logical_rounds": 3
+}

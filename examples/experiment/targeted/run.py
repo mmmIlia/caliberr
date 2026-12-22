@@ -1489,8 +1489,12 @@ def _run_gemini_attempt(
     _write(output / "execution-plan.json", {**execution_plan, "id": hash_json(execution_plan)})
     started = time.monotonic()
     statuses: dict[str, str] = {}
+    recovery_order = any(entry["route"] == "work-04-A" for entry in prior) and any(
+        entry["round"] == 0 and entry["status"] == "http_200" for entry in prior
+    )
+    order = (*STRESS_ORDER[1:], STRESS_ORDER[0]) if recovery_order else STRESS_ORDER
     try:
-        for work in (*STRESS_ORDER[1:], STRESS_ORDER[0]):
+        for work in order:
             for arm in arms:
                 name = f"{work}-{arm}"
                 if arm == "B-prime":
