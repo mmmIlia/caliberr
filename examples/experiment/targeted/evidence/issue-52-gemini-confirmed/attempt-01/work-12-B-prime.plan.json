@@ -1,0 +1,73 @@
+{
+  "commit": "f119e6f9f7c1c07e4a7c758a61250564e698aa3e",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:aa319426ceb51ee8a7a4d2dcede8c02c2f1a5f618f09d8b883dd3e9ad51d1a94"
+  },
+  "manifest_hash": "sha256:2d02ba550470bb3df516910092065ada4783659edf13752f410d47de4fbe960a",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+  "prompt_version": "file-grading-4",
+  "max_calls": 3,
+  "max_requested_output_tokens": 24576,
+  "limits_per_minute": {
+    "requests": 15,
+    "input_tokens": 250000
+  },
+  "cases": {
+    "euler": {
+      "submission": "work-12",
+      "kind": "Правильное решение последовательным интегрированием с независимой обратной подстановкой.",
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "request_hash": "sha256:d946b3061f2e24b24e97d462d73f6b4fdfa250e1eac7c8e68b5fd422a03e143f",
+      "payload_hash": "sha256:09406845a1858a56153948cca7667e90081bfb132f6b01aeb5f454ed533f93e0",
+      "payload_bytes": 10470,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:b00c628687a8d25be441717740859e0237200156d24dc3ab096beb648318eeeb",
+      "estimated_input_tokens": 10743,
+      "prompt_hash": "sha256:ca426f05f56474c76472b9906fa589928af190c866b4268707decdfea212dbc8",
+      "rubric_hash": "sha256:1e2d62b027a73a81fd4caee7cbb6a0de0e3c33fef6ce09dd4fdb3f32e9dbc369",
+      "submission_hash": "sha256:c07fdbfe6bcfcfc6b140bf4d5cce6bbdd3b75576f8167bc7a85da52d352d6f25",
+      "strategy": "B-prime"
+    }
+  },
+  "min_request_spacing_ms": 4050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": true,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "euler"
+    ],
+    "cap": 24576,
+    "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+    "stress_work": "work-12",
+    "gemini": {
+      "model": "gemini-3.5-flash-lite",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      "effort": "medium",
+      "rpm": 15,
+      "input_tpm": 250000,
+      "rpd": 500,
+      "max_rounds": 48,
+      "max_sends": 60,
+      "output_per_round": 8192,
+      "backoff_seconds": [
+        30,
+        60
+      ]
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:8d6da7ee68a1b645f020fbd4da23012e303612a80c9c8d1864f7f9bdfbff9495"
+}

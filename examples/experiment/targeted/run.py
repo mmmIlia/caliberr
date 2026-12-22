@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
+from uuid import uuid4
 
 from caliberr.codec import InvalidContract, JSONValue, canonical_json, hash_json, load_json, to_wire
 from caliberr.diagnostics import _read, _write
@@ -871,7 +872,11 @@ class GeminiProvider(ChatCompletionsProvider):
                 if exc.status != 400 or self.quota.bad_requests >= 2:
                     self.quota.reason = f"Stopped after Gemini returned HTTP {exc.status}"
                 raise
-            except (AdapterError, TimeoutError):
+            except TimeoutError:
+                receipt["status"] = "timeout_unknown"
+                self.quota.reason = "Gemini transport timed out; remote outcome unknown"
+                raise
+            except AdapterError:
                 self.quota.reason = "Gemini transport unavailable"
                 raise
             finally:
@@ -1352,6 +1357,8 @@ def _run_gemini_attempt(
         expect(legacy is None, "The historical request is already imported")
         imported = saved["imported"]
         expected: dict[str, Any] = {**frozen, "imported": imported}
+        if "experiment" in saved:
+            expected["experiment"] = saved["experiment"]
         expect(
             saved == {**expected, "id": hash_json(expected)},
             "Gemini experiment profile or frozen inputs changed",
@@ -1389,7 +1396,7 @@ def _run_gemini_attempt(
                     "source_plan": old_plan["id"],
                 }
             )
-        saved = {**frozen, "imported": imported}
+        saved = {**frozen, "imported": imported, "experiment": uuid4().hex}
         saved["id"] = hash_json(saved)
         _write(catalog, saved)
     prior.extend(imported)
@@ -1474,7 +1481,7 @@ def _run_gemini_attempt(
                     if not sent
                     else "incomplete_dialogue"
                     if arm == "B-prime"
-                    and sent[-1]["status"] == "http_503"
+                    and (sent[-1]["status"] != "ok" or quota.reason is not None)
                     and any(item["status"] == "ok" for item in sent)
                     else rows[name]["status"]
                 )

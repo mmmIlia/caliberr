@@ -1,0 +1,491 @@
+{
+  "attempted_A": 1,
+  "A": {
+    "n": 0,
+    "vectors_correct": 0,
+    "correct_criteria": 0,
+    "criteria": 0,
+    "absolute_error_sum": null,
+    "mae": null
+  },
+  "paired_A": {
+    "n": 0,
+    "vectors_correct": 0,
+    "correct_criteria": 0,
+    "criteria": 0,
+    "absolute_error_sum": null,
+    "mae": null
+  },
+  "paired_B_prime": {
+    "n": 0,
+    "vectors_correct": 0,
+    "correct_criteria": 0,
+    "criteria": 0,
+    "absolute_error_sum": null,
+    "mae": null
+  },
+  "levels_fixed": null,
+  "levels_harmed": null,
+  "full_rescues": null,
+  "usage": {
+    "physical_sends": 2,
+    "usage_available": 0,
+    "unknown_input_reserve": 20788,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "cached_tokens": null,
+    "reasoning_tokens": null,
+    "transport_ms": 122059,
+    "wait_ms": 0,
+    "requested": 16384
+  },
+  "usage_A": {
+    "physical_sends": 2,
+    "usage_available": 0,
+    "unknown_input_reserve": 20788,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "cached_tokens": null,
+    "reasoning_tokens": null,
+    "transport_ms": 122059,
+    "wait_ms": 0,
+    "requested": 16384
+  },
+  "usage_B_prime": {
+    "physical_sends": 0,
+    "usage_available": 0,
+    "unknown_input_reserve": 0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "cached_tokens": null,
+    "reasoning_tokens": null,
+    "transport_ms": null,
+    "wait_ms": null,
+    "requested": null
+  },
+  "logical_rounds": 1,
+  "remaining_sends": 58,
+  "remaining_daily_requests": 498,
+  "stop_reason": "Gemini transport unavailable",
+  "tool_calls": [],
+  "calls": [
+    {
+      "status": "http_503",
+      "sent_unix_ms": 1797965696237,
+      "requested": 8192,
+      "input_accounted": 10394,
+      "wait_ms": 0,
+      "transport_ms": 2051,
+      "route": "work-04-A",
+      "round": 1,
+      "send": 1,
+      "wire_hash": "sha256:66cb5044e4aead537ca5a5621ebf2c55c8fd0fc133400f5e92018078e1575a84",
+      "source_plan": "sha256:5cef9c51543840fe97af637ec1b211b4396f45450ca92e383701f9f484ad7d2d"
+    },
+    {
+      "route": "work-04-A",
+      "round": 1,
+      "send": 2,
+      "wire_hash": "sha256:66cb5044e4aead537ca5a5621ebf2c55c8fd0fc133400f5e92018078e1575a84",
+      "status": "unknown",
+      "sent_unix_ms": 1797967603290,
+      "requested": 8192,
+      "input_accounted": 10394,
+      "wait_ms": 0,
+      "transport_ms": 120008
+    }
+  ],
+  "remaining": [
+    {
+      "submission": "work-10",
+      "route": "A",
+      "status": "not_sent"
+    },
+    {
+      "submission": "work-03",
+      "route": "A",
+      "status": "not_sent"
+    },
+    {
+      "submission": "work-07",
+      "route": "A",
+      "status": "not_sent"
+    },
+    {
+      "submission": "work-05",
+      "route": "A",
+      "status": "not_sent"
+    },
+    {
+      "submission": "work-01",
+      "route": "A",
+      "status": "not_sent"
+    },
+    {
+      "submission": "work-11",
+      "route": "A",
+      "status": "not_sent"
+    },
+    {
+      "submission": "work-09",
+      "route": "A",
+      "status": "not_sent"
+    },
+    {
+      "submission": "work-06",
+      "route": "A",
+      "status": "not_sent"
+    },
+    {
+      "submission": "work-12",
+      "route": "A",
+      "status": "not_sent"
+    },
+    {
+      "submission": "work-02",
+      "route": "A",
+      "status": "not_sent"
+    },
+    {
+      "submission": "work-08",
+      "route": "A",
+      "status": "not_sent"
+    }
+  ],
+  "table": [
+    {
+      "submission": "work-04",
+      "task": "taylor",
+      "expected_score": "5",
+      "expected_levels": [
+        "part",
+        "part",
+        "part",
+        "full"
+      ],
+      "A": {
+        "status": "technical_failure",
+        "score": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_timeout",
+        "report": "attempt-01/work-04-A/group-01/work-01/report.json"
+      },
+      "B_prime": {
+        "status": "no_complete_A",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "report": null
+      }
+    },
+    {
+      "submission": "work-10",
+      "task": "euler",
+      "expected_score": "6",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "report": null
+      },
+      "B_prime": {
+        "status": "no_complete_A",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "report": null
+      }
+    },
+    {
+      "submission": "work-03",
+      "task": "integral",
+      "expected_score": "5",
+      "expected_levels": [
+        "full",
+        "part",
+        "zero",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "report": null
+      },
+      "B_prime": {
+        "status": "no_complete_A",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "report": null
+      }
+    },
+    {
+      "submission": "work-07",
+      "task": "extrema",
+      "expected_score": "7",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "part"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "report": null
+      },
+      "B_prime": {
+        "status": "no_complete_A",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "report": null
+      }
+    },
+    {
+      "submission": "work-05",
+      "task": "taylor",
+      "expected_score": "3",
+      "expected_levels": [
+        "part",
+        "part",
+        "zero",
+        "part"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "report": null
+      },
+      "B_prime": {
+        "status": "no_complete_A",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "report": null
+      }
+    },
+    {
+      "submission": "work-01",
+      "task": "integral",
+      "expected_score": "6",
+      "expected_levels": [
+        "part",
+        "part",
+        "full",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "report": null
+      },
+      "B_prime": {
+        "status": "no_complete_A",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "report": null
+      }
+    },
+    {
+      "submission": "work-11",
+      "task": "euler",
+      "expected_score": "5",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "part"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "report": null
+      },
+      "B_prime": {
+        "status": "no_complete_A",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "report": null
+      }
+    },
+    {
+      "submission": "work-09",
+      "task": "extrema",
+      "expected_score": "6",
+      "expected_levels": [
+        "full",
+        "full",
+        "part",
+        "part"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "report": null
+      },
+      "B_prime": {
+        "status": "no_complete_A",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "report": null
+      }
+    },
+    {
+      "submission": "work-06",
+      "task": "taylor",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "report": null
+      },
+      "B_prime": {
+        "status": "no_complete_A",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "report": null
+      }
+    },
+    {
+      "submission": "work-12",
+      "task": "euler",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "report": null
+      },
+      "B_prime": {
+        "status": "no_complete_A",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "report": null
+      }
+    },
+    {
+      "submission": "work-02",
+      "task": "integral",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "report": null
+      },
+      "B_prime": {
+        "status": "no_complete_A",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "report": null
+      }
+    },
+    {
+      "submission": "work-08",
+      "task": "extrema",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "report": null
+      },
+      "B_prime": {
+        "status": "no_complete_A",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "report": null
+      }
+    }
+  ]
+}
