@@ -3,11 +3,15 @@
 import argparse
 import os
 import re
+import tempfile
 import time
+from collections.abc import Iterator
+from contextlib import contextmanager
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from caliberr.codec import hash_json, to_wire
+from caliberr.codec import canonical_json, hash_json, load_json, to_wire
 from caliberr.diagnostics import _read, _write
 from caliberr.direct import bytes_hash
 from caliberr.experiment import _FreeGroq, _FreeQuota, _QuotaStop
@@ -25,11 +29,50 @@ MANIFEST = ROOT / "inputs/manifest.json"
 MODEL = "openai/gpt-oss-20b"
 ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
 GOLD = ROOT / "gold.json"
+QWEN = "qwen/qwen3.8-27b"
+RETRY_REQUESTS = 8
+RETRY_OUTPUT = 46400
 
 
-def preflight() -> tuple[PreparedBatch, dict[str, Any]]:
-    batch = _prepare(MANIFEST, None, None)
+def wire_payload(payload: bytes, effort: str | None) -> bytes:
+    if effort is None:
+        return payload
+    body = load_json(payload.decode("utf-8"))
+    assert isinstance(body, dict)
+    body["reasoning_effort"] = effort
+    return canonical_json(body).encode()
+
+
+@contextmanager
+def selected_manifest(settings: dict[str, Any] | None) -> Iterator[Path]:
+    if settings is None:
+        yield MANIFEST
+        return
+    source = _read(MANIFEST)
+    tasks = set(settings["tasks"])
+    source["groups"] = [
+        group for group in source["groups"] if Path(group["task"]).parent.name in tasks
+    ]
+    expect(len(source["groups"]) == len(tasks), "Unknown or duplicate task")
+    source["model"]["model"] = settings["model"]
+    cap = settings["cap"]
+    source["model"]["max_output_tokens"] = cap
+    for group in source["groups"]:
+        group["tool_budget"]["max_output_tokens_total"] = cap
+    source["limits"] = {"max_calls": len(tasks), "max_output_tokens": cap * len(tasks)}
+    with tempfile.NamedTemporaryFile(dir=MANIFEST.parent, suffix=".json") as manifest:
+        manifest.write(canonical_json(source).encode())
+        manifest.flush()
+        yield Path(manifest.name)
+
+
+def preflight(
+    manifest: Path = MANIFEST,
+    settings: dict[str, Any] | None = None,
+) -> tuple[PreparedBatch, dict[str, Any]]:
+    batch = _prepare(manifest, None, None)
     gold = _read(GOLD)
+    model = settings["model"] if settings else MODEL
     cases = {}
     expect(
         1 <= batch.max_calls <= 8 and 1 <= batch.max_output_tokens <= 65536,
@@ -55,8 +98,8 @@ def preflight() -> tuple[PreparedBatch, dict[str, Any]]:
         )
         assert request is not None and isinstance(request.plan, ModelPlan)
         expect(
-            (request.plan.model.provider, request.plan.model.model) == ("groq", MODEL),
-            "Expected Groq GPT-OSS 20B",
+            (request.plan.model.provider, request.plan.model.model) == ("groq", model),
+            "Expected the approved Groq model",
         )
         cap = stage.budget.max_output_tokens_total
         expect(cap == request.plan.model.max_output_tokens, "Mismatched output limits")
@@ -67,8 +110,14 @@ def preflight() -> tuple[PreparedBatch, dict[str, Any]]:
             cap,
             terminal=SUBMIT_EVALUATION,
         )
-        # Same admission estimate as the existing pacing adapter, before it applies its clamp.
-        expect(cap + (len(payload) + 2) // 3 + 256 <= 8000, f"{task}: exceeds estimated TPM")
+        wire = wire_payload(payload, settings["effort"] if settings else None)
+        estimate = (len(wire) + 2) // 3 + 256
+        if settings and model == MODEL and settings["effort"] == "low":
+            # Anchor to the measured 1828 input tokens for the frozen rational request.
+            # Related inputs use the same schema; allow 230 extra tokens and scale
+            # increases over the recorded rational payload size conservatively.
+            estimate = 1828 + 230 + (max(0, len(wire) - 8412) + 2) // 3
+        expect(cap + estimate <= 8000, f"{task}: exceeds estimated TPM")
         label = gold[task]
         expect(
             set(label["levels"]) == {item.id for item in group.snapshot.rubric.criteria},
@@ -88,15 +137,28 @@ def preflight() -> tuple[PreparedBatch, dict[str, Any]]:
             "payload_hash": bytes_hash(payload),
             "payload_bytes": len(payload),
             "max_completion_tokens": cap,
-            "daily_reservation": len(payload) + 512 + cap,
+            "daily_reservation": len(wire) + 512 + cap,
         }
-    expect(set(cases) == set(gold), "Gold and scheduled population differ")
+        if settings:
+            cases[task]["wire_hash"] = bytes_hash(wire)
+            cases[task]["estimated_input_tokens"] = estimate
+    expect(
+        set(cases) == (set(settings["tasks"]) if settings else set(gold)),
+        "Gold and scheduled population differ",
+    )
     return batch, cases
 
 
-def prepare(path: Path, commit: str, daily: dict[str, int]) -> dict[str, Any]:
+def prepare(
+    path: Path,
+    commit: str,
+    daily: dict[str, int],
+    settings: dict[str, Any] | None = None,
+    prior: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
     expect(re.fullmatch(r"[a-f0-9]{40}", commit) is not None, "Expected an exact Git commit")
-    batch, cases = preflight()
+    with selected_manifest(settings) as manifest:
+        batch, cases = preflight(manifest, settings)
     expect(0 < batch.max_calls <= daily["remaining_requests"] <= 100, "Insufficient daily requests")
     expect(
         sum(c["daily_reservation"] for c in cases.values()) <= daily["remaining_tokens"] <= 200000,
@@ -107,7 +169,7 @@ def prepare(path: Path, commit: str, daily: dict[str, int]) -> dict[str, Any]:
         "package": _package(),
         "manifest_hash": batch.manifest_hash,
         "gold_hash": bytes_hash(GOLD.read_bytes()),
-        "model": MODEL,
+        "model": settings["model"] if settings else MODEL,
         "endpoint": ENDPOINT,
         "prompt_version": GRADING_PROMPT,
         "max_calls": batch.max_calls,
@@ -117,9 +179,40 @@ def prepare(path: Path, commit: str, daily: dict[str, int]) -> dict[str, Any]:
         "min_request_spacing_seconds": 61,
         "cases": cases,
     }
+    if settings:
+        attempts = [attempt for receipt in prior or [] for attempt in receipt["attempts"]]
+        expect(
+            batch.max_calls + len(attempts) <= RETRY_REQUESTS
+            and batch.max_output_tokens + sum(a["requested"] for a in attempts) <= RETRY_OUTPUT,
+            "Continuation would exceed the shared authorization",
+        )
+        plan["settings"] = settings
+        plan["prior_calls"] = len(attempts)
+        plan["prior_requested_output"] = sum(a["requested"] for a in attempts)
+        plan["not_before_unix"] = (
+            max((receipt["finished_unix"] for receipt in prior or []), default=0) + 61
+        )
     plan["id"] = hash_json(plan)
     _write(path, plan)
     return plan
+
+
+@dataclass(frozen=True)
+class DiagnosticGroq(_FreeGroq):
+    task: str = ""
+    effort: str | None = None
+    planned_hash: str = ""
+    wire_file: Path | None = None
+
+    def complete(self, payload: bytes, *, timeout_ms: int) -> bytes:
+        wire = wire_payload(payload, self.effort)
+        expect(bytes_hash(wire) == self.planned_hash, f"{self.task}: outgoing request differs")
+        if self.effort is not None:
+            assert self.wire_file is not None
+            # The stock recorder also keeps the unmodified staged request and its hash.
+            with self.wire_file.open("xb") as recorded:
+                recorded.write(wire)
+        return super().complete(wire, timeout_ms=timeout_ms)
 
 
 def run(plan: dict[str, Any], approved: str, output: Path) -> None:
@@ -129,7 +222,13 @@ def run(plan: dict[str, Any], approved: str, output: Path) -> None:
         "Plan hash differs",
     )
     expect(plan["package"] == _package(), "Installed package differs from the plan")
-    batch, cases = preflight()
+    with selected_manifest(plan.get("settings")) as manifest:
+        run_batch(plan, output, manifest)
+
+
+def run_batch(plan: dict[str, Any], output: Path, manifest: Path) -> None:
+    settings = plan.get("settings")
+    batch, cases = preflight(manifest, settings)
     expect(
         (batch.manifest_hash, cases, bytes_hash(GOLD.read_bytes()))
         == (plan["manifest_hash"], plan["cases"], plan["gold_hash"]),
@@ -141,21 +240,38 @@ def run(plan: dict[str, Any], approved: str, output: Path) -> None:
     key = os.environ.get("GROQ_API_KEY", "")
     expect(bool(key) and all(33 <= ord(c) <= 126 for c in key), "Missing Groq key")
     quota = _FreeQuota(plan["daily"], batch.max_calls, batch.max_output_tokens)
-    provider = _FreeGroq("groq", ENDPOINT, key, True, quota)
+    groups = {task: i for i, task in enumerate(cases, start=1)}
+
+    def provider(task: str, _: str) -> _FreeGroq:
+        if settings is None:
+            return _FreeGroq("groq", ENDPOINT, key, True, quota)
+        return DiagnosticGroq(
+            "groq",
+            ENDPOINT,
+            key,
+            True,
+            quota,
+            task,
+            settings["effort"],
+            cases[task]["wire_hash"],
+            output / f"group-{groups[task]:02}/work-01/grading/exchange-01.wire.json",
+        )
 
     def before_work() -> None:
-        if len(quota.attempts) == 1 and quota.attempts[0]["status"] != "ok":
+        if settings is None and len(quota.attempts) == 1 and quota.attempts[0]["status"] != "ok":
             quota.reason = "First substantive request failed at the provider"
         quota.before_work()
         if quota.last_sent is not None:
             quota._wait(quota.last_sent + 61 - time.monotonic())
+        elif settings:
+            quota._wait(plan["not_before_unix"] - time.time())
 
     started = time.monotonic()
     try:
         run_file_batch(
-            MANIFEST,
+            manifest,
             output,
-            provider_factory=lambda *_: provider,
+            provider_factory=provider,
             _expected=batch,
             _before_work=before_work,
         )
@@ -167,6 +283,7 @@ def run(plan: dict[str, Any], approved: str, output: Path) -> None:
             {
                 "id": plan["id"],
                 "wall_ms": int((time.monotonic() - started) * 1000),
+                **({"finished_unix": int(time.time()) + 1} if settings else {}),
                 **quota.record(),
             },
         )
@@ -214,6 +331,9 @@ def main() -> None:
     freeze.add_argument("--commit", required=True)
     freeze.add_argument("--remaining-requests", type=int, required=True)
     freeze.add_argument("--remaining-tokens", type=int, required=True)
+    freeze.add_argument("--profile", choices=("gpt-low", "qwen"))
+    freeze.add_argument("--selection", choices=("rational", "remaining"), default="rational")
+    freeze.add_argument("--prior-quota", type=Path, action="append", default=[])
     live = actions.add_parser("run")
     live.add_argument("--approve-plan", required=True)
     live.add_argument("--output", type=Path, required=True)
@@ -222,6 +342,19 @@ def main() -> None:
     offline.add_argument("--summary", type=Path, required=True)
     args = parser.parse_args()
     if args.action == "prepare":
+        settings = None
+        prior = [_read(path) for path in args.prior_quota]
+        if args.profile:
+            source = _read(MANIFEST)
+            tasks = [Path(g["task"]).parent.name for g in source["groups"]]
+            gpt = args.profile == "gpt-low"
+            settings = {
+                "model": MODEL if gpt else QWEN,
+                "effort": "low" if gpt else None,
+                "tasks": ["rational"] if args.selection == "rational" else tasks[1:],
+                "cap": 5800 if gpt else 4800,
+            }
+        expect(len({receipt["id"] for receipt in prior}) == len(prior), "Repeated quota record")
         print(
             prepare(
                 args.plan,
@@ -230,6 +363,8 @@ def main() -> None:
                     "remaining_requests": args.remaining_requests,
                     "remaining_tokens": args.remaining_tokens,
                 },
+                settings,
+                prior,
             )["id"]
         )
     elif args.action == "run":
