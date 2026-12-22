@@ -1,0 +1,81 @@
+{
+  "commit": "1131d2e11a47968e507927dea7048bc0fef2c622",
+  "order": [
+    "work-04",
+    "work-10",
+    "work-03",
+    "work-07",
+    "work-05",
+    "work-01",
+    "work-11",
+    "work-09",
+    "work-06",
+    "work-12",
+    "work-02",
+    "work-08"
+  ],
+  "caps": {
+    "A": 8192,
+    "B-prime": 24576
+  },
+  "initial_daily": {
+    "remaining_requests": 48,
+    "requests_per_minute": 5,
+    "input_tokens_per_minute": 65000
+  },
+  "wall_ms": 2063,
+  "cases": {
+    "work-04": {
+      "paired_route": "B-prime",
+      "paired_status": "A_not_complete",
+      "A": {
+        "task": "taylor",
+        "kind": "В обращении косинуса потерян один смешанный член при восьмой степени. Последующие вычисления согласованы с этим коэффициентом.",
+        "status": "technical_failure",
+        "expected_total": "5",
+        "submission": "work-04",
+        "total": null,
+        "expected_levels": [
+          "part",
+          "part",
+          "part",
+          "full"
+        ],
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "criteria": [
+          "log-series",
+          "product",
+          "limit",
+          "remainder"
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_error",
+        "report": "group-01/work-01/report.json"
+      },
+      "A_sent": 1
+    }
+  },
+  "attempts": [
+    {
+      "status": "http_503",
+      "sent_unix_ms": 1797965696237,
+      "requested": 8192,
+      "input_accounted": 10394,
+      "wait_ms": 0,
+      "transport_ms": 2051
+    }
+  ],
+  "wait_ms": 0,
+  "stop_reason": "Stopped after Gemini returned HTTP 503",
+  "remaining_requests": 47
+}

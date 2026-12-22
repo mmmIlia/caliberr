@@ -16,6 +16,7 @@ from caliberr.codec import hash_json
 from caliberr.direct import ChatCompletionsProvider, HTTPProviderError, bytes_hash
 from caliberr.file_batch import BatchIndex, BatchInputError, ProviderFactory, run_file_batch
 from caliberr.python_tool import PythonTool
+from caliberr.stage_definitions import GRADING_PROMPT, STRICT_CONTENT_GRADING_PROMPT
 from caliberr.tool_contracts import ToolResult
 from caliberr.tools_cli import ScriptedDialogue
 
@@ -96,6 +97,7 @@ class StageTests(unittest.TestCase):
         factory: ProviderFactory | None = None,
         image: str | None = None,
         catalog: Path | None = None,
+        grading_version: str = GRADING_PROMPT,
     ) -> BatchIndex:
         self.save()
         return run_file_batch(
@@ -104,6 +106,7 @@ class StageTests(unittest.TestCase):
             provider_factory=factory or self.provider,
             sandbox_image=image,
             tool_catalog=catalog,
+            grading_version=grading_version,
         )
 
     def cli(
@@ -290,6 +293,67 @@ class StageTests(unittest.TestCase):
                 else:
                     self.assertEqual(index.results[0].status, "technical_failure")
                     self.assertIsNone(result["analysis"]["scoring"])
+
+    def test_strict_content_grading_does_not_infer_omitted_fields(self) -> None:
+        self.options(("grading",))
+        self.group["solutions"] = ["slope/solutions/alternative.txt"]
+        terminal = json.loads(self.dialogues["slope", "alternative"][-1])
+        arguments = terminal["choices"][0]["message"]["tool_calls"][0]["function"]["arguments"]
+        decisions = json.loads(arguments)
+        for omit in (False, True):
+            with self.subTest(omit=omit):
+                if omit:
+                    del decisions["decisions"][0]["unresolved_reason"]
+                self.dialogues["slope", "alternative"] = (reply(decisions),)
+                name = f"strict-{omit}"
+                index = self.run_batch(name, grading_version=STRICT_CONTENT_GRADING_PROMPT)
+                (path,) = self.attempts(name, index)
+                payload = self.payload(path, "grading")
+                self.assertNotIn("tools", payload)
+                self.assertNotIn("tool_choice", payload)
+                self.assertNotIn("submit_evaluation", payload["messages"][0]["content"])
+                self.assertEqual(payload["response_format"], {"type": "json_object"})
+                result = read(path)["result"]["analysis"]
+                self.assertEqual(
+                    index.results[0].status, "technical_failure" if omit else "complete"
+                )
+                self.assertEqual(
+                    result["scoring"]["total"] if result["scoring"] else None,
+                    None if omit else "3.75",
+                )
+
+    def test_strict_content_grading_reserves_a_tool_free_final_request(self) -> None:
+        self.options(("grading",), {"grading"})
+        self.group["solutions"] = ["slope/solutions/alternative.txt"]
+        self.spec["model"]["provider"] = "gemini"
+        terminal = json.loads(self.dialogues["slope", "alternative"][-1])
+        arguments = terminal["choices"][0]["message"]["tool_calls"][0]["function"]["arguments"]
+        result = json.loads(reply(json.loads(arguments)))
+        math = json.loads(tool_call("python_execute", {"code": "print(12)"}))
+        call = math["choices"][0]["message"]["tool_calls"][0]
+        call["extra_content"] = {"google": {"thought_signature": "opaque"}}
+        math["model"] = "models/controlled-1"
+        with patch.object(
+            PythonTool, "execute", return_value=ToolResult("ok", "12\n", "", 0, FAKE_IMAGE, 1)
+        ) as compute:
+            index = self.run_batch(
+                "strict-python",
+                factory=lambda *_: ScriptedDialogue("gemini", (wire(math), wire(result))),
+                image=FAKE_IMAGE,
+                grading_version=STRICT_CONTENT_GRADING_PROMPT,
+            )
+        compute.assert_called_once()
+        (path,) = self.attempts("strict-python", index)
+        first = self.payload(path, "grading")
+        final = self.payload(path, "grading", 2)
+        self.assertEqual(names(first), ["python_execute"])
+        self.assertEqual(first["tool_choice"], "auto")
+        self.assertNotIn("tools", final)
+        self.assertNotIn("tool_choice", final)
+        self.assertEqual(final["messages"][3]["tool_calls"], [call])
+        self.assertEqual(final["messages"][4]["tool_call_id"], call["id"])
+        self.assertEqual(final["messages"][4]["name"], "python_execute")
+        self.assertEqual(index.results[0].status, "complete")
 
     def test_terminal_batch_is_exclusive_and_reserves_the_last_round(self) -> None:
         self.options(("grading",), {"grading"})

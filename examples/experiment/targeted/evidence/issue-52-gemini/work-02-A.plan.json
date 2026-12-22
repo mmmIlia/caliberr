@@ -1,0 +1,63 @@
+{
+  "commit": "1131d2e11a47968e507927dea7048bc0fef2c622",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:aa319426ceb51ee8a7a4d2dcede8c02c2f1a5f618f09d8b883dd3e9ad51d1a94"
+  },
+  "manifest_hash": "sha256:cf6ec3c2d1292b410c17de4c3963f49d921a22d4e4287c9e44eff7c7f7b5d070",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+  "prompt_version": "file-grading-4",
+  "max_calls": 1,
+  "max_requested_output_tokens": 8192,
+  "daily": {
+    "remaining_requests": 48,
+    "requests_per_minute": 5,
+    "input_tokens_per_minute": 65000
+  },
+  "limits_per_minute": {
+    "requests": 5,
+    "input_tokens": 65000
+  },
+  "cases": {
+    "integral": {
+      "submission": "work-02",
+      "kind": "Правильное решение в форме производной рациональной функции плюс простые дроби.",
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "request_hash": "sha256:5c71b10396282a418ec898766dc946ddec69e5f87c6d4cf99b54b0002486e7de",
+      "payload_hash": "sha256:b8d058afff9c1c4dea85d436f8bd3a5888c0f237f32a01df2d0a250c10e86bd6",
+      "payload_bytes": 8674,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:c4c8545b9ba50654cfa3675c3a7fac975f68ec6d60957f1303570f45b85a3a10",
+      "estimated_input_tokens": 9420,
+      "prompt_hash": "sha256:aa3f7e3bdd9cddcae3e2e785e7890c3e81ece0de8c445666b5bc006d3ccec366",
+      "rubric_hash": "sha256:f523d8ec5c547caace4fbf0e87d9a5cb6106a590b3c262383518afbe23055996",
+      "submission_hash": "sha256:4daae2b20a9fbfb7a33fdc23a0299f41963ba22c0ac0b7014965ebb1d56a0dd7"
+    }
+  },
+  "min_request_spacing_ms": 12050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "integral"
+    ],
+    "cap": 8192,
+    "image": null,
+    "stress_work": "work-02",
+    "gemini": true
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:282dd599e6239b1f3389f26285d77228297a92c75897826299c1a7e1348eadb2"
+}

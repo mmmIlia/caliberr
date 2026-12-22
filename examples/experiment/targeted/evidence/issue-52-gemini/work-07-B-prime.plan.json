@@ -1,0 +1,64 @@
+{
+  "commit": "1131d2e11a47968e507927dea7048bc0fef2c622",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:aa319426ceb51ee8a7a4d2dcede8c02c2f1a5f618f09d8b883dd3e9ad51d1a94"
+  },
+  "manifest_hash": "sha256:0749a6472503a739b6c1de814055e595a4be281b8fa0a82d77200aceb1023c8c",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+  "prompt_version": "file-grading-4",
+  "max_calls": 3,
+  "max_requested_output_tokens": 24576,
+  "daily": {
+    "remaining_requests": 48,
+    "requests_per_minute": 5,
+    "input_tokens_per_minute": 65000
+  },
+  "limits_per_minute": {
+    "requests": 5,
+    "input_tokens": 65000
+  },
+  "cases": {
+    "extrema": {
+      "submission": "work-07",
+      "kind": "Одна ошибка в точном значении отрицательного локального максимума меняет глобальное сравнение.",
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "request_hash": "sha256:88ce38d6482c38e376326d0b7da409fa4a01d4db7cf47d37bf2b78e1e0d2a8fb",
+      "payload_hash": "sha256:ad5dd9907704569fecda7012a2a0ad23d1f08434608bb998f6923fabddff922b",
+      "payload_bytes": 10575,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:ddf7cc665ea566de258211cbdc05eb82b71707145cd65839100dca7d1c2726d4",
+      "estimated_input_tokens": 10848,
+      "prompt_hash": "sha256:ca426f05f56474c76472b9906fa589928af190c866b4268707decdfea212dbc8",
+      "rubric_hash": "sha256:165ea3f72ea56a0083715e8cfa7697408c0be278a4f3a15ceba71737a9c9390f",
+      "submission_hash": "sha256:2cae7df4295aa2109cd07fe958dce45a4bff4ed4b28ae30ae19babcf738c21b6",
+      "strategy": "B-prime"
+    }
+  },
+  "min_request_spacing_ms": 12050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": true,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "extrema"
+    ],
+    "cap": 24576,
+    "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+    "stress_work": "work-07",
+    "gemini": true
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:9dc6984a0847098cd1f2aac2b208c78ef80bb6f81409c70c54804ba134c0b2e7"
+}

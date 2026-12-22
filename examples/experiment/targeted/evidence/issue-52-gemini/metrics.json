@@ -1,0 +1,361 @@
+{
+  "attempted_A": 1,
+  "complete_A": 0,
+  "A_technical_failures": 1,
+  "A_not_sent": 11,
+  "complete_pairs": 0,
+  "A_level_accuracy": null,
+  "A_full_vector_accuracy": null,
+  "A_absolute_errors": [],
+  "A_MAE": null,
+  "paired_MAE": null,
+  "criteria_fixed": null,
+  "criteria_harmed": null,
+  "full_rescues": null,
+  "tool_calls": 0,
+  "attempts": [
+    {
+      "status": "http_503",
+      "sent_unix_ms": 1797965696237,
+      "requested": 8192,
+      "input_accounted": 10394,
+      "wait_ms": 0,
+      "transport_ms": 2051
+    }
+  ],
+  "remaining": [
+    {
+      "submission": "work-10",
+      "route": "A",
+      "reason": "not_sent_after_http_503"
+    },
+    {
+      "submission": "work-03",
+      "route": "A",
+      "reason": "not_sent_after_http_503"
+    },
+    {
+      "submission": "work-07",
+      "route": "A",
+      "reason": "not_sent_after_http_503"
+    },
+    {
+      "submission": "work-05",
+      "route": "A",
+      "reason": "not_sent_after_http_503"
+    },
+    {
+      "submission": "work-01",
+      "route": "A",
+      "reason": "not_sent_after_http_503"
+    },
+    {
+      "submission": "work-11",
+      "route": "A",
+      "reason": "not_sent_after_http_503"
+    },
+    {
+      "submission": "work-09",
+      "route": "A",
+      "reason": "not_sent_after_http_503"
+    },
+    {
+      "submission": "work-06",
+      "route": "A",
+      "reason": "not_sent_after_http_503"
+    },
+    {
+      "submission": "work-12",
+      "route": "A",
+      "reason": "not_sent_after_http_503"
+    },
+    {
+      "submission": "work-02",
+      "route": "A",
+      "reason": "not_sent_after_http_503"
+    },
+    {
+      "submission": "work-08",
+      "route": "A",
+      "reason": "not_sent_after_http_503"
+    }
+  ],
+  "table": [
+    {
+      "submission": "work-04",
+      "task": "taylor",
+      "expected_score": "5",
+      "expected_levels": [
+        "part",
+        "part",
+        "part",
+        "full"
+      ],
+      "A": {
+        "status": "technical_failure",
+        "reason": "http_503_unavailable",
+        "score": null,
+        "levels": null
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "reason": "no_complete_A",
+        "score": null,
+        "levels": null
+      }
+    },
+    {
+      "submission": "work-10",
+      "task": "euler",
+      "expected_score": "6",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "reason": "stopped_after_http_503",
+        "score": null,
+        "levels": null
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "reason": "no_complete_A",
+        "score": null,
+        "levels": null
+      }
+    },
+    {
+      "submission": "work-03",
+      "task": "integral",
+      "expected_score": "5",
+      "expected_levels": [
+        "full",
+        "part",
+        "zero",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "reason": "stopped_after_http_503",
+        "score": null,
+        "levels": null
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "reason": "no_complete_A",
+        "score": null,
+        "levels": null
+      }
+    },
+    {
+      "submission": "work-07",
+      "task": "extrema",
+      "expected_score": "7",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "part"
+      ],
+      "A": {
+        "status": "not_sent",
+        "reason": "stopped_after_http_503",
+        "score": null,
+        "levels": null
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "reason": "no_complete_A",
+        "score": null,
+        "levels": null
+      }
+    },
+    {
+      "submission": "work-05",
+      "task": "taylor",
+      "expected_score": "3",
+      "expected_levels": [
+        "part",
+        "part",
+        "zero",
+        "part"
+      ],
+      "A": {
+        "status": "not_sent",
+        "reason": "stopped_after_http_503",
+        "score": null,
+        "levels": null
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "reason": "no_complete_A",
+        "score": null,
+        "levels": null
+      }
+    },
+    {
+      "submission": "work-01",
+      "task": "integral",
+      "expected_score": "6",
+      "expected_levels": [
+        "part",
+        "part",
+        "full",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "reason": "stopped_after_http_503",
+        "score": null,
+        "levels": null
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "reason": "no_complete_A",
+        "score": null,
+        "levels": null
+      }
+    },
+    {
+      "submission": "work-11",
+      "task": "euler",
+      "expected_score": "5",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "part"
+      ],
+      "A": {
+        "status": "not_sent",
+        "reason": "stopped_after_http_503",
+        "score": null,
+        "levels": null
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "reason": "no_complete_A",
+        "score": null,
+        "levels": null
+      }
+    },
+    {
+      "submission": "work-09",
+      "task": "extrema",
+      "expected_score": "6",
+      "expected_levels": [
+        "full",
+        "full",
+        "part",
+        "part"
+      ],
+      "A": {
+        "status": "not_sent",
+        "reason": "stopped_after_http_503",
+        "score": null,
+        "levels": null
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "reason": "no_complete_A",
+        "score": null,
+        "levels": null
+      }
+    },
+    {
+      "submission": "work-06",
+      "task": "taylor",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "reason": "stopped_after_http_503",
+        "score": null,
+        "levels": null
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "reason": "no_complete_A",
+        "score": null,
+        "levels": null
+      }
+    },
+    {
+      "submission": "work-12",
+      "task": "euler",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "reason": "stopped_after_http_503",
+        "score": null,
+        "levels": null
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "reason": "no_complete_A",
+        "score": null,
+        "levels": null
+      }
+    },
+    {
+      "submission": "work-02",
+      "task": "integral",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "reason": "stopped_after_http_503",
+        "score": null,
+        "levels": null
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "reason": "no_complete_A",
+        "score": null,
+        "levels": null
+      }
+    },
+    {
+      "submission": "work-08",
+      "task": "extrema",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "reason": "stopped_after_http_503",
+        "score": null,
+        "levels": null
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "reason": "no_complete_A",
+        "score": null,
+        "levels": null
+      }
+    }
+  ]
+}

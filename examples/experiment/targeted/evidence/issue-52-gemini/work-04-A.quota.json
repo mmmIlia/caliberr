@@ -1,0 +1,18 @@
+{
+  "id": "sha256:5cef9c51543840fe97af637ec1b211b4396f45450ca92e383701f9f484ad7d2d",
+  "wall_ms": 2058,
+  "finished_unix": 1797965699,
+  "attempts": [
+    {
+      "status": "http_503",
+      "sent_unix_ms": 1797965696237,
+      "requested": 8192,
+      "input_accounted": 10394,
+      "wait_ms": 0,
+      "transport_ms": 2051
+    }
+  ],
+  "wait_ms": 0,
+  "stop_reason": "Stopped after Gemini returned HTTP 503",
+  "remaining_requests": 47
+}

@@ -1,0 +1,63 @@
+{
+  "commit": "1131d2e11a47968e507927dea7048bc0fef2c622",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:aa319426ceb51ee8a7a4d2dcede8c02c2f1a5f618f09d8b883dd3e9ad51d1a94"
+  },
+  "manifest_hash": "sha256:78dfbb7a2ad5f0b76b29744edd4630a8c8545f248edc5650532c8517f932ed41",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+  "prompt_version": "file-grading-4",
+  "max_calls": 1,
+  "max_requested_output_tokens": 8192,
+  "daily": {
+    "remaining_requests": 48,
+    "requests_per_minute": 5,
+    "input_tokens_per_minute": 65000
+  },
+  "limits_per_minute": {
+    "requests": 5,
+    "input_tokens": 65000
+  },
+  "cases": {
+    "euler": {
+      "submission": "work-12",
+      "kind": "Правильное решение последовательным интегрированием с независимой обратной подстановкой.",
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "request_hash": "sha256:d946b3061f2e24b24e97d462d73f6b4fdfa250e1eac7c8e68b5fd422a03e143f",
+      "payload_hash": "sha256:cca45d4c6dd291567b2dd5770788698841487a37c85aa502dc2b248069876826",
+      "payload_bytes": 8820,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:18afc4bf0fa8836fe0626e0e4a77b6bbb56582f9d6c61baa3d67971b930e133e",
+      "estimated_input_tokens": 9566,
+      "prompt_hash": "sha256:aa3f7e3bdd9cddcae3e2e785e7890c3e81ece0de8c445666b5bc006d3ccec366",
+      "rubric_hash": "sha256:1e2d62b027a73a81fd4caee7cbb6a0de0e3c33fef6ce09dd4fdb3f32e9dbc369",
+      "submission_hash": "sha256:c07fdbfe6bcfcfc6b140bf4d5cce6bbdd3b75576f8167bc7a85da52d352d6f25"
+    }
+  },
+  "min_request_spacing_ms": 12050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "euler"
+    ],
+    "cap": 8192,
+    "image": null,
+    "stress_work": "work-12",
+    "gemini": true
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:bb2db9fbdf57031148123429ce27a4a489927bddbd409f487a2d56a2327405f7"
+}
