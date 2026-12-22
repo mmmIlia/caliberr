@@ -16,7 +16,11 @@ from caliberr.codec import hash_json
 from caliberr.direct import ChatCompletionsProvider, HTTPProviderError, bytes_hash
 from caliberr.file_batch import BatchIndex, BatchInputError, ProviderFactory, run_file_batch
 from caliberr.python_tool import PythonTool
-from caliberr.stage_definitions import GRADING_PROMPT, STRICT_CONTENT_GRADING_PROMPT
+from caliberr.stage_definitions import (
+    GRADING_PROMPT,
+    RECOVERABLE_GRADING_PROMPT,
+    STRICT_CONTENT_GRADING_PROMPT,
+)
 from caliberr.tool_contracts import ToolResult
 from caliberr.tools_cli import ScriptedDialogue
 
@@ -354,6 +358,58 @@ class StageTests(unittest.TestCase):
         self.assertEqual(final["messages"][4]["tool_call_id"], call["id"])
         self.assertEqual(final["messages"][4]["name"], "python_execute")
         self.assertEqual(index.results[0].status, "complete")
+
+    def test_content_grading_recovers_only_from_execution_error_in_v5(self) -> None:
+        self.options(("grading",), {"grading"})
+        self.group["solutions"] = ["slope/solutions/alternative.txt"]
+        self.group["tool_budget"].update(
+            max_rounds=3, max_tool_calls=2, max_output_tokens_total=3072
+        )
+        terminal = json.loads(self.dialogues["slope", "alternative"][-1])
+        args = terminal["choices"][0]["message"]["tool_calls"][0]["function"]["arguments"]
+        fail = tool_call("python_execute", {"code": "x"}, "first")
+        retry = tool_call("python_execute", {"code": "print(12)"}, "second")
+        final = reply(json.loads(args))
+        ordinary = ToolResult("execution_error", "", "NameError: x", 12, FAKE_IMAGE, 1)
+        success = ToolResult("ok", "12\n", "", 0, FAKE_IMAGE, 1)
+        fatal = ToolResult("timeout", "", "", None, FAKE_IMAGE, 1)
+        for name, version, responses, results, total in (
+            (
+                "retry",
+                RECOVERABLE_GRADING_PROMPT,
+                (fail, retry, final),
+                (ordinary, success),
+                "3.75",
+            ),
+            ("finish", RECOVERABLE_GRADING_PROMPT, (fail, final), (ordinary,), "3.75"),
+            ("fatal", RECOVERABLE_GRADING_PROMPT, (fail, final), (fatal,), None),
+            ("legacy", STRICT_CONTENT_GRADING_PROMPT, (fail, final), (ordinary,), None),
+        ):
+            with self.subTest(name=name):
+                self.dialogues["slope", "alternative"] = responses
+                with patch.object(PythonTool, "execute", side_effect=results) as compute:
+                    index = self.run_batch(name, image=FAKE_IMAGE, grading_version=version)
+                self.assertEqual(compute.call_count, len(results))
+                (path,) = self.attempts(name, index)
+                result = read(path)["result"]
+                score = result["analysis"]["scoring"]
+                self.assertEqual(score["total"] if score else None, total)
+                exchanges = result["stages"][0]["exchanges"]
+                if total is None:
+                    self.assertEqual(len(exchanges), 1)
+                    self.assertEqual(result["failure"], "grading:tool_failure_during_dialogue")
+                    continue
+                second = self.payload(path, "grading", 2)
+                tool_message = second["messages"][-1]
+                self.assertEqual(tool_message["tool_call_id"], "first")
+                body = json.loads(tool_message["content"])
+                self.assertEqual(body["status"], "execution_error")
+                self.assertEqual(body["stderr"], "NameError: x")
+                if name == "retry":
+                    third = self.payload(path, "grading", 3)
+                    self.assertNotIn("tools", third)
+                    self.assertEqual(third["messages"][-1]["tool_call_id"], "second")
+                    self.assertEqual(json.loads(third["messages"][-1]["content"])["stdout"], "12\n")
 
     def test_terminal_batch_is_exclusive_and_reserves_the_last_round(self) -> None:
         self.options(("grading",), {"grading"})
