@@ -920,6 +920,7 @@ def run_file_batch(
     sandbox_image: str | None = None,
     tool_catalog: Path | None = None,
     _expected: PreparedBatch | None = None,
+    _before_work: Callable[[], None] | None = None,
 ) -> BatchIndex:
     """Prepare a bounded batch, then run one independent evaluation per file.
 
@@ -1011,6 +1012,8 @@ def run_file_batch(
             strategy_hash = str(strategy["hash"])
             _write_json(directory / "stage-plan.json", strategy)
         for j, work in enumerate(group.works, start=1):
+            if _before_work is not None:
+                _before_work()
             attempt = directory / f"work-{j:02}"
             attempt.mkdir()
             context = group.snapshot

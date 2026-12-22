@@ -13,11 +13,13 @@ from typing import Any
 from unittest.mock import patch
 
 from caliberr.diagnostics import _read
-from caliberr.experiment import comparison, main
+from caliberr.direct import HTTPProviderError
+from caliberr.experiment import _FreeQuota, _QuotaStop, comparison, main
 from caliberr.experiment_metrics import summarize
 from caliberr.experiment_plan import prepare, verified_plan
 from caliberr.experiment_records import read_execution
 from caliberr.file_batch import run_file_batch
+from caliberr.models import AdapterError
 from caliberr.python_tool import PythonTool
 from caliberr.tool_contracts import ToolResult
 from caliberr.tools_cli import ScriptedDialogue
@@ -42,6 +44,88 @@ class ExperimentTests(unittest.TestCase):
         self.root = Path(temp.name).resolve()
         self.output = self.root / "run"
         self.cli_args = ["--corpus", str(CORPUS), "--output", str(self.output)]
+
+    def test_quota_limited_test_uses_paired_frozen_subsets(self) -> None:
+        config = _read(CONFIG / "live-six.json")
+        config["arms"] = list("ABCD")
+        config["rounds"].update(B=2, D=3)
+        path = self.root / "main-test.json"
+        for sample in (12, 9, 6):
+            output = self.root / f"test-{sample}"
+            config["test_sample"] = sample
+            config["free_daily"] = {"remaining_requests": 8 * sample, "remaining_tokens": 200000}
+            config["aggregate_limits"] = {
+                "max_calls": 8 * sample,
+                "max_output_tokens": 4 * sample * 8192,
+            }
+            write(path, config)
+            plan = prepare(CORPUS, path, output, commit=COMMIT, image=FAKE_IMAGE, catalog=CATALOG)
+            self.assertEqual(plan["split_order"], ["test"])
+            self.assertEqual(plan["upper_bound"], config["aggregate_limits"])
+            self.assertFalse(any((output / "inputs").glob("dev-*.json")))
+            verified, corpus, _ = verified_plan(CORPUS, output)
+            self.assertEqual(verified, plan)
+            result = comparison(output, "test", plan, corpus)
+            self.assertEqual((result["selected_works"], result["frozen_works"]), (sample, 12))
+            self.assertEqual(result["summary"]["arms"]["A"]["coverage"]["missing"], sample)
+            work_numbers = {
+                row["task_id"]: [
+                    int(item["submission_id"][-2:])
+                    for item in result["rows"]
+                    if item["task_id"] == row["task_id"]
+                ]
+                for row in result["rows"]
+            }
+            if sample == 6:
+                self.assertEqual(
+                    work_numbers, {"ai-fun": [1, 4], "aiv-complex": [1, 3], "b1-int": [1, 3]}
+                )
+            else:
+                self.assertEqual(
+                    list(work_numbers.values()), [[1, 2, 3, 4] if sample == 12 else [1, 3, 4]] * 3
+                )
+            for arm in "ABCD":
+                self.assertEqual(
+                    {
+                        group["task"]: [int(work["id"][-2:]) for work in group["works"]]
+                        for group in plan["schedules"]["test"][arm]["groups"]
+                    },
+                    work_numbers,
+                )
+
+    def test_free_quota_credits_usage_and_stops_without_retry(self) -> None:
+        quota = _FreeQuota({"remaining_requests": 2, "remaining_tokens": 20000}, 2, 8192)
+        payload = b'{"max_completion_tokens":4096}'
+        clock = [100.0]
+
+        def wait(seconds: float) -> None:
+            clock[0] += seconds
+
+        def complete(body: bytes, timeout: int) -> bytes:
+            self.assertEqual(body, payload)
+            self.assertGreater(timeout, 0)
+            return b'{"usage":{"prompt_tokens":1000,"completion_tokens":520}}'
+
+        def reject(body: bytes, timeout: int) -> bytes:
+            raise HTTPProviderError(429, b'{"error":{"message":"quota"}}')
+
+        with (
+            patch("caliberr.experiment.time.monotonic", side_effect=lambda: clock[0]),
+            patch("caliberr.experiment.time.sleep", side_effect=wait),
+        ):
+            quota.complete(complete, payload, 30000)
+            self.assertEqual(quota.tokens_left, 18480)
+            self.assertEqual(quota.attempts[0]["reported"], 1520)
+            with self.assertRaises(HTTPProviderError):
+                quota.complete(reject, payload, 30000)
+            self.assertGreaterEqual(quota.wait_ms, 6099)
+            self.assertEqual(quota.attempts[1]["status"], "http_429")
+            self.assertEqual(quota.attempts[1]["charged"], 4096 + 512 + len(payload))
+            with self.assertRaises(_QuotaStop):
+                quota.before_work()
+            with self.assertRaises(AdapterError):
+                quota.complete(complete, payload, 30000)
+            self.assertEqual(len(quota.attempts), 2)
 
     def test_preflight_caps_and_live_gate_without_reading_key(self) -> None:
         for i, (name, calls, tokens) in enumerate(
