@@ -1,0 +1,59 @@
+{
+  "commit": "a18dcf22c12f1f706977698be560f20dfe542fd6",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:adfb9d0dd18d768a791c3dd5c9918196d2a1edf4822cbef3842c689b9a92185d"
+  },
+  "manifest_hash": "sha256:1fd1d8b09e826fcf94d7570bff62253a7fdbe88c26acd0db686baa347f598b63",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-3",
+  "max_calls": 1,
+  "max_requested_output_tokens": 4490,
+  "daily": {
+    "remaining_requests": 50,
+    "remaining_tokens": 31481
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "extrema": {
+      "submission": "work-09",
+      "kind": "Потерян знак знаменателя слева; отдельная ошибка при численном значении правого минимума.",
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "request_hash": "sha256:669327c21befd857e849dfd02fbf618262f741cbd03f316fd5bd0130378aaac2",
+      "payload_hash": "sha256:c68d0b524ce2dcee86557f16ac4ccffecc524c734956b5a9cb5c76c990400486",
+      "payload_bytes": 9734,
+      "max_completion_tokens": 4490,
+      "daily_reservation": 8000,
+      "wire_hash": "sha256:993c8b13a233c588e675cdcb6e9575d2c399ccd2fce26d73e23db5e51d622359",
+      "estimated_input_tokens": 3510
+    }
+  },
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "openai/gpt-oss-120b",
+    "effort": "medium",
+    "tasks": [
+      "extrema"
+    ],
+    "cap": 4490,
+    "image": null,
+    "stress_work": "work-09"
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:8a17ffd943b19959857b0c1282bb0503eb99cb0257cb46c4a206330e5d41c8ab"
+}

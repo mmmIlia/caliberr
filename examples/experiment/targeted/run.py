@@ -822,7 +822,10 @@ def run_phase_four(
         "Installed package differs from the previous 120B run",
     )
     expect(not works or stress, "Addressed work selection requires stress-v1")
-    expect(not prior_a or (stress and works and len(works) == 1), "Select one work for --prior-a")
+    expect(
+        prior_a is None or (stress and works is not None and len(works) == 1),
+        "Select one work for --prior-a",
+    )
     expect(0 < daily["remaining_requests"] <= 100, "Invalid daily request allowance")
     expect(0 < daily["remaining_tokens"] <= 200000, "Invalid daily token allowance")
     task_for = (
@@ -899,6 +902,18 @@ def run_phase_four(
                         and prior_plan["settings"] == plan["settings"]
                         and case["submission"] == work,
                         "Previous A does not identify this frozen request",
+                    )
+                    (previous,) = summary["rows"]
+                    paired_quota = prior_a.with_name(f"{work}-{route}.quota.json")
+                    expect(
+                        previous["submission"] == work
+                        and previous["status"] == "complete"
+                        and previous["levels"] != previous["expected_levels"],
+                        "Previous A must be complete with a mismatched criterion vector",
+                    )
+                    expect(
+                        not paired_quota.exists() or not _read(paired_quota)["attempts"],
+                        "Paired strategy already sent a request for this work",
                     )
                     record["prior_a_plan_id"] = summary["plan_id"]
                 else:

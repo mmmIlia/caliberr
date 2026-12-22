@@ -1,0 +1,59 @@
+{
+  "commit": "a18dcf22c12f1f706977698be560f20dfe542fd6",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:adfb9d0dd18d768a791c3dd5c9918196d2a1edf4822cbef3842c689b9a92185d"
+  },
+  "manifest_hash": "sha256:c8922a5d16b65d1ec2488707e17d6ab8f75dc90b9768bb17141a60497a4edc03",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-3",
+  "max_calls": 1,
+  "max_requested_output_tokens": 4205,
+  "daily": {
+    "remaining_requests": 50,
+    "remaining_tokens": 31481
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "taylor": {
+      "submission": "work-06",
+      "kind": "Правильная композиция через производную логарифма, коэффициентное деление и точное чётное произведение.",
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "request_hash": "sha256:6521d28d5276b082beea70293822532a4dd80557ee8e729bb4c97c1aee233071",
+      "payload_hash": "sha256:1fe856ae163df76a455968908154121bfdde831228f7364e21e58db5c9bb8239",
+      "payload_bytes": 10589,
+      "max_completion_tokens": 4205,
+      "daily_reservation": 8000,
+      "wire_hash": "sha256:befc8b6181ae49a88789a4b973c6beccbd25d82c3cc3393d24d85a415f1fa0ac",
+      "estimated_input_tokens": 3795
+    }
+  },
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "openai/gpt-oss-120b",
+    "effort": "medium",
+    "tasks": [
+      "taylor"
+    ],
+    "cap": 4205,
+    "image": null,
+    "stress_work": "work-06"
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:ea86ae8cdbac05d46e27a7a60bbab52da16d17b0e5e03a286137f4eeb6e15e84"
+}

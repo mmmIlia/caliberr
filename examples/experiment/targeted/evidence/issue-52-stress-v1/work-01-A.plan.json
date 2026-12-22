@@ -1,0 +1,59 @@
+{
+  "commit": "a18dcf22c12f1f706977698be560f20dfe542fd6",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:adfb9d0dd18d768a791c3dd5c9918196d2a1edf4822cbef3842c689b9a92185d"
+  },
+  "manifest_hash": "sha256:cedad08c3eb8b6efad06ca06f266f6c30bef4387a035426f630cf49edd808fae",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-3",
+  "max_calls": 1,
+  "max_requested_output_tokens": 4711,
+  "daily": {
+    "remaining_requests": 50,
+    "remaining_tokens": 31481
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "integral": {
+      "submission": "work-01",
+      "kind": "Две ошибки знака компенсируются. Проверка F отделена от проверки вывода F.",
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "request_hash": "sha256:2f354438531106dce542cf22e55269a3ba0124157f16e75a919dcea9e77255a8",
+      "payload_hash": "sha256:b9265a365c90f4300b28a8d2359a42e2e47dc374d7a3de5201cae9e13337674d",
+      "payload_bytes": 9069,
+      "max_completion_tokens": 4711,
+      "daily_reservation": 8000,
+      "wire_hash": "sha256:554fc82a9662d4b439580cabd066225ace5fce774c04a5a8bcc1b4a105ea295c",
+      "estimated_input_tokens": 3289
+    }
+  },
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "openai/gpt-oss-120b",
+    "effort": "medium",
+    "tasks": [
+      "integral"
+    ],
+    "cap": 4711,
+    "image": null,
+    "stress_work": "work-01"
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:d2f6097ae7c404a62082382b97a2961c52d938ed54bb8aeb2cc8576ae79133f2"
+}

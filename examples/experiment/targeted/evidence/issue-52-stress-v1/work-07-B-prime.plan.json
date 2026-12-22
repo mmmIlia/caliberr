@@ -1,0 +1,61 @@
+{
+  "commit": "a18dcf22c12f1f706977698be560f20dfe542fd6",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:adfb9d0dd18d768a791c3dd5c9918196d2a1edf4822cbef3842c689b9a92185d"
+  },
+  "manifest_hash": "sha256:d4e88f6a01c83efdcbf8fba90052c251175a098c03e6aef0e7b563168665c4f6",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-3",
+  "max_calls": 3,
+  "max_requested_output_tokens": 9000,
+  "daily": {
+    "remaining_requests": 50,
+    "remaining_tokens": 31481
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "extrema": {
+      "submission": "work-07",
+      "kind": "Одна ошибка в точном значении отрицательного локального максимума меняет глобальное сравнение.",
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "request_hash": "sha256:f05670b19987184bfac82109ebc5fed0d1236c00a4c4b4b2b85997985ac7e753",
+      "payload_hash": "sha256:8c6e2e43badff724c771a4cc54a76abe77a89a12e88a4af256b0ef3aa25e8557",
+      "payload_bytes": 10370,
+      "max_completion_tokens": 3000,
+      "daily_reservation": 6960,
+      "wire_hash": "sha256:bf67fdab10635b8edaf5c50757375aa7f8e5a6cbfb95e5d98d1567e6e2bc96d5",
+      "estimated_input_tokens": 3960,
+      "strategy": "B-prime"
+    }
+  },
+  "delegation_hash": "sha256:4700eb0922fe018ab036f0eab8cfeffa53ad65a3f889b82ef74723b4e0f96e98",
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": true,
+    "model": "openai/gpt-oss-120b",
+    "effort": "medium",
+    "tasks": [
+      "extrema"
+    ],
+    "cap": 9000,
+    "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+    "stress_work": "work-07"
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:05adfa2ebda61b599a2135515f4e3bc7fae72acd54db60a4e22108a0e7c9b076"
+}

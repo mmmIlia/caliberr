@@ -1,0 +1,59 @@
+{
+  "commit": "a18dcf22c12f1f706977698be560f20dfe542fd6",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:adfb9d0dd18d768a791c3dd5c9918196d2a1edf4822cbef3842c689b9a92185d"
+  },
+  "manifest_hash": "sha256:2269635326727cf2b5c5af27f6f72c61e348c10a4c64fe84d88636c7d5fd0190",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-3",
+  "max_calls": 1,
+  "max_requested_output_tokens": 4655,
+  "daily": {
+    "remaining_requests": 50,
+    "remaining_tokens": 31481
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "integral": {
+      "submission": "work-03",
+      "kind": "Пропущен арктангенс; формальная проверка снова теряет тот же член при сокращении.",
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "request_hash": "sha256:2c9e4fdbe7fa40ed19f9cb9494c7d71cd1e0eb0e21d988c8aededcc38d0bdf75",
+      "payload_hash": "sha256:84fb49d5c3e7fc448dd49fae3cda5b811c1d6d701ae4ea2fe7b5ada829cd7cae",
+      "payload_bytes": 9238,
+      "max_completion_tokens": 4655,
+      "daily_reservation": 8000,
+      "wire_hash": "sha256:366804b6832c9a8658f415db657e6ec24b29b52684a4ab02f88015f63c88c5ca",
+      "estimated_input_tokens": 3345
+    }
+  },
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "openai/gpt-oss-120b",
+    "effort": "medium",
+    "tasks": [
+      "integral"
+    ],
+    "cap": 4655,
+    "image": null,
+    "stress_work": "work-03"
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:101bbd6b58d92a7719955c46ad8f8e6cd41ff5c4712ef83c83a4589dcb2f2fef"
+}

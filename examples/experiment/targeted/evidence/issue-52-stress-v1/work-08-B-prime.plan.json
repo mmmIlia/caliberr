@@ -1,0 +1,61 @@
+{
+  "commit": "a18dcf22c12f1f706977698be560f20dfe542fd6",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:adfb9d0dd18d768a791c3dd5c9918196d2a1edf4822cbef3842c689b9a92185d"
+  },
+  "manifest_hash": "sha256:1f1c4c7a77c38ee7e9318eec0c59334028052ad91b26ec6c582964af408089de",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-3",
+  "max_calls": 3,
+  "max_requested_output_tokens": 9000,
+  "daily": {
+    "remaining_requests": 50,
+    "remaining_tokens": 31481
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "extrema": {
+      "submission": "work-08",
+      "kind": "Правильное точное сравнение с рациональной оценкой логарифма.",
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "request_hash": "sha256:de850d1143c2db251e33287b4e93e33ab14bbcde7b022ff0cfd5661569e29bf7",
+      "payload_hash": "sha256:8887f461d4345f87d2fcb1a7ee8bc4a1091ba0f3de859aeb678505f36a8b6fb1",
+      "payload_bytes": 10923,
+      "max_completion_tokens": 3000,
+      "daily_reservation": 7144,
+      "wire_hash": "sha256:e34416287a9292c90e5c55adfeb1e7d3a73e7ecf861c97062852b94b0e51412f",
+      "estimated_input_tokens": 4144,
+      "strategy": "B-prime"
+    }
+  },
+  "delegation_hash": "sha256:4700eb0922fe018ab036f0eab8cfeffa53ad65a3f889b82ef74723b4e0f96e98",
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": true,
+    "model": "openai/gpt-oss-120b",
+    "effort": "medium",
+    "tasks": [
+      "extrema"
+    ],
+    "cap": 9000,
+    "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+    "stress_work": "work-08"
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:1697a6807f6de07b9281050670092e736f421fd065c9805818512a9ac018e473"
+}

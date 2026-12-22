@@ -1,0 +1,60 @@
+{
+  "plan_id": "sha256:866b7337c8d42b884875d1bf895bc8344e2437229b5d40d3d09a8964269ef5dd",
+  "rows": [
+    {
+      "task": "extrema",
+      "kind": "Одна ошибка в точном значении отрицательного локального максимума меняет глобальное сравнение.",
+      "status": "technical_failure",
+      "expected_total": "7",
+      "submission": "work-07",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "part"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_error",
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:866b7337c8d42b884875d1bf895bc8344e2437229b5d40d3d09a8964269ef5dd",
+    "wall_ms": 60806,
+    "finished_unix": 1797954216,
+    "attempts": [
+      {
+        "status": "http_400",
+        "requested": 4507,
+        "reported": null,
+        "charged": 8000,
+        "cached_prompt_tokens": 0,
+        "wait_ms": 0,
+        "transport_ms": 1617
+      }
+    ],
+    "wait_ms": 59169,
+    "stop_reason": null,
+    "remaining_requests": 46,
+    "remaining_tokens": 1337,
+    "remaining_requested_output_tokens": 165685
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "commit": "a18dcf22c12f1f706977698be560f20dfe542fd6",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:adfb9d0dd18d768a791c3dd5c9918196d2a1edf4822cbef3842c689b9a92185d"
+  },
+  "manifest_hash": "sha256:ebdd41450fc0016fe583092f2daa3edddaae18640769e4b8d8efb3ab92367bd7",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-3",
+  "max_calls": 1,
+  "max_requested_output_tokens": 4487,
+  "daily": {
+    "remaining_requests": 50,
+    "remaining_tokens": 31481
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "euler": {
+      "submission": "work-10",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "request_hash": "sha256:9e24411e015b62ecca8fdf7313dae553cfe6d80c39d56b6035581bbbc6481553",
+      "payload_hash": "sha256:1d52db5f26e787793ea6473c710fe5a657169bcf68e174a7e7522b14ee17b95c",
+      "payload_bytes": 9742,
+      "max_completion_tokens": 4487,
+      "daily_reservation": 8000,
+      "wire_hash": "sha256:f0510b4f64623433ed5f8857498ed585b06961227483cbed665a2b4a6e4a58b1",
+      "estimated_input_tokens": 3513
+    }
+  },
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "openai/gpt-oss-120b",
+    "effort": "medium",
+    "tasks": [
+      "euler"
+    ],
+    "cap": 4487,
+    "image": null,
+    "stress_work": "work-10"
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:71a3cada4c60754f951328aa61779591c6aac63d4b3d37658e0594c144764acb"
+}

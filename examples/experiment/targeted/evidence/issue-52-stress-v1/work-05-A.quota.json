@@ -1,0 +1,11 @@
+{
+  "id": "sha256:2c8619b727de310df883eabbdd741607861d5a0400f9ab3532714c1acfafa2f3",
+  "wall_ms": 65045,
+  "finished_unix": 1797954281,
+  "attempts": [],
+  "wait_ms": 65031,
+  "stop_reason": "Free daily budget has insufficient headroom for the next request",
+  "remaining_requests": 46,
+  "remaining_tokens": 1337,
+  "remaining_requested_output_tokens": 165685
+}

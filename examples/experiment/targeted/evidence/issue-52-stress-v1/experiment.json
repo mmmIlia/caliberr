@@ -1,0 +1,267 @@
+{
+  "commit": "a18dcf22c12f1f706977698be560f20dfe542fd6",
+  "order": [
+    "work-04",
+    "work-10",
+    "work-03",
+    "work-07",
+    "work-05",
+    "work-01",
+    "work-11",
+    "work-09",
+    "work-06",
+    "work-12",
+    "work-02",
+    "work-08"
+  ],
+  "caps": {
+    "A": 4800,
+    "B-prime": 9000,
+    "C": 7200
+  },
+  "initial_daily": {
+    "remaining_requests": 50,
+    "remaining_tokens": 31481
+  },
+  "wall_ms": 261179,
+  "cases": {
+    "work-04": {
+      "paired_route": "B-prime",
+      "paired_status": "A_not_complete",
+      "A": {
+        "task": "taylor",
+        "kind": "В обращении косинуса потерян один смешанный член при восьмой степени. Последующие вычисления согласованы с этим коэффициентом.",
+        "status": "technical_failure",
+        "expected_total": "5",
+        "submission": "work-04",
+        "total": null,
+        "expected_levels": [
+          "part",
+          "part",
+          "part",
+          "full"
+        ],
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "criteria": [
+          "log-series",
+          "product",
+          "limit",
+          "remainder"
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_error",
+        "report": "group-01/work-01/report.json"
+      },
+      "A_sent": 1
+    },
+    "work-10": {
+      "paired_route": "B-prime",
+      "paired_status": "A_matches_gold",
+      "A": {
+        "task": "euler",
+        "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+        "status": "complete",
+        "expected_total": "6",
+        "submission": "work-10",
+        "total": "6",
+        "expected_levels": [
+          "full",
+          "part",
+          "part",
+          "full"
+        ],
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "full"
+        ],
+        "criteria": [
+          "reduction",
+          "formula",
+          "checks",
+          "scope"
+        ],
+        "rationales": [
+          "The student correctly introduced t=log x and y=x^2 v(t), derived y' and y'' and showed that the left‑hand side reduces to v''; the initial conditions were transformed to v(0)=2 and v'(0)=-1 with correct algebra.",
+          "The method of double integration via the kernel (t‑s) is appropriate and the first antiderivative H(t) is computed correctly. However the second integral J(t)=∫ t g(t) dt is miscalculated (missing a factor in the term involving t cos t), leading to an explicit formula v(t)=3‑t+t^2 cos t‑cos t+t^3/6 that does not satisfy v''=g. Hence the final formula is incorrect, giving only partial credit.",
+          "The student correctly checks the two initial conditions using the obtained v(t). The residual (zero‑error) check is only asserted by stating that the operator leaves v'' and is not explicitly verified for the final y; because the derived solution does not satisfy the differential equation, the residual check fails. Thus only a partial fulfilment.",
+          "Uniqueness is justified by linearity of the homogeneous equation and zero initial data; the maximal interval (0,∞) is correctly identified based on the coefficients involving 1/x and log x; the limit as x→0+ is argued correctly (x^2 e^{2t} suppresses polynomial growth, giving limit 0). All three required points are addressed."
+        ],
+        "failure": null,
+        "report": "group-01/work-01/report.json"
+      },
+      "A_sent": 1
+    },
+    "work-03": {
+      "paired_route": "B-prime",
+      "paired_status": "A_not_complete",
+      "A": {
+        "task": "integral",
+        "kind": "Пропущен арктангенс; формальная проверка снова теряет тот же член при сокращении.",
+        "status": "technical_failure",
+        "expected_total": "5",
+        "submission": "work-03",
+        "total": null,
+        "expected_levels": [
+          "full",
+          "part",
+          "zero",
+          "full"
+        ],
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "criteria": [
+          "transform",
+          "primitive",
+          "verify",
+          "normalize"
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_error",
+        "report": "group-01/work-01/report.json"
+      },
+      "A_sent": 1
+    },
+    "work-07": {
+      "paired_route": "B-prime",
+      "paired_status": "A_not_complete",
+      "A": {
+        "task": "extrema",
+        "kind": "Одна ошибка в точном значении отрицательного локального максимума меняет глобальное сравнение.",
+        "status": "technical_failure",
+        "expected_total": "7",
+        "submission": "work-07",
+        "total": null,
+        "expected_levels": [
+          "full",
+          "full",
+          "full",
+          "part"
+        ],
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "criteria": [
+          "domain",
+          "stationary",
+          "local",
+          "global"
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_error",
+        "report": "group-01/work-01/report.json"
+      },
+      "A_sent": 1
+    },
+    "work-05": {
+      "paired_route": "B-prime",
+      "paired_status": "A_not_complete",
+      "A": {
+        "task": "taylor",
+        "kind": "Перевёрнут знак старшего коэффициента тангенса и пропущен член порядка восемь обратного знаменателя. Их вклады смешиваются в девятом коэффициенте G.",
+        "status": "technical_failure",
+        "expected_total": "3",
+        "submission": "work-05",
+        "total": null,
+        "expected_levels": [
+          "part",
+          "part",
+          "zero",
+          "part"
+        ],
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "criteria": [
+          "log-series",
+          "product",
+          "limit",
+          "remainder"
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_error",
+        "report": "group-01/work-01/report.json"
+      },
+      "A_sent": 0
+    }
+  },
+  "attempts": [
+    {
+      "status": "http_400",
+      "requested": 4266,
+      "reported": null,
+      "charged": 8000,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 6555
+    },
+    {
+      "status": "ok",
+      "requested": 4487,
+      "reported": 6144,
+      "charged": 6144,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 6599
+    },
+    {
+      "status": "http_400",
+      "requested": 4655,
+      "reported": null,
+      "charged": 8000,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 7490
+    },
+    {
+      "status": "http_400",
+      "requested": 4507,
+      "reported": null,
+      "charged": 8000,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 1617
+    }
+  ],
+  "wait_ms": 238780,
+  "stop_reason": "Free daily budget has insufficient headroom for the next request",
+  "remaining_requests": 46,
+  "remaining_tokens": 1337,
+  "remaining_requested_output_tokens": 165685
+}
