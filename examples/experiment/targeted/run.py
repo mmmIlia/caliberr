@@ -273,6 +273,15 @@ def preflight(
     return batch, cases
 
 
+def reserve_after_success(case: dict[str, Any], next_reserve: int) -> int:
+    # A rejected first round has no continuation. Keep the existing unknown-usage
+    # reserve for that branch and budget an admitted full response for the other.
+    estimated_input: int = case["estimated_input_tokens"]
+    requested: int = case["max_completion_tokens"]
+    unknown_reserve: int = case["daily_reservation"]
+    return max(unknown_reserve, estimated_input + requested + next_reserve)
+
+
 def prepare(
     path: Path,
     commit: str,
@@ -331,9 +340,10 @@ def prepare(
             # check bounds its wire length, even when the response has no usage.
             second_reservation = 3 * (MINUTE_TOKENS - cap // 2 - 256) + 512 + cap // 2
             if paired:
-                paired_reservation = next(iter(cases.values()))["daily_reservation"]
                 reserve_calls, reserve_output = 2, cap
-                reserve_daily = paired_reservation + second_reservation
+                reserve_daily = reserve_after_success(
+                    next(iter(cases.values())), second_reservation
+                )
                 plan["delegation_hash"] = bytes_hash(B_PRIME_REPAIR_PATH.read_bytes())
             else:
                 (task,) = cases
@@ -347,10 +357,8 @@ def prepare(
                     _, paired_cases = preflight(paired_manifest, paired_settings)
                 plan["possible_pair"] = paired_cases[task]
                 reserve_calls, reserve_output = 3, 2 * cap
-                reserve_daily = (
-                    cases[task]["daily_reservation"]
-                    + paired_cases[task]["daily_reservation"]
-                    + second_reservation
+                reserve_daily = reserve_after_success(
+                    cases[task], reserve_after_success(paired_cases[task], second_reservation)
                 )
             expect(
                 reserve_calls + len(attempts) <= 12
