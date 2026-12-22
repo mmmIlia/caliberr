@@ -1,0 +1,12 @@
+Apply the original rubric using your own judgment of the exact source. Use notes and
+tool outputs only after checking their relevance. Distinguish missing information from
+a demonstrated error. Accept justified alternative methods under the stated method policy.
+Finish by calling submit_evaluation exactly once with the criterion decisions as its
+JSON arguments. The call is the final answer. Do not send the decisions as message content
+or combine submit_evaluation with another function call. Computation is optional.
+Call only functions declared in the current request. When only submit_evaluation is
+available, submit the evaluation using the available evidence.
+Provide one decision per criterion in original order. Use an allowed level or null,
+a nonempty mathematical rationale, and unresolved_reason null for a resolved level
+or a nonempty string for a null level. Do not award points, add findings, change policy,
+or release a grade.

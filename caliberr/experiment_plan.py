@@ -13,6 +13,7 @@ from .direct import bytes_hash
 from .file_batch import PreparedBatch, _prepare, _relative, read_controlled_input
 from .models import ModelPlan
 from .python_tool import PythonTool
+from .stage_definitions import CONTENT_GRADING_PROMPT, GRADING_PROMPT, LEGACY_GRADING_PROMPT
 from .stages import stage_inputs_fit, stage_plan_artifact
 
 ARMS = {
@@ -29,6 +30,8 @@ FREEZE = "sha256:7c6e576b5d0ccaeefac359f12ac8dd7859e0c99a8d36d54575d41a343fb780b
 _CATALOG_HASH = "sha256:508be03f325b616108f3f13cff4e137c10aefc9e4fe7082dd229e251200fa518"
 _CHECKER_HASH = "sha256:bf33e8befdf181636cc0f116c0664b7540643834bc6cf15f46e12479a14143d2"
 _ROUNDS = dict(zip(ARMS, (1, 3, 2, 4, 2, 3), strict=True))
+_TEST_ROUNDS = dict(zip(ARMS, (1, 2, 2, 3, 2, 3), strict=True))
+_SMALL_SAMPLE = {"b1-int": (1, 3), "ai-fun": (1, 4), "aiv-complex": (1, 3)}
 _CHECKER = {
     "name": "check_antiderivative",
     "version": "1",
@@ -42,6 +45,18 @@ class Arm:
     catalog: Path | None
     image: str | None
     batch: PreparedBatch
+
+
+def _splits(config: dict[str, Any]) -> tuple[str, ...]:
+    return ("test",) if "test_sample" in config else SPLITS
+
+
+def _selected(config: dict[str, Any], task: str, work: str) -> bool:
+    sample = config.get("test_sample", 12)
+    if sample == 12:
+        return True
+    numbers = (1, 3, 4) if sample == 9 else _SMALL_SAMPLE[task]
+    return work in {f"work-{number:02}" for number in numbers}
 
 
 def _config(value: Any) -> None:
@@ -62,7 +77,8 @@ def _config(value: Any) -> None:
     }
     if (
         type(value) is not dict
-        or set(value) != fields
+        or set(value) - {"test_sample", "free_daily"} != fields
+        or ("free_daily" in value) != ("test_sample" in value)
         or type(value["schema_version"]) is not int
         or value["schema_version"] != 1
     ):
@@ -77,8 +93,36 @@ def _config(value: Any) -> None:
         raise ValueError("Select distinct arms in A–F order")
     if type(value["rounds"]) is not dict or set(value["rounds"]) != set(ARMS):
         raise ValueError("Round budget must cover A–F")
+    if "test_sample" in value and (
+        type(value["test_sample"]) is not int
+        or value["test_sample"] not in (6, 9, 12)
+        or value["provenance"] != "live"
+        or value["arms"] != list("ABCD")
+        or value["rounds"] != _TEST_ROUNDS
+        or value["requested_tokens_per_work"] != 8192
+        or value["model"]
+        != {
+            "provider": "groq",
+            "model": "openai/gpt-oss-120b",
+            "max_input_bytes": 65536,
+            "max_output_tokens": 8192,
+        }
+    ):
+        raise ValueError("Invalid A–D main test configuration")
+    if "test_sample" in value:
+        daily = value["free_daily"]
+        if (
+            type(daily) is not dict
+            or set(daily) != {"remaining_requests", "remaining_tokens"}
+            or type(daily["remaining_requests"]) is not int
+            or not 8 * value["test_sample"] <= daily["remaining_requests"] <= 100
+            or type(daily["remaining_tokens"]) is not int
+            or not 16000 * value["test_sample"] <= daily["remaining_tokens"] <= 200000
+        ):
+            raise ValueError("Free daily quota is insufficient for the planned test sample")
+    minimum_rounds = _TEST_ROUNDS if "test_sample" in value else _ROUNDS
     for name, rounds in value["rounds"].items():
-        if type(rounds) is not int or not _ROUNDS[name] <= rounds <= 8:
+        if type(rounds) is not int or not minimum_rounds[name] <= rounds <= 8:
             raise ValueError("Insufficient or invalid rounds")
     if value["rounds"]["D"] != value["rounds"]["B"] + 1:
         raise ValueError("B and D must reserve the same grading round cap")
@@ -92,6 +136,11 @@ def _config(value: Any) -> None:
         or any(type(n) is not int or n < 1 for n in limits.values())
     ):
         raise ValueError("Invalid aggregate limits")
+    if "test_sample" in value and limits != {
+        "max_calls": 8 * value["test_sample"],
+        "max_output_tokens": 4 * value["test_sample"] * 8192,
+    }:
+        raise ValueError("Invalid A–D main test aggregate limits")
     model = value["model"]
     if (
         type(model) is not dict
@@ -138,6 +187,12 @@ def _manifest(root: Path, split: str, name: str, config: dict[str, Any]) -> dict
     groups = _read(root / "inputs" / f"{split}-direct.json")["groups"]
     tools = name in "BD"
     for group in groups:
+        if "test_sample" in config:
+            group["solutions"] = [
+                path
+                for path in group["solutions"]
+                if _selected(config, Path(group["task"]).parent.name, Path(path).stem)
+            ]
         group["tools"] = [{"name": "python_execute", "version": "1"}] if tools else []
         if tools and split == "test" and group["task"] == "b1-int/task.json":
             group["tools"].append(_CHECKER)
@@ -192,6 +247,7 @@ def _verified(
     image: str | None,
     *,
     check_payloads: bool = True,
+    grading_version: str = GRADING_PROMPT,
 ) -> tuple[dict[tuple[str, str], Arm], dict[str, Any]]:
     arms = {}
     schedules: dict[str, Any] = {}
@@ -200,7 +256,8 @@ def _verified(
     if set(config["arms"]) & {"B", "D"}:
         catalog_file = output / "catalog/catalog.json"
         _check_catalog(catalog_file, load_json(read_controlled_input(catalog_file)))
-    for split in SPLITS:
+    for split in _splits(config):
+        population = {case for case in corpus.cases[split] if _selected(config, *case)}
         schedules[split] = {}
         for name in config["arms"]:
             manifest = output / "inputs" / f"{split}-{name}.json"
@@ -213,6 +270,7 @@ def _verified(
                 PythonTool(sandbox) if sandbox else None,
                 catalog,
                 check_payloads=check_payloads,
+                grading_version=grading_version,
             )
             seen: set[Identity] = set()
             contexts = []
@@ -263,7 +321,7 @@ def _verified(
                         "works": works,
                     }
                 )
-            if seen != set(corpus.cases[split]):
+            if seen != population:
                 raise ValueError(f"{split}/{name}: frozen population differs")
             schedules[split][name] = {
                 "manifest_hash": batch.manifest_hash,
@@ -279,7 +337,7 @@ def _verified(
     total = {"max_calls": total_calls, "max_output_tokens": total_tokens}
     by_split = {
         split: {key: sum(item[key] for item in schedules[split].values()) for key in total}
-        for split in SPLITS
+        for split in _splits(config)
     }
     if any(total[k] > config["aggregate_limits"][k] for k in total):
         raise ValueError(f"Aggregate limit exceeded: {total}")
@@ -309,7 +367,7 @@ def prepare(
     inputs = output / "inputs"
     inputs.mkdir()
     copied: set[PurePosixPath] = set()
-    for split in SPLITS:
+    for split in _splits(config):
         for name in names:
             manifest = _manifest(root, split, name, config)
             for group in manifest["groups"]:
@@ -337,7 +395,7 @@ def prepare(
         "corpus": corpus.version,
         "freeze_hash": corpus.freeze_hash,
         "sandbox_image": image,
-        "split_order": list(SPLITS),
+        "split_order": list(_splits(config)),
         "pairs": [list(p) for p in PAIRS if set(p) <= set(names)],
         "generation": {"seed": None, "temperature": None, "stream": False, "n": 1},
         **schedule,
@@ -360,14 +418,25 @@ def verified_plan(
     config = plan["config"]
     _config(config)
     corpus = _frozen(root, check_payloads=for_execution)
+    splits = list(_splits(config))
+    first_group = plan["schedules"][splits[0]][config["arms"][0]]["groups"][0]
+    grading_version = first_group["stage_plan"]["stages"][-1]["prompt_version"]
     arms, schedule = _verified(
-        root, corpus, output, config, plan["sandbox_image"], check_payloads=for_execution
+        root,
+        corpus,
+        output,
+        config,
+        plan["sandbox_image"],
+        check_payloads=for_execution,
+        grading_version=grading_version
+        if not for_execution and grading_version in (LEGACY_GRADING_PROMPT, CONTENT_GRADING_PROMPT)
+        else GRADING_PROMPT,
     )
     if (
         (plan["corpus"], plan["freeze_hash"]) != (corpus.version, corpus.freeze_hash)
         or (for_execution and plan["package"] != _package())
         or any(plan[k] != entry for k, entry in schedule.items())
-        or plan["split_order"] != list(SPLITS)
+        or plan["split_order"] != splits
         or plan["pairs"] != [list(p) for p in PAIRS if set(p) <= set(config["arms"])]
     ):
         raise ValueError("Experiment plan and frozen execution inputs differ")

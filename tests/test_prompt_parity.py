@@ -5,6 +5,7 @@ import shutil
 import tempfile
 import unittest
 from dataclasses import replace
+from functools import partial
 from pathlib import Path
 from unittest.mock import patch
 
@@ -74,17 +75,30 @@ def snapshot() -> dict[str, list[str]]:
                 for row in fixture["dialogues"]
                 if row["submission_id"] == "wrong-value"
             )
+            # The terminal is last, so removing its wrapper does not change any request.
+            final = json.loads(replies[-1])
+            choice = final["choices"][0]
+            message = choice["message"]
+            message["content"] = message.pop("tool_calls")[0]["function"]["arguments"]
+            choice["finish_reason"] = "stop"
+            replies[-1] = json.dumps(final, ensure_ascii=False)
             manifest = source / f"manifest{suffix}.json"
             spec = json.loads(manifest.read_bytes())
             spec["groups"][0]["solutions"] = ["slope/solutions/wrong-value.txt"]
             manifest.write_text(json.dumps(spec))
             output = root / f"run{suffix}"
-            with patch.object(
-                PythonTool,
-                "execute",
-                side_effect=(
-                    ToolResult("ok", "12\n", "", 0, IMAGE, 10),
-                    ToolResult("ok", "6\n", "", 0, IMAGE, 11),
+            with (
+                patch(
+                    "caliberr.file_batch._prepare",
+                    partial(_prepare, grading_version="file-grading-1"),
+                ),
+                patch.object(
+                    PythonTool,
+                    "execute",
+                    side_effect=(
+                        ToolResult("ok", "12\n", "", 0, IMAGE, 10),
+                        ToolResult("ok", "6\n", "", 0, IMAGE, 11),
+                    ),
                 ),
             ):
                 run_file_batch(

@@ -1,0 +1,5 @@
+Use a tool only if useful. For a tool call, use exactly a function name declared
+in the tools list. After any tool results, return the final JSON in the normal
+assistant message content. Never call a tool to submit the final answer.
+Keep the actual student expression and assumptions distinct from the example passed
+to a tool. Never claim a tool ran on your say-so.

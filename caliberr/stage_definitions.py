@@ -8,16 +8,48 @@ from typing import Literal
 
 from ._prompts import prompt_text
 from .codec import InvalidContract, JSONValue, _array, _obj, load_json
-from .models import Candidate, EvaluationRequest, Producer
-from .tool_analysis import _candidate
+from .models import Candidate, EvaluationRequest, ModelPlan, Producer
+from .tool_analysis import TerminalOutput, _candidate
 
-GRADING_PROMPT = "file-grading-1"
+LEGACY_GRADING_PROMPT = "file-grading-1"
+CONTENT_GRADING_PROMPT = "file-grading-2"
+GRADING_PROMPT = "file-grading-3"
 StageKind = Literal["decompose", "analysis", "grading"]
 MAX_STAGE_OUTPUT_BYTES = 8192
 
 _COMMON = prompt_text("stage-common-1")
 _MATHEMATICAL_REVIEW = prompt_text("stage-review-1")
-_TOOLS = prompt_text("stage-tools-1")
+_LEGACY_TOOLS = prompt_text("stage-tools-1")
+_JSON = prompt_text("stage-json-2")
+_TOOLS = prompt_text("stage-tools-2")
+_GRADING_TERMINAL = prompt_text("file-grading-3")
+_MATH_TOOLS = prompt_text("stage-math-tools-3")
+
+SUBMIT_EVALUATION = TerminalOutput(
+    "submit_evaluation",
+    "Submit the final evaluation as criterion decisions. This ends grading.",
+    {
+        "type": "object",
+        "properties": {
+            "decisions": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "criterion_id": {"type": "string"},
+                        "level_id": {"type": ["string", "null"]},
+                        "rationale": {"type": "string"},
+                        "unresolved_reason": {"type": ["string", "null"]},
+                    },
+                    "required": ["criterion_id", "level_id", "rationale", "unresolved_reason"],
+                    "additionalProperties": False,
+                },
+            },
+        },
+        "required": ["decisions"],
+        "additionalProperties": False,
+    },
+)
 
 
 def _observations(content: object, fields: str) -> JSONValue:
@@ -51,6 +83,19 @@ def _analyze(content: object, request: EvaluationRequest, producer: Producer) ->
     return _observations(content, "observations suspected_errors assumptions possible_checks")
 
 
+def _grade(content: object, request: EvaluationRequest, producer: Producer) -> Candidate:
+    plan = request.plan
+    return _candidate(
+        content,
+        request,
+        producer,
+        allow_omitted_resolved_reason=(
+            isinstance(plan, ModelPlan)
+            and plan.model.prompt_version in (CONTENT_GRADING_PROMPT, GRADING_PROMPT)
+        ),
+    )
+
+
 @dataclass(frozen=True)
 class StageDefinition:
     version: str
@@ -61,13 +106,13 @@ class StageDefinition:
 
 STAGE_DEFINITIONS: dict[StageKind, StageDefinition] = {
     "decompose": StageDefinition(
-        "file-decompose-1",
+        "file-decompose-2",
         prompt_text("file-decompose-1"),
         False,
         _decompose,
     ),
     "analysis": StageDefinition(
-        "file-analysis-1",
+        "file-analysis-2",
         prompt_text("file-analysis-1"),
         True,
         _analyze,
@@ -76,11 +121,16 @@ STAGE_DEFINITIONS: dict[StageKind, StageDefinition] = {
         GRADING_PROMPT,
         prompt_text("file-grading-1"),
         True,
-        _candidate,
+        _grade,
     ),
 }
 
 
-def stage_prompt(kind: StageKind, tools: bool) -> str:
+def stage_prompt(kind: StageKind, tools: bool, version: str) -> str:
     review = _MATHEMATICAL_REVIEW if kind in ("analysis", "grading") else ""
-    return _COMMON + review + STAGE_DEFINITIONS[kind].instructions + (_TOOLS if tools else "")
+    if kind == "grading" and version == GRADING_PROMPT:
+        return _COMMON + review + _GRADING_TERMINAL + (_MATH_TOOLS if tools else "")
+    base = _COMMON + review + STAGE_DEFINITIONS[kind].instructions
+    if version == f"file-{kind}-1":
+        return base + (_LEGACY_TOOLS if tools else "")
+    return base + _JSON + (_TOOLS if tools else "")

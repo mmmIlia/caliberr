@@ -5,19 +5,154 @@ import json
 import os
 import sys
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from .codec import InvalidContract
 from .diagnostics import Case, Corpus, Identity, _read, _write
-from .direct import ChatCompletionsProvider, TextProvider
+from .direct import ChatCompletionsProvider, HTTPProviderError, TextProvider, _provider_envelope
 from .experiment_metrics import all_max, outcome, review_rows, summarize
-from .experiment_plan import SPLITS, Arm, prepare, verified_plan
+from .experiment_plan import SPLITS, Arm, _selected, prepare, verified_plan
 from .experiment_records import expect, read_execution, read_grading
 from .file_batch import BatchInputError, run_file_batch
+from .models import AdapterError
 from .provenance import AnalysisOrigin
+from .stage_definitions import SUBMIT_EVALUATION
 from .tools_cli import ScriptedDialogue
+
+
+class _QuotaStop(ValueError):
+    pass
+
+
+class _FreeQuota:
+    """Single Groq run with no retries and conservative reservations for unknown usage."""
+
+    def __init__(self, daily: dict[str, int], max_calls: int, max_requested: int) -> None:
+        self.calls_left = min(max_calls, daily["remaining_requests"])
+        self.tokens_left = daily["remaining_tokens"]
+        self.requested_left = max_requested
+        self.wait_ms = 0
+        self.reason: str | None = None
+        self.bad_requests = 0
+        self.last_sent: float | None = None
+        self.minute_debt = 0.0
+        self.attempts: list[dict[str, int | str | None]] = []
+
+    def _wait(self, seconds: float) -> None:
+        if seconds > 0:
+            started = time.monotonic()
+            time.sleep(seconds)
+            self.wait_ms += int((time.monotonic() - started) * 1000)
+
+    def before_work(self) -> None:
+        if self.reason:
+            raise _QuotaStop(self.reason)
+        if self.last_sent is not None:
+            # Start each work with an empty minute window. This wait is outside the stage clock.
+            self._wait(self.last_sent + max(6.1, self.minute_debt / 120) - time.monotonic())
+
+    def complete(
+        self, send: Callable[[bytes, int], bytes], payload: bytes, timeout_ms: int
+    ) -> bytes:
+        requested = int(json.loads(payload)["max_completion_tokens"])
+        # Input bytes plus protocol allowance conservatively reserve input until usage arrives.
+        reservation = len(payload) + 512 + requested
+        if self.reason:
+            raise AdapterError(self.reason)
+        if self.calls_left < 1 or self.tokens_left < reservation or self.requested_left < requested:
+            self.reason = "Free daily budget has insufficient headroom for the next request"
+            raise AdapterError(self.reason)
+        started = time.monotonic()
+        # Meter both limits globally, including between stages of the same work.
+        # Groq's saved TPM errors show that quota replenishes within the minute.
+        # Use slightly slower refill than 8000/60 and leave a buffer for tokenization variance.
+        refill = 120
+        since_last = started - self.last_sent if self.last_sent is not None else 61
+        self.minute_debt = max(0.0, self.minute_debt - refill * since_last)
+        estimated = min(8000, requested + (len(payload) + 2) // 3 + 256)
+        delay = max(0, 6.1 - since_last, (self.minute_debt + estimated - 8000) / refill)
+        if delay + 1 >= timeout_ms / 1000:
+            self.reason = "Waiting for minute quota would exhaust the existing request deadline"
+            raise AdapterError(self.reason)
+        self._wait(delay)
+        remaining = timeout_ms - int((time.monotonic() - started) * 1000)
+        if remaining <= 0:
+            self.reason = "Request deadline elapsed while waiting for minute quota"
+            raise AdapterError(self.reason)
+        sent = time.monotonic()
+        self.last_sent = sent
+        self.calls_left -= 1
+        self.requested_left -= requested
+        used = reservation
+        reported = None
+        status = "unknown"
+        try:
+            raw = send(payload, min(remaining, 30000))
+            status = "ok"
+            self.bad_requests = 0
+            try:
+                envelope = _provider_envelope(raw)
+            except (InvalidContract, UnicodeError, RecursionError):
+                envelope = None
+            usage = envelope.get("usage") if isinstance(envelope, dict) else None
+            if isinstance(usage, dict):
+                prompt, completion = usage.get("prompt_tokens"), usage.get("completion_tokens")
+                if (
+                    type(prompt) is int
+                    and prompt > 0
+                    and type(completion) is int
+                    and 0 < completion <= requested
+                ):
+                    reported = prompt + completion
+                    used = reported
+            return raw
+        except HTTPProviderError as exc:
+            status = f"http_{exc.status}"
+            self.bad_requests = self.bad_requests + 1 if exc.status == 400 else 0
+            if exc.status != 400 or self.bad_requests >= 3:
+                self.reason = f"Stopped after Groq returned {status}"
+            raise
+        except (AdapterError, TimeoutError):
+            self.reason = "Stopped after a transport failure with unknown quota usage"
+            raise
+        finally:
+            self.tokens_left -= used
+            self.minute_debt = max(0.0, self.minute_debt - refill * (sent - started)) + used
+            self.attempts.append(
+                {
+                    "status": status,
+                    "requested": requested,
+                    "reported": reported,
+                    "charged": used,
+                    "wait_ms": int((sent - started) * 1000),
+                    "transport_ms": int((time.monotonic() - sent) * 1000),
+                }
+            )
+
+    def record(self) -> dict[str, Any]:
+        return {
+            "attempts": self.attempts,
+            "wait_ms": self.wait_ms,
+            "stop_reason": self.reason,
+            "remaining_requests": self.calls_left,
+            "remaining_tokens": self.tokens_left,
+            "remaining_requested_output_tokens": self.requested_left,
+        }
+
+
+@dataclass(frozen=True)
+class _FreeGroq(ChatCompletionsProvider):
+    quota: _FreeQuota | None = None
+
+    def complete(self, payload: bytes, *, timeout_ms: int) -> bytes:
+        assert self.quota is not None
+        complete = super().complete
+        return self.quota.complete(
+            lambda body, ms: complete(body, timeout_ms=ms), payload, timeout_ms
+        )
 
 
 def _reply(model: str, message: dict[str, Any], reason: str) -> bytes:
@@ -83,6 +218,20 @@ def _controlled(
         responses.append(raw.encode())
     else:
         final["model"] = model
+        choice = final["choices"][0]
+        if choice["finish_reason"] == "stop":
+            message = choice["message"]
+            arguments = message["content"]
+            if isinstance(arguments, str):
+                choice["finish_reason"] = "tool_calls"
+                message["content"] = None
+                message["tool_calls"] = [
+                    {
+                        "id": "submit-final",
+                        "type": "function",
+                        "function": {"name": SUBMIT_EVALUATION.name, "arguments": arguments},
+                    }
+                ]
         responses.append(json.dumps(final, ensure_ascii=False).encode())
     return ScriptedDialogue("controlled", tuple(responses))
 
@@ -208,6 +357,7 @@ def comparison(
     plan: dict[str, Any],
     corpus: Corpus,
 ) -> dict[str, Any]:
+    expect(split in plan["split_order"], "Split is outside the experiment plan")
     names = plan["config"]["arms"]
     provenance = plan["config"]["provenance"]
     origin = (
@@ -217,18 +367,20 @@ def comparison(
     )
     indexed = {}
     elapsed = {}
+    population = corpus.cases[split]
+    cases = {ident: case for ident, case in population.items() if _selected(plan["config"], *ident)}
     for name in names:
         indexed[name], elapsed[name] = _arm_rows(
             output,
             output / split / name,
             plan["schedules"][split][name],
             plan["sandbox_image"] if name in "BD" else None,
-            corpus.cases[split],
+            cases,
             origin,
             plan["id"],
         )
     rows: list[dict[str, Any]] = []
-    for (task, work), case in sorted(corpus.cases[split].items()):
+    for (task, work), case in sorted(cases.items()):
         rows.append(
             {
                 "task_id": task,
@@ -256,6 +408,11 @@ def comparison(
         "plan_id": plan["id"],
         "split": split,
         "provenance": provenance,
+        **(
+            {"selected_works": len(cases), "frozen_works": len(population)}
+            if "test_sample" in plan["config"]
+            else {}
+        ),
         "arm_wall_ms": elapsed,
         "arms_not_selected": [name for name in "ABCDEF" if name not in names],
         "split_wall_ms": run["wall_ms"] if run else None,
@@ -279,9 +436,11 @@ def _run(
     config = plan["config"]
     live = config["provenance"] == "live"
     split = args.split
+    test_only = "test_sample" in config
+    expect(split in plan["split_order"], "Split is outside the experiment plan")
     destination = output / split
     expect(not destination.exists(), "Split already attempted; no automatic retry")
-    if split == "test":
+    if split == "test" and not test_only:
         dev_path = output / "dev/run.json"
         expect(dev_path.is_file(), "Complete dev once on this plan before test")
         dev = comparison(output, "dev", plan, corpus)
@@ -294,7 +453,8 @@ def _run(
             ),
             "Dev has incomplete execution records",
         )
-    transport = None
+    transport: ChatCompletionsProvider | None = None
+    quota = None
     fixture = None
     if live:
         expect(
@@ -305,9 +465,16 @@ def _run(
         expect(
             bool(key) and all(33 <= ord(c) <= 126 for c in key), "Missing or invalid transport key"
         )
-        transport = ChatCompletionsProvider(
-            config["model"]["provider"], config["endpoint"], key, True
-        )
+        if test_only:
+            bounds = plan["upper_bound"]
+            quota = _FreeQuota(
+                config["free_daily"], bounds["max_calls"], bounds["max_output_tokens"]
+            )
+            transport = _FreeGroq(config["model"]["provider"], config["endpoint"], key, True, quota)
+        else:
+            transport = ChatCompletionsProvider(
+                config["model"]["provider"], config["endpoint"], key, True
+            )
     else:
         expect(
             not args.allow_network and args.approve_plan is None and args.api_key_env is None,
@@ -326,29 +493,36 @@ def _run(
                 return transport
             return _controlled(fixture, config["model"]["model"], split, name, task, work)
 
-        run_file_batch(
-            arm.manifest,
-            target,
-            provider_factory=provider,
-            sandbox_image=arm.image,
-            tool_catalog=arm.catalog,
-            _expected=arm.batch,
-        )
+        try:
+            run_file_batch(
+                arm.manifest,
+                target,
+                provider_factory=provider,
+                sandbox_image=arm.image,
+                tool_catalog=arm.catalog,
+                _expected=arm.batch,
+                _before_work=quota.before_work if quota else None,
+            )
+        except _QuotaStop:
+            break
         _write(
             target / "arm.json",
             {"plan_id": plan["id"], "wall_ms": int((time.monotonic() - before) * 1000)},
         )
-    _write(
-        destination / "run.json",
-        {
-            "plan_id": plan["id"],
-            "split": split,
-            "wall_ms": int((time.monotonic() - started) * 1000),
-        },
-    )
+    run = {
+        "plan_id": plan["id"],
+        "split": split,
+        "wall_ms": int((time.monotonic() - started) * 1000),
+    }
+    if quota is not None:
+        _write(destination / "quota.json", {**run, **quota.record()})
+    if all((destination / name / "arm.json").is_file() for name in config["arms"]):
+        _write(destination / "run.json", run)
     report = comparison(output, split, plan, corpus)
     _write(destination / "comparison.json", report)
     (destination / "summary.md").write_text(_summary(report), encoding="utf-8")
+    if quota is not None and quota.reason:
+        raise _QuotaStop(quota.reason)
 
 
 def _summary(report: dict[str, Any]) -> str:

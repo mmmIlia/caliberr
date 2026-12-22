@@ -1,0 +1,2 @@
+Use a mathematical tool only if useful. Keep the actual student expression and
+assumptions distinct from the example passed to a tool. Never claim a tool ran on your say-so.

@@ -56,6 +56,7 @@ from .scoring import (
     evaluate_scored,
     freeze_demo_rubric,
 )
+from .stage_definitions import SUBMIT_EVALUATION
 from .stages import (
     GRADING_PROMPT,
     StagedResult,
@@ -361,11 +362,17 @@ def _prepare(
     tool_catalog: Path | None = None,
     *,
     check_payloads: bool = True,
+    grading_version: str = GRADING_PROMPT,
 ) -> PreparedBatch:
     manifest = manifest.absolute()
     with _directory_from_root(manifest.parent) as root:
         return _load_manifest(
-            root, manifest.name, tool, tool_catalog, check_payloads=check_payloads
+            root,
+            manifest.name,
+            tool,
+            tool_catalog,
+            check_payloads=check_payloads,
+            grading_version=grading_version,
         )
 
 
@@ -502,6 +509,7 @@ def _load_manifest(
     tool_catalog: Path | None,
     *,
     check_payloads: bool,
+    grading_version: str,
 ) -> PreparedBatch:
     value = load_json(_read(root, PurePosixPath(name)))
     if type(value) is not dict:
@@ -516,7 +524,7 @@ def _load_manifest(
         raise InvalidContract("/mode")
     mode = cast(BatchMode, raw["mode"])
     model = _obj(raw["model"], "/model", "provider model max_input_bytes max_output_tokens")
-    prompt = {"direct": FILE_DIRECT_PROMPT, "staged": GRADING_PROMPT}.get(mode, FILE_TOOL_PROMPT)
+    prompt = {"direct": FILE_DIRECT_PROMPT, "staged": grading_version}.get(mode, FILE_TOOL_PROMPT)
     model = {**model, "prompt_version": prompt}
     budget = None
     if mode in ("python-assisted", "tool-assisted"):
@@ -555,8 +563,14 @@ def _load_manifest(
     for item, selected in zip(items, selections, strict=True):
         strategy = None
         if mode == "staged":
+            if grading_version == GRADING_PROMPT and any(
+                selection[0] == SUBMIT_EVALUATION.name for selection in selected
+            ):
+                raise InvalidContract("/groups/tools")
             assert isinstance(item, dict)
-            strategy = stage_plan(item["stages"], _budget(item["tool_budget"]))
+            strategy = stage_plan(
+                item["stages"], _budget(item["tool_budget"]), grading_version=grading_version
+            )
             if not selected and any(stage.tools for stage in strategy.stages):
                 raise InvalidContract("/groups/tools")
         tools, profile = _group_tools(
@@ -906,6 +920,7 @@ def run_file_batch(
     sandbox_image: str | None = None,
     tool_catalog: Path | None = None,
     _expected: PreparedBatch | None = None,
+    _before_work: Callable[[], None] | None = None,
 ) -> BatchIndex:
     """Prepare a bounded batch, then run one independent evaluation per file.
 
@@ -997,6 +1012,8 @@ def run_file_batch(
             strategy_hash = str(strategy["hash"])
             _write_json(directory / "stage-plan.json", strategy)
         for j, work in enumerate(group.works, start=1):
+            if _before_work is not None:
+                _before_work()
             attempt = directory / f"work-{j:02}"
             attempt.mkdir()
             context = group.snapshot
