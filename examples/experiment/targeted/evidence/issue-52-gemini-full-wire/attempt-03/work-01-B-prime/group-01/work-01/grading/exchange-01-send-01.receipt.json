@@ -1,0 +1,16 @@
+{
+  "route": "work-01-B-prime",
+  "transport": "curl",
+  "round": 1,
+  "send": 1,
+  "wire_hash": "sha256:c835eaf36b96bb5db359e25efc61868caaad453d6a9882a2fad2346eaf350fd5",
+  "status": "ok",
+  "sent_unix_ms": 1797970807749,
+  "requested": 8192,
+  "input_accounted": 2308,
+  "wait_ms": 1915,
+  "reported_model": "gemini-3.5-flash-lite",
+  "prompt_tokens": 2308,
+  "completion_tokens": 605,
+  "transport_ms": 3893
+}

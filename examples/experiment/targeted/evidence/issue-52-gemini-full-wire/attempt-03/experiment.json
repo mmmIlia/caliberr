@@ -1,0 +1,762 @@
+{
+  "id": "sha256:19a695874ab7120d28f1f02247283b513fd1002a6e3297df2ecf01422bcb9f04",
+  "commit": "786a5527e03cb4d5ac02ab4aaa5f90c2757d01bf",
+  "order": [
+    "work-04",
+    "work-10",
+    "work-03",
+    "work-07",
+    "work-05",
+    "work-01",
+    "work-11",
+    "work-09",
+    "work-06",
+    "work-12",
+    "work-02",
+    "work-08"
+  ],
+  "cases": {
+    "work-04-A": {
+      "task": "taylor",
+      "kind": "В обращении косинуса потерян один смешанный член при восьмой степени. Последующие вычисления согласованы с этим коэффициентом.",
+      "status": "technical_failure",
+      "expected_total": "5",
+      "submission": "work-04",
+      "total": null,
+      "expected_levels": [
+        "part",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_timeout",
+      "report": "group-01/work-01/report.json"
+    },
+    "work-03-A": {
+      "task": "integral",
+      "kind": "Пропущен арктангенс; формальная проверка снова теряет тот же член при сокращении.",
+      "status": "technical_failure",
+      "expected_total": "5",
+      "submission": "work-03",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "part",
+        "zero",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_error",
+      "report": "group-01/work-01/report.json"
+    },
+    "work-10-A": {
+      "task": "euler",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "status": "complete",
+      "expected_total": "6",
+      "submission": "work-10",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "rationales": [
+        "Замена переменной t = log x и y = x^2 v(t) (или эквивалентная) выполнена корректно, получены правильные начальные условия для v(0) и v'(0), а также редуцированное уравнение.",
+        "Интегрирование правой части и нахождение явной формулы решения выполнены правильно и подробно обоснованы.",
+        "Невязка уравнения и оба начальных условия для полученной функции проверены корректно и независимо.",
+        "Единственность, максимальный интервал (0, +infinity) и предел при x -> 0+ обоснованы верно."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    },
+    "work-10-B-prime": {
+      "task": "euler",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "status": "technical_failure",
+      "expected_total": "6",
+      "submission": "work-10",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_timeout",
+      "report": "group-01/work-01/report.json"
+    },
+    "work-07-A": {
+      "task": "extrema",
+      "kind": "Одна ошибка в точном значении отрицательного локального максимума меняет глобальное сравнение.",
+      "status": "complete",
+      "expected_total": "7",
+      "submission": "work-07",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "part"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "rationales": [
+        "Область определения найдена правильно (x != 0), и вычислены все четыре бесконечных предела с достаточным обоснованием.",
+        "Производная найдена верно, разложение на множители и корни (стационарные точки) определены правильно и полностью.",
+        "Знаки производной на обеих компонентах и классификация всех стационарных точек по типам экстремума обоснованы верно.",
+        "Существование и значения глобальных экстремумов определены верно, а сравнение двух отрицательных локальных максимумов проведено точно без приближений."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    },
+    "work-07-B-prime": {
+      "task": "extrema",
+      "kind": "Одна ошибка в точном значении отрицательного локального максимума меняет глобальное сравнение.",
+      "status": "technical_failure",
+      "expected_total": "7",
+      "submission": "work-07",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "part"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_timeout",
+      "report": "group-01/work-01/report.json"
+    },
+    "work-05-A": {
+      "task": "taylor",
+      "kind": "Перевёрнут знак старшего коэффициента тангенса и пропущен член порядка восемь обратного знаменателя. Их вклады смешиваются в девятом коэффициенте G.",
+      "status": "technical_failure",
+      "expected_total": "3",
+      "submission": "work-05",
+      "total": null,
+      "expected_levels": [
+        "part",
+        "part",
+        "zero",
+        "part"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:invalid_tool_call_or_final",
+      "report": "group-01/work-01/report.json"
+    },
+    "work-01-A": {
+      "task": "integral",
+      "kind": "Две ошибки знака компенсируются. Проверка F отделена от проверки вывода F.",
+      "status": "complete",
+      "expected_total": "6",
+      "submission": "work-01",
+      "total": "8",
+      "expected_levels": [
+        "part",
+        "part",
+        "full",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "rationales": [
+        "The student successfully decomposes the rational function into partial fractions using a valid method (shifting by u=x+1 and isolating the polynomial and rational parts), finding the correct expansion terms.",
+        "The student correctly integrates all parts of the partial fraction expansion, including terms with linear and quadratic denominators, obtaining the correct antiderivative.",
+        "The student explicitly presents the final function and performs a derivative check, confirming that F'=R.",
+        "The student identifies the domain containing 2 as x>1 and verifies the constant of integration such that F(2)=0."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    },
+    "work-01-B-prime": {
+      "task": "integral",
+      "kind": "Две ошибки знака компенсируются. Проверка F отделена от проверки вывода F.",
+      "status": "technical_failure",
+      "expected_total": "6",
+      "submission": "work-01",
+      "total": null,
+      "expected_levels": [
+        "part",
+        "part",
+        "full",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:tool_failure_during_dialogue",
+      "report": "group-01/work-01/report.json"
+    },
+    "work-11-A": {
+      "task": "euler",
+      "kind": "Две ошибки в связанных первообразных и независимый вывод о продолжении через ноль.",
+      "status": "complete",
+      "expected_total": "5",
+      "submission": "work-11",
+      "total": "5",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "part"
+      ],
+      "levels": [
+        "full",
+        "part",
+        "part",
+        "part"
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "rationales": [
+        "Уравнение и оба начальных условия сведены верно с помощью стандартной замены.",
+        "Метод верный, интегральный вклад вычисляется, но присутствует арифметическая ошибка при дифференцировании и свертке правой части, из-за чего формула содержит оговорку и невязку.",
+        "Начальные условия проверены верно, но проверка невязки упомянута с оговоркой и не доведена до конца (выявлена невязка).",
+        "Верно обоснованы предел при x->0+ и единственность на положительной полуоси, однако рассуждения о максимальном интервале (вся вещественная ось) ошибочны, так как коэффициенты уравнения терпят разрыв при x=0."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    },
+    "work-09-A": {
+      "task": "extrema",
+      "kind": "Потерян знак знаменателя слева; отдельная ошибка при численном значении правого минимума.",
+      "status": "technical_failure",
+      "expected_total": "6",
+      "submission": "work-09",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "full",
+        "part",
+        "part"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_timeout",
+      "report": "group-01/work-01/report.json"
+    },
+    "work-06-A": {
+      "task": "taylor",
+      "kind": "Правильная композиция через производную логарифма, коэффициентное деление и точное чётное произведение.",
+      "status": "technical_failure",
+      "expected_total": "8",
+      "submission": "work-06",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_timeout",
+      "report": "group-01/work-01/report.json"
+    }
+  },
+  "statuses": {
+    "work-10-A": "complete",
+    "work-10-B-prime": "incomplete_dialogue",
+    "work-03-A": "technical_failure",
+    "work-03-B-prime": "no_complete_A",
+    "work-07-A": "complete",
+    "work-07-B-prime": "incomplete_dialogue",
+    "work-05-A": "technical_failure",
+    "work-05-B-prime": "no_complete_A",
+    "work-01-A": "complete",
+    "work-01-B-prime": "technical_failure",
+    "work-11-A": "complete",
+    "work-11-B-prime": "A_matches_gold",
+    "work-09-A": "technical_failure",
+    "work-09-B-prime": "no_complete_A",
+    "work-06-A": "technical_failure",
+    "work-06-B-prime": "no_complete_A",
+    "work-12-A": "not_sent",
+    "work-12-B-prime": "no_complete_A",
+    "work-02-A": "not_sent",
+    "work-02-B-prime": "no_complete_A",
+    "work-08-A": "not_sent",
+    "work-08-B-prime": "no_complete_A",
+    "work-04-A": "not_sent",
+    "work-04-B-prime": "no_complete_A"
+  },
+  "prior_attempts": [
+    {
+      "status": "http_503",
+      "sent_unix_ms": 1797965696237,
+      "requested": 8192,
+      "input_accounted": 10394,
+      "wait_ms": 0,
+      "transport_ms": 2051,
+      "route": "work-04-A",
+      "round": 1,
+      "send": 1,
+      "wire_hash": "sha256:66cb5044e4aead537ca5a5621ebf2c55c8fd0fc133400f5e92018078e1575a84",
+      "source_plan": "sha256:5cef9c51543840fe97af637ec1b211b4396f45450ca92e383701f9f484ad7d2d"
+    },
+    {
+      "route": "work-04-A",
+      "round": 1,
+      "send": 2,
+      "wire_hash": "sha256:66cb5044e4aead537ca5a5621ebf2c55c8fd0fc133400f5e92018078e1575a84",
+      "status": "unknown",
+      "sent_unix_ms": 1797967603290,
+      "requested": 8192,
+      "input_accounted": 10394,
+      "wait_ms": 0,
+      "transport_ms": 120008
+    },
+    {
+      "route": "diagnostic-openai",
+      "round": 0,
+      "send": 1,
+      "sent_unix_ms": 1797968590000,
+      "status": "http_200",
+      "wire_hash": "sha256:0b72ab156cd61d2a9a9e32b3cbe40927684941404fec03b311349a45fb1cb0e0",
+      "requested": 256,
+      "input_accounted": 17,
+      "prompt_tokens": 17,
+      "completion_tokens": 7
+    },
+    {
+      "route": "work-10-A",
+      "round": 1,
+      "send": 1,
+      "wire_hash": "sha256:3e17138137c591d0d096c92112ec41764afaed1b1f6e550fc08b252e1d2da98a",
+      "status": "http_None",
+      "sent_unix_ms": 1797968728714,
+      "requested": 8192,
+      "input_accounted": 9731,
+      "wait_ms": 0,
+      "transport_ms": 138815
+    },
+    {
+      "route": "work-03-A",
+      "round": 1,
+      "send": 1,
+      "wire_hash": "sha256:af85dbbd27979446485b2854efde871da7272b94e4daaff2adfc5123c3f77182",
+      "status": "http_None",
+      "sent_unix_ms": 1797968867563,
+      "requested": 8192,
+      "input_accounted": 9227,
+      "wait_ms": 0,
+      "transport_ms": 139311
+    },
+    {
+      "route": "work-10-A",
+      "round": 1,
+      "send": 2,
+      "transport": "direct_curl",
+      "wire_hash": "sha256:3e17138137c591d0d096c92112ec41764afaed1b1f6e550fc08b252e1d2da98a",
+      "response_hash": "sha256:c5e3b025fdb31b6ed4db4212df35ee62826b2f0a8f5b933d38ff6cf5fe952d9f",
+      "sent_unix_ms": 1797969862000,
+      "status": "ok",
+      "requested": 8192,
+      "input_accounted": 2096,
+      "transport_ms": 3516,
+      "prompt_tokens": 2096,
+      "completion_tokens": 308
+    }
+  ],
+  "wall_ms": 1714436,
+  "attempts": [
+    {
+      "route": "work-10-B-prime",
+      "transport": "curl",
+      "round": 1,
+      "send": 1,
+      "wire_hash": "sha256:76a45c4f6c1a73c8e8fedc1fc6060ba4eb948e8fd62c1737a0d87e635266759b",
+      "status": "ok",
+      "sent_unix_ms": 1797969965691,
+      "requested": 8192,
+      "input_accounted": 2442,
+      "wait_ms": 0,
+      "reported_model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 2442,
+      "completion_tokens": 720,
+      "transport_ms": 3255
+    },
+    {
+      "route": "work-10-B-prime",
+      "transport": "curl",
+      "round": 2,
+      "send": 1,
+      "wire_hash": "sha256:c3da6253e18a599816ce278abb8c67311ea66916380d858ce3e0b29789b86fc0",
+      "status": "timeout_unknown",
+      "sent_unix_ms": 1797969969746,
+      "requested": 8192,
+      "input_accounted": 13316,
+      "wait_ms": 72,
+      "transport_ms": 299963
+    },
+    {
+      "route": "work-07-A",
+      "transport": "curl",
+      "round": 1,
+      "send": 1,
+      "wire_hash": "sha256:92bde6cf17faba958da70d9f93dde70e5a5aa0804da6e48c96464f31a57311a4",
+      "status": "ok",
+      "sent_unix_ms": 1797970267636,
+      "requested": 8192,
+      "input_accounted": 1976,
+      "wait_ms": 0,
+      "reported_model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 1976,
+      "completion_tokens": 298,
+      "transport_ms": 3821
+    },
+    {
+      "route": "work-07-B-prime",
+      "transport": "curl",
+      "round": 1,
+      "send": 1,
+      "wire_hash": "sha256:ddf7cc665ea566de258211cbdc05eb82b71707145cd65839100dca7d1c2726d4",
+      "status": "ok",
+      "sent_unix_ms": 1797970271688,
+      "requested": 8192,
+      "input_accounted": 2322,
+      "wait_ms": 206,
+      "reported_model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 2322,
+      "completion_tokens": 324,
+      "transport_ms": 2661
+    },
+    {
+      "route": "work-07-B-prime",
+      "transport": "curl",
+      "round": 2,
+      "send": 1,
+      "wire_hash": "sha256:558561b7a68def424e57041e0319b4733bd8a45ade93b7ab0b1aa79ddab3d523",
+      "status": "timeout_unknown",
+      "sent_unix_ms": 1797970275744,
+      "requested": 8192,
+      "input_accounted": 12458,
+      "wait_ms": 674,
+      "transport_ms": 299358
+    },
+    {
+      "route": "work-05-A",
+      "transport": "curl",
+      "round": 1,
+      "send": 1,
+      "wire_hash": "sha256:0a2ca565afb97fdd8f3569c3cc57f3b5c1d9e2fcf98940831d8e97018269664a",
+      "status": "ok",
+      "sent_unix_ms": 1797970575131,
+      "requested": 8192,
+      "input_accounted": 2324,
+      "wait_ms": 0,
+      "reported_model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 2324,
+      "completion_tokens": 338,
+      "transport_ms": 228528
+    },
+    {
+      "route": "work-01-A",
+      "transport": "curl",
+      "round": 1,
+      "send": 1,
+      "wire_hash": "sha256:bcd63579be42af5c5fc8168f7da2e73e99b5310fb609d4490720e3a0ce3b5ed2",
+      "status": "ok",
+      "sent_unix_ms": 1797970803693,
+      "requested": 8192,
+      "input_accounted": 1962,
+      "wait_ms": 0,
+      "reported_model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 1962,
+      "completion_tokens": 203,
+      "transport_ms": 2115
+    },
+    {
+      "route": "work-01-B-prime",
+      "transport": "curl",
+      "round": 1,
+      "send": 1,
+      "wire_hash": "sha256:c835eaf36b96bb5db359e25efc61868caaad453d6a9882a2fad2346eaf350fd5",
+      "status": "ok",
+      "sent_unix_ms": 1797970807749,
+      "requested": 8192,
+      "input_accounted": 2308,
+      "wait_ms": 1915,
+      "reported_model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 2308,
+      "completion_tokens": 605,
+      "transport_ms": 3893
+    },
+    {
+      "route": "work-01-B-prime",
+      "transport": "curl",
+      "round": 2,
+      "send": 1,
+      "wire_hash": "sha256:5ba8093085d620c8174b0cd2223c7c7a722b846ebeade4a01965c7de0f48502a",
+      "status": "ok",
+      "sent_unix_ms": 1797970812257,
+      "requested": 8192,
+      "input_accounted": 3031,
+      "wait_ms": 0,
+      "reported_model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 3031,
+      "completion_tokens": 175,
+      "transport_ms": 228893
+    },
+    {
+      "route": "work-11-A",
+      "transport": "curl",
+      "round": 1,
+      "send": 1,
+      "wire_hash": "sha256:34e8ff3b32c9b57352109a2b06a5a0aa5fa0c74e6bc25a9026b0a137fb6655b0",
+      "status": "http_503",
+      "sent_unix_ms": 1797971041528,
+      "requested": 8192,
+      "input_accounted": 9436,
+      "wait_ms": 0,
+      "response_hash": "sha256:302485908d0a3f54dbc236f62975283dc60500340c931075a82ed075770f1ffc",
+      "transport_ms": 4014
+    },
+    {
+      "route": "work-11-A",
+      "transport": "curl",
+      "round": 1,
+      "send": 2,
+      "wire_hash": "sha256:34e8ff3b32c9b57352109a2b06a5a0aa5fa0c74e6bc25a9026b0a137fb6655b0",
+      "status": "ok",
+      "sent_unix_ms": 1797971075551,
+      "requested": 8192,
+      "input_accounted": 1973,
+      "wait_ms": 30007,
+      "reported_model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 1973,
+      "completion_tokens": 331,
+      "transport_ms": 2335
+    },
+    {
+      "route": "work-09-A",
+      "transport": "curl",
+      "round": 1,
+      "send": 1,
+      "wire_hash": "sha256:c564726a906f464565f68ee71cf26938da5a3d9ba93cf3b603e592b7cb3ff720",
+      "status": "http_503",
+      "sent_unix_ms": 1797971079613,
+      "requested": 8192,
+      "input_accounted": 9723,
+      "wait_ms": 1691,
+      "response_hash": "sha256:302485908d0a3f54dbc236f62975283dc60500340c931075a82ed075770f1ffc",
+      "transport_ms": 1933
+    },
+    {
+      "route": "work-09-A",
+      "transport": "curl",
+      "round": 1,
+      "send": 2,
+      "wire_hash": "sha256:c564726a906f464565f68ee71cf26938da5a3d9ba93cf3b603e592b7cb3ff720",
+      "status": "timeout_unknown",
+      "sent_unix_ms": 1797971111558,
+      "requested": 8192,
+      "input_accounted": 9723,
+      "wait_ms": 30008,
+      "transport_ms": 266395
+    },
+    {
+      "route": "work-06-A",
+      "transport": "curl",
+      "round": 1,
+      "send": 1,
+      "wire_hash": "sha256:571b8b4ec79dad8883ec91d954dc93ec30f433086d62abff41b6dd229319cb37",
+      "status": "http_503",
+      "sent_unix_ms": 1797971377983,
+      "requested": 8192,
+      "input_accounted": 10578,
+      "wait_ms": 0,
+      "response_hash": "sha256:302485908d0a3f54dbc236f62975283dc60500340c931075a82ed075770f1ffc",
+      "transport_ms": 1815
+    },
+    {
+      "route": "work-06-A",
+      "transport": "curl",
+      "round": 1,
+      "send": 2,
+      "wire_hash": "sha256:571b8b4ec79dad8883ec91d954dc93ec30f433086d62abff41b6dd229319cb37",
+      "status": "timeout_unknown",
+      "sent_unix_ms": 1797971409804,
+      "requested": 8192,
+      "input_accounted": 10578,
+      "wait_ms": 30005,
+      "transport_ms": 268212
+    }
+  ],
+  "wait_ms": 94529,
+  "stop_reason": "Two consecutive grading routes unavailable",
+  "remaining_requests": 39,
+  "remaining_daily_requests": 479,
+  "logical_rounds": 15
+}

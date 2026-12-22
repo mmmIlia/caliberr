@@ -1,0 +1,78 @@
+{
+  "plan_id": "sha256:610c3f2739f4e376856a3f5c3c7bf0b3b6e2eb3f785915c33ce880cd16e60b63",
+  "rows": [
+    {
+      "task": "extrema",
+      "kind": "Потерян знак знаменателя слева; отдельная ошибка при численном значении правого минимума.",
+      "status": "technical_failure",
+      "expected_total": "6",
+      "submission": "work-09",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "full",
+        "part",
+        "part"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_timeout",
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:610c3f2739f4e376856a3f5c3c7bf0b3b6e2eb3f785915c33ce880cd16e60b63",
+    "wall_ms": 300045,
+    "finished_unix": 1797971378,
+    "attempts": [
+      {
+        "route": "work-09-A",
+        "transport": "curl",
+        "round": 1,
+        "send": 1,
+        "wire_hash": "sha256:c564726a906f464565f68ee71cf26938da5a3d9ba93cf3b603e592b7cb3ff720",
+        "status": "http_503",
+        "sent_unix_ms": 1797971079613,
+        "requested": 8192,
+        "input_accounted": 9723,
+        "wait_ms": 1691,
+        "response_hash": "sha256:302485908d0a3f54dbc236f62975283dc60500340c931075a82ed075770f1ffc",
+        "transport_ms": 1933
+      },
+      {
+        "route": "work-09-A",
+        "transport": "curl",
+        "round": 1,
+        "send": 2,
+        "wire_hash": "sha256:c564726a906f464565f68ee71cf26938da5a3d9ba93cf3b603e592b7cb3ff720",
+        "status": "timeout_unknown",
+        "sent_unix_ms": 1797971111558,
+        "requested": 8192,
+        "input_accounted": 9723,
+        "wait_ms": 30008,
+        "transport_ms": 266395
+      }
+    ],
+    "wait_ms": 31680,
+    "stop_reason": null,
+    "remaining_requests": 41,
+    "remaining_daily_requests": 481,
+    "logical_rounds": 14
+  }
+}

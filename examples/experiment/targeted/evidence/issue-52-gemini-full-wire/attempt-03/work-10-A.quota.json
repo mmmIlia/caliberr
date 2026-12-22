@@ -1,0 +1,11 @@
+{
+  "id": "sha256:40a9a62e5f751b3a620ad498fd3e7d77c68feef731ad1ff5f5d0ef7a9d8faf0e",
+  "wall_ms": 3,
+  "finished_unix": 1797969966,
+  "attempts": [],
+  "wait_ms": 0,
+  "stop_reason": null,
+  "remaining_requests": 54,
+  "remaining_daily_requests": 494,
+  "logical_rounds": 3
+}

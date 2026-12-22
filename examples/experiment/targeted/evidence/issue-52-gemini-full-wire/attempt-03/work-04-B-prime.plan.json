@@ -1,0 +1,73 @@
+{
+  "commit": "786a5527e03cb4d5ac02ab4aaa5f90c2757d01bf",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:8480d90b0114ba0453b931dca15c33f69cef8a2cb20d9d73cfcf5ecd19d9f749"
+  },
+  "manifest_hash": "sha256:cb0e3d46c3d1fc046cdeb57e171b0ff66d796d103073b6fe1991dd94b78a41d3",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+  "prompt_version": "file-grading-4",
+  "max_calls": 3,
+  "max_requested_output_tokens": 24576,
+  "limits_per_minute": {
+    "requests": 15,
+    "input_tokens": 250000
+  },
+  "cases": {
+    "taylor": {
+      "submission": "work-04",
+      "kind": "В обращении косинуса потерян один смешанный член при восьмой степени. Последующие вычисления согласованы с этим коэффициентом.",
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "request_hash": "sha256:fc9c7dae7a44fff1779dc3320eca4acb9b996ccc4d3d49fb55c505e651708cae",
+      "payload_hash": "sha256:5a240b4b98330a68a41944eacca1e4ce3ba3745910ac758a07b00e24c9b2a2b7",
+      "payload_bytes": 11298,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:871c3a6e77d7ec21412d564177a6b5934cf76c99817de264b55980388feaad75",
+      "estimated_input_tokens": 11571,
+      "prompt_hash": "sha256:ca426f05f56474c76472b9906fa589928af190c866b4268707decdfea212dbc8",
+      "rubric_hash": "sha256:f25ac7db1f9199fcaa05efeb2694c2373c0759d2b815659efd5127ffa47a0691",
+      "submission_hash": "sha256:5cd6e5cb16919ba644869faf8021375642702dd5d38730c68f40d027202320f5",
+      "strategy": "B-prime"
+    }
+  },
+  "min_request_spacing_ms": 4050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": true,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "taylor"
+    ],
+    "cap": 24576,
+    "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+    "stress_work": "work-04",
+    "gemini": {
+      "model": "gemini-3.5-flash-lite",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      "effort": "medium",
+      "rpm": 15,
+      "input_tpm": 250000,
+      "rpd": 500,
+      "max_rounds": 48,
+      "max_sends": 60,
+      "output_per_round": 8192,
+      "backoff_seconds": [
+        30,
+        60
+      ]
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:6110d44d6e92e83157add07fbf280e84108f1391f32a72a704f86cb3a6662b17"
+}

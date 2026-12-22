@@ -1,0 +1,72 @@
+{
+  "commit": "786a5527e03cb4d5ac02ab4aaa5f90c2757d01bf",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:8480d90b0114ba0453b931dca15c33f69cef8a2cb20d9d73cfcf5ecd19d9f749"
+  },
+  "manifest_hash": "sha256:c468237cc356beed119183922bbf2675777adab4d9d99afa64689fdab9ab61c2",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+  "prompt_version": "file-grading-4",
+  "max_calls": 1,
+  "max_requested_output_tokens": 8192,
+  "limits_per_minute": {
+    "requests": 15,
+    "input_tokens": 250000
+  },
+  "cases": {
+    "taylor": {
+      "submission": "work-06",
+      "kind": "Правильная композиция через производную логарифма, коэффициентное деление и точное чётное произведение.",
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "request_hash": "sha256:12352ce775ed9458cfa958ee2e161b56adeed98a2df6b1681ce4df70f09ba003",
+      "payload_hash": "sha256:afa48ff41b46b2b0ea82ed6a6dc425ce54af2d1e770dda12054756dd4f98ddb6",
+      "payload_bytes": 9832,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:571b8b4ec79dad8883ec91d954dc93ec30f433086d62abff41b6dd229319cb37",
+      "estimated_input_tokens": 10578,
+      "prompt_hash": "sha256:aa3f7e3bdd9cddcae3e2e785e7890c3e81ece0de8c445666b5bc006d3ccec366",
+      "rubric_hash": "sha256:f25ac7db1f9199fcaa05efeb2694c2373c0759d2b815659efd5127ffa47a0691",
+      "submission_hash": "sha256:7f3770a6c6356a0245222dfe955e0787786268fb6ca17d7888ead396f306d950"
+    }
+  },
+  "min_request_spacing_ms": 4050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "taylor"
+    ],
+    "cap": 8192,
+    "image": null,
+    "stress_work": "work-06",
+    "gemini": {
+      "model": "gemini-3.5-flash-lite",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      "effort": "medium",
+      "rpm": 15,
+      "input_tpm": 250000,
+      "rpd": 500,
+      "max_rounds": 48,
+      "max_sends": 60,
+      "output_per_round": 8192,
+      "backoff_seconds": [
+        30,
+        60
+      ]
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:ba2ef936dd0061c275368e1e50aea13f7fd7ea221dae9e92b80581b0da75a592"
+}
