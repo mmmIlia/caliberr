@@ -35,6 +35,7 @@ from caliberr.stage_definitions import (
     CONTENT_GRADING_VERSIONS,
     GRADING_PROMPT,
     RECOVERABLE_GRADING_PROMPT,
+    SESSION_GRADING_PROMPT,
     STRICT_CONTENT_GRADING_PROMPT,
     SUBMIT_EVALUATION,
 )
@@ -218,6 +219,9 @@ def selected_manifest(settings: dict[str, Any] | None) -> Iterator[Path]:
                 group["tool_budget"]["timeout_ms"] = 360000
             if tools:
                 group["tools"] = [{"name": "python_execute", "version": "1"}]
+                if settings.get("python_scope") == "evaluation":
+                    group["tools"][0]["config"] = {"scope": "evaluation"}
+                    group["recover_execution_errors"] = True
                 group["stages"] = [{"kind": "grading", "tools": True}]
             else:
                 group["stages"] = [{"kind": "analysis", "tools": False}, *group["stages"]]
@@ -252,7 +256,9 @@ def preflight(
     qwen = settings.get("qwen_content") if settings else None
     content = gemini or bool(qwen)
     grading_version = (
-        native["grading_version"]
+        SESSION_GRADING_PROMPT
+        if settings and settings.get("python_scope") == "evaluation"
+        else native["grading_version"]
         if native
         else qwen.get("grading_version", STRICT_CONTENT_GRADING_PROMPT)
         if qwen
@@ -385,6 +391,11 @@ def preflight(
         if content:
             messages = _messages(request, group.message, stage, [])
             assert isinstance(messages[0], dict) and isinstance(messages[0]["content"], str)
+            if settings and settings.get("python_scope") == "evaluation":
+                assert group.tool_profile is not None
+                profile = load_json(group.tool_profile)
+                assert isinstance(profile, dict)
+                cases[task]["tool_profile_hash"] = profile["hash"]
             cases[task].update(
                 prompt_hash=bytes_hash(messages[0]["content"].encode()),
                 rubric_hash=hash_json(to_wire(group.snapshot.rubric)),
@@ -508,7 +519,9 @@ def prepare(
             config = settings["gemini"]
             plan.update(
                 endpoint=config["endpoint"],
-                prompt_version=config.get("grading_version", STRICT_CONTENT_GRADING_PROMPT),
+                prompt_version=SESSION_GRADING_PROMPT
+                if settings.get("python_scope") == "evaluation"
+                else config.get("grading_version", STRICT_CONTENT_GRADING_PROMPT),
                 limits_per_minute={
                     "requests": config["rpm"],
                     "input_tokens": config["input_tpm"],
@@ -1638,7 +1651,7 @@ def summarize(plan: dict[str, Any], output: Path) -> dict[str, Any]:
     for task, case in plan["cases"].items():
         row = by_task.get(task)
         report = _read(output / row["report"]) if row else None
-        saved = report["result"]["analysis"] if report else None
+        saved = report["result"]["analysis"] if report and report["result"] else None
         proposal = saved["analysis"].get("proposal", {}) if saved else {}
         decisions = {d["criterion_id"]: d for d in proposal.get("decisions", [])}
         levels = [decisions.get(cid, {}).get("level_id") for cid in case["criteria"]]
@@ -1808,8 +1821,110 @@ def run_phase_four(
         )
 
 
+def _check_plan_hash(plan: dict[str, Any]) -> None:
+    expect(
+        plan["id"] == hash_json({k: v for k, v in plan.items() if k != "id"}),
+        "Frozen plan hash differs",
+    )
+
+
+def _native_baseline_row(root: Path, name: str, plan: dict[str, Any]) -> dict[str, Any]:
+    report_root = root / name
+    summary = summarize(plan, report_root)
+    row: dict[str, Any] = summary["rows"][0]
+    saved = _read(root / f"{name}.summary.json")
+    expect(
+        saved["rows"] == summary["rows"] and saved["quota"] == summary["quota"],
+        f"{name}: saved summary differs from the grading report",
+    )
+    if row["status"] != "complete":
+        return row
+    report_path = report_root / row["report"]
+    report = _read(report_path)
+    case = plan["cases"][row["task"]]
+    result = report["result"]
+    stages = result["stages"]
+    scored = result["analysis"]
+    proposal = scored["analysis"]["proposal"]
+    stage = stages[0]
+    request = _read(report_path.with_name("request.json"))
+    directory = report_path.parent / "grading"
+    first_wire = directory / "exchange-01.wire.json"
+    first_request = directory / "exchange-01.request.json"
+    expect(
+        len(stages) == 1
+        and stage["prompt_version"] == plan["prompt_version"]
+        and bytes_hash(first_wire.read_bytes()) == case["wire_hash"]
+        and bytes_hash(first_request.read_bytes()) == case["payload_hash"]
+        and bytes_hash(_read(first_request)["messages"][0]["content"].encode())
+        == case["prompt_hash"]
+        and hash_json(request) == case["request_hash"] == proposal["trace"]["request_hash"]
+        and request["submission"]["hash"] == case["submission_hash"]
+        and hash_json(_read(report_path.parent.parent / "context.json")["rubric"])
+        == case["rubric_hash"]
+        and scored["analysis_origin"] == {"kind": "live_transport", "binding": "not_applicable"},
+        f"{name}: baseline grading identity or provenance differs",
+    )
+    exchanges = stage["exchanges"]
+    receipts = summary["quota"]["attempts"]
+    expect(len(exchanges) == len(receipts) and bool(receipts), f"{name}: missing live exchange")
+    for number, (exchange, receipt) in enumerate(zip(exchanges, receipts, strict=True), start=1):
+        stem = directory / f"exchange-{number:02}"
+        native = stem.with_suffix(".native-response.bin")
+        expect(
+            receipt["route"] == name
+            and receipt["round"] == number
+            and receipt["status"] == "ok"
+            and receipt["http_status"] == 200
+            and receipt["model_version"] == plan["model"]
+            and receipt == _read(stem.with_suffix(".receipt.json"))
+            and receipt["wire_hash"] == bytes_hash(stem.with_suffix(".wire.json").read_bytes())
+            and receipt["native_response_hash"] == bytes_hash(native.read_bytes())
+            and _read(native)["modelVersion"] == plan["model"]
+            and receipt["normalized_response_hash"]
+            == exchange["response_hash"]
+            == bytes_hash(stem.with_suffix(".response.bin").read_bytes())
+            and exchange["payload_hash"]
+            == bytes_hash(stem.with_suffix(".request.json").read_bytes()),
+            f"{name}: live response or receipt differs",
+        )
+    final = _read(stem.with_suffix(".response.bin"))["choices"][0]
+    decisions = load_json(final["message"]["content"])
+    expect(
+        isinstance(decisions, dict) and isinstance(decisions.get("decisions"), list),
+        f"{name}: saved final is invalid",
+    )
+    expected = [
+        {k: v for k, v in decision.items() if k != "evidence_ids"}
+        for decision in proposal["decisions"]
+    ]
+    assert isinstance(decisions, dict)
+    expect(
+        final["finish_reason"] == "stop" and decisions["decisions"] == expected,
+        f"{name}: saved levels differ from the final reply",
+    )
+    return row
+
+
+def _baseline_link(root: Path, name: str, row: dict[str, Any], source: str) -> dict[str, Any]:
+    report = root / name / row["report"]
+    return {
+        "source": source,
+        "report": str(Path(name) / row["report"]),
+        "report_hash": bytes_hash(report.read_bytes()),
+        "total": row["total"],
+        "levels": row["levels"],
+    }
+
+
 def run_native_gemini(
-    output: Path, commit: str, image: str, profile: dict[str, Any], remaining_daily: int
+    output: Path,
+    commit: str,
+    image: str,
+    profile: dict[str, Any],
+    remaining_daily: int,
+    *,
+    baseline: Path | None = None,
 ) -> None:
     endpoint = urlsplit(profile["endpoint"])
     expect(
@@ -1818,8 +1933,8 @@ def run_native_gemini(
         and endpoint.path == f"/v1beta/models/{profile['model']}:generateContent"
         and not endpoint.query
         and not endpoint.fragment
-        and profile["model"] == "gemini-3.5-flash-lite"
-        and profile["effort"] == "medium"
+        and re.fullmatch(r"gemini-[a-z0-9][a-z0-9.-]{0,80}", profile["model"]) is not None
+        and profile["effort"] in {"minimal", "low", "medium", "high"}
         and profile["grading_version"] == RECOVERABLE_GRADING_PROMPT,
         "Expected the approved native Gemini grading profile",
     )
@@ -1856,24 +1971,74 @@ def run_native_gemini(
         for solution in group["solutions"]
     }
     arms = ("A", "B-prime")
-    plans = {}
-    for work in order:
-        for arm in arms:
-            paired = arm == "B-prime"
-            name = f"{work}-{arm}"
-            settings = {
-                "phase_four": True,
-                "phase_three": True,
-                "phase_two": paired,
-                "model": profile["model"],
-                "effort": profile["effort"],
-                "tasks": [task_for[work]],
-                "cap": profile["output_per_round"] * (3 if paired else 1),
-                "image": image if paired else None,
-                "stress_work": work,
-                "gemini": profile,
-            }
-            plans[name] = prepare(output / f"{name}.plan.json", commit, {}, settings)
+    plans: dict[str, Any] = {}
+    original = _read(baseline / "plan.json") if baseline is not None else None
+    if original is not None:
+        expect(
+            original["profile"] == profile and original["corpus_order"] == list(STRESS_ORDER),
+            "Native baseline profile or corpus order differs",
+        )
+        _check_plan_hash(original)
+
+    def route_plan(work: str, arm: str, runtime: str | None) -> dict[str, Any]:
+        paired = arm != "A"
+        settings = {
+            "phase_four": True,
+            "phase_three": True,
+            "phase_two": paired,
+            "model": profile["model"],
+            "effort": profile["effort"],
+            "tasks": [task_for[work]],
+            "cap": profile["output_per_round"] * (3 if paired else 1),
+            "image": runtime,
+            "stress_work": work,
+            "gemini": profile,
+        }
+        if arm == "B-session":
+            settings["python_scope"] = "evaluation"
+        return prepare(output / f"{work}-{arm}.plan.json", commit, {}, settings)
+
+    first_records: dict[str, Any] = {}
+    supplement: list[tuple[str, str]] = []
+    if baseline is not None:
+        assert original is not None
+        prior = _read(baseline / "experiment.json")
+        expect(prior["id"] == original["id"], "Baseline journal refers to a different plan")
+        order = ("work-10", *(work for work in STRESS_ORDER if work != "work-10"))
+        for work in order:
+            for arm in arms:
+                name = f"{work}-{arm}"
+                saved = _read(baseline / f"{name}.plan.json")
+                _check_plan_hash(saved)
+                expect(saved["id"] == original["plans"][name], "Baseline route ID differs")
+                plan = route_plan(work, arm, saved["settings"]["image"])
+                expect(
+                    all(
+                        saved[k] == plan[k]
+                        for k in ("manifest_hash", "gold_hash", "cases", "settings")
+                    ),
+                    f"{name}: baseline differs from the exact frozen route",
+                )
+                row = _native_baseline_row(baseline, name, plan)
+                expect(
+                    prior["cases"][name] == row and prior["statuses"][name] == row["status"],
+                    f"{name}: historical journal differs from recorded result",
+                )
+                if row["status"] == "complete":
+                    first_records[name] = _baseline_link(baseline, name, row, "first_pass")
+                else:
+                    supplement.append((work, arm))
+                    plans[name] = plan
+            plans[f"{work}-B-session"] = route_plan(work, "B-session", image)
+        expect(
+            len(supplement) == 5
+            and sum(plans[f"{w}-{a}"]["max_calls"] for w, a in supplement) <= 9,
+            "Supplement must contain only the five authorized gaps",
+        )
+    else:
+        for work in order:
+            for arm in arms:
+                plans[f"{work}-{arm}"] = route_plan(work, arm, image if arm == "B-prime" else None)
     frozen: dict[str, Any] = {
         "commit": commit,
         "experiment": uuid4().hex,
@@ -1882,14 +2047,28 @@ def run_native_gemini(
         "pilot_order": list(pilot),
         "corpus_order": list(STRESS_ORDER),
         "plans": {name: plan["id"] for name, plan in plans.items()},
+        **(
+            {
+                "baseline_plan": original["id"],
+                "supplement": [f"{work}-{arm}" for work, arm in supplement],
+                "session_order": list(order),
+                "supplement_call_limit": 9,
+                "session_call_limit": 36,
+            }
+            if original
+            else {}
+        ),
     }
     frozen["id"] = hash_json(frozen)
     _write(output / "plan.json", frozen)
     quota = GeminiQuota(profile, remaining_daily, [])
+    if original is not None:
+        quota.calls_left = min(quota.calls_left, 45)
     quota.execution = {name: profile[name] for name in ("dialogue_timeout_ms", "http_timeout_ms")}
     rows: dict[str, Any] = {}
     statuses: dict[str, str] = {}
     gate: list[dict[str, str]] = []
+    supplement_records: dict[str, Any] = {}
     checked: set[str] = set()
     started = time.monotonic()
 
@@ -1913,18 +2092,18 @@ def run_native_gemini(
                 "http_None",
                 "timeout_unknown",
                 "transport_unknown",
-            }
+            } or entry.get("http_status", 0) in (500, 502, 504)
             quota.transport_failures = quota.transport_failures + 1 if unavailable else 0
             if quota.transport_failures >= 2:
                 quota.reason = "Two consecutive native Gemini transport failures"
         if row["report"]:
             report = _read(output / name / row["report"])
-            if any(
-                tool["result"]["status"] in {"missing_dependency", "unavailable"}
-                for stage in report["result"]["stages"]
+            if row["failure"] == "tool_cleanup_failure" or any(
+                tool["result"]["status"] in {"missing_dependency", "unavailable", "invalid_output"}
+                for stage in (report.get("result") or {}).get("stages", [])
                 for tool in stage["tools"]
             ):
-                quota.reason = "Native experiment Docker runtime unavailable"
+                quota.reason = "Native experiment Docker runtime or session protocol failed"
         print(f"{name}: {statuses[name]} {row['total']}", flush=True)
 
     def pilot_passed() -> bool:
@@ -1962,23 +2141,38 @@ def run_native_gemini(
         return False
 
     try:
-        for work in pilot:
-            run_route(work, "B-prime")
-            run_route(work, "A")
-            if quota.reason:
-                break
-            if pilot_passed():
-                for remaining in STRESS_ORDER:
-                    for arm in arms:
-                        run_route(remaining, arm)
-                    if quota.reason:
-                        break
-                break
-            if quota.reason:
-                break
+        if original is not None:
+            for work, arm in supplement:
+                run_route(work, arm)
+                name = f"{work}-{arm}"
+                if statuses.get(name) == "complete":
+                    row = _native_baseline_row(output, name, plans[name])
+                    supplement_records[name] = _baseline_link(output, name, row, "supplement")
+                if quota.reason:
+                    break
+            quota.calls_left = min(quota.calls_left, 36)
+            for work in order:
+                if quota.reason:
+                    break
+                run_route(work, "B-session")
         else:
-            if not quota.reason:
-                quota.reason = "Pilot ended without a complete pair and a complete B-prime with reviewed relevant Python"
+            for work in pilot:
+                run_route(work, "B-prime")
+                run_route(work, "A")
+                if quota.reason:
+                    break
+                if pilot_passed():
+                    for remaining in STRESS_ORDER:
+                        for arm in arms:
+                            run_route(remaining, arm)
+                        if quota.reason:
+                            break
+                    break
+                if quota.reason:
+                    break
+            else:
+                if not quota.reason:
+                    quota.reason = "Pilot ended without a complete pair and a complete B-prime with reviewed relevant Python"
     finally:
         _write(
             output / "experiment.json",
@@ -1988,6 +2182,11 @@ def run_native_gemini(
                 "cases": rows,
                 "statuses": statuses,
                 "pilot_review": gate,
+                **(
+                    {"baseline_accepted": first_records, "supplement_accepted": supplement_records}
+                    if original
+                    else {}
+                ),
                 "remaining": [
                     name for name in plans if statuses.get(name, "not_sent") == "not_sent"
                 ],
@@ -2588,6 +2787,9 @@ def main() -> None:
     gemini.add_argument("--import-503", type=Path)
     gemini.add_argument("--transport", choices=("curl", "urllib"), default="urllib")
     gemini.add_argument("--resume-pairs", action="store_true")
+    gemini.add_argument(
+        "--baseline", type=Path, help="Native run supplying prior accepted A/B-prime and gaps"
+    )
     qwen = actions.add_parser("qwen-stress")
     qwen.add_argument("--commit", required=True)
     qwen.add_argument("--sandbox-image", required=True)
@@ -2647,7 +2849,12 @@ def main() -> None:
                 "Native Gemini starts a fresh experiment",
             )
             run_native_gemini(
-                args.output, args.commit, args.sandbox_image, profile, args.remaining_requests
+                args.output,
+                args.commit,
+                args.sandbox_image,
+                profile,
+                args.remaining_requests,
+                baseline=args.baseline,
             )
             return
         run_gemini(

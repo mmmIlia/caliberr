@@ -16,7 +16,12 @@ CONTENT_GRADING_PROMPT = "file-grading-2"
 GRADING_PROMPT = "file-grading-3"
 STRICT_CONTENT_GRADING_PROMPT = "file-grading-4"
 RECOVERABLE_GRADING_PROMPT = "file-grading-5"
-CONTENT_GRADING_VERSIONS = (STRICT_CONTENT_GRADING_PROMPT, RECOVERABLE_GRADING_PROMPT)
+SESSION_GRADING_PROMPT = "file-grading-6"
+CONTENT_GRADING_VERSIONS = (
+    STRICT_CONTENT_GRADING_PROMPT,
+    RECOVERABLE_GRADING_PROMPT,
+    SESSION_GRADING_PROMPT,
+)
 StageKind = Literal["decompose", "analysis", "grading"]
 MAX_STAGE_OUTPUT_BYTES = 8192
 
@@ -131,6 +136,8 @@ STAGE_DEFINITIONS: dict[StageKind, StageDefinition] = {
 
 def stage_prompt(kind: StageKind, tools: bool, version: str) -> str:
     if kind == "grading" and version in CONTENT_GRADING_VERSIONS:
+        if version == SESSION_GRADING_PROMPT and not tools:
+            raise InvalidContract("/stages/tools")
         return prompt_text(version + ("-python" if tools else ""))
     review = _MATHEMATICAL_REVIEW if kind in ("analysis", "grading") else ""
     if kind == "grading" and version == GRADING_PROMPT:

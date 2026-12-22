@@ -10,13 +10,10 @@ import ast
 import sys
 import traceback
 
-source = sys.stdin.buffer.read(32769)
-if len(source) > 32768:
-    sys.exit(13)
-try:
+
+def execute(source: bytes, namespace: dict[str, object]) -> None:
     filename = "<model-python>"
     module = ast.parse(source.decode("utf-8", errors="strict"), filename)
-    namespace: dict[str, object] = {}
     last = module.body[-1] if module.body else None
     if isinstance(last, ast.Expr):
         module.body.pop()
@@ -33,9 +30,17 @@ try:
             print(repr(value))
     else:
         exec(compile(module, filename, "exec"), namespace)
-except ModuleNotFoundError:
-    traceback.print_exc(limit=2)
-    sys.exit(11)
-except BaseException:
-    traceback.print_exc(limit=2)
-    sys.exit(12)
+
+
+if __name__ == "__main__":
+    source = sys.stdin.buffer.read(32769)
+    if len(source) > 32768:
+        sys.exit(13)
+    try:
+        execute(source, {})
+    except ModuleNotFoundError:
+        traceback.print_exc(limit=2)
+        sys.exit(11)
+    except BaseException:
+        traceback.print_exc(limit=2)
+        sys.exit(12)

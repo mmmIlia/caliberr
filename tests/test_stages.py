@@ -551,6 +551,50 @@ class StageTests(unittest.TestCase):
                     event = read(path.parent / "grading/exchange-01.meta.json")
                     self.assertEqual(event["completion_tokens"], 100)
 
+    @unittest.skipUnless(IMAGE, "Explicit Docker image required")
+    def test_evaluation_scope_is_shared_only_within_one_work(self) -> None:
+        self.options(("grading",), {"grading"})
+        self.group["solutions"] = [
+            "slope/solutions/alternative.txt",
+            "slope/solutions/wrong-value.txt",
+        ]
+        self.group["tools"][0]["config"] = {"scope": "evaluation"}
+        self.group["recover_execution_errors"] = True
+        self.group["tool_budget"].update(
+            max_rounds=3, max_tool_calls=2, max_output_tokens_total=3072
+        )
+        terminal = json.loads(self.dialogues["slope", "alternative"][-1])
+        args = terminal["choices"][0]["message"]["tool_calls"][0]["function"]["arguments"]
+        final = reply(json.loads(args))
+        self.dialogues["slope", "alternative"] = (
+            tool_call("python_execute", {"code": "x = 42\nraise ValueError('example')"}, "first"),
+            tool_call("python_execute", {"code": "print(x)"}, "second"),
+            final,
+        )
+        self.dialogues["slope", "wrong-value"] = (
+            tool_call("python_execute", {"code": "print('x' in globals())"}),
+            final,
+        )
+        index = self.run_batch("session-scope", image=IMAGE)
+        first, second = self.attempts("session-scope", index)
+        self.assertEqual([row.status for row in index.results], ["complete", "complete"])
+        first_attempt = first.parent / "grading"
+        self.assertEqual(
+            read(first_attempt / "tool-01.json")["result"]["status"], "execution_error"
+        )
+        self.assertEqual(read(first_attempt / "tool-02.json")["result"]["stdout"], "42\n")
+        self.assertEqual(
+            read(second.parent / "grading/tool-01.json")["result"]["stdout"], "False\n"
+        )
+        profile = read(first.parents[1] / "tool-profile.json")
+        self.assertEqual(profile["tools"][0]["lifecycle_version"], "python-session-1")
+        self.assertEqual(read(first)["tool_profile_hash"], profile["hash"])
+        self.assertEqual(names(self.payload(first, "grading")), ["python_execute"])
+        self.assertIn(
+            "within this evaluation only", self.payload(first, "grading")["messages"][0]["content"]
+        )
+        self.assertEqual(read(first)["result"]["stages"][0]["prompt_version"], "file-grading-6")
+
     def test_terminal_batch_is_exclusive_and_reserves_the_last_round(self) -> None:
         self.options(("grading",), {"grading"})
         self.group["solutions"] = ["slope/solutions/alternative.txt"]

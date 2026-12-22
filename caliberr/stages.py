@@ -63,6 +63,7 @@ class Stage:
 class StagePlan:
     stages: tuple[Stage, ...]
     budget: ToolBudget
+    recover_execution_errors: bool | None = None
 
 
 def stage_plan(
@@ -70,6 +71,7 @@ def stage_plan(
     budget: ToolBudget,
     *,
     grading_version: str = GRADING_PROMPT,
+    recover_execution_errors: bool | None = None,
 ) -> StagePlan:
     """Reserve each stage's full capacity up front. No transfer or usage refunds."""
     validate_tool_budget(budget, max_timeout_ms=600000)
@@ -135,7 +137,7 @@ def stage_plan(
         elif grading_version == LEGACY_GRADING_PROMPT:
             version = f"file-{kind}-1"
         stages.append(Stage(kind, uses_tools, version, limit))
-    return StagePlan(tuple(stages), budget)
+    return StagePlan(tuple(stages), budget, recover_execution_errors)
 
 
 def _prompt(stage: Stage) -> str:
@@ -255,7 +257,11 @@ class StageEvaluator:
                 record_tool=save_event,
                 terminal=SUBMIT_EVALUATION if stage.prompt_version == GRADING_PROMPT else None,
                 reserve_final_round=stage.prompt_version in CONTENT_GRADING_VERSIONS,
-                recover_execution_errors=stage.prompt_version == RECOVERABLE_GRADING_PROMPT,
+                recover_execution_errors=(
+                    stage.prompt_version == RECOVERABLE_GRADING_PROMPT
+                    if self.strategy.recover_execution_errors is None
+                    else self.strategy.recover_execution_errors
+                ),
                 exchange_timeout_ms=exchange_timeout,
             )
             self.origin = dialogue.origin
@@ -324,6 +330,10 @@ def stage_plan_artifact(strategy: StagePlan) -> dict[str, JSONValue]:
             stage.kind: bytes_hash(_prompt(stage).encode()) for stage in strategy.stages
         },
     }
-    if strategy.stages[-1].prompt_version == GRADING_PROMPT:
+    recover = plan.pop("recover_execution_errors")
+    version = strategy.stages[-1].prompt_version
+    if recover is not None:
+        plan["recover_execution_errors"] = recover
+    if version == GRADING_PROMPT:
         plan["terminal_output"] = SUBMIT_EVALUATION.definition()
     return {**plan, "hash": hash_json(plan)}

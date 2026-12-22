@@ -162,6 +162,7 @@ def evaluate(request: EvaluationRequest, *, evaluator: DirectEvaluator) -> Evalu
                         "file-grading-3",
                         "file-grading-4",
                         "file-grading-5",
+                        "file-grading-6",
                     )
                     else ""
                 ),
