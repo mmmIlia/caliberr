@@ -43,3 +43,5 @@ python -I run.py --plan /tmp/targeted-plan.json summarize --output /tmp/targeted
 [Фаза 3 · GPT-OSS-120B low](evidence/phase-three/README.md) содержит сопоставление маршрутов по прежнему корпусу, планы и фактические обмены.
 
 [Завершение фазы 3](evidence/phase-three-closeout/README.md) фиксирует revised B′ для rational и прямую оценку endpoint-series.
+
+[Контролируемое продолжение rational](evidence/rational-controlled-continuation/README.md) фиксирует последний эксперимент с именованным выбором функций.

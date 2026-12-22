@@ -1,0 +1,24 @@
+{
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:adfb9d0dd18d768a791c3dd5c9918196d2a1edf4822cbef3842c689b9a92185d"
+  },
+  "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+  "original_first_response": "sha256:551d712b99c683a153b59e5cdfd2a97e9f5e13567f9619976aa18f0dea4a17b9",
+  "original_second_wire": "sha256:883be0b1a2b71a9b4b156ee6f9479b5aff027a06c5286ee453d4b25ac639f2e7",
+  "original_tool_receipt": "sha256:6b1363f60e3a9c5a35a4de94854bb2be42a94ace796eef27d2d8c634837e8a59",
+  "first_wire": "sha256:9fbe83183086ea2d99712555f2a4b471d4de94a7cb32510251ef7a697c4f68a1",
+  "first_estimated_total_tokens": 5406,
+  "reserved_daily_tokens": 13406,
+  "quota_sources": [
+    "sha256:07f67234f9f9ee31f311715775d1648407d4fa0757654115d73cab17b9081a15",
+    "sha256:12b4b4ec016620f2808028bb9f5cbab60b2fd67e181207bd1dee443f5308b872"
+  ],
+  "daily": {
+    "remaining_requests": 56,
+    "remaining_tokens": 31456
+  },
+  "max_calls": 2,
+  "max_requested_output_tokens": 3200,
+  "id": "sha256:f99466545d2890e241fad224b70b382ec84e6a029b621295bbe1ad938e5c6593"
+}
