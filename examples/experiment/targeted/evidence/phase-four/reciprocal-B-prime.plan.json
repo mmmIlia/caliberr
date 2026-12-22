@@ -1,0 +1,60 @@
+{
+  "commit": "522efab7e8731f0fdaef3de267a55cc72619f60b",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:adfb9d0dd18d768a791c3dd5c9918196d2a1edf4822cbef3842c689b9a92185d"
+  },
+  "manifest_hash": "sha256:315f265224a24271ecdf95f127ea181d30134bccb1871883be260daeb7d9c806",
+  "gold_hash": "sha256:63d42699db10c4efd69ed6b5a52e36ca9e6c1cde0ebbcf5f88c008ed679ac8b4",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-3",
+  "max_calls": 3,
+  "max_requested_output_tokens": 9000,
+  "daily": {
+    "remaining_requests": 62,
+    "remaining_tokens": 78500
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "reciprocal": {
+      "submission": "solution",
+      "kind": "computational",
+      "criteria": [
+        "substitution",
+        "stationary",
+        "signs",
+        "global"
+      ],
+      "request_hash": "sha256:dff443e4ac3e7ba9f6dc01db180955f892ac945b600d47d26250aa0746d24d19",
+      "payload_hash": "sha256:fbda44f2843a9ef6ff60c72d690c9fed89a189198fdf2502f17ebaf168754287",
+      "payload_bytes": 9064,
+      "max_completion_tokens": 3000,
+      "daily_reservation": 6524,
+      "wire_hash": "sha256:bdca69f11cd174eef7e8a269e6949b0a2f149b573012c5a399b658469e56c9d6",
+      "estimated_input_tokens": 3524,
+      "strategy": "B-prime"
+    }
+  },
+  "delegation_hash": "sha256:4700eb0922fe018ab036f0eab8cfeffa53ad65a3f889b82ef74723b4e0f96e98",
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": true,
+    "model": "openai/gpt-oss-120b",
+    "effort": "medium",
+    "tasks": [
+      "reciprocal"
+    ],
+    "cap": 9000,
+    "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4"
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:1ce9d09e7f79e89a2c261d36d7b31356e5333ff426671cc8bd21990d2ff6b4f9"
+}

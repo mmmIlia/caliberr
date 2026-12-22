@@ -45,3 +45,5 @@ python -I run.py --plan /tmp/targeted-plan.json summarize --output /tmp/targeted
 [Завершение фазы 3](evidence/phase-three-closeout/README.md) фиксирует revised B′ для rational и прямую оценку endpoint-series.
 
 [Контролируемое продолжение rational](evidence/rational-controlled-continuation/README.md) фиксирует последний эксперимент с именованным выбором функций.
+
+[Фаза 4 · GPT-OSS-120B medium](evidence/phase-four/README.md) фиксирует все восемь прямых оценок и условное сравнение с C.

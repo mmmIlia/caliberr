@@ -1,0 +1,59 @@
+{
+  "plan_id": "sha256:68806a727317ecd82be6c9fb7e975a2a0c8d18a9226d29c02544238125b63f59",
+  "rows": [
+    {
+      "task": "cutoff",
+      "kind": "logical",
+      "status": "complete",
+      "expected_total": "6",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "zero"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "zeros",
+        "cases",
+        "ordinary",
+        "cutoff"
+      ],
+      "rationales": [
+        "Student derived the leading coefficient A(p)=1-4·2^{-p}+3·3^{-p}, identified its zeros p=0 and p=1, and justified the sign of A(p) for the intervals p<0, 0<p<1, and p>1 using convexity arguments, satisfying the requirement to present the coefficient, its sign, and all zeros.",
+        "The solution classifies convergence for every real p: divergent to +∞ for p<0, divergent to -∞ for 0<p<1, convergent (value 0) for p>1, and treats the exceptional cases p=0 (integrand identically zero) and p=1 (convergent after cancellation), providing the sign of divergence where applicable.",
+        "For p=0 the integrand vanishes identically, giving I=0. For p>1 the student integrates each term separately, correctly evaluates the elementary integrals, and shows their sum is zero, providing the required component‑wise justification.",
+        "In the critical case p=1 the student rewrites each term with a common upper limit M, demonstrates cancellation J(M)-2J(M)+J(M)=0 for every M, and concludes I(1)=0, thereby preserving a single upper bound and correctly evaluating the limit."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:68806a727317ecd82be6c9fb7e975a2a0c8d18a9226d29c02544238125b63f59",
+    "wall_ms": 58893,
+    "finished_unix": 1797948844,
+    "attempts": [
+      {
+        "status": "ok",
+        "requested": 4800,
+        "reported": 3693,
+        "charged": 3693,
+        "cached_prompt_tokens": 0,
+        "wait_ms": 0,
+        "transport_ms": 3652
+      }
+    ],
+    "wait_ms": 55225,
+    "stop_reason": null,
+    "remaining_requests": 26,
+    "remaining_tokens": 69132,
+    "remaining_requested_output_tokens": 93600
+  }
+}

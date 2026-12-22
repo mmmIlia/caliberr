@@ -1,0 +1,59 @@
+{
+  "plan_id": "sha256:a078a6bd1895777f2c13f978a2c6a25c738959b8ac8ddb1df0a1aaf4f3f5a52a",
+  "rows": [
+    {
+      "task": "boundary-mass",
+      "kind": "logical",
+      "status": "complete",
+      "expected_total": "3",
+      "total": "6",
+      "expected_levels": [
+        "full",
+        "part",
+        "zero",
+        "zero"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "zero"
+      ],
+      "criteria": [
+        "scale",
+        "limit",
+        "point",
+        "uniform"
+      ],
+      "rationales": [
+        "The student correctly reflected the second term, performed the scaling t=nx, obtained T_n(f)=∫_0^n (f(t/n)-f(1-t/n))/(1+t^2) dt and introduced the integrable dominating function 2/(1+t^2). All requirements of the scale criterion are met.",
+        "For each fixed t, as n→∞, t/n→0 and 1−t/n→1, so the integrand tends to f(0)−f(1). With the common integrable majorant 2/(1+t^2) the dominated convergence theorem yields the limit (π/2)(f(0)−f(1)). The computation and justification are correct.",
+        "The solution explicitly states that the values f(0) and f(1) affect the limit and explains that although the kernel vanishes away from the endpoints, the scaling concentrates mass near the endpoints, leading to the term π/2·(f(0)−f(1)). This satisfies the criterion.",
+        "The student claims uniform convergence by arguing that the oscillation on the small intervals near the endpoints can be bounded uniformly for all f∈F. This is false: the class F allows functions with arbitrarily slow approach to their one‑sided limits, so no uniform N works for all f. Hence the conclusion is incorrect and the justification insufficient."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:a078a6bd1895777f2c13f978a2c6a25c738959b8ac8ddb1df0a1aaf4f3f5a52a",
+    "wall_ms": 61724,
+    "finished_unix": 1797949332,
+    "attempts": [
+      {
+        "status": "ok",
+        "requested": 4800,
+        "reported": 3428,
+        "charged": 3172,
+        "cached_prompt_tokens": 256,
+        "wait_ms": 0,
+        "transport_ms": 3330
+      }
+    ],
+    "wait_ms": 58376,
+    "stop_reason": null,
+    "remaining_requests": 18,
+    "remaining_tokens": 38658,
+    "remaining_requested_output_tokens": 57600
+  }
+}

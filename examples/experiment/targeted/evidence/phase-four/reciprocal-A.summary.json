@@ -1,0 +1,59 @@
+{
+  "plan_id": "sha256:05d7f3200f07d6c45f5ce61c868f9f1a294ef5b1fdfae6f63f36d29a3267b480",
+  "rows": [
+    {
+      "task": "reciprocal",
+      "kind": "computational",
+      "status": "complete",
+      "expected_total": "7",
+      "total": "7",
+      "expected_levels": [
+        "full",
+        "full",
+        "part",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "part",
+        "full"
+      ],
+      "criteria": [
+        "substitution",
+        "stationary",
+        "signs",
+        "global"
+      ],
+      "rationales": [
+        "The student correctly derived the formula P(u)=4u³-39u²+120u-100 using the identities x²+x⁻²=u²-2 and x³+x⁻³=u³-3u, and gave the full range u∈[2,∞) with justification via AM‑GM and analysis of both sides of x=1.",
+        "Stationary points were obtained from P'(u)=0 giving u=5/2 and u=4, which were solved to x=1/2,2 and x=2±√3 respectively, and the additional stationary point x=1 from u'=0 was included. No other solutions exist, so the set is complete.",
+        "The sign table for the right half (x>1) is correct (increasing on (1,2), decreasing on (2,2+√3), increasing afterwards) and the values of P at all five stationary points (12, 75/4, 16) are computed correctly. However, the monotonicity signs on the left side (0,2-√3), (2-√3,1/2), (1/2,1) are reversed, leading to an incorrect classification of those intervals and of the nature of the extrema at x=2-√3, 1/2 and x=1.",
+        "The student correctly identified the global minimum value 12 attained at x=2±√3 and argued that the function grows without bound as u→∞, therefore no global maximum exists."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:05d7f3200f07d6c45f5ce61c868f9f1a294ef5b1fdfae6f63f36d29a3267b480",
+    "wall_ms": 64504,
+    "finished_unix": 1797949030,
+    "attempts": [
+      {
+        "status": "ok",
+        "requested": 4800,
+        "reported": 5824,
+        "charged": 5824,
+        "cached_prompt_tokens": 0,
+        "wait_ms": 0,
+        "transport_ms": 6628
+      }
+    ],
+    "wait_ms": 57857,
+    "stop_reason": null,
+    "remaining_requests": 23,
+    "remaining_tokens": 54548,
+    "remaining_requested_output_tokens": 81600
+  }
+}

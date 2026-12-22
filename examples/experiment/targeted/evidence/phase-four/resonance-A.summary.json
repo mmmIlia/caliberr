@@ -1,0 +1,59 @@
+{
+  "plan_id": "sha256:79a752e1b04ebd13c371a565e2d1ad4da152a5f877379af67665fc7342b57b06",
+  "rows": [
+    {
+      "task": "resonance",
+      "kind": "computational",
+      "status": "complete",
+      "expected_total": "8",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "residual",
+        "initial"
+      ],
+      "rationales": [
+        "The solution factors the left‑hand side as (D‑1)²y, introduces the substitution y=e^x v, shows that (D‑1)²y becomes e^x v'' and correctly transforms the initial data: y(0)=1 gives v(0)=1 and y'(0)=0 gives v(0)+v'(0)=0 ⇒ v'(0)=‑1. Both initial conditions are handled, satisfying the reduction requirement.",
+        "An explicit formula y=e^x(1‑x\\cos x) is obtained. The intermediate steps are justified: a convolution kernel is written for v, the integral \\int_0^x (x‑t)(t\\cos t+2\\sin t)dt is evaluated by parts using H(t)=t\\sin t‑\\cos t, sign checks are performed, and the correction from an intermediate expression with 2\\sin x to the final result is documented. Thus the explicit solution is derived with fully explained transitions.",
+        "The residual is computed directly: with v' and v'' the left‑hand side (D‑1)²y equals e^x(v''+2v'+v) which simplifies to e^x(x\\cos x+2\\sin x), giving zero remainder. The author also notes that the integral representation works for x<0 using oriented integrals, thereby justifying that the solution is valid on the whole real line.",
+        "Both initial conditions are checked: v(0)=1 and v'(0)=‑1 imply y(0)=1 and y'(0)=v(0)+v'(0)=0. Uniqueness is argued by considering the difference of two solutions, which satisfies v''=0 with zero initial data, leading to the zero function. Hence the solution satisfies the initial data and is unique."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:79a752e1b04ebd13c371a565e2d1ad4da152a5f877379af67665fc7342b57b06",
+    "wall_ms": 60796,
+    "finished_unix": 1797949148,
+    "attempts": [
+      {
+        "status": "ok",
+        "requested": 4800,
+        "reported": 3633,
+        "charged": 3377,
+        "cached_prompt_tokens": 256,
+        "wait_ms": 0,
+        "transport_ms": 3059
+      }
+    ],
+    "wait_ms": 57714,
+    "stop_reason": null,
+    "remaining_requests": 21,
+    "remaining_tokens": 47602,
+    "remaining_requested_output_tokens": 72000
+  }
+}
