@@ -128,12 +128,12 @@ def validate_tool_request(value: ToolRequest, *, context: str | None = None) -> 
     return value
 
 
-def validate_tool_budget(budget: ToolBudget) -> None:
+def validate_tool_budget(budget: ToolBudget, *, max_timeout_ms: int = 120000) -> None:
     bounds = {
         "max_rounds": (1, 8),
         "max_tool_calls": (0, 16),
         "max_output_tokens_total": (1, 32768),
-        "timeout_ms": (1, 120000),
+        "timeout_ms": (1, max_timeout_ms),
         "tool_timeout_ms": (1, 30000),
         "trace_bytes": (1024, 524288),
     }

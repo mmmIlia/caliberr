@@ -90,7 +90,7 @@ class _FreeQuota:
         reported = None
         status = "unknown"
         try:
-            raw = send(payload, remaining)
+            raw = send(payload, min(remaining, 30000))
             status = "ok"
             self.bad_requests = 0
             try:

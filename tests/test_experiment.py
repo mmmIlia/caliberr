@@ -14,7 +14,7 @@ from unittest.mock import patch
 
 from caliberr.diagnostics import _read
 from caliberr.direct import HTTPProviderError
-from caliberr.experiment import _FreeQuota, _QuotaStop, comparison, main
+from caliberr.experiment import _controlled, _FreeGroq, _FreeQuota, _QuotaStop, comparison, main
 from caliberr.experiment_metrics import summarize
 from caliberr.experiment_plan import prepare, verified_plan
 from caliberr.experiment_records import read_execution
@@ -126,6 +126,64 @@ class ExperimentTests(unittest.TestCase):
             with self.assertRaises(AdapterError):
                 quota.complete(complete, payload, 30000)
             self.assertEqual(len(quota.attempts), 2)
+
+    def test_long_quota_wait_keeps_http_cap_and_two_grading_rounds(self) -> None:
+        # Use the shipped staged plan paths while limiting the controlled run to one work.
+        config = _read(CONFIG / "live-six.json")
+        prepare(
+            CORPUS,
+            CONFIG / "live-six.json",
+            self.output,
+            commit=COMMIT,
+            image=FAKE_IMAGE,
+            catalog=CATALOG,
+        )
+        path = self.output / "inputs/test-D.json"
+        manifest = _read(path)
+        manifest["timeout_ms"] = 120000
+        manifest["groups"] = manifest["groups"][:1]
+        group = manifest["groups"][0]
+        group["solutions"] = group["solutions"][:1]
+        group["tool_budget"]["timeout_ms"] = 600000
+        group["tool_budget"]["max_rounds"] = 3
+        write(path, manifest)
+        fixture = _read(CORPUS / "controlled.json")
+        model = manifest["model"]["model"]
+        scripted = _controlled(fixture, model, "test", "D", "b1-int", "work-01")
+        quota = _FreeQuota({"remaining_requests": 3, "remaining_tokens": 55000}, 3, 8192)
+        provider = _FreeGroq("groq", config["endpoint"], "", False, quota)
+        clock = [100.0]
+        caps = []
+
+        def wait(seconds: float) -> None:
+            clock[0] += seconds
+
+        def reply(payload: bytes, *, timeout_ms: int) -> bytes:
+            caps.append(timeout_ms)
+            raw = json.loads(scripted.complete(payload, timeout_ms=timeout_ms))
+            raw["usage"] = {"prompt_tokens": 4300, "completion_tokens": 2300}
+            return json.dumps(raw).encode()
+
+        with (
+            patch("caliberr.experiment.time.monotonic", side_effect=lambda: clock[0]),
+            patch("caliberr.experiment.time.sleep", side_effect=wait),
+            patch("caliberr.direct.ChatCompletionsProvider.complete", side_effect=reply),
+            patch.object(
+                PythonTool, "execute", return_value=ToolResult("ok", "4\n", "", 0, FAKE_IMAGE, 2)
+            ),
+        ):
+            result = run_file_batch(
+                path,
+                self.output / "long-wait",
+                provider_factory=lambda *_: provider,
+                sandbox_image=FAKE_IMAGE,
+                tool_catalog=self.output / "catalog/catalog.json",
+            )
+        self.assertEqual(result.results[0].status, "complete")
+        self.assertEqual(caps, [30000] * 3)
+        self.assertTrue(all(int(a["wait_ms"] or 0) > 30000 for a in quota.attempts[1:]))
+        self.assertEqual(sum(int(a["requested"] or 0) for a in quota.attempts), 8192)
+        self.assertEqual(len(list((self.output / "long-wait").rglob("tool-??.json"))), 2)
 
     def test_preflight_caps_and_live_gate_without_reading_key(self) -> None:
         for i, (name, calls, tokens) in enumerate(

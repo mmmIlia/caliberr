@@ -70,7 +70,7 @@ def stage_plan(
     grading_version: str = GRADING_PROMPT,
 ) -> StagePlan:
     """Reserve each stage's full capacity up front. No transfer or usage refunds."""
-    validate_tool_budget(budget)
+    validate_tool_budget(budget, max_timeout_ms=600000)
     selected: dict[StageKind, bool] = {}
     order = tuple(STAGE_DEFINITIONS)
     previous = -1
