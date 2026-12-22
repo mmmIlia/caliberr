@@ -715,6 +715,7 @@ class GeminiQuota:
         self, config: dict[str, Any], remaining_daily: int, prior: list[dict[str, Any]]
     ) -> None:
         self.config = config
+        self.execution: dict[str, int] | None = None
         self.prior = prior
         self.calls_left = config["max_sends"] - len(prior)
         self.daily_left = remaining_daily
@@ -723,7 +724,7 @@ class GeminiQuota:
         self.wait_ms = 0
         self.reason: str | None = None
         self.attempts: list[dict[str, Any]] = []
-        self.rounds = {(entry["route"], entry["round"]) for entry in prior}
+        self.rounds = {(entry["route"], entry["round"]) for entry in prior if entry["round"] > 0}
         now, wall = time.monotonic(), time.time()
         self.window = [
             (now - max(0, wall - entry["sent_unix_ms"] / 1000), entry["input_accounted"])
@@ -732,6 +733,7 @@ class GeminiQuota:
         ]
         self.last_sent = max((sent for sent, _ in self.window), default=None)
         self.bad_requests = 0
+        self.transport_failures = 0
 
     def before_work(self) -> None:
         if self.reason:
@@ -787,12 +789,17 @@ class GeminiProvider(ChatCompletionsProvider):
             expect(wire_hash == self.initial_hash, "Initial Gemini wire differs from plan")
         key = (self.route, ordinal)
         previous = [entry for entry in self.quota.prior if (entry["route"], entry["round"]) == key]
+        last_work04 = (
+            self.route == "work-04-A"
+            and ordinal == 1
+            and len(previous) == 2
+            and previous[0]["status"] == "http_503"
+            and previous[1]["status"] in {"unknown", "timeout_unknown"}
+        )
         expect(
-            all(
-                entry["status"] == "http_503" and entry["wire_hash"] == wire_hash
-                for entry in previous
-            ),
-            "Only the identical unavailable request may be resent",
+            all(entry["wire_hash"] == wire_hash for entry in previous)
+            and (last_work04 or all(entry["status"] == "http_503" for entry in previous)),
+            "Only an authorized identical request may be resent",
         )
         if (
             key not in self.quota.rounds
@@ -869,23 +876,23 @@ class GeminiProvider(ChatCompletionsProvider):
                     if number <= len(backoff):
                         next_send = time.time() + backoff[number - 1]
                         continue
-                if exc.status != 400 or self.quota.bad_requests >= 2:
+                if exc.status not in (503, None) and (
+                    exc.status != 400 or self.quota.bad_requests >= 2
+                ):
                     self.quota.reason = f"Stopped after Gemini returned HTTP {exc.status}"
                 raise
             except TimeoutError:
                 receipt["status"] = "timeout_unknown"
-                self.quota.reason = "Gemini transport timed out; remote outcome unknown"
                 raise
             except AdapterError:
-                self.quota.reason = "Gemini transport unavailable"
+                receipt["status"] = "transport_unknown"
                 raise
             finally:
                 self.quota.window.append((sent, receipt["input_accounted"]))
                 receipt["transport_ms"] = int((time.monotonic() - sent) * 1000)
                 self.quota.attempts.append(receipt)
                 _write(send.with_suffix(".receipt.json"), receipt)
-        self.quota.reason = "Gemini HTTP 503 retry limit exhausted"
-        raise AdapterError(self.quota.reason)
+        raise AdapterError("Gemini HTTP 503 retry limit exhausted")
 
     def _account_usage(self, raw: bytes, receipt: dict[str, Any], estimate: int) -> None:
         try:
@@ -1051,6 +1058,11 @@ def run_batch(
             _expected=batch,
             _before_work=before_work,
             grading_version=STRICT_CONTENT_GRADING_PROMPT if gemini else GRADING_PROMPT,
+            _execution_timeouts_ms=(
+                (quota.execution["dialogue_timeout_ms"], quota.execution["http_timeout_ms"])
+                if isinstance(quota, GeminiQuota) and quota.execution
+                else None
+            ),
         )
     except _QuotaStop:
         pass
@@ -1275,6 +1287,8 @@ def run_gemini(
         "max_sends",
         "output_per_round",
         "backoff_seconds",
+        "http_timeout_ms",
+        "dialogue_timeout_ms",
     }
     expect(set(config) == fields, "Unexpected Gemini profile fields")
     endpoint = urlsplit(config["endpoint"])
@@ -1296,7 +1310,13 @@ def run_gemini(
         and config["max_rounds"] <= config["max_sends"] <= 60
         and config["output_per_round"] <= 8192
         and 0 < remaining_daily <= config["rpd"]
-        and config["backoff_seconds"] == [30, 60],
+        and config["backoff_seconds"] == [30, 60]
+        and type(config["http_timeout_ms"]) is int
+        and config["http_timeout_ms"] == 300000
+        and type(config["dialogue_timeout_ms"]) is int
+        and 3 * (config["http_timeout_ms"] + 60000) + 60000
+        <= config["dialogue_timeout_ms"]
+        <= 3_300_000,
         "Invalid Gemini budgets",
     )
     root.mkdir(exist_ok=True)
@@ -1314,6 +1334,8 @@ def _run_gemini_attempt(
     remaining_daily: int,
     legacy: Path | None,
 ) -> None:
+    execution = {key: config[key] for key in ("http_timeout_ms", "dialogue_timeout_ms")}
+    config = {key: value for key, value in config.items() if key not in execution}
     task_for = {
         Path(solution).stem: Path(group["task"]).parent.name
         for group in _read(STRESS_ROOT / "inputs/manifest.json")["groups"]
@@ -1356,7 +1378,7 @@ def _run_gemini_attempt(
         saved = _read(catalog)
         expect(legacy is None, "The historical request is already imported")
         imported = saved["imported"]
-        expected: dict[str, Any] = {**frozen, "imported": imported}
+        expected: dict[str, Any] = {**frozen, "imported": imported, "package": saved["package"]}
         if "experiment" in saved:
             expected["experiment"] = saved["experiment"]
         expect(
@@ -1400,6 +1422,30 @@ def _run_gemini_attempt(
         saved["id"] = hash_json(saved)
         _write(catalog, saved)
     prior.extend(imported)
+    for probe in sorted((root / "diagnostics").glob("*/sent-unix.txt")):
+        path = probe.parent
+        request = (path / "request.json").read_bytes()
+        timing = _read(path / "timing.json")
+        raw_path = path / "response.bin"
+        envelope = _provider_envelope(raw_path.read_bytes()) if timing["http"] == 200 else {}
+        usage = envelope.get("usage", {}) if isinstance(envelope, dict) else {}
+        prior.append(
+            {
+                "route": f"diagnostic-{path.name}",
+                "round": 0,
+                "send": 1,
+                "sent_unix_ms": int(probe.read_text()) * 1000,
+                "status": f"http_{timing['http']}",
+                "wire_hash": bytes_hash(request),
+                "requested": _read(path / "request.json").get("max_tokens", 256),
+                "input_accounted": usage.get("prompt_tokens", len(request) + 256),
+                **{
+                    key: usage[key]
+                    for key in ("prompt_tokens", "completion_tokens")
+                    if key in usage
+                },
+            }
+        )
     rows: dict[str, Any] = {}
     for previous in previous_runs:
         for path in sorted(previous.rglob("*.dispatch.json")):
@@ -1432,10 +1478,19 @@ def _run_gemini_attempt(
             rows[name] = _read(path)["rows"][0]
     prior.sort(key=lambda entry: (entry["sent_unix_ms"], entry["send"]))
     quota = GeminiQuota(config, remaining_daily, prior)
+    quota.execution = execution
+    execution_plan = {
+        "parent": saved["id"],
+        "commit": commit,
+        "package": _package(),
+        "deadlines_ms": execution,
+        "stop_after_transport_failures": 2,
+    }
+    _write(output / "execution-plan.json", {**execution_plan, "id": hash_json(execution_plan)})
     started = time.monotonic()
     statuses: dict[str, str] = {}
     try:
-        for work in STRESS_ORDER:
+        for work in (*STRESS_ORDER[1:], STRESS_ORDER[0]):
             for arm in arms:
                 name = f"{work}-{arm}"
                 if arm == "B-prime":
@@ -1452,11 +1507,22 @@ def _run_gemini_attempt(
                     continue
                 # A 503-only first round has no assistant output or executed tool.
                 # All other sent routes remain final or explicitly incomplete.
-                if route_prior and not (
-                    len(route_prior) <= len(config["backoff_seconds"])
-                    and all(
-                        entry["round"] == 1 and entry["status"] == "http_503"
-                        for entry in route_prior
+                recover_work04 = (
+                    name == "work-04-A"
+                    and len(route_prior) == 2
+                    and route_prior[0]["status"] == "http_503"
+                    and route_prior[1]["status"] in {"unknown", "timeout_unknown"}
+                    and any(item["status"] == "ok" for item in quota.attempts)
+                )
+                if (
+                    route_prior
+                    and not recover_work04
+                    and not (
+                        len(route_prior) <= len(config["backoff_seconds"])
+                        and all(
+                            entry["round"] == 1 and entry["status"] == "http_503"
+                            for entry in route_prior
+                        )
                     )
                 ):
                     statuses[name] = (
@@ -1476,6 +1542,16 @@ def _run_gemini_attempt(
                 _write(output / f"{name}.summary.json", summary)
                 rows[name] = summary["rows"][0]
                 sent = summary["quota"]["attempts"]
+                if sent:
+                    unavailable = sent[-1]["status"] in (
+                        "http_503",
+                        "http_None",
+                        "timeout_unknown",
+                        "transport_unknown",
+                    )
+                    quota.transport_failures = quota.transport_failures + 1 if unavailable else 0
+                    if quota.transport_failures >= 2:
+                        quota.reason = "Two consecutive grading routes unavailable"
                 statuses[name] = (
                     "not_sent"
                     if not sent

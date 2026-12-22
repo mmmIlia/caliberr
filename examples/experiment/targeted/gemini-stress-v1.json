@@ -8,5 +8,7 @@
   "max_rounds": 48,
   "max_sends": 60,
   "output_per_round": 8192,
-  "backoff_seconds": [30, 60]
+  "backoff_seconds": [30, 60],
+  "http_timeout_ms": 300000,
+  "dialogue_timeout_ms": 1240000
 }

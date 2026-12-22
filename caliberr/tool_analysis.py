@@ -427,6 +427,7 @@ class Dialogue:
         record_tool: Callable[[ToolEvent], None] | None = None,
         terminal: TerminalOutput | None = None,
         reserve_final_round: bool = False,
+        exchange_timeout_ms: int | None = None,
     ) -> tuple[Final | None, FailureCode | None]:
         definitions = tool_definitions(self.available)
         gemini_history = reserve_final_round and plan.model.provider == "gemini"
@@ -488,7 +489,9 @@ class Dialogue:
             message: dict[str, object] = {}
             finish: object = None
             try:
-                raw = self.provider.complete(payload, timeout_ms=min(remaining, plan.timeout_ms))
+                raw = self.provider.complete(
+                    payload, timeout_ms=min(remaining, exchange_timeout_ms or plan.timeout_ms)
+                )
                 if type(raw) is not bytes or len(raw) > 131072:
                     raw = None
                     raise InvalidContract()

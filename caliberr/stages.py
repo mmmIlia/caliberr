@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import time
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Literal, cast
 
 from .codec import (
@@ -203,12 +203,14 @@ class StageEvaluator:
         model: ModelPlan,
         *,
         record_tool: Callable[[StageKind, ToolEvent], None] | None = None,
+        execution_timeouts_ms: tuple[int, int] | None = None,
     ) -> None:
         self.strategy = strategy
         self.context = context
         self.provider_for_stage = provider_for_stage
         self.tools = tools
         self.record_tool = record_tool
+        self.execution_timeouts_ms = execution_timeouts_ms
         self.producer = Producer("model", provider_id, model.model.model)
         self.origin = AnalysisOrigin()
         self.runs: list[StageRun] = []
@@ -220,7 +222,11 @@ class StageEvaluator:
         if not stage_inputs_fit(request, self.context, self.strategy, self.tools):
             self.failure = "stage_input_budget"
             return EvaluationFailure("adapter_error")
-        deadline = time.monotonic() + self.strategy.budget.timeout_ms / 1000
+        total_timeout, exchange_timeout = self.execution_timeouts_ms or (
+            self.strategy.budget.timeout_ms,
+            plan.timeout_ms,
+        )
+        deadline = time.monotonic() + total_timeout / 1000
         handoff: list[JSONValue] = []
         for stage in self.strategy.stages:
             started = time.monotonic()
@@ -234,14 +240,21 @@ class StageEvaluator:
 
             result, code = dialogue.run(
                 plan,
-                stage.budget,
+                replace(stage.budget, timeout_ms=total_timeout)
+                if self.execution_timeouts_ms
+                else stage.budget,
                 _messages(request, self.context, stage, handoff),
                 lambda content: parser(content, request, self.producer),
-                deadline=min(deadline, started + stage.budget.timeout_ms / 1000),
+                deadline=(
+                    deadline
+                    if self.execution_timeouts_ms
+                    else min(deadline, started + stage.budget.timeout_ms / 1000)
+                ),
                 stop_on_tool_failure=True,
                 record_tool=save_event,
                 terminal=SUBMIT_EVALUATION if stage.prompt_version == GRADING_PROMPT else None,
                 reserve_final_round=stage.prompt_version == STRICT_CONTENT_GRADING_PROMPT,
+                exchange_timeout_ms=exchange_timeout,
             )
             self.origin = dialogue.origin
             candidate = result if isinstance(result, Candidate) else None

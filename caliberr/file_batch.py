@@ -869,6 +869,7 @@ def _score_work(
     provider: TextProvider,
     attempt: Path,
     keys: frozenset[str],
+    execution_timeouts_ms: tuple[int, int] | None,
 ) -> ScoredResult | ToolAnalysisResult | StagedResult:
     assert isinstance(request.plan, ModelPlan)
     tools = tuple(_GuardedTool(tool, keys) for tool in group.tools) if keys else group.tools
@@ -894,6 +895,7 @@ def _score_work(
             tools,
             request.plan,
             record_tool=record_tool,
+            execution_timeouts_ms=execution_timeouts_ms,
         )
         scored = evaluate_scored(
             request, evaluator=evaluator_staged, demo_rubric=group.snapshot.rubric
@@ -922,6 +924,7 @@ def run_file_batch(
     _expected: PreparedBatch | None = None,
     _before_work: Callable[[], None] | None = None,
     grading_version: str = GRADING_PROMPT,
+    _execution_timeouts_ms: tuple[int, int] | None = None,
 ) -> BatchIndex:
     """Prepare a bounded batch, then run one independent evaluation per file.
 
@@ -933,6 +936,15 @@ def run_file_batch(
     try:
         tool = PythonTool(sandbox_image) if sandbox_image is not None else None
         prepared = _prepare(manifest, tool, tool_catalog, grading_version=grading_version)
+        if _execution_timeouts_ms is not None and (
+            grading_version != STRICT_CONTENT_GRADING_PROMPT
+            or not 1 <= _execution_timeouts_ms[1] <= _execution_timeouts_ms[0] <= 3_300_000
+            or any(
+                group.strategy is None or len(group.strategy.stages) != 1
+                for group in prepared.groups
+            )
+        ):
+            raise BatchInputError("Execution deadlines require single-stage strict grading")
         if _expected is not None and prepared != _expected:
             raise BatchInputError("Prepared inputs differ from the approved run plan")
         # Reject aliases and traversal before creating the output root.
@@ -1035,6 +1047,7 @@ def run_file_batch(
                     providers[context.bundle.id, work.id],
                     attempt,
                     guarded_keys,
+                    _execution_timeouts_ms,
                 )
                 if isinstance(result, (ToolAnalysisResult, StagedResult)):
                     scored, execution_failure = result.analysis, result.failure
