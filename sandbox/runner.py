@@ -4,6 +4,9 @@ This is error reporting, not the security boundary. Code may bypass this runner;
 Docker/VM resource, filesystem and network isolation must remain effective then.
 """
 
+import __future__
+
+import ast
 import sys
 import traceback
 
@@ -11,7 +14,25 @@ source = sys.stdin.buffer.read(32769)
 if len(source) > 32768:
     sys.exit(13)
 try:
-    exec(compile(source.decode("utf-8", errors="strict"), "<model-python>", "exec"), {})
+    filename = "<model-python>"
+    module = ast.parse(source.decode("utf-8", errors="strict"), filename)
+    namespace: dict[str, object] = {}
+    last = module.body[-1] if module.body else None
+    if isinstance(last, ast.Expr):
+        module.body.pop()
+        statements = compile(module, filename, "exec")
+        future_flags = 0
+        for name in __future__.all_feature_names:
+            future_flags |= getattr(__future__, name).compiler_flag
+        expression = compile(
+            ast.Expression(last.value), filename, "eval", flags=statements.co_flags & future_flags
+        )
+        exec(statements, namespace)
+        value = eval(expression, namespace)
+        if value is not None:
+            print(repr(value))
+    else:
+        exec(compile(module, filename, "exec"), namespace)
 except ModuleNotFoundError:
     traceback.print_exc(limit=2)
     sys.exit(11)

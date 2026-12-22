@@ -27,13 +27,27 @@ class _QuotaStop(ValueError):
     pass
 
 
+def _cached_prompt_tokens(usage: dict[str, Any], prompt_tokens: int) -> int:
+    details = usage.get("prompt_tokens_details")
+    cached = details.get("cached_tokens") if isinstance(details, dict) else None
+    return cached if type(cached) is int and 0 <= cached <= prompt_tokens else 0
+
+
 class _FreeQuota:
     """Single Groq run with no retries and conservative reservations for unknown usage."""
 
-    def __init__(self, daily: dict[str, int], max_calls: int, max_requested: int) -> None:
+    def __init__(
+        self,
+        daily: dict[str, int],
+        max_calls: int,
+        max_requested: int,
+        *,
+        cache_aware: bool = False,
+    ) -> None:
         self.calls_left = min(max_calls, daily["remaining_requests"])
         self.tokens_left = daily["remaining_tokens"]
         self.requested_left = max_requested
+        self.cache_aware = cache_aware
         self.wait_ms = 0
         self.reason: str | None = None
         self.bad_requests = 0
@@ -59,7 +73,8 @@ class _FreeQuota:
     ) -> bytes:
         requested = int(json.loads(payload)["max_completion_tokens"])
         # Input bytes plus protocol allowance conservatively reserve input until usage arrives.
-        reservation = len(payload) + 512 + requested
+        estimated_input = (len(payload) + 2) // 3 + 256
+        reservation = (estimated_input if self.cache_aware else len(payload) + 512) + requested
         if self.reason:
             raise AdapterError(self.reason)
         if self.calls_left < 1 or self.tokens_left < reservation or self.requested_left < requested:
@@ -72,7 +87,7 @@ class _FreeQuota:
         refill = 120
         since_last = started - self.last_sent if self.last_sent is not None else 61
         self.minute_debt = max(0.0, self.minute_debt - refill * since_last)
-        estimated = min(8000, requested + (len(payload) + 2) // 3 + 256)
+        estimated = min(8000, requested + estimated_input)
         delay = max(0, 6.1 - since_last, (self.minute_debt + estimated - 8000) / refill)
         if delay + 1 >= timeout_ms / 1000:
             self.reason = "Waiting for minute quota would exhaust the existing request deadline"
@@ -88,6 +103,7 @@ class _FreeQuota:
         self.requested_left -= requested
         used = reservation
         reported = None
+        cached = 0
         status = "unknown"
         try:
             raw = send(payload, min(remaining, 30000))
@@ -104,10 +120,17 @@ class _FreeQuota:
                     type(prompt) is int
                     and prompt > 0
                     and type(completion) is int
-                    and 0 < completion <= requested
+                    and (completion >= 0 if self.cache_aware else 0 < completion <= requested)
                 ):
                     reported = prompt + completion
-                    used = reported
+                    cached = _cached_prompt_tokens(usage, prompt) if self.cache_aware else 0
+                    used = reported - cached
+                    if self.cache_aware and (
+                        prompt > estimated_input
+                        or completion > requested
+                        or used > self.tokens_left
+                    ):
+                        self.reason = "Reported usage exceeded the estimated quota reservation"
             return raw
         except HTTPProviderError as exc:
             status = f"http_{exc.status}"
@@ -120,13 +143,15 @@ class _FreeQuota:
             raise
         finally:
             self.tokens_left -= used
-            self.minute_debt = max(0.0, self.minute_debt - refill * (sent - started)) + used
+            minute_used = reported if self.cache_aware and reported is not None else used
+            self.minute_debt = max(0.0, self.minute_debt - refill * (sent - started)) + minute_used
             self.attempts.append(
                 {
                     "status": status,
                     "requested": requested,
                     "reported": reported,
                     "charged": used,
+                    **({"cached_prompt_tokens": cached} if self.cache_aware else {}),
                     "wait_ms": int((sent - started) * 1000),
                     "transport_ms": int((time.monotonic() - sent) * 1000),
                 }
