@@ -1,0 +1,101 @@
+{
+  "schema_version": 3,
+  "mode": "staged",
+  "model": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "max_input_bytes": 65536,
+    "max_output_tokens": 8192
+  },
+  "timeout_ms": 30000,
+  "groups": [
+    {
+      "task": "b1-int/task.json",
+      "rubric": "b1-int/rubric.json",
+      "materials": [],
+      "solutions": [
+        "b1-int/work-01.tex",
+        "b1-int/work-03.tex"
+      ],
+      "tools": [],
+      "stages": [
+        {
+          "kind": "analysis",
+          "tools": false
+        },
+        {
+          "kind": "grading",
+          "tools": false
+        }
+      ],
+      "tool_budget": {
+        "max_rounds": 2,
+        "max_tool_calls": 0,
+        "max_output_tokens_total": 8192,
+        "timeout_ms": 120000,
+        "tool_timeout_ms": 8000,
+        "trace_bytes": 524288
+      }
+    },
+    {
+      "task": "ai-fun/task.json",
+      "rubric": "ai-fun/rubric.json",
+      "materials": [],
+      "solutions": [
+        "ai-fun/work-01.tex",
+        "ai-fun/work-04.tex"
+      ],
+      "tools": [],
+      "stages": [
+        {
+          "kind": "analysis",
+          "tools": false
+        },
+        {
+          "kind": "grading",
+          "tools": false
+        }
+      ],
+      "tool_budget": {
+        "max_rounds": 2,
+        "max_tool_calls": 0,
+        "max_output_tokens_total": 8192,
+        "timeout_ms": 120000,
+        "tool_timeout_ms": 8000,
+        "trace_bytes": 524288
+      }
+    },
+    {
+      "task": "aiv-complex/task.json",
+      "rubric": "aiv-complex/rubric.json",
+      "materials": [],
+      "solutions": [
+        "aiv-complex/work-01.tex",
+        "aiv-complex/work-03.tex"
+      ],
+      "tools": [],
+      "stages": [
+        {
+          "kind": "analysis",
+          "tools": false
+        },
+        {
+          "kind": "grading",
+          "tools": false
+        }
+      ],
+      "tool_budget": {
+        "max_rounds": 2,
+        "max_tool_calls": 0,
+        "max_output_tokens_total": 8192,
+        "timeout_ms": 120000,
+        "tool_timeout_ms": 8000,
+        "trace_bytes": 524288
+      }
+    }
+  ],
+  "limits": {
+    "max_calls": 512,
+    "max_output_tokens": 2097152
+  }
+}

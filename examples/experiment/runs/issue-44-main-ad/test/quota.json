@@ -1,0 +1,148 @@
+{
+  "plan_id": "sha256:a3b3f1e97c0647116344d760648f0b351d9b27fe0a021f0129e552feeb9038ca",
+  "split": "test",
+  "wall_ms": 604988,
+  "attempts": [
+    {
+      "status": "ok",
+      "requested": 8192,
+      "reported": 3392,
+      "charged": 3392,
+      "wait_ms": 0,
+      "transport_ms": 3218
+    },
+    {
+      "status": "ok",
+      "requested": 8192,
+      "reported": 3439,
+      "charged": 3439,
+      "wait_ms": 0,
+      "transport_ms": 3170
+    },
+    {
+      "status": "ok",
+      "requested": 8192,
+      "reported": 5328,
+      "charged": 5328,
+      "wait_ms": 0,
+      "transport_ms": 5690
+    },
+    {
+      "status": "ok",
+      "requested": 8192,
+      "reported": 5972,
+      "charged": 5972,
+      "wait_ms": 0,
+      "transport_ms": 6699
+    },
+    {
+      "status": "ok",
+      "requested": 8192,
+      "reported": 2685,
+      "charged": 2685,
+      "wait_ms": 0,
+      "transport_ms": 2268
+    },
+    {
+      "status": "ok",
+      "requested": 8192,
+      "reported": 2986,
+      "charged": 2986,
+      "wait_ms": 0,
+      "transport_ms": 2473
+    },
+    {
+      "status": "ok",
+      "requested": 4096,
+      "reported": 3550,
+      "charged": 3550,
+      "wait_ms": 0,
+      "transport_ms": 2997
+    },
+    {
+      "status": "ok",
+      "requested": 4096,
+      "reported": 3956,
+      "charged": 3956,
+      "wait_ms": 0,
+      "transport_ms": 3591
+    },
+    {
+      "status": "ok",
+      "requested": 4096,
+      "reported": 5354,
+      "charged": 5354,
+      "wait_ms": 0,
+      "transport_ms": 5232
+    },
+    {
+      "status": "http_400",
+      "requested": 4096,
+      "reported": null,
+      "charged": 15088,
+      "wait_ms": 0,
+      "transport_ms": 4069
+    },
+    {
+      "status": "ok",
+      "requested": 4096,
+      "reported": 2695,
+      "charged": 2695,
+      "wait_ms": 0,
+      "transport_ms": 2064
+    },
+    {
+      "status": "ok",
+      "requested": 4096,
+      "reported": 3158,
+      "charged": 3158,
+      "wait_ms": 0,
+      "transport_ms": 2523
+    },
+    {
+      "status": "ok",
+      "requested": 4096,
+      "reported": 3496,
+      "charged": 3496,
+      "wait_ms": 0,
+      "transport_ms": 3464
+    },
+    {
+      "status": "ok",
+      "requested": 4096,
+      "reported": 4128,
+      "charged": 4128,
+      "wait_ms": 19400,
+      "transport_ms": 3616
+    },
+    {
+      "status": "ok",
+      "requested": 4096,
+      "reported": 3138,
+      "charged": 3138,
+      "wait_ms": 0,
+      "transport_ms": 3235
+    },
+    {
+      "status": "ok",
+      "requested": 4096,
+      "reported": 3453,
+      "charged": 3453,
+      "wait_ms": 16632,
+      "transport_ms": 2636
+    },
+    {
+      "status": "ok",
+      "requested": 4096,
+      "reported": 5786,
+      "charged": 5786,
+      "wait_ms": 0,
+      "transport_ms": 6301
+    }
+  ],
+  "wait_ms": 541476,
+  "stop_reason": "Waiting for minute quota would exhaust the existing request deadline",
+  "remaining_requests": 31,
+  "remaining_tokens": 93150,
+  "remaining_requested_output_tokens": 102400
+}

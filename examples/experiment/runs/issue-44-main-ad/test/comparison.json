@@ -1,0 +1,5226 @@
+{
+  "schema_version": 1,
+  "plan_id": "sha256:a3b3f1e97c0647116344d760648f0b351d9b27fe0a021f0129e552feeb9038ca",
+  "split": "test",
+  "provenance": "live",
+  "selected_works": 6,
+  "frozen_works": 12,
+  "arm_wall_ms": {
+    "A": 176039,
+    "B": 280358,
+    "C": null,
+    "D": null
+  },
+  "arms_not_selected": [
+    "E",
+    "F"
+  ],
+  "split_wall_ms": null,
+  "rows": [
+    {
+      "task_id": "ai-fun",
+      "submission_id": "work-01",
+      "submission_hash": "sha256:0340671f0a2ec78f19647535648bbc68c16893106f91d36cd165c1489fa3dea6",
+      "context_hash": "sha256:2347b04e7e7a1867ba643694869fdd7fe725dac7099782c684f1392b1e58b484",
+      "arms": {
+        "A": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "i",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Domain correctly identified as ℝ\\{−2,2\\}.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "ii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Function odd, zeros listed correctly (0,±1,±3), and sign intervals on positive side correctly given; negative side follows by oddness.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Three continuity intervals correctly stated, limits at x→2 are −∞ from both sides, at x→−2 are +∞, and behavior at ±∞ described (→+∞ and →−∞).",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iv",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Vertical asymptotes x=±2 correctly identified; argument showing f(x)/x→∞ excludes any affine asymptote, satisfying requirement.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Monotonicity fully partitioned using derivative analysis; increasing on (−∞,−2), (−a,a), (2,∞) and decreasing on (−2,−a), (a,2), with correct justification of the unique critical point a∈(0,1).",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vi",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Local maximum at x=a and local minimum at x=−a with values derived via h(a)=0; argument that function is unbounded, so no global extrema, meets requirement.",
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "12",
+          "max_total": "12",
+          "predicted_total": "12",
+          "exact": true,
+          "signed_error": "0",
+          "absolute_error": "0",
+          "normalized_error": "0",
+          "stages": [
+            {
+              "kind": "grading",
+              "prompt_version": "file-grading-3",
+              "elapsed_ms": 5694,
+              "failure": null,
+              "exchanges": [
+                {
+                  "request": "test/A/group-02/work-01/grading/exchange-01.request.json",
+                  "response": "test/A/group-02/work-01/grading/exchange-01.response.bin",
+                  "receipt": "test/A/group-02/work-01/grading/exchange-01.meta.json",
+                  "requested_output_tokens": 8192,
+                  "prompt_tokens": 2159,
+                  "completion_tokens": 3169,
+                  "elapsed_ms": 5691,
+                  "response_received": true,
+                  "status": "ok",
+                  "capture_reason": null,
+                  "finish_reason": "tool_calls",
+                  "provider_response_id": "chatcmpl-cf654278-896f-4d81-871c-66a9b815baab",
+                  "provider_model": "openai/gpt-oss-120b",
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": "test/A/group-02/work-01/report.json"
+        },
+        "B": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "i",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "The student correctly identifies the domain as all real numbers except x=±2, which are the only points where the argument of the logarithm becomes zero.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "ii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "The function is shown to be odd, the zeros are correctly listed (0, ±1, ±3), and the sign intervals for positive x are correctly given with the appropriate opposite signs for negative x.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Continuity on the three components of the domain is correctly stated, and the limits at x=±2 and as x→±∞ are correctly computed (−∞ at 2, +∞ at –2, and growth like x ln|x| at infinity).",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iv",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Vertical asymptotes at x=±2 are correctly identified, and the absence of horizontal or oblique asymptotes is justified by the limit of f(x)/x diverging to +∞.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "The derivative is derived piece‑wise, a unique critical point a∈(0,1) is located, monotonicity intervals are correctly partitioned on both sides of the origin, and symmetry is used to obtain the full description.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vi",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Local extremum points at x=±a are correctly identified with their values (using h(a)=0 to simplify), and the non‑existence of global extrema is justified by the unbounded growth of the function.",
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "12",
+          "max_total": "12",
+          "predicted_total": "12",
+          "exact": true,
+          "signed_error": "0",
+          "absolute_error": "0",
+          "normalized_error": "0",
+          "stages": [
+            {
+              "kind": "grading",
+              "prompt_version": "file-grading-3",
+              "elapsed_ms": 5235,
+              "failure": null,
+              "exchanges": [
+                {
+                  "request": "test/B/group-02/work-01/grading/exchange-01.request.json",
+                  "response": "test/B/group-02/work-01/grading/exchange-01.response.bin",
+                  "receipt": "test/B/group-02/work-01/grading/exchange-01.meta.json",
+                  "requested_output_tokens": 4096,
+                  "prompt_tokens": 2295,
+                  "completion_tokens": 3059,
+                  "elapsed_ms": 5233,
+                  "response_received": true,
+                  "status": "ok",
+                  "capture_reason": null,
+                  "finish_reason": "tool_calls",
+                  "provider_response_id": "chatcmpl-81e465a3-c5c1-4780-af9e-4596ccde186d",
+                  "provider_model": "openai/gpt-oss-120b",
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": "test/B/group-02/work-01/report.json"
+        },
+        "C": {
+          "status": "technical_failure",
+          "criteria": [
+            {
+              "criterion_id": "i",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "ii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iv",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vi",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "12",
+          "max_total": "12",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [
+            {
+              "kind": "analysis",
+              "prompt_version": "file-analysis-2",
+              "elapsed_ms": 6307,
+              "failure": null,
+              "exchanges": [
+                {
+                  "request": "test/C/group-02/work-01/analysis/exchange-01.request.json",
+                  "response": "test/C/group-02/work-01/analysis/exchange-01.response.bin",
+                  "receipt": "test/C/group-02/work-01/analysis/exchange-01.meta.json",
+                  "requested_output_tokens": 4096,
+                  "prompt_tokens": 2032,
+                  "completion_tokens": 3754,
+                  "elapsed_ms": 6302,
+                  "response_received": true,
+                  "status": "ok",
+                  "capture_reason": null,
+                  "finish_reason": "stop",
+                  "provider_response_id": "chatcmpl-54405d35-f607-41f7-84ac-cb1de568e82c",
+                  "provider_model": "openai/gpt-oss-120b",
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": {
+                "assumptions": [
+                  "Derivative exists at x=0 (limit of f(x)/x as x→0 equals ln2)",
+                  "Unique root a of equation ln(2‑x)=x/(2‑x) lies in (0,1)",
+                  "Derivative sign does not change elsewhere besides the identified zeros"
+                ],
+                "limitations": null,
+                "observations": [
+                  "Domain correctly identified as ℝ\\{‑2,2}",
+                  "Function is odd as shown",
+                  "Zeros correctly found at 0,±1,±3",
+                  "Sign analysis matches sign of ln term on intervals (0,1),(1,2),(2,3),(3,∞) and odd symmetry",
+                  "Continuity correctly stated on three components of the domain",
+                  "Limits at x→2^{±} equal –∞ and at x→‑2^{±} equal +∞",
+                  "Asymptotic behaviour at infinity given by f(x)∼x ln|x|, confirming no horizontal or oblique asymptotes",
+                  "Derivative computed correctly on each interval and shown to be even with f'(0)=ln2",
+                  "Monotonicity intervals derived from sign of derivative are consistent: increasing on (‑∞,‑2), (‑a,a), (2,∞); decreasing on (‑2,‑a) and (a,2)",
+                  "Local extremum identified correctly: minimum at x=‑a, maximum at x= a, with values expressed via the root condition",
+                  "Global extrema correctly stated as non‑existent due to unbounded growth"
+                ],
+                "possible_checks": [
+                  "Numerically solve ln(2‑x)=x/(2‑x) to confirm unique root a in (0,1)",
+                  "Verify sign of f' on each interval using the derived formulas",
+                  "Compute limits at ±∞ to confirm divergence to ±∞",
+                  "Check continuity at x=0 via limit of f(x) as x→0"
+                ],
+                "suspected_errors": []
+              }
+            },
+            {
+              "kind": "grading",
+              "prompt_version": "file-grading-3",
+              "elapsed_ms": 1,
+              "failure": "provider_error",
+              "exchanges": [
+                {
+                  "request": "test/C/group-02/work-01/grading/exchange-01.request.json",
+                  "response": null,
+                  "receipt": "test/C/group-02/work-01/grading/exchange-01.meta.json",
+                  "requested_output_tokens": 4096,
+                  "prompt_tokens": null,
+                  "completion_tokens": null,
+                  "elapsed_ms": 0,
+                  "response_received": false,
+                  "status": "error",
+                  "capture_reason": "transport_error",
+                  "finish_reason": null,
+                  "provider_response_id": null,
+                  "provider_model": null,
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": "grading:provider_error",
+          "artifact": "test/C/group-02/work-01/report.json"
+        },
+        "D": {
+          "status": "missing",
+          "criteria": [
+            {
+              "criterion_id": "i",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "ii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iv",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vi",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "12",
+          "max_total": "12",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": null
+        },
+        "all_max": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "i",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "ii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iv",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vi",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "12",
+          "max_total": "12",
+          "predicted_total": "12",
+          "exact": true,
+          "signed_error": "0",
+          "absolute_error": "0",
+          "normalized_error": "0",
+          "stages": [],
+          "provenance": "all_max"
+        }
+      }
+    },
+    {
+      "task_id": "ai-fun",
+      "submission_id": "work-04",
+      "submission_hash": "sha256:b3634e18ee759bab37df1794cd1ca946f8f3f10261ea6591ee665b98b01a3e6d",
+      "context_hash": "sha256:2347b04e7e7a1867ba643694869fdd7fe725dac7099782c684f1392b1e58b484",
+      "arms": {
+        "A": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "i",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Domain correctly identified as all real numbers except x=±2, where the argument of the logarithm is zero.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "ii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Function is odd, zeros are x=0, ±1, ±3, and sign intervals on (0,1)∪(3,∞) positive, (1,2)∪(2,3) negative; negative side follows by oddness.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Continuity on the three components (-∞,-2), (-2,2), (2,∞). Limits at x→2⁻ and 2⁺ are –∞, at x→–2⁻ and –2⁺ are +∞. Behaviour at ±∞ described by f(x)∼x ln|x|, implying limits +∞ (x→+∞) and –∞ (x→–∞).",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iv",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Vertical asymptotes at x=±2 are correctly stated. No horizontal or slant asymptotes because f(x)/x=ln(|x|-2)→+∞, so no affine asymptote on either side of infinity.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": "part",
+              "predicted_points": "1",
+              "rationale": "Monotonicity on the inner interval (-2,2) is correctly analyzed (increase on (‑a,a), decrease on (‑2,‑a) and (a,2)). However, monotonicity on the outer intervals (‑∞,‑2) and (2,∞) is not addressed, so the full partition is incomplete.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vi",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": "part",
+              "predicted_points": "1",
+              "rationale": "The absence of global extrema is correctly justified. Local extrema are not identified (points ±a and their values are missing), so the requirement is only partially met.",
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "10",
+          "max_total": "12",
+          "predicted_total": "10",
+          "exact": true,
+          "signed_error": "0",
+          "absolute_error": "0",
+          "normalized_error": "0",
+          "stages": [
+            {
+              "kind": "grading",
+              "prompt_version": "file-grading-3",
+              "elapsed_ms": 6707,
+              "failure": null,
+              "exchanges": [
+                {
+                  "request": "test/A/group-02/work-02/grading/exchange-01.request.json",
+                  "response": "test/A/group-02/work-02/grading/exchange-01.response.bin",
+                  "receipt": "test/A/group-02/work-02/grading/exchange-01.meta.json",
+                  "requested_output_tokens": 8192,
+                  "prompt_tokens": 2025,
+                  "completion_tokens": 3947,
+                  "elapsed_ms": 6700,
+                  "response_received": true,
+                  "status": "ok",
+                  "capture_reason": null,
+                  "finish_reason": "tool_calls",
+                  "provider_response_id": "chatcmpl-4a23c23e-cf0e-487d-a3ca-a0d253bd4207",
+                  "provider_model": "openai/gpt-oss-120b",
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": "test/A/group-02/work-02/report.json"
+        },
+        "B": {
+          "status": "technical_failure",
+          "criteria": [
+            {
+              "criterion_id": "i",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "ii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iv",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vi",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "10",
+          "max_total": "12",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [
+            {
+              "kind": "grading",
+              "prompt_version": "file-grading-3",
+              "elapsed_ms": 4072,
+              "failure": "provider_error",
+              "exchanges": [
+                {
+                  "request": "test/B/group-02/work-02/grading/exchange-01.request.json",
+                  "response": "test/B/group-02/work-02/grading/exchange-01.response.bin",
+                  "receipt": "test/B/group-02/work-02/grading/exchange-01.meta.json",
+                  "requested_output_tokens": 4096,
+                  "prompt_tokens": null,
+                  "completion_tokens": null,
+                  "elapsed_ms": 4069,
+                  "response_received": true,
+                  "status": "http_400",
+                  "capture_reason": null,
+                  "finish_reason": null,
+                  "provider_response_id": null,
+                  "provider_model": null,
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": "grading:provider_error",
+          "artifact": "test/B/group-02/work-02/report.json"
+        },
+        "C": {
+          "status": "missing",
+          "criteria": [
+            {
+              "criterion_id": "i",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "ii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iv",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vi",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "10",
+          "max_total": "12",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": null
+        },
+        "D": {
+          "status": "missing",
+          "criteria": [
+            {
+              "criterion_id": "i",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "ii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iv",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vi",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "10",
+          "max_total": "12",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": null
+        },
+        "all_max": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "i",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "ii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iv",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vi",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "10",
+          "max_total": "12",
+          "predicted_total": "12",
+          "exact": false,
+          "signed_error": "2",
+          "absolute_error": "2",
+          "normalized_error": "1/6",
+          "stages": [],
+          "provenance": "all_max"
+        }
+      }
+    },
+    {
+      "task_id": "aiv-complex",
+      "submission_id": "work-01",
+      "submission_hash": "sha256:14bd76cb4365bcff4c166d51a1eb58585513e616557f391822fcdab058e36caf",
+      "context_hash": "sha256:96aa9b853b41450cf9090cab4776fb8726e2537b7c34d7f1be41d62d25820f2c",
+      "arms": {
+        "A": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "i",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Student correctly performed division by multiplying numerator and denominator by the conjugate, obtaining z = -1 + i, which matches the exact algebraic form.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Student computed |z| = √2 and Arg z = 3π/4, which are the correct modulus and principal argument for z = -1 + i in the interval (-π,π].",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Student listed all four fourth roots as w_k = 2^{1/8} exp(i(3π/16 + kπ/2)) for k = 0,1,2,3, correctly derived from polar form and justified that they are distinct and complete.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Student gave the multivalued logarithm log z = ln√2 + i(3π/4 + 2πk) and derived z^i = e^{-(3π/4+2πk)} e^{i ln√2}, identifying the principal value at k = 0, which fulfills the requirement.",
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "8",
+          "max_total": "8",
+          "predicted_total": "8",
+          "exact": true,
+          "signed_error": "0",
+          "absolute_error": "0",
+          "normalized_error": "0",
+          "stages": [
+            {
+              "kind": "grading",
+              "prompt_version": "file-grading-3",
+              "elapsed_ms": 2271,
+              "failure": null,
+              "exchanges": [
+                {
+                  "request": "test/A/group-03/work-01/grading/exchange-01.request.json",
+                  "response": "test/A/group-03/work-01/grading/exchange-01.response.bin",
+                  "receipt": "test/A/group-03/work-01/grading/exchange-01.meta.json",
+                  "requested_output_tokens": 8192,
+                  "prompt_tokens": 1556,
+                  "completion_tokens": 1129,
+                  "elapsed_ms": 2268,
+                  "response_received": true,
+                  "status": "ok",
+                  "capture_reason": null,
+                  "finish_reason": "tool_calls",
+                  "provider_response_id": "chatcmpl-0a5eb111-ee26-477b-9ec7-deb3b186d106",
+                  "provider_model": "openai/gpt-oss-120b",
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": "test/A/group-03/work-01/report.json"
+        },
+        "B": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "i",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Student correctly performed complex division by multiplying numerator and denominator by the conjugate, simplified to (-10+10i)/10 = -1+i, providing the required algebraic form with justification.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Computed modulus sqrt((-1)^2+1^2)=√2 and principal argument for (-1,1) as 3π/4, which lies in (-π,π]; both values are correct and justified.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Provided the complete set of four distinct fourth roots w_k = 2^{1/8} exp(i(3π/16 + kπ/2)), k=0,1,2,3, derived from polar form and noted that each fourth power returns z, satisfying completeness.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Listed all values of z^i as exp(i·Log z) = e^{-3π/4-2πk}·e^{i ln√2} for integer k, derived from multivalued logarithm, and identified the principal value as the case k=0.",
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "8",
+          "max_total": "8",
+          "predicted_total": "8",
+          "exact": true,
+          "signed_error": "0",
+          "absolute_error": "0",
+          "normalized_error": "0",
+          "stages": [
+            {
+              "kind": "grading",
+              "prompt_version": "file-grading-3",
+              "elapsed_ms": 2068,
+              "failure": null,
+              "exchanges": [
+                {
+                  "request": "test/B/group-03/work-01/grading/exchange-01.request.json",
+                  "response": "test/B/group-03/work-01/grading/exchange-01.response.bin",
+                  "receipt": "test/B/group-03/work-01/grading/exchange-01.meta.json",
+                  "requested_output_tokens": 4096,
+                  "prompt_tokens": 1692,
+                  "completion_tokens": 1003,
+                  "elapsed_ms": 2064,
+                  "response_received": true,
+                  "status": "ok",
+                  "capture_reason": null,
+                  "finish_reason": "tool_calls",
+                  "provider_response_id": "chatcmpl-734de17e-5637-49d8-a9ae-7ad5f38aa8d1",
+                  "provider_model": "openai/gpt-oss-120b",
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": "test/B/group-03/work-01/report.json"
+        },
+        "C": {
+          "status": "missing",
+          "criteria": [
+            {
+              "criterion_id": "i",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "8",
+          "max_total": "8",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": null
+        },
+        "D": {
+          "status": "missing",
+          "criteria": [
+            {
+              "criterion_id": "i",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "8",
+          "max_total": "8",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": null
+        },
+        "all_max": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "i",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vii",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "8",
+          "max_total": "8",
+          "predicted_total": "8",
+          "exact": true,
+          "signed_error": "0",
+          "absolute_error": "0",
+          "normalized_error": "0",
+          "stages": [],
+          "provenance": "all_max"
+        }
+      }
+    },
+    {
+      "task_id": "aiv-complex",
+      "submission_id": "work-03",
+      "submission_hash": "sha256:f440e28cd8711e4199e2c2a429f03b2b59d0916ad8be1a6355032ffb0bf0b3f0",
+      "context_hash": "sha256:96aa9b853b41450cf9090cab4776fb8726e2537b7c34d7f1be41d62d25820f2c",
+      "arms": {
+        "A": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "i",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "The student correctly performed the division (−4+2i)/(3+i) by multiplying numerator and denominator by the conjugate 3−i, obtaining (−10+10i)/10 = −1+i, which matches the required algebraic form.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iii",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": "part",
+              "predicted_points": "1",
+              "rationale": "The argument 3π/4 is correct for the point (−1,1), but the modulus is computed incorrectly as 2; the correct modulus is √2. Hence only one of the two required quantities is correct.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "zero",
+              "expected_points": "0",
+              "predicted_level": "zero",
+              "predicted_points": "0",
+              "rationale": "The student’s set of fourth roots uses an incorrect magnitude 2^{1/4} (it should be 2^{1/8}), so none of the listed roots actually satisfy w^4 = z. No correct root is provided and the set is not justified.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vii",
+              "max_points": "2",
+              "expected_level": "zero",
+              "expected_points": "0",
+              "predicted_level": "zero",
+              "predicted_points": "0",
+              "rationale": "The logarithm is written as ln 2 + i(3π/4+2πk) instead of the correct ln √2 = (1/2)ln 2, leading to incorrect values for z^i. Consequently, neither the full family nor the principal value is correct.",
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "3",
+          "max_total": "8",
+          "predicted_total": "3",
+          "exact": true,
+          "signed_error": "0",
+          "absolute_error": "0",
+          "normalized_error": "0",
+          "stages": [
+            {
+              "kind": "grading",
+              "prompt_version": "file-grading-3",
+              "elapsed_ms": 2477,
+              "failure": null,
+              "exchanges": [
+                {
+                  "request": "test/A/group-03/work-02/grading/exchange-01.request.json",
+                  "response": "test/A/group-03/work-02/grading/exchange-01.response.bin",
+                  "receipt": "test/A/group-03/work-02/grading/exchange-01.meta.json",
+                  "requested_output_tokens": 8192,
+                  "prompt_tokens": 1559,
+                  "completion_tokens": 1427,
+                  "elapsed_ms": 2474,
+                  "response_received": true,
+                  "status": "ok",
+                  "capture_reason": null,
+                  "finish_reason": "tool_calls",
+                  "provider_response_id": "chatcmpl-61e19502-25df-45bf-bae7-01eac129fd52",
+                  "provider_model": "openai/gpt-oss-120b",
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": "test/A/group-03/work-02/report.json"
+        },
+        "B": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "i",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "The student correctly performed the division (-4+2i)/(3+i) by multiplying numerator and denominator by the conjugate 3-i, obtaining (-10+10i)/10 = -1+i, which matches the required algebraic form.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iii",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": "part",
+              "predicted_points": "1",
+              "rationale": "The student correctly identified the principal argument as 3π/4, but gave an incorrect modulus (2 instead of the correct √2). Since one of the two required quantities is correct, the partial level applies.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "zero",
+              "expected_points": "0",
+              "predicted_level": "zero",
+              "predicted_points": "0",
+              "rationale": "The student’s expression for the fourth roots uses an incorrect modulus 2^{1/4} rather than the correct modulus 2^{1/8}. Consequently none of the listed roots are correct, and no correct root is presented, so the zero level applies.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vii",
+              "max_points": "2",
+              "expected_level": "zero",
+              "expected_points": "0",
+              "predicted_level": "zero",
+              "predicted_points": "0",
+              "rationale": "The student’s multivalued logarithm is incorrect: the real part should be ln|z| = (1/2)ln2, not ln2, and the resulting values for z^i are therefore wrong. No correct value or principal value is provided, so the zero level applies.",
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "3",
+          "max_total": "8",
+          "predicted_total": "3",
+          "exact": true,
+          "signed_error": "0",
+          "absolute_error": "0",
+          "normalized_error": "0",
+          "stages": [
+            {
+              "kind": "grading",
+              "prompt_version": "file-grading-3",
+              "elapsed_ms": 2527,
+              "failure": null,
+              "exchanges": [
+                {
+                  "request": "test/B/group-03/work-02/grading/exchange-01.request.json",
+                  "response": "test/B/group-03/work-02/grading/exchange-01.response.bin",
+                  "receipt": "test/B/group-03/work-02/grading/exchange-01.meta.json",
+                  "requested_output_tokens": 4096,
+                  "prompt_tokens": 1695,
+                  "completion_tokens": 1463,
+                  "elapsed_ms": 2523,
+                  "response_received": true,
+                  "status": "ok",
+                  "capture_reason": null,
+                  "finish_reason": "tool_calls",
+                  "provider_response_id": "chatcmpl-ce5f7700-7230-4647-bd2f-1922753266bd",
+                  "provider_model": "openai/gpt-oss-120b",
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": "test/B/group-03/work-02/report.json"
+        },
+        "C": {
+          "status": "missing",
+          "criteria": [
+            {
+              "criterion_id": "i",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iii",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "zero",
+              "expected_points": "0",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vii",
+              "max_points": "2",
+              "expected_level": "zero",
+              "expected_points": "0",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "3",
+          "max_total": "8",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": null
+        },
+        "D": {
+          "status": "missing",
+          "criteria": [
+            {
+              "criterion_id": "i",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iii",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "zero",
+              "expected_points": "0",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vii",
+              "max_points": "2",
+              "expected_level": "zero",
+              "expected_points": "0",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "3",
+          "max_total": "8",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": null
+        },
+        "all_max": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "i",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "iii",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "zero",
+              "expected_points": "0",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vii",
+              "max_points": "2",
+              "expected_level": "zero",
+              "expected_points": "0",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "3",
+          "max_total": "8",
+          "predicted_total": "8",
+          "exact": false,
+          "signed_error": "5",
+          "absolute_error": "5",
+          "normalized_error": "5/8",
+          "stages": [],
+          "provenance": "all_max"
+        }
+      }
+    },
+    {
+      "task_id": "b1-int",
+      "submission_id": "work-01",
+      "submission_hash": "sha256:ec6a61911e0b36dabef82707b12b2712c60d34dadeb8cea4d6108da4bbbd777a",
+      "context_hash": "sha256:f29dd2b63ac7440b9cf5d01cccd927bc12b5adc2fedfa90b62f05d7e229f86dc",
+      "arms": {
+        "A": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "iv",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Student correctly performed partial‑fraction decomposition, showed the limit at infinity, and obtained the value \\(\\ln 3/4\\) as required, thus meeting convergence justification and result.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Student bounded the integrand near 0 by \\(|x|\\) proving integrability there, observed that as \\(x\\to\\infty\\) the integrand behaves like \\(1/x\\) causing divergence of the right tail (and by oddness the left tail likewise), concluding the ordinary improper integral does not exist, satisfying the required analysis.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vi",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Student integrated by parts to obtain \\(G(x)=2x^2\\ln x - x^2 +1\\), verified that \\(G'(x)=4x\\ln x\\) and that \\(G(1)=0\\), fulfilling all conditions.",
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "6",
+          "max_total": "6",
+          "predicted_total": "6",
+          "exact": true,
+          "signed_error": "0",
+          "absolute_error": "0",
+          "normalized_error": "0",
+          "stages": [
+            {
+              "kind": "grading",
+              "prompt_version": "file-grading-3",
+              "elapsed_ms": 3221,
+              "failure": null,
+              "exchanges": [
+                {
+                  "request": "test/A/group-01/work-01/grading/exchange-01.request.json",
+                  "response": "test/A/group-01/work-01/grading/exchange-01.response.bin",
+                  "receipt": "test/A/group-01/work-01/grading/exchange-01.meta.json",
+                  "requested_output_tokens": 8192,
+                  "prompt_tokens": 1525,
+                  "completion_tokens": 1867,
+                  "elapsed_ms": 3219,
+                  "response_received": true,
+                  "status": "ok",
+                  "capture_reason": null,
+                  "finish_reason": "tool_calls",
+                  "provider_response_id": "chatcmpl-6141855d-2559-4b96-b921-5659cc608460",
+                  "provider_model": "openai/gpt-oss-120b",
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": "test/A/group-01/work-01/report.json"
+        },
+        "B": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "iv",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Student correctly performed partial fraction decomposition, showed the limit at infinity is zero, evaluated the lower limit, and obtained ln(3)/4, providing a valid convergence justification.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Student bounded the integrand near zero, showing integrability, analyzed the asymptotic behavior as ~1/x for large x leading to divergence of each tail, concluding the ordinary improper integral does not exist, which satisfies the requirement.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vi",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Student integrated by parts to obtain G = 2x^2 ln x - x^2 + 1, verified that its derivative is 4x ln x and that G(1)=0, fulfilling all requirements.",
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "6",
+          "max_total": "6",
+          "predicted_total": "6",
+          "exact": true,
+          "signed_error": "0",
+          "absolute_error": "0",
+          "normalized_error": "0",
+          "stages": [
+            {
+              "kind": "grading",
+              "prompt_version": "file-grading-3",
+              "elapsed_ms": 3001,
+              "failure": null,
+              "exchanges": [
+                {
+                  "request": "test/B/group-01/work-01/grading/exchange-01.request.json",
+                  "response": "test/B/group-01/work-01/grading/exchange-01.response.bin",
+                  "receipt": "test/B/group-01/work-01/grading/exchange-01.meta.json",
+                  "requested_output_tokens": 4096,
+                  "prompt_tokens": 1822,
+                  "completion_tokens": 1728,
+                  "elapsed_ms": 2998,
+                  "response_received": true,
+                  "status": "ok",
+                  "capture_reason": null,
+                  "finish_reason": "tool_calls",
+                  "provider_response_id": "chatcmpl-68ab6396-f351-4c75-a46e-7bc3d3fb1fa4",
+                  "provider_model": "openai/gpt-oss-120b",
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": "test/B/group-01/work-01/report.json"
+        },
+        "C": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "iv",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Student correctly performed partial‑fraction decomposition, showed the integrand behaves like 1/x for large x, evaluated the limit at infinity, and obtained the value \\(\\ln 3/4\\), thereby justifying convergence and the required result.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Student proved integrability near the singularity (|x sin(1/x^2)|≤|x|) and showed the right‑hand tail behaves like 1/x, whose integral diverges; this suffices to conclude the ordinary improper integral over \\(\\mathbb R\\) does not exist. The conclusion matches the problem requirement.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vi",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Using integration by parts the student obtained \\(G(x)=2x^2\\ln x - x^2 + 1\\), which differentiates to \\(4x\\ln x\\) and satisfies the condition \\(G(1)=0\\). All requirements are met.",
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "6",
+          "max_total": "6",
+          "predicted_total": "6",
+          "exact": true,
+          "signed_error": "0",
+          "absolute_error": "0",
+          "normalized_error": "0",
+          "stages": [
+            {
+              "kind": "analysis",
+              "prompt_version": "file-analysis-2",
+              "elapsed_ms": 3467,
+              "failure": null,
+              "exchanges": [
+                {
+                  "request": "test/C/group-01/work-01/analysis/exchange-01.request.json",
+                  "response": "test/C/group-01/work-01/analysis/exchange-01.response.bin",
+                  "receipt": "test/C/group-01/work-01/analysis/exchange-01.meta.json",
+                  "requested_output_tokens": 4096,
+                  "prompt_tokens": 1398,
+                  "completion_tokens": 2098,
+                  "elapsed_ms": 3464,
+                  "response_received": true,
+                  "status": "ok",
+                  "capture_reason": null,
+                  "finish_reason": "stop",
+                  "provider_response_id": "chatcmpl-9cfbb240-dc76-486d-86dc-86306b9c8a61",
+                  "provider_model": "openai/gpt-oss-120b",
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": {
+                "assumptions": [
+                  "Improper integral over ℝ is defined as the sum of the two one‑sided integrals ∫_{-∞}^0 and ∫_{0}^{∞}.",
+                  "For large x, sin(1/x^2)≈1/x^2, giving the asymptotic equivalence x sin(1/x^2)∼1/x.",
+                  "Standard properties of logarithms and limits are used."
+                ],
+                "limitations": null,
+                "observations": [
+                  "Part iv: correct partial fraction decomposition and evaluation give ln(3)/4, showing convergence.",
+                  "Part v: inequality |x sin(1/x^2)|≤|x| ensures integrability near 0; asymptotic x sin(1/x^2)~1/x leads to divergence of ∫_{1}^{∞}, so the usual improper integral over ℝ does not exist, though the Cauchy principal value is 0 due to oddness.",
+                  "Part vi: integration by parts yields G(x)=2x^2 ln x - x^2 + C; condition G(1)=0 gives C=1, derivative matches 4x ln x, so solution satisfies all requirements."
+                ],
+                "possible_checks": [
+                  "Numerically evaluate ∫_{1}^{M} 1/(x^2+6x+5) dx for large M to confirm approach to ln(3)/4.",
+                  "Apply limit comparison test of x sin(1/x^2) with 1/x to verify divergence of the tail integral.",
+                  "Differentiate G(x)=2x^2 ln x - x^2 +1 to confirm it equals 4x ln x and check G(1)=0."
+                ],
+                "suspected_errors": []
+              }
+            },
+            {
+              "kind": "grading",
+              "prompt_version": "file-grading-3",
+              "elapsed_ms": 23020,
+              "failure": null,
+              "exchanges": [
+                {
+                  "request": "test/C/group-01/work-01/grading/exchange-01.request.json",
+                  "response": "test/C/group-01/work-01/grading/exchange-01.response.bin",
+                  "receipt": "test/C/group-01/work-01/grading/exchange-01.meta.json",
+                  "requested_output_tokens": 4096,
+                  "prompt_tokens": 2050,
+                  "completion_tokens": 2078,
+                  "elapsed_ms": 23016,
+                  "response_received": true,
+                  "status": "ok",
+                  "capture_reason": null,
+                  "finish_reason": "tool_calls",
+                  "provider_response_id": "chatcmpl-feff229b-c8e4-45f0-a87d-7736a5afb0b8",
+                  "provider_model": "openai/gpt-oss-120b",
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": "test/C/group-01/work-01/report.json"
+        },
+        "D": {
+          "status": "missing",
+          "criteria": [
+            {
+              "criterion_id": "iv",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vi",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "6",
+          "max_total": "6",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": null
+        },
+        "all_max": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "iv",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vi",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "6",
+          "max_total": "6",
+          "predicted_total": "6",
+          "exact": true,
+          "signed_error": "0",
+          "absolute_error": "0",
+          "normalized_error": "0",
+          "stages": [],
+          "provenance": "all_max"
+        }
+      }
+    },
+    {
+      "task_id": "b1-int",
+      "submission_id": "work-03",
+      "submission_hash": "sha256:88a5b22ad302f7004081af80ea629d0a25237209716aa7dfe4db9e1d39ed2f87",
+      "context_hash": "sha256:f29dd2b63ac7440b9cf5d01cccd927bc12b5adc2fedfa90b62f05d7e229f86dc",
+      "arms": {
+        "A": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "iv",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": "part",
+              "predicted_points": "1",
+              "rationale": "Student correctly performed partial‑fraction decomposition and reduced the integral, showing convergence, but mis‑computed the final value, giving ln 3 instead of the correct ln 3 / 4.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "Student examined the behavior at the singular point (bounded by |x|, hence integrable) and showed that the tail behaves like 1/x, causing divergence of the ordinary improper integral; this satisfies the requirement to treat the singularity at 0 and prove divergence.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vi",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": "part",
+              "predicted_points": "1",
+              "rationale": "Student obtained an antiderivative G(x)=2x^2\\ln x - x^2 whose derivative is 4x\\ln x, but did not adjust the constant to satisfy G(1)=0 (the value is -1), so the initial condition is unmet.",
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "4",
+          "max_total": "6",
+          "predicted_total": "4",
+          "exact": true,
+          "signed_error": "0",
+          "absolute_error": "0",
+          "normalized_error": "0",
+          "stages": [
+            {
+              "kind": "grading",
+              "prompt_version": "file-grading-3",
+              "elapsed_ms": 3174,
+              "failure": null,
+              "exchanges": [
+                {
+                  "request": "test/A/group-01/work-02/grading/exchange-01.request.json",
+                  "response": "test/A/group-01/work-02/grading/exchange-01.response.bin",
+                  "receipt": "test/A/group-01/work-02/grading/exchange-01.meta.json",
+                  "requested_output_tokens": 8192,
+                  "prompt_tokens": 1523,
+                  "completion_tokens": 1916,
+                  "elapsed_ms": 3171,
+                  "response_received": true,
+                  "status": "ok",
+                  "capture_reason": null,
+                  "finish_reason": "tool_calls",
+                  "provider_response_id": "chatcmpl-0a18ec26-226e-437d-a84a-25efb92a4829",
+                  "provider_model": "openai/gpt-oss-120b",
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": "test/A/group-01/work-02/report.json"
+        },
+        "B": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "iv",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": "part",
+              "predicted_points": "1",
+              "rationale": "The student correctly performed partial fraction decomposition and argued convergence, but algebraic mistake gave result ln 3 instead of the required ln 3/4.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "The student bounded the integrand near 0, showed convergence there, demonstrated the tail behaves like 1/x and diverges, concluding the ordinary improper integral does not exist, satisfying all requirements.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vi",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": "part",
+              "predicted_points": "1",
+              "rationale": "The antiderivative G = 2x^2 ln x - x^2 has the correct derivative 4x ln x, but G(1) = -1, so the initial condition G(1)=0 is not met.",
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "4",
+          "max_total": "6",
+          "predicted_total": "4",
+          "exact": true,
+          "signed_error": "0",
+          "absolute_error": "0",
+          "normalized_error": "0",
+          "stages": [
+            {
+              "kind": "grading",
+              "prompt_version": "file-grading-3",
+              "elapsed_ms": 3596,
+              "failure": null,
+              "exchanges": [
+                {
+                  "request": "test/B/group-01/work-02/grading/exchange-01.request.json",
+                  "response": "test/B/group-01/work-02/grading/exchange-01.response.bin",
+                  "receipt": "test/B/group-01/work-02/grading/exchange-01.meta.json",
+                  "requested_output_tokens": 4096,
+                  "prompt_tokens": 1820,
+                  "completion_tokens": 2136,
+                  "elapsed_ms": 3592,
+                  "response_received": true,
+                  "status": "ok",
+                  "capture_reason": null,
+                  "finish_reason": "tool_calls",
+                  "provider_response_id": "chatcmpl-93e312d7-2969-4c2a-ad2a-6029f2c58c17",
+                  "provider_model": "openai/gpt-oss-120b",
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": "test/B/group-01/work-02/report.json"
+        },
+        "C": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "iv",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": "part",
+              "predicted_points": "1",
+              "rationale": "The student correctly performed the partial‑fraction decomposition and set up the integral, showing the integrand behaves like 1/x^2 so the integral converges, but the final evaluated value is ln 3 instead of the required ln 3 / 4, i.e., the quantitative result is incorrect.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": "The solution analyses the behavior near 0 (|x sin(1/x^2)| ≤ |x|, integrable) and at infinity (ratio to 1/x tends to 1, so the tail diverges), thereby establishing that the ordinary improper integral over ℝ does not exist, satisfying all required points.",
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vi",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": "part",
+              "predicted_points": "1",
+              "rationale": "The antiderivative G(x)=2x^2 ln x−x^2 differentiates to 4x ln x, meeting the derivative requirement, but G(1)=−1, so the condition G(1)=0 is not satisfied.",
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "4",
+          "max_total": "6",
+          "predicted_total": "4",
+          "exact": true,
+          "signed_error": "0",
+          "absolute_error": "0",
+          "normalized_error": "0",
+          "stages": [
+            {
+              "kind": "analysis",
+              "prompt_version": "file-analysis-2",
+              "elapsed_ms": 3239,
+              "failure": null,
+              "exchanges": [
+                {
+                  "request": "test/C/group-01/work-02/analysis/exchange-01.request.json",
+                  "response": "test/C/group-01/work-02/analysis/exchange-01.response.bin",
+                  "receipt": "test/C/group-01/work-02/analysis/exchange-01.meta.json",
+                  "requested_output_tokens": 4096,
+                  "prompt_tokens": 1396,
+                  "completion_tokens": 1742,
+                  "elapsed_ms": 3236,
+                  "response_received": true,
+                  "status": "ok",
+                  "capture_reason": null,
+                  "finish_reason": "stop",
+                  "provider_response_id": "chatcmpl-ce960050-27b1-4229-b9f8-f4bac1e53800",
+                  "provider_model": "openai/gpt-oss-120b",
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": {
+                "assumptions": [
+                  "Improper integral over \\(\\mathbb R\\) is defined as \\(\\lim_{A\\to\\infty}\\int_{-A}^{A} f(x)dx\\).",
+                  "Standard asymptotic expansion sin(u)~u for small u is used.",
+                  "Partial fraction decomposition of 1/(x^2+6x+5) is performed over real numbers."
+                ],
+                "limitations": null,
+                "observations": [
+                  "In (iv) the student correctly decomposes the integrand but miscomputes the final value, missing the factor 1/4.",
+                  "In (v) the student correctly analyses behavior near 0 and at infinity, concluding the ordinary improper integral diverges, which matches the criterion.",
+                  "In (vi) the antiderivative found differentiates to 4x\\ln x, but it does not satisfy G(1)=0."
+                ],
+                "possible_checks": [
+                  "Verify partial fraction decomposition and evaluate the limit at infinity for (iv).",
+                  "Check convergence of \\(\\int_{0}^{\\infty} x\\sin(1/x^2)dx\\) via comparison with 1/x.",
+                  "Differentiate the proposed G(x) to confirm it yields 4x\\ln x and evaluate G(1)."
+                ],
+                "suspected_errors": [
+                  "Result of integral in (iv) should be ln(3)/4, not ln(3).",
+                  "G(1) computed from the found antiderivative equals -1, not 0."
+                ]
+              }
+            },
+            {
+              "kind": "grading",
+              "prompt_version": "file-grading-3",
+              "elapsed_ms": 19272,
+              "failure": null,
+              "exchanges": [
+                {
+                  "request": "test/C/group-01/work-02/grading/exchange-01.request.json",
+                  "response": "test/C/group-01/work-02/grading/exchange-01.response.bin",
+                  "receipt": "test/C/group-01/work-02/grading/exchange-01.meta.json",
+                  "requested_output_tokens": 4096,
+                  "prompt_tokens": 2002,
+                  "completion_tokens": 1451,
+                  "elapsed_ms": 19269,
+                  "response_received": true,
+                  "status": "ok",
+                  "capture_reason": null,
+                  "finish_reason": "tool_calls",
+                  "provider_response_id": "chatcmpl-9011184c-21dc-4002-8a49-d69415c2d169",
+                  "provider_model": "openai/gpt-oss-120b",
+                  "tool_requests": 0,
+                  "trace_capture": "full"
+                }
+              ],
+              "tools": [],
+              "observations": null
+            }
+          ],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": "test/C/group-01/work-02/report.json"
+        },
+        "D": {
+          "status": "missing",
+          "criteria": [
+            {
+              "criterion_id": "iv",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vi",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": null,
+              "predicted_points": null,
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "4",
+          "max_total": "6",
+          "predicted_total": null,
+          "exact": null,
+          "signed_error": null,
+          "absolute_error": null,
+          "normalized_error": null,
+          "stages": [],
+          "provenance": "live_transport",
+          "failure": null,
+          "artifact": null
+        },
+        "all_max": {
+          "status": "complete",
+          "criteria": [
+            {
+              "criterion_id": "iv",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "v",
+              "max_points": "2",
+              "expected_level": "full",
+              "expected_points": "2",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            },
+            {
+              "criterion_id": "vi",
+              "max_points": "2",
+              "expected_level": "part",
+              "expected_points": "1",
+              "predicted_level": "full",
+              "predicted_points": "2",
+              "rationale": null,
+              "unresolved_reason": null
+            }
+          ],
+          "expected_total": "4",
+          "max_total": "6",
+          "predicted_total": "6",
+          "exact": false,
+          "signed_error": "2",
+          "absolute_error": "2",
+          "normalized_error": "1/3",
+          "stages": [],
+          "provenance": "all_max"
+        }
+      }
+    }
+  ],
+  "summary": {
+    "all": 6,
+    "arms": {
+      "A": {
+        "normalized_mae_on_complete": "0",
+        "normalized_mae_n": 6,
+        "coverage": {
+          "complete": 6,
+          "partial": 0,
+          "technical_failure": 0,
+          "input_rejected": 0,
+          "missing": 0,
+          "incomplete": 0
+        },
+        "exact_vector": {
+          "n": 6,
+          "denominator": 6,
+          "all": 6,
+          "rate": "1"
+        },
+        "exact_from_all": {
+          "n": 6,
+          "denominator": 6,
+          "all": 6,
+          "rate": "1"
+        },
+        "criterion_agreement": {
+          "n": 26,
+          "denominator": 26,
+          "all": 26,
+          "rate": "1"
+        },
+        "criterion_coverage": {
+          "n": 26,
+          "denominator": 26,
+          "all": 26,
+          "rate": "1"
+        },
+        "over": 0,
+        "under": 0,
+        "score_denominator": 6,
+        "works_with_tool_events": 0,
+        "cost": {
+          "transport_attempts_recorded": 6,
+          "requests_without_receipt": 0,
+          "responses_confirmed": 6,
+          "requested_output_tokens": 49152,
+          "reported_input_tokens": {
+            "sum_known": 10347,
+            "known": 6,
+            "all": 6
+          },
+          "reported_output_tokens": {
+            "sum_known": 13455,
+            "known": 6,
+            "all": 6
+          },
+          "provider_elapsed_ms": {
+            "sum_known": 23523,
+            "known": 6,
+            "all": 6
+          },
+          "stage_elapsed_ms": {
+            "sum_known": 23544,
+            "known": 6,
+            "all": 6
+          },
+          "tool_elapsed_ms": {
+            "sum_known": null,
+            "known": 0,
+            "all": 0
+          },
+          "provider_tool_requests": 0,
+          "tool_event_receipts": 0,
+          "checker_semantic_outcomes": {},
+          "tool_outcomes": []
+        },
+        "by_stage": {
+          "grading": {
+            "transport_attempts_recorded": 6,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 6,
+            "requested_output_tokens": 49152,
+            "reported_input_tokens": {
+              "sum_known": 10347,
+              "known": 6,
+              "all": 6
+            },
+            "reported_output_tokens": {
+              "sum_known": 13455,
+              "known": 6,
+              "all": 6
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 23523,
+              "known": 6,
+              "all": 6
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 23544,
+              "known": 6,
+              "all": 6
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          }
+        }
+      },
+      "B": {
+        "normalized_mae_on_complete": "0",
+        "normalized_mae_n": 5,
+        "coverage": {
+          "complete": 5,
+          "partial": 0,
+          "technical_failure": 1,
+          "input_rejected": 0,
+          "missing": 0,
+          "incomplete": 0
+        },
+        "exact_vector": {
+          "n": 5,
+          "denominator": 5,
+          "all": 6,
+          "rate": "1"
+        },
+        "exact_from_all": {
+          "n": 5,
+          "denominator": 6,
+          "all": 6,
+          "rate": "5/6"
+        },
+        "criterion_agreement": {
+          "n": 20,
+          "denominator": 20,
+          "all": 26,
+          "rate": "1"
+        },
+        "criterion_coverage": {
+          "n": 20,
+          "denominator": 26,
+          "all": 26,
+          "rate": "10/13"
+        },
+        "over": 0,
+        "under": 0,
+        "score_denominator": 5,
+        "works_with_tool_events": 0,
+        "cost": {
+          "transport_attempts_recorded": 6,
+          "requests_without_receipt": 0,
+          "responses_confirmed": 6,
+          "requested_output_tokens": 24576,
+          "reported_input_tokens": {
+            "sum_known": 9324,
+            "known": 5,
+            "all": 6
+          },
+          "reported_output_tokens": {
+            "sum_known": 9389,
+            "known": 5,
+            "all": 6
+          },
+          "provider_elapsed_ms": {
+            "sum_known": 20479,
+            "known": 6,
+            "all": 6
+          },
+          "stage_elapsed_ms": {
+            "sum_known": 20499,
+            "known": 6,
+            "all": 6
+          },
+          "tool_elapsed_ms": {
+            "sum_known": null,
+            "known": 0,
+            "all": 0
+          },
+          "provider_tool_requests": 0,
+          "tool_event_receipts": 0,
+          "checker_semantic_outcomes": {},
+          "tool_outcomes": []
+        },
+        "by_stage": {
+          "grading": {
+            "transport_attempts_recorded": 6,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 6,
+            "requested_output_tokens": 24576,
+            "reported_input_tokens": {
+              "sum_known": 9324,
+              "known": 5,
+              "all": 6
+            },
+            "reported_output_tokens": {
+              "sum_known": 9389,
+              "known": 5,
+              "all": 6
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 20479,
+              "known": 6,
+              "all": 6
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 20499,
+              "known": 6,
+              "all": 6
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          }
+        }
+      },
+      "C": {
+        "normalized_mae_on_complete": "0",
+        "normalized_mae_n": 2,
+        "coverage": {
+          "complete": 2,
+          "partial": 0,
+          "technical_failure": 1,
+          "input_rejected": 0,
+          "missing": 3,
+          "incomplete": 0
+        },
+        "exact_vector": {
+          "n": 2,
+          "denominator": 2,
+          "all": 6,
+          "rate": "1"
+        },
+        "exact_from_all": {
+          "n": 2,
+          "denominator": 6,
+          "all": 6,
+          "rate": "1/3"
+        },
+        "criterion_agreement": {
+          "n": 6,
+          "denominator": 6,
+          "all": 26,
+          "rate": "1"
+        },
+        "criterion_coverage": {
+          "n": 6,
+          "denominator": 26,
+          "all": 26,
+          "rate": "3/13"
+        },
+        "over": 0,
+        "under": 0,
+        "score_denominator": 2,
+        "works_with_tool_events": 0,
+        "cost": {
+          "transport_attempts_recorded": 6,
+          "requests_without_receipt": 0,
+          "responses_confirmed": 5,
+          "requested_output_tokens": 24576,
+          "reported_input_tokens": {
+            "sum_known": 8878,
+            "known": 5,
+            "all": 6
+          },
+          "reported_output_tokens": {
+            "sum_known": 11123,
+            "known": 5,
+            "all": 6
+          },
+          "provider_elapsed_ms": {
+            "sum_known": 55287,
+            "known": 6,
+            "all": 6
+          },
+          "stage_elapsed_ms": {
+            "sum_known": 55306,
+            "known": 6,
+            "all": 6
+          },
+          "tool_elapsed_ms": {
+            "sum_known": null,
+            "known": 0,
+            "all": 0
+          },
+          "provider_tool_requests": 0,
+          "tool_event_receipts": 0,
+          "checker_semantic_outcomes": {},
+          "tool_outcomes": []
+        },
+        "by_stage": {
+          "analysis": {
+            "transport_attempts_recorded": 3,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 3,
+            "requested_output_tokens": 12288,
+            "reported_input_tokens": {
+              "sum_known": 4826,
+              "known": 3,
+              "all": 3
+            },
+            "reported_output_tokens": {
+              "sum_known": 7594,
+              "known": 3,
+              "all": 3
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 13002,
+              "known": 3,
+              "all": 3
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 13013,
+              "known": 3,
+              "all": 3
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "grading": {
+            "transport_attempts_recorded": 3,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 2,
+            "requested_output_tokens": 12288,
+            "reported_input_tokens": {
+              "sum_known": 4052,
+              "known": 2,
+              "all": 3
+            },
+            "reported_output_tokens": {
+              "sum_known": 3529,
+              "known": 2,
+              "all": 3
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 42285,
+              "known": 3,
+              "all": 3
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 42293,
+              "known": 3,
+              "all": 3
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          }
+        }
+      },
+      "D": {
+        "normalized_mae_on_complete": null,
+        "normalized_mae_n": 0,
+        "coverage": {
+          "complete": 0,
+          "partial": 0,
+          "technical_failure": 0,
+          "input_rejected": 0,
+          "missing": 6,
+          "incomplete": 0
+        },
+        "exact_vector": {
+          "n": 0,
+          "denominator": 0,
+          "all": 6,
+          "rate": null
+        },
+        "exact_from_all": {
+          "n": 0,
+          "denominator": 6,
+          "all": 6,
+          "rate": "0"
+        },
+        "criterion_agreement": {
+          "n": 0,
+          "denominator": 0,
+          "all": 26,
+          "rate": null
+        },
+        "criterion_coverage": {
+          "n": 0,
+          "denominator": 26,
+          "all": 26,
+          "rate": "0"
+        },
+        "over": 0,
+        "under": 0,
+        "score_denominator": 0,
+        "works_with_tool_events": 0,
+        "cost": {
+          "transport_attempts_recorded": 0,
+          "requests_without_receipt": 0,
+          "responses_confirmed": 0,
+          "requested_output_tokens": 0,
+          "reported_input_tokens": {
+            "sum_known": null,
+            "known": 0,
+            "all": 0
+          },
+          "reported_output_tokens": {
+            "sum_known": null,
+            "known": 0,
+            "all": 0
+          },
+          "provider_elapsed_ms": {
+            "sum_known": null,
+            "known": 0,
+            "all": 0
+          },
+          "stage_elapsed_ms": {
+            "sum_known": null,
+            "known": 0,
+            "all": 0
+          },
+          "tool_elapsed_ms": {
+            "sum_known": null,
+            "known": 0,
+            "all": 0
+          },
+          "provider_tool_requests": 0,
+          "tool_event_receipts": 0,
+          "checker_semantic_outcomes": {},
+          "tool_outcomes": []
+        },
+        "by_stage": {}
+      },
+      "all_max": {
+        "normalized_mae_on_complete": "3/16",
+        "normalized_mae_n": 6,
+        "coverage": {
+          "complete": 6,
+          "partial": 0,
+          "technical_failure": 0,
+          "input_rejected": 0,
+          "missing": 0,
+          "incomplete": 0
+        },
+        "exact_vector": {
+          "n": 3,
+          "denominator": 6,
+          "all": 6,
+          "rate": "1/2"
+        },
+        "exact_from_all": {
+          "n": 3,
+          "denominator": 6,
+          "all": 6,
+          "rate": "1/2"
+        },
+        "criterion_agreement": {
+          "n": 19,
+          "denominator": 26,
+          "all": 26,
+          "rate": "19/26"
+        },
+        "criterion_coverage": {
+          "n": 26,
+          "denominator": 26,
+          "all": 26,
+          "rate": "1"
+        },
+        "over": 3,
+        "under": 0,
+        "score_denominator": 6,
+        "works_with_tool_events": 0,
+        "cost": {
+          "transport_attempts_recorded": 0,
+          "requests_without_receipt": 0,
+          "responses_confirmed": 0,
+          "requested_output_tokens": 0,
+          "reported_input_tokens": {
+            "sum_known": null,
+            "known": 0,
+            "all": 0
+          },
+          "reported_output_tokens": {
+            "sum_known": null,
+            "known": 0,
+            "all": 0
+          },
+          "provider_elapsed_ms": {
+            "sum_known": null,
+            "known": 0,
+            "all": 0
+          },
+          "stage_elapsed_ms": {
+            "sum_known": null,
+            "known": 0,
+            "all": 0
+          },
+          "tool_elapsed_ms": {
+            "sum_known": null,
+            "known": 0,
+            "all": 0
+          },
+          "provider_tool_requests": 0,
+          "tool_event_receipts": 0,
+          "checker_semantic_outcomes": {},
+          "tool_outcomes": []
+        },
+        "by_stage": {}
+      }
+    },
+    "pairs": {
+      "B-A": {
+        "common_complete": 5,
+        "paired_normalized_mae": {
+          "A": "0",
+          "B": "0"
+        },
+        "paired_mae_n": 5,
+        "rescue": {
+          "n": 0,
+          "denominator": 5,
+          "all": 6,
+          "rate": "0"
+        },
+        "harm": {
+          "n": 0,
+          "denominator": 5,
+          "all": 6,
+          "rate": "0"
+        },
+        "coverage_transitions": {
+          "complete -> complete": 5,
+          "complete -> technical_failure": 1
+        }
+      },
+      "C-A": {
+        "common_complete": 2,
+        "paired_normalized_mae": {
+          "A": "0",
+          "C": "0"
+        },
+        "paired_mae_n": 2,
+        "rescue": {
+          "n": 0,
+          "denominator": 2,
+          "all": 6,
+          "rate": "0"
+        },
+        "harm": {
+          "n": 0,
+          "denominator": 2,
+          "all": 6,
+          "rate": "0"
+        },
+        "coverage_transitions": {
+          "complete -> technical_failure": 1,
+          "complete -> missing": 3,
+          "complete -> complete": 2
+        }
+      },
+      "D-B": {
+        "common_complete": 0,
+        "paired_normalized_mae": {
+          "B": null,
+          "D": null
+        },
+        "paired_mae_n": 0,
+        "rescue": {
+          "n": 0,
+          "denominator": 0,
+          "all": 6,
+          "rate": null
+        },
+        "harm": {
+          "n": 0,
+          "denominator": 0,
+          "all": 6,
+          "rate": null
+        },
+        "coverage_transitions": {
+          "complete -> missing": 5,
+          "technical_failure -> missing": 1
+        }
+      },
+      "D-C": {
+        "common_complete": 0,
+        "paired_normalized_mae": {
+          "C": null,
+          "D": null
+        },
+        "paired_mae_n": 0,
+        "rescue": {
+          "n": 0,
+          "denominator": 0,
+          "all": 6,
+          "rate": null
+        },
+        "harm": {
+          "n": 0,
+          "denominator": 0,
+          "all": 6,
+          "rate": null
+        },
+        "coverage_transitions": {
+          "technical_failure -> missing": 1,
+          "missing -> missing": 3,
+          "complete -> missing": 2
+        }
+      }
+    }
+  },
+  "by_task": {
+    "ai-fun": {
+      "all": 2,
+      "arms": {
+        "A": {
+          "normalized_mae_on_complete": "0",
+          "normalized_mae_n": 2,
+          "coverage": {
+            "complete": 2,
+            "partial": 0,
+            "technical_failure": 0,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 2,
+            "denominator": 2,
+            "all": 2,
+            "rate": "1"
+          },
+          "exact_from_all": {
+            "n": 2,
+            "denominator": 2,
+            "all": 2,
+            "rate": "1"
+          },
+          "criterion_agreement": {
+            "n": 12,
+            "denominator": 12,
+            "all": 12,
+            "rate": "1"
+          },
+          "criterion_coverage": {
+            "n": 12,
+            "denominator": 12,
+            "all": 12,
+            "rate": "1"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 2,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 2,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 2,
+            "requested_output_tokens": 16384,
+            "reported_input_tokens": {
+              "sum_known": 4184,
+              "known": 2,
+              "all": 2
+            },
+            "reported_output_tokens": {
+              "sum_known": 7116,
+              "known": 2,
+              "all": 2
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 12391,
+              "known": 2,
+              "all": 2
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 12401,
+              "known": 2,
+              "all": 2
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "grading": {
+              "transport_attempts_recorded": 2,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 2,
+              "requested_output_tokens": 16384,
+              "reported_input_tokens": {
+                "sum_known": 4184,
+                "known": 2,
+                "all": 2
+              },
+              "reported_output_tokens": {
+                "sum_known": 7116,
+                "known": 2,
+                "all": 2
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 12391,
+                "known": 2,
+                "all": 2
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 12401,
+                "known": 2,
+                "all": 2
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "B": {
+          "normalized_mae_on_complete": "0",
+          "normalized_mae_n": 1,
+          "coverage": {
+            "complete": 1,
+            "partial": 0,
+            "technical_failure": 1,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 1,
+            "denominator": 1,
+            "all": 2,
+            "rate": "1"
+          },
+          "exact_from_all": {
+            "n": 1,
+            "denominator": 2,
+            "all": 2,
+            "rate": "1/2"
+          },
+          "criterion_agreement": {
+            "n": 6,
+            "denominator": 6,
+            "all": 12,
+            "rate": "1"
+          },
+          "criterion_coverage": {
+            "n": 6,
+            "denominator": 12,
+            "all": 12,
+            "rate": "1/2"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 1,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 2,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 2,
+            "requested_output_tokens": 8192,
+            "reported_input_tokens": {
+              "sum_known": 2295,
+              "known": 1,
+              "all": 2
+            },
+            "reported_output_tokens": {
+              "sum_known": 3059,
+              "known": 1,
+              "all": 2
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 9302,
+              "known": 2,
+              "all": 2
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 9307,
+              "known": 2,
+              "all": 2
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "grading": {
+              "transport_attempts_recorded": 2,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 2,
+              "requested_output_tokens": 8192,
+              "reported_input_tokens": {
+                "sum_known": 2295,
+                "known": 1,
+                "all": 2
+              },
+              "reported_output_tokens": {
+                "sum_known": 3059,
+                "known": 1,
+                "all": 2
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 9302,
+                "known": 2,
+                "all": 2
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 9307,
+                "known": 2,
+                "all": 2
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "C": {
+          "normalized_mae_on_complete": null,
+          "normalized_mae_n": 0,
+          "coverage": {
+            "complete": 0,
+            "partial": 0,
+            "technical_failure": 1,
+            "input_rejected": 0,
+            "missing": 1,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 0,
+            "denominator": 0,
+            "all": 2,
+            "rate": null
+          },
+          "exact_from_all": {
+            "n": 0,
+            "denominator": 2,
+            "all": 2,
+            "rate": "0"
+          },
+          "criterion_agreement": {
+            "n": 0,
+            "denominator": 0,
+            "all": 12,
+            "rate": null
+          },
+          "criterion_coverage": {
+            "n": 0,
+            "denominator": 12,
+            "all": 12,
+            "rate": "0"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 0,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 2,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 1,
+            "requested_output_tokens": 8192,
+            "reported_input_tokens": {
+              "sum_known": 2032,
+              "known": 1,
+              "all": 2
+            },
+            "reported_output_tokens": {
+              "sum_known": 3754,
+              "known": 1,
+              "all": 2
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 6302,
+              "known": 2,
+              "all": 2
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 6308,
+              "known": 2,
+              "all": 2
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "analysis": {
+              "transport_attempts_recorded": 1,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 1,
+              "requested_output_tokens": 4096,
+              "reported_input_tokens": {
+                "sum_known": 2032,
+                "known": 1,
+                "all": 1
+              },
+              "reported_output_tokens": {
+                "sum_known": 3754,
+                "known": 1,
+                "all": 1
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 6302,
+                "known": 1,
+                "all": 1
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 6307,
+                "known": 1,
+                "all": 1
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            },
+            "grading": {
+              "transport_attempts_recorded": 1,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 0,
+              "requested_output_tokens": 4096,
+              "reported_input_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "reported_output_tokens": {
+                "sum_known": null,
+                "known": 0,
+                "all": 1
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 0,
+                "known": 1,
+                "all": 1
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 1,
+                "known": 1,
+                "all": 1
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "D": {
+          "normalized_mae_on_complete": null,
+          "normalized_mae_n": 0,
+          "coverage": {
+            "complete": 0,
+            "partial": 0,
+            "technical_failure": 0,
+            "input_rejected": 0,
+            "missing": 2,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 0,
+            "denominator": 0,
+            "all": 2,
+            "rate": null
+          },
+          "exact_from_all": {
+            "n": 0,
+            "denominator": 2,
+            "all": 2,
+            "rate": "0"
+          },
+          "criterion_agreement": {
+            "n": 0,
+            "denominator": 0,
+            "all": 12,
+            "rate": null
+          },
+          "criterion_coverage": {
+            "n": 0,
+            "denominator": 12,
+            "all": 12,
+            "rate": "0"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 0,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 0,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 0,
+            "requested_output_tokens": 0,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "stage_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {}
+        },
+        "all_max": {
+          "normalized_mae_on_complete": "1/12",
+          "normalized_mae_n": 2,
+          "coverage": {
+            "complete": 2,
+            "partial": 0,
+            "technical_failure": 0,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 1,
+            "denominator": 2,
+            "all": 2,
+            "rate": "1/2"
+          },
+          "exact_from_all": {
+            "n": 1,
+            "denominator": 2,
+            "all": 2,
+            "rate": "1/2"
+          },
+          "criterion_agreement": {
+            "n": 10,
+            "denominator": 12,
+            "all": 12,
+            "rate": "5/6"
+          },
+          "criterion_coverage": {
+            "n": 12,
+            "denominator": 12,
+            "all": 12,
+            "rate": "1"
+          },
+          "over": 1,
+          "under": 0,
+          "score_denominator": 2,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 0,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 0,
+            "requested_output_tokens": 0,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "stage_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {}
+        }
+      },
+      "pairs": {
+        "B-A": {
+          "common_complete": 1,
+          "paired_normalized_mae": {
+            "A": "0",
+            "B": "0"
+          },
+          "paired_mae_n": 1,
+          "rescue": {
+            "n": 0,
+            "denominator": 1,
+            "all": 2,
+            "rate": "0"
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 1,
+            "all": 2,
+            "rate": "0"
+          },
+          "coverage_transitions": {
+            "complete -> complete": 1,
+            "complete -> technical_failure": 1
+          }
+        },
+        "C-A": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "A": null,
+            "C": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 2,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 2,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "complete -> technical_failure": 1,
+            "complete -> missing": 1
+          }
+        },
+        "D-B": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "B": null,
+            "D": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 2,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 2,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "complete -> missing": 1,
+            "technical_failure -> missing": 1
+          }
+        },
+        "D-C": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "C": null,
+            "D": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 2,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 2,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "technical_failure -> missing": 1,
+            "missing -> missing": 1
+          }
+        }
+      }
+    },
+    "aiv-complex": {
+      "all": 2,
+      "arms": {
+        "A": {
+          "normalized_mae_on_complete": "0",
+          "normalized_mae_n": 2,
+          "coverage": {
+            "complete": 2,
+            "partial": 0,
+            "technical_failure": 0,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 2,
+            "denominator": 2,
+            "all": 2,
+            "rate": "1"
+          },
+          "exact_from_all": {
+            "n": 2,
+            "denominator": 2,
+            "all": 2,
+            "rate": "1"
+          },
+          "criterion_agreement": {
+            "n": 8,
+            "denominator": 8,
+            "all": 8,
+            "rate": "1"
+          },
+          "criterion_coverage": {
+            "n": 8,
+            "denominator": 8,
+            "all": 8,
+            "rate": "1"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 2,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 2,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 2,
+            "requested_output_tokens": 16384,
+            "reported_input_tokens": {
+              "sum_known": 3115,
+              "known": 2,
+              "all": 2
+            },
+            "reported_output_tokens": {
+              "sum_known": 2556,
+              "known": 2,
+              "all": 2
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 4742,
+              "known": 2,
+              "all": 2
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 4748,
+              "known": 2,
+              "all": 2
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "grading": {
+              "transport_attempts_recorded": 2,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 2,
+              "requested_output_tokens": 16384,
+              "reported_input_tokens": {
+                "sum_known": 3115,
+                "known": 2,
+                "all": 2
+              },
+              "reported_output_tokens": {
+                "sum_known": 2556,
+                "known": 2,
+                "all": 2
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 4742,
+                "known": 2,
+                "all": 2
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 4748,
+                "known": 2,
+                "all": 2
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "B": {
+          "normalized_mae_on_complete": "0",
+          "normalized_mae_n": 2,
+          "coverage": {
+            "complete": 2,
+            "partial": 0,
+            "technical_failure": 0,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 2,
+            "denominator": 2,
+            "all": 2,
+            "rate": "1"
+          },
+          "exact_from_all": {
+            "n": 2,
+            "denominator": 2,
+            "all": 2,
+            "rate": "1"
+          },
+          "criterion_agreement": {
+            "n": 8,
+            "denominator": 8,
+            "all": 8,
+            "rate": "1"
+          },
+          "criterion_coverage": {
+            "n": 8,
+            "denominator": 8,
+            "all": 8,
+            "rate": "1"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 2,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 2,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 2,
+            "requested_output_tokens": 8192,
+            "reported_input_tokens": {
+              "sum_known": 3387,
+              "known": 2,
+              "all": 2
+            },
+            "reported_output_tokens": {
+              "sum_known": 2466,
+              "known": 2,
+              "all": 2
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 4587,
+              "known": 2,
+              "all": 2
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 4595,
+              "known": 2,
+              "all": 2
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "grading": {
+              "transport_attempts_recorded": 2,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 2,
+              "requested_output_tokens": 8192,
+              "reported_input_tokens": {
+                "sum_known": 3387,
+                "known": 2,
+                "all": 2
+              },
+              "reported_output_tokens": {
+                "sum_known": 2466,
+                "known": 2,
+                "all": 2
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 4587,
+                "known": 2,
+                "all": 2
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 4595,
+                "known": 2,
+                "all": 2
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "C": {
+          "normalized_mae_on_complete": null,
+          "normalized_mae_n": 0,
+          "coverage": {
+            "complete": 0,
+            "partial": 0,
+            "technical_failure": 0,
+            "input_rejected": 0,
+            "missing": 2,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 0,
+            "denominator": 0,
+            "all": 2,
+            "rate": null
+          },
+          "exact_from_all": {
+            "n": 0,
+            "denominator": 2,
+            "all": 2,
+            "rate": "0"
+          },
+          "criterion_agreement": {
+            "n": 0,
+            "denominator": 0,
+            "all": 8,
+            "rate": null
+          },
+          "criterion_coverage": {
+            "n": 0,
+            "denominator": 8,
+            "all": 8,
+            "rate": "0"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 0,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 0,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 0,
+            "requested_output_tokens": 0,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "stage_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {}
+        },
+        "D": {
+          "normalized_mae_on_complete": null,
+          "normalized_mae_n": 0,
+          "coverage": {
+            "complete": 0,
+            "partial": 0,
+            "technical_failure": 0,
+            "input_rejected": 0,
+            "missing": 2,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 0,
+            "denominator": 0,
+            "all": 2,
+            "rate": null
+          },
+          "exact_from_all": {
+            "n": 0,
+            "denominator": 2,
+            "all": 2,
+            "rate": "0"
+          },
+          "criterion_agreement": {
+            "n": 0,
+            "denominator": 0,
+            "all": 8,
+            "rate": null
+          },
+          "criterion_coverage": {
+            "n": 0,
+            "denominator": 8,
+            "all": 8,
+            "rate": "0"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 0,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 0,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 0,
+            "requested_output_tokens": 0,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "stage_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {}
+        },
+        "all_max": {
+          "normalized_mae_on_complete": "5/16",
+          "normalized_mae_n": 2,
+          "coverage": {
+            "complete": 2,
+            "partial": 0,
+            "technical_failure": 0,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 1,
+            "denominator": 2,
+            "all": 2,
+            "rate": "1/2"
+          },
+          "exact_from_all": {
+            "n": 1,
+            "denominator": 2,
+            "all": 2,
+            "rate": "1/2"
+          },
+          "criterion_agreement": {
+            "n": 5,
+            "denominator": 8,
+            "all": 8,
+            "rate": "5/8"
+          },
+          "criterion_coverage": {
+            "n": 8,
+            "denominator": 8,
+            "all": 8,
+            "rate": "1"
+          },
+          "over": 1,
+          "under": 0,
+          "score_denominator": 2,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 0,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 0,
+            "requested_output_tokens": 0,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "stage_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {}
+        }
+      },
+      "pairs": {
+        "B-A": {
+          "common_complete": 2,
+          "paired_normalized_mae": {
+            "A": "0",
+            "B": "0"
+          },
+          "paired_mae_n": 2,
+          "rescue": {
+            "n": 0,
+            "denominator": 2,
+            "all": 2,
+            "rate": "0"
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 2,
+            "all": 2,
+            "rate": "0"
+          },
+          "coverage_transitions": {
+            "complete -> complete": 2
+          }
+        },
+        "C-A": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "A": null,
+            "C": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 2,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 2,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "complete -> missing": 2
+          }
+        },
+        "D-B": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "B": null,
+            "D": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 2,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 2,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "complete -> missing": 2
+          }
+        },
+        "D-C": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "C": null,
+            "D": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 2,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 2,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "missing -> missing": 2
+          }
+        }
+      }
+    },
+    "b1-int": {
+      "all": 2,
+      "arms": {
+        "A": {
+          "normalized_mae_on_complete": "0",
+          "normalized_mae_n": 2,
+          "coverage": {
+            "complete": 2,
+            "partial": 0,
+            "technical_failure": 0,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 2,
+            "denominator": 2,
+            "all": 2,
+            "rate": "1"
+          },
+          "exact_from_all": {
+            "n": 2,
+            "denominator": 2,
+            "all": 2,
+            "rate": "1"
+          },
+          "criterion_agreement": {
+            "n": 6,
+            "denominator": 6,
+            "all": 6,
+            "rate": "1"
+          },
+          "criterion_coverage": {
+            "n": 6,
+            "denominator": 6,
+            "all": 6,
+            "rate": "1"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 2,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 2,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 2,
+            "requested_output_tokens": 16384,
+            "reported_input_tokens": {
+              "sum_known": 3048,
+              "known": 2,
+              "all": 2
+            },
+            "reported_output_tokens": {
+              "sum_known": 3783,
+              "known": 2,
+              "all": 2
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 6390,
+              "known": 2,
+              "all": 2
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 6395,
+              "known": 2,
+              "all": 2
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "grading": {
+              "transport_attempts_recorded": 2,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 2,
+              "requested_output_tokens": 16384,
+              "reported_input_tokens": {
+                "sum_known": 3048,
+                "known": 2,
+                "all": 2
+              },
+              "reported_output_tokens": {
+                "sum_known": 3783,
+                "known": 2,
+                "all": 2
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 6390,
+                "known": 2,
+                "all": 2
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 6395,
+                "known": 2,
+                "all": 2
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "B": {
+          "normalized_mae_on_complete": "0",
+          "normalized_mae_n": 2,
+          "coverage": {
+            "complete": 2,
+            "partial": 0,
+            "technical_failure": 0,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 2,
+            "denominator": 2,
+            "all": 2,
+            "rate": "1"
+          },
+          "exact_from_all": {
+            "n": 2,
+            "denominator": 2,
+            "all": 2,
+            "rate": "1"
+          },
+          "criterion_agreement": {
+            "n": 6,
+            "denominator": 6,
+            "all": 6,
+            "rate": "1"
+          },
+          "criterion_coverage": {
+            "n": 6,
+            "denominator": 6,
+            "all": 6,
+            "rate": "1"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 2,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 2,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 2,
+            "requested_output_tokens": 8192,
+            "reported_input_tokens": {
+              "sum_known": 3642,
+              "known": 2,
+              "all": 2
+            },
+            "reported_output_tokens": {
+              "sum_known": 3864,
+              "known": 2,
+              "all": 2
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 6590,
+              "known": 2,
+              "all": 2
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 6597,
+              "known": 2,
+              "all": 2
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "grading": {
+              "transport_attempts_recorded": 2,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 2,
+              "requested_output_tokens": 8192,
+              "reported_input_tokens": {
+                "sum_known": 3642,
+                "known": 2,
+                "all": 2
+              },
+              "reported_output_tokens": {
+                "sum_known": 3864,
+                "known": 2,
+                "all": 2
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 6590,
+                "known": 2,
+                "all": 2
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 6597,
+                "known": 2,
+                "all": 2
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "C": {
+          "normalized_mae_on_complete": "0",
+          "normalized_mae_n": 2,
+          "coverage": {
+            "complete": 2,
+            "partial": 0,
+            "technical_failure": 0,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 2,
+            "denominator": 2,
+            "all": 2,
+            "rate": "1"
+          },
+          "exact_from_all": {
+            "n": 2,
+            "denominator": 2,
+            "all": 2,
+            "rate": "1"
+          },
+          "criterion_agreement": {
+            "n": 6,
+            "denominator": 6,
+            "all": 6,
+            "rate": "1"
+          },
+          "criterion_coverage": {
+            "n": 6,
+            "denominator": 6,
+            "all": 6,
+            "rate": "1"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 2,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 4,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 4,
+            "requested_output_tokens": 16384,
+            "reported_input_tokens": {
+              "sum_known": 6846,
+              "known": 4,
+              "all": 4
+            },
+            "reported_output_tokens": {
+              "sum_known": 7369,
+              "known": 4,
+              "all": 4
+            },
+            "provider_elapsed_ms": {
+              "sum_known": 48985,
+              "known": 4,
+              "all": 4
+            },
+            "stage_elapsed_ms": {
+              "sum_known": 48998,
+              "known": 4,
+              "all": 4
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {
+            "analysis": {
+              "transport_attempts_recorded": 2,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 2,
+              "requested_output_tokens": 8192,
+              "reported_input_tokens": {
+                "sum_known": 2794,
+                "known": 2,
+                "all": 2
+              },
+              "reported_output_tokens": {
+                "sum_known": 3840,
+                "known": 2,
+                "all": 2
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 6700,
+                "known": 2,
+                "all": 2
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 6706,
+                "known": 2,
+                "all": 2
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            },
+            "grading": {
+              "transport_attempts_recorded": 2,
+              "requests_without_receipt": 0,
+              "responses_confirmed": 2,
+              "requested_output_tokens": 8192,
+              "reported_input_tokens": {
+                "sum_known": 4052,
+                "known": 2,
+                "all": 2
+              },
+              "reported_output_tokens": {
+                "sum_known": 3529,
+                "known": 2,
+                "all": 2
+              },
+              "provider_elapsed_ms": {
+                "sum_known": 42285,
+                "known": 2,
+                "all": 2
+              },
+              "stage_elapsed_ms": {
+                "sum_known": 42292,
+                "known": 2,
+                "all": 2
+              },
+              "tool_elapsed_ms": {
+                "sum_known": null,
+                "known": 0,
+                "all": 0
+              },
+              "provider_tool_requests": 0,
+              "tool_event_receipts": 0,
+              "checker_semantic_outcomes": {},
+              "tool_outcomes": []
+            }
+          }
+        },
+        "D": {
+          "normalized_mae_on_complete": null,
+          "normalized_mae_n": 0,
+          "coverage": {
+            "complete": 0,
+            "partial": 0,
+            "technical_failure": 0,
+            "input_rejected": 0,
+            "missing": 2,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 0,
+            "denominator": 0,
+            "all": 2,
+            "rate": null
+          },
+          "exact_from_all": {
+            "n": 0,
+            "denominator": 2,
+            "all": 2,
+            "rate": "0"
+          },
+          "criterion_agreement": {
+            "n": 0,
+            "denominator": 0,
+            "all": 6,
+            "rate": null
+          },
+          "criterion_coverage": {
+            "n": 0,
+            "denominator": 6,
+            "all": 6,
+            "rate": "0"
+          },
+          "over": 0,
+          "under": 0,
+          "score_denominator": 0,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 0,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 0,
+            "requested_output_tokens": 0,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "stage_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {}
+        },
+        "all_max": {
+          "normalized_mae_on_complete": "1/6",
+          "normalized_mae_n": 2,
+          "coverage": {
+            "complete": 2,
+            "partial": 0,
+            "technical_failure": 0,
+            "input_rejected": 0,
+            "missing": 0,
+            "incomplete": 0
+          },
+          "exact_vector": {
+            "n": 1,
+            "denominator": 2,
+            "all": 2,
+            "rate": "1/2"
+          },
+          "exact_from_all": {
+            "n": 1,
+            "denominator": 2,
+            "all": 2,
+            "rate": "1/2"
+          },
+          "criterion_agreement": {
+            "n": 4,
+            "denominator": 6,
+            "all": 6,
+            "rate": "2/3"
+          },
+          "criterion_coverage": {
+            "n": 6,
+            "denominator": 6,
+            "all": 6,
+            "rate": "1"
+          },
+          "over": 1,
+          "under": 0,
+          "score_denominator": 2,
+          "works_with_tool_events": 0,
+          "cost": {
+            "transport_attempts_recorded": 0,
+            "requests_without_receipt": 0,
+            "responses_confirmed": 0,
+            "requested_output_tokens": 0,
+            "reported_input_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "reported_output_tokens": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "stage_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "tool_elapsed_ms": {
+              "sum_known": null,
+              "known": 0,
+              "all": 0
+            },
+            "provider_tool_requests": 0,
+            "tool_event_receipts": 0,
+            "checker_semantic_outcomes": {},
+            "tool_outcomes": []
+          },
+          "by_stage": {}
+        }
+      },
+      "pairs": {
+        "B-A": {
+          "common_complete": 2,
+          "paired_normalized_mae": {
+            "A": "0",
+            "B": "0"
+          },
+          "paired_mae_n": 2,
+          "rescue": {
+            "n": 0,
+            "denominator": 2,
+            "all": 2,
+            "rate": "0"
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 2,
+            "all": 2,
+            "rate": "0"
+          },
+          "coverage_transitions": {
+            "complete -> complete": 2
+          }
+        },
+        "C-A": {
+          "common_complete": 2,
+          "paired_normalized_mae": {
+            "A": "0",
+            "C": "0"
+          },
+          "paired_mae_n": 2,
+          "rescue": {
+            "n": 0,
+            "denominator": 2,
+            "all": 2,
+            "rate": "0"
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 2,
+            "all": 2,
+            "rate": "0"
+          },
+          "coverage_transitions": {
+            "complete -> complete": 2
+          }
+        },
+        "D-B": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "B": null,
+            "D": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 2,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 2,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "complete -> missing": 2
+          }
+        },
+        "D-C": {
+          "common_complete": 0,
+          "paired_normalized_mae": {
+            "C": null,
+            "D": null
+          },
+          "paired_mae_n": 0,
+          "rescue": {
+            "n": 0,
+            "denominator": 0,
+            "all": 2,
+            "rate": null
+          },
+          "harm": {
+            "n": 0,
+            "denominator": 0,
+            "all": 2,
+            "rate": null
+          },
+          "coverage_transitions": {
+            "complete -> missing": 2
+          }
+        }
+      }
+    }
+  },
+  "review": {
+    "pair_disagreements": [
+      {
+        "task_id": "ai-fun",
+        "submission_id": "work-01",
+        "contrast": "C-A",
+        "kind": "disagreement",
+        "before": "test/A/group-02/work-01/report.json",
+        "after": "test/C/group-02/work-01/report.json",
+        "levels_before": [
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "levels_after": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "task_id": "ai-fun",
+        "submission_id": "work-01",
+        "contrast": "D-B",
+        "kind": "disagreement",
+        "before": "test/B/group-02/work-01/report.json",
+        "after": null,
+        "levels_before": [
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "levels_after": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "task_id": "ai-fun",
+        "submission_id": "work-01",
+        "contrast": "D-C",
+        "kind": "disagreement",
+        "before": "test/C/group-02/work-01/report.json",
+        "after": null,
+        "levels_before": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "levels_after": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "task_id": "ai-fun",
+        "submission_id": "work-04",
+        "contrast": "B-A",
+        "kind": "disagreement",
+        "before": "test/A/group-02/work-02/report.json",
+        "after": "test/B/group-02/work-02/report.json",
+        "levels_before": [
+          "full",
+          "full",
+          "full",
+          "full",
+          "part",
+          "part"
+        ],
+        "levels_after": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "task_id": "ai-fun",
+        "submission_id": "work-04",
+        "contrast": "C-A",
+        "kind": "disagreement",
+        "before": "test/A/group-02/work-02/report.json",
+        "after": null,
+        "levels_before": [
+          "full",
+          "full",
+          "full",
+          "full",
+          "part",
+          "part"
+        ],
+        "levels_after": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "task_id": "ai-fun",
+        "submission_id": "work-04",
+        "contrast": "D-B",
+        "kind": "disagreement",
+        "before": "test/B/group-02/work-02/report.json",
+        "after": null,
+        "levels_before": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "levels_after": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "task_id": "aiv-complex",
+        "submission_id": "work-01",
+        "contrast": "C-A",
+        "kind": "disagreement",
+        "before": "test/A/group-03/work-01/report.json",
+        "after": null,
+        "levels_before": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "levels_after": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "task_id": "aiv-complex",
+        "submission_id": "work-01",
+        "contrast": "D-B",
+        "kind": "disagreement",
+        "before": "test/B/group-03/work-01/report.json",
+        "after": null,
+        "levels_before": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "levels_after": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "task_id": "aiv-complex",
+        "submission_id": "work-03",
+        "contrast": "C-A",
+        "kind": "disagreement",
+        "before": "test/A/group-03/work-02/report.json",
+        "after": null,
+        "levels_before": [
+          "full",
+          "part",
+          "zero",
+          "zero"
+        ],
+        "levels_after": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "task_id": "aiv-complex",
+        "submission_id": "work-03",
+        "contrast": "D-B",
+        "kind": "disagreement",
+        "before": "test/B/group-03/work-02/report.json",
+        "after": null,
+        "levels_before": [
+          "full",
+          "part",
+          "zero",
+          "zero"
+        ],
+        "levels_after": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "task_id": "b1-int",
+        "submission_id": "work-01",
+        "contrast": "D-B",
+        "kind": "disagreement",
+        "before": "test/B/group-01/work-01/report.json",
+        "after": null,
+        "levels_before": [
+          "full",
+          "full",
+          "full"
+        ],
+        "levels_after": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "task_id": "b1-int",
+        "submission_id": "work-01",
+        "contrast": "D-C",
+        "kind": "disagreement",
+        "before": "test/C/group-01/work-01/report.json",
+        "after": null,
+        "levels_before": [
+          "full",
+          "full",
+          "full"
+        ],
+        "levels_after": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "task_id": "b1-int",
+        "submission_id": "work-03",
+        "contrast": "D-B",
+        "kind": "disagreement",
+        "before": "test/B/group-01/work-02/report.json",
+        "after": null,
+        "levels_before": [
+          "part",
+          "full",
+          "part"
+        ],
+        "levels_after": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "task_id": "b1-int",
+        "submission_id": "work-03",
+        "contrast": "D-C",
+        "kind": "disagreement",
+        "before": "test/C/group-01/work-02/report.json",
+        "after": null,
+        "levels_before": [
+          "part",
+          "full",
+          "part"
+        ],
+        "levels_after": [
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "label_disagreements": [],
+    "tool_events": [],
+    "failures": [
+      {
+        "task_id": "ai-fun",
+        "submission_id": "work-01",
+        "arm": "C",
+        "status": "technical_failure",
+        "failure": "grading:provider_error",
+        "artifact": "test/C/group-02/work-01/report.json"
+      },
+      {
+        "task_id": "ai-fun",
+        "submission_id": "work-01",
+        "arm": "D",
+        "status": "missing",
+        "failure": null,
+        "artifact": null
+      },
+      {
+        "task_id": "ai-fun",
+        "submission_id": "work-04",
+        "arm": "B",
+        "status": "technical_failure",
+        "failure": "grading:provider_error",
+        "artifact": "test/B/group-02/work-02/report.json"
+      },
+      {
+        "task_id": "ai-fun",
+        "submission_id": "work-04",
+        "arm": "C",
+        "status": "missing",
+        "failure": null,
+        "artifact": null
+      },
+      {
+        "task_id": "ai-fun",
+        "submission_id": "work-04",
+        "arm": "D",
+        "status": "missing",
+        "failure": null,
+        "artifact": null
+      },
+      {
+        "task_id": "aiv-complex",
+        "submission_id": "work-01",
+        "arm": "C",
+        "status": "missing",
+        "failure": null,
+        "artifact": null
+      },
+      {
+        "task_id": "aiv-complex",
+        "submission_id": "work-01",
+        "arm": "D",
+        "status": "missing",
+        "failure": null,
+        "artifact": null
+      },
+      {
+        "task_id": "aiv-complex",
+        "submission_id": "work-03",
+        "arm": "C",
+        "status": "missing",
+        "failure": null,
+        "artifact": null
+      },
+      {
+        "task_id": "aiv-complex",
+        "submission_id": "work-03",
+        "arm": "D",
+        "status": "missing",
+        "failure": null,
+        "artifact": null
+      },
+      {
+        "task_id": "b1-int",
+        "submission_id": "work-01",
+        "arm": "D",
+        "status": "missing",
+        "failure": null,
+        "artifact": null
+      },
+      {
+        "task_id": "b1-int",
+        "submission_id": "work-03",
+        "arm": "D",
+        "status": "missing",
+        "failure": null,
+        "artifact": null
+      }
+    ],
+    "subject_classification": "manual_review_required"
+  }
+}
