@@ -13,8 +13,14 @@ from typing import Any
 from unittest.mock import patch
 
 from caliberr.codec import hash_json
-from caliberr.direct import ChatCompletionsProvider, HTTPProviderError, bytes_hash
+from caliberr.direct import (
+    ChatCompletionsProvider,
+    HTTPProviderError,
+    _provider_envelope,
+    bytes_hash,
+)
 from caliberr.file_batch import BatchIndex, BatchInputError, ProviderFactory, run_file_batch
+from caliberr.gemini_native import NativeDialogue, native_envelope
 from caliberr.python_tool import PythonTool
 from caliberr.stage_definitions import (
     GRADING_PROMPT,
@@ -66,6 +72,35 @@ def tool_call(name: str, args: dict[str, Any], cid: str = "test-call") -> bytes:
 
 def names(payload: dict[str, Any]) -> list[str]:
     return [item["function"]["name"] for item in payload.get("tools", [])]
+
+
+class NativeFixture:
+    id = "gemini"
+
+    def __init__(self, replies: list[dict[str, Any]]) -> None:
+        self.translation = NativeDialogue("controlled-1", "medium")
+        self.replies = iter(replies)
+        self.requests: list[dict[str, Any]] = []
+        self.normalized: list[object] = []
+
+    def complete(self, payload: bytes, *, timeout_ms: int) -> bytes:
+        self.requests.append(json.loads(self.translation.request(payload)))
+        result = self.translation.response(*native_envelope(wire(next(self.replies))))
+        self.normalized.append(_provider_envelope(result))
+        return result
+
+
+def native_reply(parts: list[dict[str, Any]], finish: str = "STOP") -> dict[str, Any]:
+    return {
+        "candidates": [{"content": {"role": "model", "parts": parts}, "finishReason": finish}],
+        "usageMetadata": {
+            "promptTokenCount": 90,
+            "candidatesTokenCount": 40,
+            "thoughtsTokenCount": 60,
+            "cachedContentTokenCount": 20,
+            "totalTokenCount": 190,
+        },
+    }
 
 
 class StageTests(unittest.TestCase):
@@ -410,6 +445,111 @@ class StageTests(unittest.TestCase):
                     self.assertNotIn("tools", third)
                     self.assertEqual(third["messages"][-1]["tool_call_id"], "second")
                     self.assertEqual(json.loads(third["messages"][-1]["content"])["stdout"], "12\n")
+
+    def configure_native(self, tools: bool = False) -> str:
+        self.options(("grading",), {"grading"} if tools else set())
+        self.group["solutions"] = ["slope/solutions/alternative.txt"]
+        self.spec["model"]["provider"] = "gemini"
+        terminal = json.loads(self.dialogues["slope", "alternative"][-1])
+        result: str = terminal["choices"][0]["message"]["tool_calls"][0]["function"]["arguments"]
+        return result
+
+    def native_batch(self, case: str, fixture: NativeFixture, *, tools: bool = False) -> Path:
+        index = self.run_batch(
+            case,
+            factory=lambda *_: fixture,
+            grading_version=RECOVERABLE_GRADING_PROMPT,
+            image=FAKE_IMAGE if tools else None,
+        )
+        (report,) = self.attempts(case, index)
+        return report
+
+    def test_native_parallel_history_and_real_tool_result_shape(self) -> None:
+        final = self.configure_native(tools=True)
+        self.group["tool_budget"]["max_tool_calls"] = 2
+        parts: list[dict[str, Any]] = [
+            {"text": "opaque thought", "thought": True, "thoughtSignature": "b3BhcXVl"},
+            {"text": "Checking", "thoughtSignature": "c2lnbmVk"},
+            {
+                "functionCall": {
+                    "name": "python_execute",
+                    "id": "provider.1",
+                    "args": {"code": "x"},
+                },
+                "thoughtSignature": "Zmlyc3Q=",
+            },
+            {"functionCall": {"name": "python_execute", "args": {"code": "print(2+2)"}}},
+        ]
+        fixture = NativeFixture([native_reply(parts), native_reply([{"text": final}])])
+        error = ToolResult("execution_error", "", "NameError: x", 12, FAKE_IMAGE, 2)
+        ok = ToolResult("ok", "4\n", "", 0, FAKE_IMAGE, 1)
+        with patch.object(PythonTool, "execute", side_effect=(error, ok)) as python:
+            path = self.native_batch("native-parallel", fixture, tools=True)
+        self.assertEqual(python.call_count, 2)
+        first, continuation = fixture.requests
+        original = self.payload(path, "grading")
+        self.assertEqual(
+            first["systemInstruction"]["parts"][0]["text"], original["messages"][0]["content"]
+        )
+        self.assertEqual(
+            [p["text"] for p in first["contents"][0]["parts"]],
+            [m["content"] for m in original["messages"][1:]],
+        )
+        self.assertEqual(names(original), ["python_execute"])
+        self.assertEqual(first["tools"][0]["functionDeclarations"][0]["name"], "python_execute")
+        self.assertEqual(first["toolConfig"]["functionCallingConfig"]["mode"], "AUTO")
+        self.assertNotIn("responseJsonSchema", first["generationConfig"])
+        self.assertEqual(first["generationConfig"]["thinkingConfig"], {"thinkingLevel": "MEDIUM"})
+        self.assertEqual(continuation["contents"][1], {"role": "model", "parts": parts})
+        self.assertNotIn("tools", continuation)
+        self.assertEqual(continuation["generationConfig"]["responseMimeType"], "application/json")
+        saved = [read(path.parent / f"grading/tool-{i:02}.json") for i in (1, 2)]
+        self.assertEqual(
+            continuation["contents"][2],
+            {
+                "role": "user",
+                "parts": [
+                    {
+                        "functionResponse": {
+                            "name": "python_execute",
+                            "id": "provider.1",
+                            "response": saved[0]["result"],
+                        }
+                    },
+                    {
+                        "functionResponse": {
+                            "name": "python_execute",
+                            "response": saved[1]["result"],
+                        }
+                    },
+                ],
+            },
+        )
+        self.assertNotEqual(saved[0]["call_id"], saved[1]["call_id"])
+        self.assertEqual(read(path)["result"]["analysis"]["scoring"]["total"], "3.75")
+
+    def test_native_scorer_accepts_only_complete_stop(self) -> None:
+        final = self.configure_native()
+        bad = json.loads(final)
+        del bad["decisions"][0]["unresolved_reason"]
+        for name, response, total in (
+            (
+                "valid",
+                native_reply([{"text": "ignored", "thought": True}, {"text": final}]),
+                "3.75",
+            ),
+            ("missing", native_reply([{"text": json.dumps(bad)}]), None),
+            ("truncated", native_reply([{"text": final}], "MAX_TOKENS"), None),
+            ("blocked", {"promptFeedback": {"blockReason": "SAFETY"}}, None),
+        ):
+            with self.subTest(name=name):
+                fixture = NativeFixture([response])
+                path = self.native_batch(name, fixture)
+                scored = read(path)["result"]["analysis"]["scoring"]
+                self.assertEqual(scored["total"] if scored else None, total)
+                if name == "valid":
+                    event = read(path.parent / "grading/exchange-01.meta.json")
+                    self.assertEqual(event["completion_tokens"], 100)
 
     def test_terminal_batch_is_exclusive_and_reserves_the_last_round(self) -> None:
         self.options(("grading",), {"grading"})

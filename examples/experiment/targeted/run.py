@@ -27,6 +27,7 @@ from caliberr.experiment import _FreeGroq, _FreeQuota, _QuotaStop
 from caliberr.experiment_plan import _package
 from caliberr.experiment_records import expect
 from caliberr.file_batch import PreparedBatch, _prepare, _reply_contains_key, run_file_batch
+from caliberr.gemini_native import NativeDialogue, native_envelope
 from caliberr.models import AdapterError, ModelPlan
 from caliberr.python_tool import PythonTool
 from caliberr.scoring import score_levels
@@ -241,11 +242,19 @@ def preflight(
     closing = bool(settings and (settings.get("close_phase_three") or settings.get("phase_four")))
     routes = PHASE_THREE if phase_three else PHASE_TWO
     sandbox = settings.get("image") if paired and settings else None
-    gemini = bool(settings and settings.get("gemini"))
+    gemini_config = settings.get("gemini") if settings else None
+    gemini = bool(gemini_config)
+    native = (
+        gemini_config
+        if gemini_config and gemini_config.get("wire_protocol") == "generateContent"
+        else None
+    )
     qwen = settings.get("qwen_content") if settings else None
     content = gemini or bool(qwen)
     grading_version = (
-        qwen.get("grading_version", STRICT_CONTENT_GRADING_PROMPT)
+        native["grading_version"]
+        if native
+        else qwen.get("grading_version", STRICT_CONTENT_GRADING_PROMPT)
         if qwen
         else STRICT_CONTENT_GRADING_PROMPT
         if content
@@ -315,7 +324,9 @@ def preflight(
             terminal=SUBMIT_EVALUATION if stage.kind == "grading" and not content else None,
         )
         wire = (
-            content_wire(
+            NativeDialogue(model, native["effort"]).request(payload)
+            if native
+            else content_wire(
                 payload,
                 settings["effort"],
                 reasoning_format=qwen["reasoning_format"] if qwen else None,
@@ -497,7 +508,7 @@ def prepare(
             config = settings["gemini"]
             plan.update(
                 endpoint=config["endpoint"],
-                prompt_version=STRICT_CONTENT_GRADING_PROMPT,
+                prompt_version=config.get("grading_version", STRICT_CONTENT_GRADING_PROMPT),
                 limits_per_minute={
                     "requests": config["rpm"],
                     "input_tokens": config["input_tpm"],
@@ -815,7 +826,12 @@ class GeminiQuota:
 
 
 def _content_curl(
-    provider: ChatCompletionsProvider, wire: bytes, timeout_ms: int, limits: Path | None = None
+    provider: ChatCompletionsProvider,
+    wire: bytes,
+    timeout_ms: int,
+    limits: Path | None = None,
+    *,
+    key_header: str = "Authorization: Bearer ",
 ) -> bytes:
     # Match the successful direct HTTP/1.1 request. The key goes through stdin.
     with tempfile.TemporaryDirectory() as temporary:
@@ -855,7 +871,7 @@ def _content_curl(
                     "%{http_code}",
                     provider.endpoint,
                 ],
-                input=f'header = "Authorization: Bearer {provider.api_key}"\n'.encode(),
+                input=f'header = "{key_header}{provider.api_key}"\n'.encode(),
                 capture_output=True,
                 timeout=seconds + 1,
                 check=False,
@@ -1306,6 +1322,117 @@ class GeminiProvider(ChatCompletionsProvider):
                 self.quota.reason = "Gemini input usage exceeded the reserved bound"
 
 
+@dataclass(frozen=True, kw_only=True)
+class GeminiNativeProvider(ChatCompletionsProvider):
+    dialogue: NativeDialogue
+    quota: GeminiQuota
+    directory: Path
+    initial_hash: str
+    route: str
+
+    def complete(self, payload: bytes, *, timeout_ms: int) -> bytes:
+        ordinal = len(list(self.directory.glob("exchange-*.request.json")))
+        stem = self.directory / f"exchange-{ordinal:02}"
+        wire = self.dialogue.request(payload)
+        wire_hash = bytes_hash(wire)
+        estimate = len(wire) + 256
+        key = self.api_key.encode()
+        round_id = (self.route, ordinal)
+        if not self.allow_network or _reply_contains_key(wire, key, escaped=True):
+            self.quota.reason = (
+                "Native Gemini outbound request failed the credential or network guard"
+            )
+        if ordinal == 1 and wire_hash != self.initial_hash:
+            self.quota.reason = "Native Gemini first wire differs from the frozen plan"
+        if (
+            round_id in self.quota.rounds
+            or len(self.quota.rounds) >= self.quota.config["max_rounds"]
+        ):
+            self.quota.reason = (
+                "Native Gemini round already dispatched or logical allowance exhausted"
+            )
+        try:
+            remaining = self.quota.admit(estimate, timeout_ms)
+        except AdapterError:
+            _write(
+                stem.with_suffix(".admission.json"),
+                {"reason": self.quota.reason, "wire_hash": wire_hash, "input_reserve": estimate},
+            )
+            raise
+        stem.with_suffix(".wire.json").write_bytes(wire)
+        requested = _read(stem.with_suffix(".request.json"))["max_completion_tokens"]
+        receipt: dict[str, Any] = {
+            "route": self.route,
+            "round": ordinal,
+            "send": 1,
+            "transport": "curl_http1_1_generateContent",
+            "status": "unknown",
+            "sent_unix_ms": int(time.time() * 1000),
+            "wire_hash": wire_hash,
+            "input_accounted": estimate,
+            "requested": requested,
+            "timeout_ms": remaining,
+        }
+        _write(stem.with_suffix(".dispatch.json"), receipt)
+        sent = time.monotonic()
+        self.quota.last_sent = sent
+        self.quota.calls_left -= 1
+        self.quota.daily_left -= 1
+        self.quota.rounds.add(round_id)
+        try:
+            raw = _content_curl(self, wire, remaining, key_header="x-goog-api-key: ")
+            receipt["http_status"] = 200
+            self._retain_native(stem, raw, receipt)
+            receipt["status"] = "malformed_response"
+            envelope, usage = native_envelope(raw)
+            candidates = envelope.get("candidates")
+            if (
+                isinstance(candidates, list)
+                and len(candidates) == 1
+                and isinstance(candidates[0], dict)
+            ):
+                receipt["finish_reason"] = candidates[0].get("finishReason")
+            receipt["model_version"] = envelope.get("modelVersion")
+            receipt["usage"] = usage
+            if "promptTokenCount" in usage:
+                receipt["input_accounted"] = usage["promptTokenCount"] + usage.get(
+                    "toolUsePromptTokenCount", 0
+                )
+                if receipt["input_accounted"] > estimate:
+                    self.quota.reason = "Native Gemini input usage exceeded the reserved bound"
+                    raise AdapterError(self.quota.reason)
+            normalized = self.dialogue.response(envelope, usage)
+            receipt.update(status="ok", normalized_response_hash=bytes_hash(normalized))
+            return normalized
+        except HTTPProviderError as exc:
+            receipt.update(status=f"http_{exc.status}", http_status=exc.status)
+            if exc.status in {400, 401, 403, 404, 429}:
+                self.quota.reason = f"Stopped after native Gemini returned HTTP {exc.status}"
+            if exc.response:
+                self._retain_native(stem, exc.response, receipt)
+            raise HTTPProviderError(exc.status, b"") from None
+        except TimeoutError:
+            receipt["status"] = "timeout_unknown"
+            raise
+        except AdapterError:
+            if receipt["status"] == "unknown":
+                receipt["status"] = "transport_unknown"
+            raise
+        finally:
+            self.quota.window.append((sent, receipt["input_accounted"]))
+            receipt["transport_ms"] = int((time.monotonic() - sent) * 1000)
+            self.quota.attempts.append(receipt)
+            _write(stem.with_suffix(".receipt.json"), receipt)
+
+    def _retain_native(self, stem: Path, raw: bytes, receipt: dict[str, Any]) -> None:
+        if _reply_contains_key(raw, self.api_key.encode(), escaped=True):
+            self.quota.reason = "Gemini reply contained a credential"
+            receipt["status"] = "credential_redacted"
+            raise AdapterError(self.quota.reason)
+        stem.with_suffix(".native-response.bin").write_bytes(raw)
+        receipt["native_response_hash"] = bytes_hash(raw)
+
+
 def run(
     plan: dict[str, Any],
     approved: str,
@@ -1370,6 +1497,18 @@ def run_batch(
         work = output / f"group-{groups[task]:02}/work-01"
         if gemini:
             assert isinstance(quota, GeminiQuota)
+            if settings["gemini"].get("wire_protocol") == "generateContent":
+                return GeminiNativeProvider(
+                    "gemini",
+                    plan["endpoint"],
+                    key,
+                    True,
+                    dialogue=NativeDialogue(settings["model"], settings["effort"]),
+                    route=output.name,
+                    quota=quota,
+                    directory=work / "grading",
+                    initial_hash=cases[task]["wire_hash"],
+                )
             return GeminiProvider(
                 "gemini",
                 plan["endpoint"],
@@ -1664,6 +1803,195 @@ def run_phase_four(
                 "initial_daily": daily,
                 "wall_ms": int((time.monotonic() - started) * 1000),
                 "cases": records,
+                **quota.record(),
+            },
+        )
+
+
+def run_native_gemini(
+    output: Path, commit: str, image: str, profile: dict[str, Any], remaining_daily: int
+) -> None:
+    endpoint = urlsplit(profile["endpoint"])
+    expect(
+        endpoint.scheme == "https"
+        and endpoint.netloc == "generativelanguage.googleapis.com"
+        and endpoint.path == f"/v1beta/models/{profile['model']}:generateContent"
+        and not endpoint.query
+        and not endpoint.fragment
+        and profile["model"] == "gemini-3.5-flash-lite"
+        and profile["effort"] == "medium"
+        and profile["grading_version"] == RECOVERABLE_GRADING_PROMPT,
+        "Expected the approved native Gemini grading profile",
+    )
+    expect(
+        all(
+            type(profile[name]) is int and profile[name] > 0
+            for name in (
+                "rpm",
+                "input_tpm",
+                "rpd",
+                "max_rounds",
+                "max_sends",
+                "output_per_round",
+                "http_timeout_ms",
+                "dialogue_timeout_ms",
+            )
+        )
+        and 0 < remaining_daily <= profile["rpd"]
+        and profile["max_rounds"] <= 48
+        and profile["max_rounds"] <= profile["max_sends"] <= 60
+        and profile["output_per_round"] <= 8192
+        and profile["http_timeout_ms"] <= 120000
+        and 3 * profile["http_timeout_ms"] < profile["dialogue_timeout_ms"] <= 600000,
+        "Invalid native Gemini quota or deadlines",
+    )
+    expect(bool(os.environ.get("GEMINI_API_KEY")), "Missing GEMINI_API_KEY")
+    expect(not output.exists(), "Use a fresh directory for this native experiment")
+    output.mkdir()
+    pilot = ("work-10", "work-07")
+    order = (*pilot, *(work for work in STRESS_ORDER if work not in pilot))
+    task_for = {
+        Path(solution).stem: Path(group["task"]).parent.name
+        for group in _read(STRESS_ROOT / "inputs/manifest.json")["groups"]
+        for solution in group["solutions"]
+    }
+    arms = ("A", "B-prime")
+    plans = {}
+    for work in order:
+        for arm in arms:
+            paired = arm == "B-prime"
+            name = f"{work}-{arm}"
+            settings = {
+                "phase_four": True,
+                "phase_three": True,
+                "phase_two": paired,
+                "model": profile["model"],
+                "effort": profile["effort"],
+                "tasks": [task_for[work]],
+                "cap": profile["output_per_round"] * (3 if paired else 1),
+                "image": image if paired else None,
+                "stress_work": work,
+                "gemini": profile,
+            }
+            plans[name] = prepare(output / f"{name}.plan.json", commit, {}, settings)
+    frozen: dict[str, Any] = {
+        "commit": commit,
+        "experiment": uuid4().hex,
+        "profile": profile,
+        "remaining_daily_at_start": remaining_daily,
+        "pilot_order": list(pilot),
+        "corpus_order": list(STRESS_ORDER),
+        "plans": {name: plan["id"] for name, plan in plans.items()},
+    }
+    frozen["id"] = hash_json(frozen)
+    _write(output / "plan.json", frozen)
+    quota = GeminiQuota(profile, remaining_daily, [])
+    quota.execution = {name: profile[name] for name in ("dialogue_timeout_ms", "http_timeout_ms")}
+    rows: dict[str, Any] = {}
+    statuses: dict[str, str] = {}
+    gate: list[dict[str, str]] = []
+    checked: set[str] = set()
+    started = time.monotonic()
+
+    def run_route(work: str, arm: str) -> None:
+        if quota.reason:
+            return
+        name = f"{work}-{arm}"
+        if name in rows:
+            return
+        plan = plans[name]
+        run(plan, plan["id"], output / name, shared_quota=quota)
+        summary = summarize(plan, output / name)
+        _write(output / f"{name}.summary.json", summary)
+        (row,) = summary["rows"]
+        rows[name] = row
+        sent = summary["quota"]["attempts"]
+        statuses[name] = row["status"] if sent else "not_sent"
+        for entry in sent:
+            unavailable = entry["status"] in {
+                "http_503",
+                "http_None",
+                "timeout_unknown",
+                "transport_unknown",
+            }
+            quota.transport_failures = quota.transport_failures + 1 if unavailable else 0
+            if quota.transport_failures >= 2:
+                quota.reason = "Two consecutive native Gemini transport failures"
+        if row["report"]:
+            report = _read(output / name / row["report"])
+            if any(
+                tool["result"]["status"] in {"missing_dependency", "unavailable"}
+                for stage in report["result"]["stages"]
+                for tool in stage["tools"]
+            ):
+                quota.reason = "Native experiment Docker runtime unavailable"
+        print(f"{name}: {statuses[name]} {row['total']}", flush=True)
+
+    def pilot_passed() -> bool:
+        paired = any(
+            all(statuses.get(f"{work}-{arm}") == "complete" for arm in arms) for work in pilot
+        )
+        if not paired:
+            return False
+        for work in pilot:
+            name = f"{work}-B-prime"
+            if name in checked or statuses.get(name) != "complete":
+                continue
+            report = _read(output / name / rows[name]["report"])
+            if not any(
+                tool["result"]["status"] == "ok"
+                for stage in report["result"]["stages"]
+                for tool in stage["tools"]
+            ):
+                continue
+            checked.add(name)
+            # The observer checks actual code and result. This annotation is never sent to Gemini.
+            print(
+                f"Review {name} in {output}. Enter a concrete calculation and result, or press Enter to reject.",
+                flush=True,
+            )
+            try:
+                note = input().strip()
+            except EOFError:
+                quota.reason = "Pilot mathematical relevance was not reviewed"
+                return False
+            gate.append({"route": name, "observation": note})
+            _write(output / "pilot-review.json", gate)
+            if note:
+                return True
+        return False
+
+    try:
+        for work in pilot:
+            run_route(work, "B-prime")
+            run_route(work, "A")
+            if quota.reason:
+                break
+            if pilot_passed():
+                for remaining in STRESS_ORDER:
+                    for arm in arms:
+                        run_route(remaining, arm)
+                    if quota.reason:
+                        break
+                break
+            if quota.reason:
+                break
+        else:
+            if not quota.reason:
+                quota.reason = "Pilot ended without a complete pair and a complete B-prime with reviewed relevant Python"
+    finally:
+        _write(
+            output / "experiment.json",
+            {
+                **frozen,
+                "order": list(order),
+                "cases": rows,
+                "statuses": statuses,
+                "pilot_review": gate,
+                "remaining": [
+                    name for name in plans if statuses.get(name, "not_sent") == "not_sent"
+                ],
+                "wall_ms": int((time.monotonic() - started) * 1000),
                 **quota.record(),
             },
         )
@@ -2312,11 +2640,21 @@ def main() -> None:
         )
         return
     if args.action == "gemini":
+        profile = _read(args.profile)
+        if profile.get("wire_protocol") == "generateContent":
+            expect(
+                not args.import_503 and not args.resume_pairs,
+                "Native Gemini starts a fresh experiment",
+            )
+            run_native_gemini(
+                args.output, args.commit, args.sandbox_image, profile, args.remaining_requests
+            )
+            return
         run_gemini(
             args.output,
             args.commit,
             args.sandbox_image,
-            _read(args.profile),
+            profile,
             args.remaining_requests,
             legacy=args.import_503,
             transport=args.transport,
