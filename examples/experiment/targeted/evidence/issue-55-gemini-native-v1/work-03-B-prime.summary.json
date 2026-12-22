@@ -1,0 +1,120 @@
+{
+  "plan_id": "sha256:e5d1f8ac8df451b91ba5154584d389867be03cbd6b8ac6555e11f18e4c582553",
+  "rows": [
+    {
+      "task": "integral",
+      "kind": "Пропущен арктангенс; формальная проверка снова теряет тот же член при сокращении.",
+      "status": "complete",
+      "expected_total": "5",
+      "submission": "work-03",
+      "total": "6",
+      "expected_levels": [
+        "full",
+        "part",
+        "zero",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "rationales": [
+        "The student correctly finds the partial fraction decomposition using substitution u = x+1, finding all coefficients correctly and matching the integrand.",
+        "The student integrates the terms of the decomposition, but there is a slight error in the integration/derivative of one of the rational terms involving Q^2 (the derivative check in python shows a discrepancy of -2/Q). However, the steps of integration are largely structured and mostly sound, fitting the partial credit criteria.",
+        "The student provides a verification attempt via differentiation, but contains a minor algebraic error in combining terms, leading to an incomplete or flawed verification.",
+        "The student correctly identifies the maximum interval containing 2 (x > 1) and defines F(x) = H(x) - H(2) to satisfy F(2)=0."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:e5d1f8ac8df451b91ba5154584d389867be03cbd6b8ac6555e11f18e4c582553",
+    "wall_ms": 12703,
+    "finished_unix": 1797980644,
+    "attempts": [
+      {
+        "route": "work-03-B-prime",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797980633139,
+        "wire_hash": "sha256:15022ecc5b367d0df4a741e20a5fd989ca1d07e176c96baacc55c7db21627c0f",
+        "input_accounted": 2447,
+        "requested": 8192,
+        "timeout_ms": 117365,
+        "http_status": 200,
+        "native_response_hash": "sha256:c45fd3c29ea09f8cb93e73febca4dadf4e5c7341760d47e8cb0f586105b080ae",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2447,
+          "candidatesTokenCount": 379,
+          "totalTokenCount": 2826
+        },
+        "normalized_response_hash": "sha256:aad7b2641384ee8f480a981f7ee8ca402288fb4b3be4e10efd9e03b674b5ad2b",
+        "transport_ms": 1560
+      },
+      {
+        "route": "work-03-B-prime",
+        "round": 2,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797980637197,
+        "wire_hash": "sha256:92eb6939a790854a21ba56a6a9f75482180f2c8822257254172cf8d02462f590",
+        "input_accounted": 2971,
+        "requested": 8192,
+        "timeout_ms": 118292,
+        "http_status": 200,
+        "native_response_hash": "sha256:5e8869d01df8f3b7148f752f2de2b814b4348ac1033a5d317ae18894ff11578e",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2971,
+          "candidatesTokenCount": 56,
+          "totalTokenCount": 3027
+        },
+        "normalized_response_hash": "sha256:bf5f108be53e7323b5be896f35d8b31c532da4d71f04464f5c6eb18e565c935b",
+        "transport_ms": 931
+      },
+      {
+        "route": "work-03-B-prime",
+        "round": 3,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797980641255,
+        "wire_hash": "sha256:fe6a46a8cec30d89349832f5c3688be75af61f7753c4884517debcca052fdfaf",
+        "input_accounted": 3083,
+        "requested": 8192,
+        "timeout_ms": 117701,
+        "http_status": 200,
+        "native_response_hash": "sha256:2e2539ec1e0b4be0774b9f1e442481da849e744393b90dd1e7459c4cdd185ec5",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 3083,
+          "candidatesTokenCount": 252,
+          "totalTokenCount": 3335
+        },
+        "normalized_response_hash": "sha256:1cfcb801e04cfa9c29c4389489a1464c7bf5eb402924408f9728261717ef38a3",
+        "transport_ms": 1920
+      }
+    ],
+    "wait_ms": 6631,
+    "stop_reason": null,
+    "remaining_requests": 48,
+    "remaining_daily_requests": 465,
+    "logical_rounds": 12
+  }
+}

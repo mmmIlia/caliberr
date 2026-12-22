@@ -1,0 +1,64 @@
+{
+  "plan_id": "sha256:f9824b26559f35c126fbf05c8b67f808f875d7062f36c40a91922120715e1b78",
+  "rows": [
+    {
+      "task": "extrema",
+      "kind": "Правильное точное сравнение с рациональной оценкой логарифма.",
+      "status": "technical_failure",
+      "expected_total": "8",
+      "submission": "work-08",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_timeout",
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:f9824b26559f35c126fbf05c8b67f808f875d7062f36c40a91922120715e1b78",
+    "wall_ms": 120040,
+    "finished_unix": 1797980999,
+    "attempts": [
+      {
+        "route": "work-08-A",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "timeout_unknown",
+        "sent_unix_ms": 1797980880931,
+        "wire_hash": "sha256:4f977784e263fd3e90e49840947f346df8086948595ac2e0b9a0386336b09979",
+        "input_accounted": 10614,
+        "requested": 8192,
+        "timeout_ms": 117349,
+        "transport_ms": 117377
+      }
+    ],
+    "wait_ms": 2648,
+    "stop_reason": null,
+    "remaining_requests": 17,
+    "remaining_daily_requests": 434,
+    "logical_rounds": 43
+  }
+}

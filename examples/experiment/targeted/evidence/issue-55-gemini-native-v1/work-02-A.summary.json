@@ -1,0 +1,74 @@
+{
+  "plan_id": "sha256:fd8fb327b89abf4434eec1eddcf585b1b8ef8773c857c3b26f46fcba49fbccb9",
+  "rows": [
+    {
+      "task": "integral",
+      "kind": "Правильное решение в форме производной рациональной функции плюс простые дроби.",
+      "status": "complete",
+      "expected_total": "8",
+      "submission": "work-02",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "rationales": [
+        "The student performs partial fraction expansion and structural reduction correctly, finding all coefficients and verifying the identity of the integrand.",
+        "The student integrates the components correctly using decomposition and algebraic/differential matching, yielding a valid antiderivative expression.",
+        "The student presents the final function and explicitly verifies its derivative, showing that F'=R.",
+        "The student identifies the maximal interval containing 2 as (1, inf) and explicitly incorporates F(2)=0."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:fd8fb327b89abf4434eec1eddcf585b1b8ef8773c857c3b26f46fcba49fbccb9",
+    "wall_ms": 4094,
+    "finished_unix": 1797980867,
+    "attempts": [
+      {
+        "route": "work-02-A",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797980864711,
+        "wire_hash": "sha256:031beebd540c466e7704a3c462fb22297c8429adf8fa2d0c0aa958749b2be55a",
+        "input_accounted": 2108,
+        "requested": 8192,
+        "timeout_ms": 117648,
+        "http_status": 200,
+        "native_response_hash": "sha256:195fc3625548dac42e09cb2f789c0cd5faee7b973681224d0176ec15e1818b6f",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2108,
+          "candidatesTokenCount": 181,
+          "totalTokenCount": 2289
+        },
+        "normalized_response_hash": "sha256:d72f55af243a951ec5670bc2d81feaea445d14192ef0f5189f1a48dd0954e2e0",
+        "transport_ms": 1732
+      }
+    ],
+    "wait_ms": 2347,
+    "stop_reason": null,
+    "remaining_requests": 21,
+    "remaining_daily_requests": 438,
+    "logical_rounds": 39
+  }
+}

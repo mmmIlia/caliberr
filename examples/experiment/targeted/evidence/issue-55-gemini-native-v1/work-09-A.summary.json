@@ -1,0 +1,74 @@
+{
+  "plan_id": "sha256:1348960f33319bb2b15d173943b4aa7179f6859386566d0ca3f12a7aec5e967e",
+  "rows": [
+    {
+      "task": "extrema",
+      "kind": "Потерян знак знаменателя слева; отдельная ошибка при численном значении правого минимума.",
+      "status": "complete",
+      "expected_total": "6",
+      "submission": "work-09",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "part",
+        "part"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "rationales": [
+        "The student correctly finds the domain as x \\neq 0 and computes all four boundary limits (at infinity and at zero from both sides) with sound reasoning.",
+        "The derivative is correctly calculated, and the complete set of five stationary points (-2, -1, -2/3, 1/2, 1) is found and justified by expanding the numerator product.",
+        "The student determines the signs of the derivative across the intervals on both components, correctly identifying all monotony intervals and classifying all stationary points by their types.",
+        "The global extrema on the components and the entire domain are correctly identified, noting that neither component nor the whole domain has a global minimum or global maximum except for local extrema that are not global due to infinite limits."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:1348960f33319bb2b15d173943b4aa7179f6859386566d0ca3f12a7aec5e967e",
+    "wall_ms": 3564,
+    "finished_unix": 1797980826,
+    "attempts": [
+      {
+        "route": "work-09-A",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797980824166,
+        "wire_hash": "sha256:a73bac2daa03d8a9507078ae1255db3e8349e9f36ca4989afe5a86d5df1f4491",
+        "input_accounted": 2003,
+        "requested": 8192,
+        "timeout_ms": 118028,
+        "http_status": 200,
+        "native_response_hash": "sha256:d6a7d3b18c42ea2d0ee4b5125801ee48de4bd856f03ad68b99e9ca9e09969339",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2003,
+          "candidatesTokenCount": 327,
+          "totalTokenCount": 2330
+        },
+        "normalized_response_hash": "sha256:2ff0b639781e64af61897a660ce7c70b8b7d712452843068370c9cf32cc26e99",
+        "transport_ms": 1579
+      }
+    ],
+    "wait_ms": 1971,
+    "stop_reason": null,
+    "remaining_requests": 31,
+    "remaining_daily_requests": 448,
+    "logical_rounds": 29
+  }
+}

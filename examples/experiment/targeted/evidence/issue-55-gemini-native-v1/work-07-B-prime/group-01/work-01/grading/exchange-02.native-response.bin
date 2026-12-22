@@ -1,0 +1,38 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "functionCall": {
+              "name": "python_execute",
+              "args": {
+                "code": "# Let's verify expansion of expr\npoly = 6*x**5 + 13*x**4 - 6*x**3 - 17*x**2 + 4\nfactors = (x+2)*(x+1)*(3*x+2)*(2*x-1)*(x-1)\nprint(sp.expand(poly - factors))\n"
+              },
+              "id": "call_7460844221430900491"
+            },
+            "thoughtSignature": "EqQBCqEBAVjVB3t/bZ6jGKIBZj/yQcmjKnyfSDJlbz5yiZ5ELAwL/u9pVCVS7/0pQNqqG50yPTXGCpQLK1T69mmxvi8Uf+AKp6/Q2c1G1z5qNX9iMa9Hs02zgrRFBofS1/TTfIxLkuGsUxJpi5jApMJ/23Tv+TS4d9EfKgZCF96BfKt53Q++NMBG4pD4w46DWBIXqRy9Mx6l/nAY09x8LpP/8ca+Ucg="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0,
+      "finishMessage": "Model generated function call(s)."
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 2938,
+    "candidatesTokenCount": 98,
+    "totalTokenCount": 3036,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2938
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "YQIra5a4LsiW28oPrOuK-Ag"
+}

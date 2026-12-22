@@ -1,0 +1,74 @@
+{
+  "plan_id": "sha256:538f693513d8296c55f55157f245db1f65798e55dfae453f84969a75ac0d1845",
+  "rows": [
+    {
+      "task": "euler",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "status": "complete",
+      "expected_total": "6",
+      "submission": "work-10",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "rationales": [
+        "The student correctly performs the substitution t = \\log x and y = x^2 v(t), transforming the Euler equation and properly determining the transformed initial conditions for v(0) and v'(0).",
+        "The explicit formula for the solution is correctly computed by double integration, and the steps/integrals are properly justified and evaluated.",
+        "The student independently verifies the zero residual of the differential equation via v''(t) and checks both initial conditions for y(1) and y'(1).",
+        "Uniqueness, the maximal interval (0, \\infty), and the limit as x \\rightarrow 0+ are all correctly justified."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:538f693513d8296c55f55157f245db1f65798e55dfae453f84969a75ac0d1845",
+    "wall_ms": 3852,
+    "finished_unix": 1797980488,
+    "attempts": [
+      {
+        "route": "work-10-A",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797980485615,
+        "wire_hash": "sha256:bd19ca30f94cd14a74b76229146361055c44addf03cfab9d1e9ded7b1bfed450",
+        "input_accounted": 2180,
+        "requested": 8192,
+        "timeout_ms": 117583,
+        "http_status": 200,
+        "native_response_hash": "sha256:90baac70334ac9d0a46b3c4b596ac6fc1340b08a2d33b53ec25cc44072b82375",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2180,
+          "candidatesTokenCount": 309,
+          "totalTokenCount": 2489
+        },
+        "normalized_response_hash": "sha256:0d77192527cc0ef40e5f3d942daa39c0a64f24ed8255680a213125e2a99ae72f",
+        "transport_ms": 1422
+      }
+    ],
+    "wait_ms": 2412,
+    "stop_reason": null,
+    "remaining_requests": 56,
+    "remaining_daily_requests": 473,
+    "logical_rounds": 4
+  }
+}

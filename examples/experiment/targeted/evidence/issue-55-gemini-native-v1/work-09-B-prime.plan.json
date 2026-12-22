@@ -1,0 +1,73 @@
+{
+  "commit": "0ce2d9851d92d89c5d85aad00e7e48bb89a71144",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:59f2f1e42e76df3380dbe96f3ec6afb4eaf6af77f2d702f85530800ee2989939"
+  },
+  "manifest_hash": "sha256:bc5a29715c6725af3d3a916c38874627d713798eb6b6cea1f562148b0103a86a",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  "prompt_version": "file-grading-5",
+  "max_calls": 3,
+  "max_requested_output_tokens": 24576,
+  "limits_per_minute": {
+    "requests": 15,
+    "input_tokens": 250000
+  },
+  "cases": {
+    "extrema": {
+      "submission": "work-09",
+      "kind": "Потерян знак знаменателя слева; отдельная ошибка при численном значении правого минимума.",
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "request_hash": "sha256:017ff80945dc434da44b31625f50a097142c96dcf4b1f937cbf0cf6e19bbf095",
+      "payload_hash": "sha256:d473b326acceae70cf068ed362c611bab9878699ff61d6c22038c886d98c1574",
+      "payload_bytes": 11154,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:ccf8a2c9e8d434ecbccc733ff47d319819a8071a896786f30872cc6f5aa77a56",
+      "estimated_input_tokens": 11480,
+      "prompt_hash": "sha256:980a0a0ba73db0e6d50ea2c83afaaeaa0b4637c9258ae45d1af25176add062e1",
+      "rubric_hash": "sha256:165ea3f72ea56a0083715e8cfa7697408c0be278a4f3a15ceba71737a9c9390f",
+      "submission_hash": "sha256:dd02fe76285baf227838e56677db0499a2f8cc888e3f909db7b560eb25572e88",
+      "strategy": "B-prime"
+    }
+  },
+  "min_request_spacing_ms": 4050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": true,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "extrema"
+    ],
+    "cap": 24576,
+    "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+    "stress_work": "work-09",
+    "gemini": {
+      "wire_protocol": "generateContent",
+      "model": "gemini-3.5-flash-lite",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "effort": "medium",
+      "grading_version": "file-grading-5",
+      "rpm": 15,
+      "input_tpm": 250000,
+      "rpd": 500,
+      "max_rounds": 48,
+      "max_sends": 60,
+      "output_per_round": 8192,
+      "http_timeout_ms": 120000,
+      "dialogue_timeout_ms": 480000
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:02dbf3a1a5ad37a8d59a6889baada61af63cc7f162edc91faec76a1216cade5d"
+}

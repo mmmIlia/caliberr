@@ -1,0 +1,74 @@
+{
+  "plan_id": "sha256:3fbb1a27537e1a148cb3b293cefd39afcca9e3c9ed2377d6737a0aac815a4571",
+  "rows": [
+    {
+      "task": "integral",
+      "kind": "Пропущен арктангенс; формальная проверка снова теряет тот же член при сокращении.",
+      "status": "complete",
+      "expected_total": "5",
+      "submission": "work-03",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "part",
+        "zero",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "rationales": [
+        "The student performs partial fraction expansion using substitution and correctly finds all coefficients, achieving the correct partial fraction decomposition of the integrand.",
+        "The student integrates all terms of the partial fraction expansion correctly, including the terms with linear and quadratic factors.",
+        "The student presents the final function and verifies explicitly that its derivative equals the integrand R(x).",
+        "The student justifies the maximum interval containing 2 and correctly constructs F(x) such that F(2)=0 using H(x)-H(2)."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:3fbb1a27537e1a148cb3b293cefd39afcca9e3c9ed2377d6737a0aac815a4571",
+    "wall_ms": 3802,
+    "finished_unix": 1797980631,
+    "attempts": [
+      {
+        "route": "work-03-A",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797980629081,
+        "wire_hash": "sha256:78267504b0b36d3077297e6e4292e183b47d62b71749f5da0e823a7cc001a4b1",
+        "input_accounted": 2088,
+        "requested": 8192,
+        "timeout_ms": 117610,
+        "http_status": 200,
+        "native_response_hash": "sha256:9ef4ad5fbf888abc1a75d91c69ce755d510ab1cfdd5b908429ed8ece853cedd1",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2088,
+          "candidatesTokenCount": 279,
+          "totalTokenCount": 2367
+        },
+        "normalized_response_hash": "sha256:2695fecda4f7355bfdcdd34994f5f44afb7b35ba7e0cb516b4266197c30cb590",
+        "transport_ms": 1399
+      }
+    ],
+    "wait_ms": 2385,
+    "stop_reason": null,
+    "remaining_requests": 51,
+    "remaining_daily_requests": 468,
+    "logical_rounds": 9
+  }
+}

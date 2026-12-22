@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"decisions\": [\n    {\n      \"criterion_id\": \"domain\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Студент верно нашел область определения (x \\u2260 0) и все четыре предела на ее границах с обоснованием.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"stationary\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Получена производная, точно разложено на множители и найден полный набор стационарных точек (-2, -1, -2/3, 1/2, 1).\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"local\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Знаки производной на обеих компонентах и типы всех стационарных точек обоснованы верно.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"global\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Корректно определены глобальные экстремумы на компонентах и на всей области, включая точное обоснование сравнения значений максимумов без приближений.\",\n      \"unresolved_reason\": null\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3tpC8nDpKDGRU4sxViHW9vc39f0Y6J+QyJPlb6LgOn3/ZcI47EM0UC9GYfkV+jBJ+UzhCXK0xJG8i9PyknuCqISmWQPwRbkAPsQiNrIdUPP7cDZdqCQMu+Uv36DSr0EU2djVWBa/wGlZuAXLIpewjLWoNYPRhJP9E2I8X5MaP6sq9e9vhc3B1CZZB3sdd7HAsXg4REaVAizm/+1UJQ="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3089,
+    "candidatesTokenCount": 308,
+    "totalTokenCount": 3397,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3089
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "ZQIra7XNOYfdxs0Pq9ytgQo"
+}

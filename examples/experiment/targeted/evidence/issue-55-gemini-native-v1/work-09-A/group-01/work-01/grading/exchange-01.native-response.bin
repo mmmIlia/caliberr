@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"decisions\": [\n    {\n      \"criterion_id\": \"domain\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student correctly finds the domain as x \\\\neq 0 and computes all four boundary limits (at infinity and at zero from both sides) with sound reasoning.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"stationary\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The derivative is correctly calculated, and the complete set of five stationary points (-2, -1, -2/3, 1/2, 1) is found and justified by expanding the numerator product.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"local\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student determines the signs of the derivative across the intervals on both components, correctly identifying all monotony intervals and classifying all stationary points by their types.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"global\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The global extrema on the components and the entire domain are correctly identified, noting that neither component nor the whole domain has a global minimum or global maximum except for local extrema that are not global due to infinite limits.\",\n      \"unresolved_reason\": null\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3v+VK/Hz7OPvS3fy4W8Hr+onZEZD5Xrn4pfJ5wcpDgsAgkOgVe+HZ9qWMAP8WmaE3s5e899sKBbfQkpNK2OzjgFIVTLgJKCngsMvCkwk+7LWRXCH/AREk6jj9AkVwvPI7HYKwZO6Z00CO0wsrzEbR9azcbnW6CdjhZbTCcLdUCaBPLBdCrbs0PtztXCFY8bRenREQ3J0LW+kLiUAzw="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 2003,
+    "candidatesTokenCount": 327,
+    "totalTokenCount": 2330,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2003
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "mgIra6HkIdTOnsEP0ue-0Ag"
+}

@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"decisions\":[{\"criterion_id\":\"transform\",\"level_id\":\"full\",\"rationale\":\"The student correctly finds the partial fraction decomposition using substitution u = x+1, finding all coefficients correctly and matching the integrand.\",\"unresolved_reason\":null},{\"criterion_id\":\"primitive\",\"level_id\":\"part\",\"rationale\":\"The student integrates the terms of the decomposition, but there is a slight error in the integration/derivative of one of the rational terms involving Q^2 (the derivative check in python shows a discrepancy of -2/Q). However, the steps of integration are largely structured and mostly sound, fitting the partial credit criteria.\",\"unresolved_reason\":null},{\"criterion_id\":\"verify\",\"level_id\":\"part\",\"rationale\":\"The student provides a verification attempt via differentiation, but contains a minor algebraic error in combining terms, leading to an incomplete or flawed verification.\",\"unresolved_reason\":null},{\"criterion_id\":\"normalize\",\"level_id\":\"full\",\"rationale\":\"The student correctly identifies the maximum interval containing 2 (x \u003e 1) and defines F(x) = H(x) - H(2) to satisfy F(2)=0.\",\"unresolved_reason\":null}]}",
+            "thoughtSignature": "EqQBCqEBAVjVB3tPdEjiQObHkABkB/MeCmljwztwog5gTUR4D2edrsk4SXiJS4kYGXgZRi8XiNQPB9tie1FCCpPSYjQXfDxqleV2wBTCrvMM2OsReaGqEGAZZlQoVxPPGrZ9WNY8CrYD+EFXLndNa0h4OTMsklPicoNwbF/tHcUhdE3Iu6g76lMpEKN6ZuoRIoE5nSYkr/Ttp1c41UJ6Hq60TCGCpg4="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3083,
+    "candidatesTokenCount": 252,
+    "totalTokenCount": 3335,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3083
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "4wEra5KiMo6CkdUP_5CM-Q4"
+}

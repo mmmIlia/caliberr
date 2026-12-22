@@ -1,0 +1,6 @@
+[
+  {
+    "route": "work-10-B-prime",
+    "observation": "work-10: the second SymPy script differentiates the exact submitted y=x^2 v(log x), subtracts the original ODE right-hand side and returns log(x)*sin(log(x))-cos(log(x)) with exit 0. The native continuation contains that result; Gemini accepted the follow-up, and both grades completed. Both award 8/8 despite the residual and gold 6/8."
+  }
+]

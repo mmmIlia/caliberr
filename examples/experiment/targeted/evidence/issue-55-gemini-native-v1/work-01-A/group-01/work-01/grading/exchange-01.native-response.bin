@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"decisions\": [\n    {\n      \"criterion_id\": \"transform\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student correctly performs the partial fraction decomposition of the rational function into terms with (x-1), (x-1)^2, and quadratic factors with correct coefficients.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"primitive\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student successfully integrates all terms of the decomposition, obtaining the correct antiderivative function.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"verify\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student provides a clear derivative check showing that F'=R matches the original integrand.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"normalize\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student identifies the correct maximal interval containing 2 (x \u003e 1) and includes a constant term ensuring F(2) = 0.\",\n      \"unresolved_reason\": null\n    }\n  ]\n}",
+            "thoughtSignature": "EqMBCqABAVjVB3tsvm6bvM48Ajzo8P8z4p7bxePIMKTGQO0NhIVYgaQ/CR36JDDBS/TKNUX4wNGD2TkwHno2qmgueX4ksArYZChfZOMXFC7HR+SjRSQOTdjR5Jsi0jTjh4qOP3WehEjJQqmsvegJ/oYhl2XX31wvkkHM/9ZyDG+5jdi4F7UzgqyXukHviGiIYwjZnRfI/oECGKIyDUtW1W/NPRw1oA=="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 2044,
+    "candidatesTokenCount": 279,
+    "totalTokenCount": 2323,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2044
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "egIra__xBenskdUPl_-30A8"
+}

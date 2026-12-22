@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"decisions\":[{\"criterion_id\":\"log-series\",\"level_id\":\"full\",\"rationale\":\"Студент корректно обосновывает область сходимости логарифма, находит производную через секанс и вычисляет коэффициенты разложения логарифма до 9-й степени включительно.\",\"unresolved_reason\":null},{\"criterion_id\":\"product\",\"level_id\":\"part\",\"rationale\":\"Коэффициенты ряда e^{-t}/(1+t^2) и самого произведения G до степени 9 выписаны с небольшими вычислительными ошибками в старших степенях (например, при t^9 коэффициент у студента 19811/181440 вместо правильного 4909/45360), что соответствует уровню part.\",\"unresolved_reason\":null},{\"criterion_id\":\"limit\",\"level_id\":\"part\",\"rationale\":\"Чётное произведение и сокращения с заданным полиномом выписаны по полученным коэффициентам, но из-за ранней ошибки в коэффициентах предел вычислен неверно.\",\"unresolved_reason\":null},{\"criterion_id\":\"remainder\",\"level_id\":\"part\",\"rationale\":\"Обоснована вещественная область в окрестности нуля, однако оценка остатка и порядка после деления на t^10 описана частично или не полностью.\",\"unresolved_reason\":null}]}",
+            "thoughtSignature": "EqQBCqEBAVjVB3tJ8/lKY2e4WFSCzmBZnR480396acGFfV858jJkdRz7dY7zDXR2StNu03aQFjzD7jngGqdbuMc7Y6D1DwMslNL6b9+M1/ckL7cS0FB/zRIDfIne9nVYI9hmce6uV3H8vZLV0Pe1L9AFNafiD8jdzvuqaVz/g+RGcPDVY6OgtSqfur/fR9csDnD1wIcl/Z8hkXLddtdnCdIu6kXwjFg="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3816,
+    "candidatesTokenCount": 305,
+    "totalTokenCount": 4121,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3816
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "0wEra6_4GO62nsEPhvifyQI"
+}

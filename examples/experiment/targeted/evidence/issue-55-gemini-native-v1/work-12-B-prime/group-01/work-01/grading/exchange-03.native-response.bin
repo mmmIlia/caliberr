@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"decisions\": [\n    {\n      \"criterion_id\": \"reduction\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Уравнение и начальные условия корректно сведены заменой t = log x, y = x^2 v(t) к задаче Коши для v.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"formula\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Интегрирование правой части выполнено верно, получена правильная явная формула решения.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"checks\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Проведена подробная проверка нулевой невязки через производные и начальных условий в единице.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"scope\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Обоснованы единственность решения, максимальный интервал (0, инфо) и предел решения при стремлении x к 0+.\",\n      \"unresolved_reason\": null\n    }\n  ]\n}",
+            "thoughtSignature": "EqMBCqABAVjVB3vSwJ047e89jN2eYn/umtnQEqvG4V4O5D4FO/5Dhkp11P8GVJV3rOfp+j+fXedJLK5nth2GREnOOn7H6uvK4nLm9dDBwE1F7XiWgIX3gTuVplyCDdaSN4Qh7i6vCav6IH0HpE8ULMZdCYq1KgSccO/Lp9FthDoaFS35I2/sKhyBRkq/NwPrTZP3LQeDhzqgZFlsUxe9hPqttuo16Q=="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3301,
+    "candidatesTokenCount": 290,
+    "totalTokenCount": 3591,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3301
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "vwIra_uLBOXm7M8P8ui02QM"
+}

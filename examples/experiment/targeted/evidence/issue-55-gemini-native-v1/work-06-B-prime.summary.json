@@ -1,0 +1,74 @@
+{
+  "plan_id": "sha256:4fb304c64b5d767c7a43a5fff96d897495f7a13f9c01d93602cd277fb8e3f700",
+  "rows": [
+    {
+      "task": "taylor",
+      "kind": "Правильная композиция через производную логарифма, коэффициентное деление и точное чётное произведение.",
+      "status": "technical_failure",
+      "expected_total": "8",
+      "submission": "work-06",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:invalid_tool_call_or_final",
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:4fb304c64b5d767c7a43a5fff96d897495f7a13f9c01d93602cd277fb8e3f700",
+    "wall_ms": 4773,
+    "finished_unix": 1797980848,
+    "attempts": [
+      {
+        "route": "work-06-B-prime",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797980844432,
+        "wire_hash": "sha256:e30b65a5e836ab1d55c210e1cf56c89aff607bdae516fe8117e99db6870eb73a",
+        "input_accounted": 3080,
+        "requested": 8192,
+        "timeout_ms": 118015,
+        "http_status": 200,
+        "native_response_hash": "sha256:88c40fb1126836530d2cfe0487fe24d8f20bc232371da1632c9d5825ab6e7c32",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 3080,
+          "candidatesTokenCount": 948,
+          "totalTokenCount": 4028
+        },
+        "normalized_response_hash": "sha256:7c5f7d83e1cb1b9d7b5f73853f77fdfa8cb0b06c072ded50535ded401984cc15",
+        "transport_ms": 2773
+      }
+    ],
+    "wait_ms": 1984,
+    "stop_reason": null,
+    "remaining_requests": 26,
+    "remaining_daily_requests": 443,
+    "logical_rounds": 34
+  }
+}

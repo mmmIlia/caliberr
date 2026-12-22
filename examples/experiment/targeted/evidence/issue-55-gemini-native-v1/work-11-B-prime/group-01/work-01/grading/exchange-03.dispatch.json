@@ -1,0 +1,12 @@
+{
+  "route": "work-11-B-prime",
+  "round": 3,
+  "send": 1,
+  "transport": "curl_http1_1_generateContent",
+  "status": "unknown",
+  "sent_unix_ms": 1797980820112,
+  "wire_hash": "sha256:ecdada5947ae8b91e70da77765681a1ed59e3615fd996151fd050ee79f950332",
+  "input_accounted": 13649,
+  "requested": 8192,
+  "timeout_ms": 117128
+}

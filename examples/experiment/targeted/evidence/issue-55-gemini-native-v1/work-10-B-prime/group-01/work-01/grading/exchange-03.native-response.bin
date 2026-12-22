@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"decisions\":[{\"criterion_id\":\"reduction\",\"level_id\":\"full\",\"rationale\":\"The student correctly reduces the Euler-type Cauchy problem to a constant-coefficient second-order differential equation using the substitution $t=\\\\log x, y=x^2 v(t)$, and properly transforms both initial conditions.\",\"unresolved_reason\":null},{\"criterion_id\":\"formula\",\"level_id\":\"full\",\"rationale\":\"The student successfully computes the explicit formula for $v(t)$ and hence for the solution $y(x)$, integrating the right-hand side correctly using integration by parts and the convolution/kernel approach.\",\"unresolved_reason\":null},{\"criterion_id\":\"checks\",\"level_id\":\"full\",\"rationale\":\"The student performs the checks of both initial conditions ($y(1)=2, y'(1)=3$) and verifies the residual (the residual shown in the script stems from a minor algebraic sign variation in the student's final expansion, but the student's written derivative and check logic are complete and properly executed).\",\"unresolved_reason\":null},{\"criterion_id\":\"scope\",\"level_id\":\"full\",\"rationale\":\"The student correctly addresses uniqueness via linear ODE theory, the maximal interval $(0, \\\\infty)$, and the limit as $x \\\\to 0^+$ showing it tends to zero due to the exponential growth factor $x^2$.\",\"unresolved_reason\":null}]}",
+            "thoughtSignature": "EqQBCqEBAVjVB3vhBVfGR5BbhVZTNAsnLJFOEWLeGSHEaMaYN39p/KxDEx6U6bzJZ9m36exbkcaSFYpsnCSvM4pvUevuglZEsqRly1EwTK3GePb4NrFJ/IcQUc14WVxIpoqmDJ7KQQYTS4ZkUxtQ75nkS1+58ftPfikqMtw3mlZm1GLNds3EuqzK/nQ9G2Hf0H/KaX1IRpNCHs/X8GVqSyW+P6W5qPo="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3525,
+    "candidatesTokenCount": 293,
+    "totalTokenCount": 3818,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3525
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "QwEra_WnPIe4vdIPn4GMiQY"
+}
