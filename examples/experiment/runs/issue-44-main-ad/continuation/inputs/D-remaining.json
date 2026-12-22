@@ -1,0 +1,83 @@
+{
+  "schema_version": 3,
+  "mode": "staged",
+  "model": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "max_input_bytes": 65536,
+    "max_output_tokens": 8192
+  },
+  "timeout_ms": 120000,
+  "groups": [
+    {
+      "task": "ai-fun/task.json",
+      "rubric": "ai-fun/rubric.json",
+      "materials": [],
+      "solutions": [
+        "ai-fun/work-01.tex",
+        "ai-fun/work-04.tex"
+      ],
+      "tools": [
+        {
+          "name": "python_execute",
+          "version": "1"
+        }
+      ],
+      "stages": [
+        {
+          "kind": "analysis",
+          "tools": false
+        },
+        {
+          "kind": "grading",
+          "tools": true
+        }
+      ],
+      "tool_budget": {
+        "max_rounds": 3,
+        "max_tool_calls": 4,
+        "max_output_tokens_total": 8192,
+        "timeout_ms": 600000,
+        "tool_timeout_ms": 8000,
+        "trace_bytes": 524288
+      }
+    },
+    {
+      "task": "aiv-complex/task.json",
+      "rubric": "aiv-complex/rubric.json",
+      "materials": [],
+      "solutions": [
+        "aiv-complex/work-01.tex",
+        "aiv-complex/work-03.tex"
+      ],
+      "tools": [
+        {
+          "name": "python_execute",
+          "version": "1"
+        }
+      ],
+      "stages": [
+        {
+          "kind": "analysis",
+          "tools": false
+        },
+        {
+          "kind": "grading",
+          "tools": true
+        }
+      ],
+      "tool_budget": {
+        "max_rounds": 3,
+        "max_tool_calls": 4,
+        "max_output_tokens_total": 8192,
+        "timeout_ms": 600000,
+        "tool_timeout_ms": 8000,
+        "trace_bytes": 524288
+      }
+    }
+  ],
+  "limits": {
+    "max_calls": 512,
+    "max_output_tokens": 2097152
+  }
+}

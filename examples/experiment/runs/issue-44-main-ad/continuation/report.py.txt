@@ -1,0 +1,148 @@
+"""Render the final Issue #44 A–D comparison from the two recorded rounds."""
+
+import json
+import sys
+from collections import Counter
+from fractions import Fraction
+from pathlib import Path
+from typing import Any
+
+
+def read(path: Path) -> Any:
+    return json.loads(path.read_bytes())
+
+
+def percent(ratio: str | None) -> str:
+    return f"{float(Fraction(ratio)):.1%}" if ratio is not None else "—"
+
+
+def latency(ms: int | None) -> str:
+    return f"{ms / 1000:.2f}" if ms is not None else "—"
+
+
+def main() -> None:
+    base = Path(sys.argv[1])
+    target = base / "continuation"
+    report = read(target / "comparison-ad.json")
+    initial = read(base / "test/quota.json")
+    continuation = read(target / "test/quota.json")
+    actual_receipts: Counter[str] = Counter()
+    by_arm: dict[str, Counter[str]] = {name: Counter() for name in "ABCD"}
+    for path in base.rglob("exchange-*.meta.json"):
+        rec = read(path)
+        paths = path.relative_to(base).parts
+        # The original C attempt stopped locally before this specific request.
+        if paths == ("test", "C", "group-02", "work-01", "grading", "exchange-01.meta.json"):
+            assert rec["status"] == "error" and not rec["response_received"]
+            continue
+        name = paths[1] if paths[0] == "test" else paths[2][0]
+        actual_receipts[name] += 1
+        payload = read(path.with_name(path.name.replace(".meta.json", ".request.json")))
+        by_arm[name].update(
+            {
+                "requested": payload["max_completion_tokens"],
+                "input": rec["prompt_tokens"] or 0,
+                "output": rec["completion_tokens"] or 0,
+            }
+        )
+    assert sum(actual_receipts.values()) == len(initial["attempts"]) + len(continuation["attempts"])
+
+    print("# Итоговое сравнение A–D")
+    print()
+    print("Одинаковые шесть работ из двенадцати замороженных. Результаты получены в двух запусках.")
+    print("Для C/A-I 01 в основную строку включён результат продолжения. Исходная попытка")
+    print("с локальным отказом сохранена, расход учитывается отдельно в двух журналах.")
+    print()
+    print(
+        "| Стратегия | Полные / 6 | Отказы | Не завершены | Точные / 6 | Уровни | Норм. MAE | Запросы | Матем. действия |"
+    )
+    print("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+    for name, arm in report["summary"]["arms"].items():
+        c = arm["coverage"]
+        v = arm["criterion_agreement"]
+        print(
+            f"| {name} | {c['complete']}/6 | {c['technical_failure'] + c['input_rejected']} | "
+            f"{c['missing'] + c['incomplete'] + c['partial']} | {arm['exact_from_all']['n']}/6 | "
+            f"{v['n']}/{v['denominator']} | {percent(arm['normalized_mae_on_complete'])} | "
+            f"{actual_receipts[name]} | {arm['cost']['tool_event_receipts']} |"
+        )
+    print()
+    print("MAE рассчитан по полным результатам. Совпадения уровней используют известные уровни.")
+    print()
+    print("| Контраст | Общие полные | Rescue | Harm | Норм. MAE до → после |")
+    print("| --- | ---: | ---: | ---: | --- |")
+    for name, pair in report["summary"]["pairs"].items():
+        before, after = pair["paired_normalized_mae"].values()
+        print(
+            f"| {name} | {pair['common_complete']}/6 | {pair['rescue']['n']} | "
+            f"{pair['harm']['n']} | {percent(before)} → {percent(after)} |"
+        )
+    print()
+    print("| Задание | Работа | Эталон | A | B | C | D |")
+    print("| --- | --- | ---: | ---: | ---: | ---: | ---: |")
+    for row in report["rows"]:
+        arms = row["arms"]
+        fields = [row["task_id"], row["submission_id"], arms["A"]["expected_total"]]
+        for name in "ABCD":
+            item = arms[name]
+            value = (
+                item["predicted_total"] if item["predicted_total"] is not None else item["status"]
+            )
+            path = item.get("artifact")
+            fields.append(f"[{value}](../{path})" if path else value)
+        print("| " + " | ".join(fields) + " |")
+    print()
+    print("## Расход по журналам")
+    print()
+    print(
+        "| Запуск | Факт. запросы | Запрошено на выход | Отчётный вход | Отчётный выход | Суммарно, с | Ожидание, с | Транспорт, с |"
+    )
+    print("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+    for path, quota, label in [
+        (base / "test", initial, "Первый"),
+        (target / "test", continuation, "Продолжение"),
+    ]:
+        calls = quota["attempts"]
+        known = [read(p) for p in path.rglob("exchange-*.meta.json")]
+        input_tokens = sum(x["prompt_tokens"] or 0 for x in known)
+        output_tokens = sum(x["completion_tokens"] or 0 for x in known)
+        requested = sum(x["requested"] for x in calls)
+        transport_ms = sum(x["transport_ms"] for x in calls)
+        print(
+            f"| {label} | {len(calls)} | {requested} | {input_tokens} | {output_tokens} | "
+            f"{latency(quota['wall_ms'])} | {latency(quota['wait_ms'])} | {latency(transport_ms)} |"
+        )
+    print()
+    print("Колонки токенов используют поля usage в сохранённых ответах. Для первого HTTP 400")
+    print("расход 2161 входных и 2440 выходных токенов подтверждён отдельно в Groq Dashboard.")
+    print()
+    print("| Стратегия | Факт. запросы | Запрошено на выход | Отчётный вход | Отчётный выход |")
+    print("| --- | ---: | ---: | ---: | ---: |")
+    for name, usage in by_arm.items():
+        print(
+            f"| {name} | {actual_receipts[name]} | {usage['requested']} | "
+            f"{usage['input']} | {usage['output']} |"
+        )
+    print()
+    print("## Инструменты и отказы")
+    print()
+    events = report["review"]["tool_events"]
+    if not events:
+        print("Записанных математических действий нет.")
+    for event in events:
+        print(
+            f"- {event['arm']} / {event['task_id']} / {event['submission_id']} · "
+            f"`{event['name']}` · `{event['result']['status']}`."
+        )
+    for failure in report["review"]["failures"]:
+        name = failure["arm"]
+        task = failure["task_id"]
+        work = failure["submission_id"]
+        status = failure["failure"] or failure["status"]
+        print(f"- {name} / {task} / {work} · `{status}`.")
+    if continuation["stop_reason"]:
+        print(f"- Остановка продолжения · `{continuation['stop_reason']}`.")
+
+
+if __name__ == "__main__":
+    main()

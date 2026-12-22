@@ -1,0 +1,255 @@
+"""One-off continuation of the six-work Issue #44 experiment."""
+
+import argparse
+import json
+import os
+import shutil
+import time
+from pathlib import Path
+from typing import Any
+
+from caliberr.codec import hash_json, to_wire
+from caliberr.diagnostics import Identity, _read, _write
+from caliberr.experiment import _arm_rows, _FreeGroq, _FreeQuota, _QuotaStop, comparison
+from caliberr.experiment_metrics import review_rows, summarize
+from caliberr.experiment_plan import _package, verified_plan
+from caliberr.file_batch import PreparedBatch, _prepare, run_file_batch
+from caliberr.provenance import AnalysisOrigin
+from caliberr.python_tool import PythonTool
+from caliberr.stages import stage_plan_artifact
+
+SOURCE = "e13d1ef6833d4e0039c35a69fb37b115f23febc8"
+ORIGINAL = "sha256:a3b3f1e97c0647116344d760648f0b351d9b27fe0a021f0129e552feeb9038ca"
+BATCHES = [
+    ("D-b1", "D", ("b1-int",)),
+    ("C-remaining", "C", ("ai-fun", "aiv-complex")),
+    ("D-remaining", "D", ("ai-fun", "aiv-complex")),
+]
+DAILY = {"remaining_requests": 35, "remaining_tokens": 103637}
+ORIGIN = AnalysisOrigin("live_transport", "not_applicable")
+
+
+def prepare_batch(
+    manifest: Path, image: str | None, catalog: Path | None, *, check_payloads: bool
+) -> tuple[PreparedBatch, dict[str, Any]]:
+    batch = _prepare(
+        manifest, PythonTool(image) if image else None, catalog, check_payloads=check_payloads
+    )
+    groups = []
+    for group in batch.groups:
+        assert group.strategy is not None
+
+        groups.append(
+            {
+                "task": group.snapshot.bundle.id,
+                "context_hash": group.snapshot.hash,
+                "stage_plan": stage_plan_artifact(group.strategy),
+                "tool_profile": json.loads(group.tool_profile) if group.tool_profile else None,
+                "works": [
+                    {"id": work.id, "request_hash": hash_json(to_wire(work.request))}
+                    for work in group.works
+                ],
+            }
+        )
+    return batch, {
+        "manifest_hash": batch.manifest_hash,
+        "max_calls": batch.max_calls,
+        "max_output_tokens": batch.max_output_tokens,
+        "groups": groups,
+    }
+
+
+def plan_batches(
+    base: Path, target: Path, *, prepare: bool, check_payloads: bool
+) -> tuple[dict[str, Any], dict[str, PreparedBatch]]:
+    original = _read(base / "plan.json")
+    assert original["id"] == ORIGINAL
+    if prepare:
+        shutil.copytree(
+            base / "inputs", target / "inputs", ignore=shutil.ignore_patterns("test-*.json")
+        )
+        shutil.copytree(base / "catalog", target / "catalog")
+    plans = []
+    batches = {}
+    for batch_id, arm, tasks in BATCHES:
+        path = target / "inputs" / f"{batch_id}.json"
+        source = _read(base / "inputs" / f"test-{arm}.json")
+        source["timeout_ms"] = 120000
+        source["groups"] = [
+            group for group in source["groups"] if Path(group["task"]).parent.name in tasks
+        ]
+        for group in source["groups"]:
+            group["tool_budget"]["timeout_ms"] = 600000
+        if prepare:
+            _write(path, source)
+        assert _read(path) == source
+        image = original["sandbox_image"] if arm == "D" else None
+        catalog = target / "catalog/catalog.json" if batch_id == "D-b1" else None
+        batch, schedule = prepare_batch(path, image, catalog, check_payloads=check_payloads)
+        old_groups = {g["task"]: g for g in original["schedules"]["test"][arm]["groups"]}
+        for group in batch.groups:
+            old = old_groups[group.snapshot.bundle.id]
+            assert old["context_hash"] == group.snapshot.hash
+            assert [(w.id, w.request and w.request.submission.hash) for w in group.works] == [
+                (w["id"], w["submission_hash"]) for w in old["works"]
+            ]
+        batches[batch_id] = batch
+        plans.append(
+            {
+                "id": batch_id,
+                "arm": arm,
+                "image": image,
+                "catalog": catalog is not None,
+                "schedule": schedule,
+            }
+        )
+    assert sum(b.max_calls for b in batches.values()) == 26
+    assert sum(b.max_output_tokens for b in batches.values()) == 81920
+    plan: dict[str, Any] = {
+        "original": ORIGINAL,
+        "source": SOURCE,
+        "package": _package(),
+        "quota_from_console": DAILY,
+        "max_calls": 26,
+        "max_requested_output_tokens": 81920,
+        "request_wall_timeout_ms": 120000,
+        "work_wall_timeout_ms": 600000,
+        "http_timeout_cap_ms": 30000,
+        "batches": plans,
+    }
+    plan["id"] = hash_json(plan)
+    return plan, batches
+
+
+def run(base: Path, target: Path, approved: str) -> None:
+    plan, batches = plan_batches(base, target, prepare=False, check_payloads=True)
+    assert plan == _read(target / "plan.json") and plan["id"] == approved
+    output = target / "test"
+    output.mkdir()
+    original = _read(base / "plan.json")
+    config = original["config"]
+    quota = _FreeQuota(DAILY, plan["max_calls"], plan["max_requested_output_tokens"])
+    key = os.environ["GROQ_API_KEY"]
+    assert key and all(33 <= ord(c) <= 126 for c in key)
+    provider = _FreeGroq(config["model"]["provider"], config["endpoint"], key, True, quota)
+    started = time.monotonic()
+    try:
+        for entry in plan["batches"]:
+            batch_id = entry["id"]
+            quota.before_work()
+            before = time.monotonic()
+            run_file_batch(
+                target / "inputs" / f"{batch_id}.json",
+                output / batch_id,
+                provider_factory=lambda *_: provider,
+                sandbox_image=entry["image"],
+                tool_catalog=target / "catalog/catalog.json" if entry["catalog"] else None,
+                _expected=batches[batch_id],
+                _before_work=quota.before_work,
+            )
+            _write(
+                output / batch_id / "arm.json",
+                {"plan_id": plan["id"], "wall_ms": int((time.monotonic() - before) * 1000)},
+            )
+    except _QuotaStop:
+        pass
+    finally:
+        _write(
+            output / "quota.json",
+            {
+                "plan_id": plan["id"],
+                "wall_ms": int((time.monotonic() - started) * 1000),
+                **quota.record(),
+            },
+        )
+    if quota.reason:
+        print(quota.reason)
+
+
+def combined(base: Path, target: Path, corpus_path: Path) -> dict[str, Any]:
+    original, corpus, _ = verified_plan(corpus_path, base, for_execution=False)
+    initial = comparison(base, "test", original, corpus)
+    plan = _read(target / "plan.json")
+    expected, _ = plan_batches(base, target, prepare=False, check_payloads=False)
+    assert expected == plan
+    rows = {(row["task_id"], row["submission_id"]): row for row in initial["rows"]}
+    for row in rows.values():
+        for outcome in row["arms"].values():
+            if outcome.get("artifact"):
+                outcome["plan_id"] = original["id"]
+    assert target.parent.resolve() == base.resolve()
+    elapsed = {}
+    for entry in plan["batches"]:
+        batch_dir = target / "test" / entry["id"]
+        batch, elapsed[entry["id"]] = _arm_rows(
+            base,
+            batch_dir,
+            entry["schedule"],
+            entry["image"],
+            corpus.cases["test"],
+            ORIGIN,
+            plan["id"],
+        )
+        for identity, outcome in batch.items():
+            _select(rows, identity, entry["arm"], outcome, plan["id"])
+    initial["initial_arm_wall_ms"] = initial.pop("arm_wall_ms")
+    initial["continuation_batch_wall_ms"] = elapsed
+    initial["continuation_plan_id"] = plan["id"]
+    initial["summary"] = summarize(
+        initial["rows"], ["A", "B", "C", "D", "all_max"], original["pairs"]
+    )
+    initial["by_task"] = {
+        task: summarize(
+            [row for row in initial["rows"] if row["task_id"] == task],
+            ["A", "B", "C", "D", "all_max"],
+            original["pairs"],
+        )
+        for task in sorted({identity[0] for identity in rows})
+    }
+    initial["review"] = review_rows(initial["rows"], original["pairs"])
+    return initial
+
+
+def _select(
+    rows: dict[Identity, dict[str, Any]],
+    identity: Identity,
+    arm: str,
+    outcome: dict[str, Any],
+    plan_id: str,
+) -> None:
+    prior = rows[identity]["arms"][arm]
+    assert prior["status"] in ("missing", "technical_failure")
+    if prior["status"] == "technical_failure":
+        assert (arm, identity) == ("C", ("ai-fun", "work-01"))
+        if outcome["status"] == "missing":
+            return
+        outcome["previous_attempt"] = {"artifact": prior["artifact"], "plan_id": prior["plan_id"]}
+    outcome["plan_id"] = plan_id
+    rows[identity]["arms"][arm] = outcome
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("command", choices=("prepare", "run", "summarize"))
+    parser.add_argument("base", type=Path)
+    parser.add_argument("--approved")
+    parser.add_argument("--corpus", type=Path)
+    parser.add_argument("--summary", type=Path)
+    args = parser.parse_args()
+    base = args.base.resolve()
+    target = base / "continuation"
+    if args.command == "prepare":
+        target.mkdir()
+        plan, _ = plan_batches(base, target, prepare=True, check_payloads=True)
+        _write(target / "plan.json", plan)
+        print(plan["id"])
+    elif args.command == "run":
+        assert args.approved
+        run(base, target, args.approved)
+    else:
+        assert args.corpus is not None
+        _write(args.summary or target / "comparison-ad.json", combined(base, target, args.corpus))
+
+
+if __name__ == "__main__":
+    main()
