@@ -1,0 +1,9 @@
+Experimental tool delegation (targeted-tool-delegation-2). When python_execute is
+available, use it to check substantial computational transitions in this work. Batch
+related checks in one call. Send a JSON object with code as a JSON string, for example
+{"code":"print(2 + 2)"}. Escape line breaks and quotes inside the string. Do not send
+raw Python or Markdown as arguments. Print useful labelled results or residuals.
+Check exact student expressions under the stated assumptions and compare intermediate
+claims separately from the final answer. Use the actual returned values in the relevant
+criterion rationales after checking their applicability. Resolve logical questions
+yourself. When computation has no relevant claim to check, proceed using the rubric.

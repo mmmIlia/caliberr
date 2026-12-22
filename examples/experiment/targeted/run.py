@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from caliberr.codec import canonical_json, hash_json, load_json, to_wire
+from caliberr.codec import JSONValue, canonical_json, hash_json, load_json, to_wire
 from caliberr.diagnostics import _read, _write
 from caliberr.direct import ChatCompletionsProvider, bytes_hash
 from caliberr.experiment import _FreeGroq, _FreeQuota, _QuotaStop
@@ -35,29 +35,70 @@ RETRY_REQUESTS = 8
 RETRY_OUTPUT = 46400
 PHASE_TWO = {"rational": "B-prime", "reciprocal": "B-prime", "cutoff": "C", "endpoint-series": "C"}
 B_PRIME_PATH = ROOT / "tool-delegation-1.txt"
+B_PRIME_REPAIR_PATH = ROOT / "tool-delegation-2.txt"
+ANALYSIS_PROPERTIES: dict[str, JSONValue] = {
+    **{
+        field: {"type": "array", "items": {"type": "string"}}
+        for field in ("observations", "suspected_errors", "assumptions", "possible_checks")
+    },
+    "limitations": {"type": ["string", "null"]},
+}
+ANALYSIS_FORMAT: JSONValue = {
+    "type": "json_schema",
+    "json_schema": {
+        "name": "caliberr_analysis",
+        "strict": True,
+        "schema": {
+            "type": "object",
+            "properties": ANALYSIS_PROPERTIES,
+            "required": list(ANALYSIS_PROPERTIES),
+            "additionalProperties": False,
+        },
+    },
+}
 MINUTE_TOKENS = 8000
 PACE_SECONDS = 61
 
 
-def wire_payload(payload: bytes, effort: str | None, *, delegate: bool = False) -> bytes:
+def wire_payload(
+    payload: bytes, effort: str | None, *, delegate: bool = False, repair: bool = False
+) -> bytes:
     if effort is None:
         return payload
     body = load_json(payload.decode("utf-8"))
     assert isinstance(body, dict)
     body["reasoning_effort"] = effort
-    if delegate:
+    if delegate or repair:
         messages = body["messages"]
         assert isinstance(messages, list) and isinstance(messages[0], dict)
         prompt = messages[0]["content"]
         assert isinstance(prompt, str)
-        optional = (
-            "Use a mathematical tool only if useful. Keep the actual student expression and\n"
-        )
-        expect(optional in prompt and "Computation is optional." in prompt, "Stock prompt changed")
-        messages[0]["content"] = prompt.replace("Computation is optional.", "").replace(
-            optional,
-            B_PRIME_PATH.read_text(encoding="utf-8") + "Keep the actual student expression and\n",
-        )
+        if delegate:
+            optional = (
+                "Use a mathematical tool only if useful. Keep the actual student expression and\n"
+            )
+            expect(
+                optional in prompt and "Computation is optional." in prompt, "Stock prompt changed"
+            )
+            delegation = B_PRIME_REPAIR_PATH if repair else B_PRIME_PATH
+            prompt = prompt.replace("Computation is optional.", "").replace(
+                optional,
+                delegation.read_text(encoding="utf-8") + "Keep the actual student expression and\n",
+            )
+        if repair:
+            if "tools" not in body:
+                expect(
+                    body.get("response_format") == {"type": "json_object"}, "Expected analysis JSON"
+                )
+                expect(body["model"] == MODEL, "Strict analysis requires the supported Groq model")
+                body["response_format"] = ANALYSIS_FORMAT
+                prompt += (
+                    "\nWrite separate, short, non-empty notes. Use at most 12 entries per list, "
+                    "1024 UTF-8 bytes per entry or limitations string, and 8192 UTF-8 bytes overall. Include at least one note or limitation."
+                )
+            else:
+                prompt += "\nUse plain text or Unicode formulas in rationales instead of raw LaTeX."
+        messages[0]["content"] = prompt
     return canonical_json(body).encode()
 
 
@@ -101,6 +142,7 @@ def preflight(
     settings: dict[str, Any] | None = None,
 ) -> tuple[PreparedBatch, dict[str, Any]]:
     paired = bool(settings and settings.get("phase_two"))
+    repair = bool(settings and settings.get("repair"))
     sandbox = settings.get("image") if paired and settings else None
     batch = _prepare(manifest, PythonTool(sandbox) if sandbox else None, None)
     gold = _read(GOLD)
@@ -154,7 +196,12 @@ def preflight(
             cap,
             terminal=SUBMIT_EVALUATION if stage.kind == "grading" else None,
         )
-        wire = wire_payload(payload, settings["effort"] if settings else None, delegate=delegate)
+        wire = wire_payload(
+            payload,
+            settings["effort"] if settings else None,
+            delegate=delegate,
+            repair=repair and paired,
+        )
         estimate = (len(wire) + 2) // 3 + 256
         if settings and model == MODEL and settings["effort"] == "low" and not paired:
             # Anchor to the measured 1828 input tokens for the frozen rational request.
@@ -228,7 +275,11 @@ def prepare(
     if settings:
         paired = bool(settings.get("phase_two"))
         attempts = [attempt for receipt in prior or [] for attempt in receipt["attempts"]]
-        if paired:
+        repair = bool(settings.get("repair"))
+        if paired and repair:
+            delegation = B_PRIME_REPAIR_PATH
+            plan["delegation_hash"] = bytes_hash(delegation.read_bytes())
+        elif paired:
             expect(
                 (batch.max_calls, batch.max_output_tokens) == (8, 23200)
                 and set(cases) == set(PHASE_TWO)
@@ -240,7 +291,8 @@ def prepare(
             plan["delegation_hash"] = bytes_hash(B_PRIME_PATH.read_bytes())
         expect(
             batch.max_calls + len(attempts) <= RETRY_REQUESTS
-            and batch.max_output_tokens + sum(a["requested"] for a in attempts) <= RETRY_OUTPUT,
+            and batch.max_output_tokens + sum(a["requested"] for a in attempts)
+            <= (29000 if repair else RETRY_OUTPUT),
             "Continuation would exceed the shared authorization",
         )
         plan["settings"] = settings
@@ -276,6 +328,8 @@ class DiagnosticGroq(_FreeGroq):
 class PairedGroq(DiagnosticGroq):
     """Keep the original recorder and persist the actual body at the send boundary."""
 
+    repair: bool = False
+
     def complete(self, payload: bytes, *, timeout_ms: int) -> bytes:
         assert self.wire_file is not None and self.quota is not None
         messages = load_json(payload.decode("utf-8"))
@@ -288,7 +342,7 @@ class PairedGroq(DiagnosticGroq):
         directory = self.wire_file.parent / stage
         ordinal = len(list(directory.glob("exchange-*.request.json")))
         stem = directory / f"exchange-{ordinal:02}"
-        wire = wire_payload(payload, self.effort, delegate=delegate)
+        wire = wire_payload(payload, self.effort, delegate=delegate, repair=self.repair)
         first = stage == "analysis" or (PHASE_TWO[self.task] == "B-prime" and ordinal == 1)
         if first:
             expect(bytes_hash(wire) == self.planned_hash, f"{self.task}: initial request differs")
@@ -343,9 +397,11 @@ def run_batch(plan: dict[str, Any], output: Path, manifest: Path) -> None:
     settings = plan.get("settings")
     paired = bool(settings and settings.get("phase_two"))
     sandbox_image = settings["image"] if settings and paired else None
+    repair = bool(settings and settings.get("repair"))
     if paired:
+        delegation = B_PRIME_REPAIR_PATH if repair else B_PRIME_PATH
         expect(
-            plan["delegation_hash"] == bytes_hash(B_PRIME_PATH.read_bytes()), "Instruction differs"
+            plan["delegation_hash"] == bytes_hash(delegation.read_bytes()), "Instruction differs"
         )
     batch, cases = preflight(manifest, settings)
     expect(
@@ -364,9 +420,8 @@ def run_batch(plan: dict[str, Any], output: Path, manifest: Path) -> None:
     def provider(task: str, _: str) -> _FreeGroq:
         if settings is None:
             return _FreeGroq("groq", ENDPOINT, key, True, quota)
-        kind = PairedGroq if paired else DiagnosticGroq
         work = output / f"group-{groups[task]:02}/work-01"
-        return kind(
+        common = (
             "groq",
             ENDPOINT,
             key,
@@ -377,6 +432,7 @@ def run_batch(plan: dict[str, Any], output: Path, manifest: Path) -> None:
             cases[task]["wire_hash"],
             work / "wire.json" if paired else work / "grading/exchange-01.wire.json",
         )
+        return PairedGroq(*common, repair=repair) if paired else DiagnosticGroq(*common)
 
     def before_work() -> None:
         if settings is None and len(quota.attempts) == 1 and quota.attempts[0]["status"] != "ok":
@@ -453,7 +509,11 @@ def main() -> None:
     freeze.add_argument("--commit", required=True)
     freeze.add_argument("--remaining-requests", type=int, required=True)
     freeze.add_argument("--remaining-tokens", type=int, required=True)
-    freeze.add_argument("--profile", choices=("gpt-low", "qwen", "paired"))
+    freeze.add_argument(
+        "--profile",
+        choices=("gpt-low", "qwen", "paired", "repair-gpt", "repair-qwen", "repair-qwen-a"),
+    )
+    freeze.add_argument("--tasks", choices=tuple(PHASE_TWO), nargs="+")
     freeze.add_argument("--sandbox-image")
     freeze.add_argument("--selection", choices=("rational", "remaining"), default="rational")
     freeze.add_argument("--prior-quota", type=Path, action="append", default=[])
@@ -476,6 +536,28 @@ def main() -> None:
                 "tasks": list(PHASE_TWO),
                 "phase_two": True,
                 "image": args.sandbox_image,
+            }
+        elif args.profile in {"repair-gpt", "repair-qwen", "repair-qwen-a"}:
+            gpt = args.profile == "repair-gpt"
+            paired = args.profile != "repair-qwen-a"
+            expect(
+                bool(args.tasks) and len(set(args.tasks)) == len(args.tasks),
+                "Choose distinct tasks",
+            )
+            if not gpt:
+                expect(len(args.tasks) == 1, "Qwen fallback runs one work per plan")
+                if paired:
+                    expect(PHASE_TWO[args.tasks[0]] == "B-prime", "Qwen cannot run strict analysis")
+            if paired and any(PHASE_TWO[task] == "B-prime" for task in args.tasks):
+                expect(args.sandbox_image is not None, "A pinned Python sandbox is required")
+            settings = {
+                "model": MODEL if gpt else QWEN,
+                "effort": "low" if gpt else "none",
+                "cap": 5800,
+                "tasks": args.tasks,
+                "phase_two": paired,
+                "image": args.sandbox_image,
+                "repair": True,
             }
         elif args.profile:
             source = _read(MANIFEST)
