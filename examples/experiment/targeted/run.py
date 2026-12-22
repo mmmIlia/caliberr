@@ -376,7 +376,11 @@ def preflight(
                 cases[task]["estimated_input_tokens"] = len(wire) + 256
             elif qwen:
                 cases[task]["daily_reservation"] = estimate + cap
-                cases[task]["first_wire_admitted"] = estimate + cap <= qwen["tpm"]
+                cases[task]["first_wire_admitted"] = (
+                    estimate + cap <= qwen["tpm"]
+                    and estimate <= qwen.get("itpm", qwen["tpm"])
+                    and cap <= qwen.get("otpm", qwen["tpm"])
+                )
         if paired:
             cases[task]["strategy"] = "B-prime" if work_id else routes[task]
     expect(
@@ -497,7 +501,11 @@ def prepare(
             plan.update(
                 endpoint=config["endpoint"],
                 prompt_version=STRICT_CONTENT_GRADING_PROMPT,
-                limits_per_minute={"requests": config["rpm"], "tokens": config["tpm"]},
+                limits_per_minute={
+                    "requests": config["rpm"],
+                    "tokens": config["tpm"],
+                    **{field: config[field] for field in ("otpm", "itpm") if field in config},
+                },
                 min_request_spacing_seconds=config["spacing_seconds"],
             )
         elif phase_four:
@@ -855,13 +863,7 @@ def _content_curl(
                 name, _, value = line.partition(":")
                 name, value = name.lower(), value.strip()
                 if (
-                    name
-                    in {
-                        "x-ratelimit-limit-requests",
-                        "x-ratelimit-remaining-requests",
-                        "x-ratelimit-limit-tokens",
-                        "x-ratelimit-remaining-tokens",
-                    }
+                    name.startswith(("x-ratelimit-limit-", "x-ratelimit-remaining-"))
                     and value.isdigit()
                 ):
                     quota_headers[name] = int(value)
@@ -876,8 +878,27 @@ def _content_curl(
     return raw
 
 
+def _groq_limit(
+    snapshot: dict[str, int], field: str, kind: str, *, split: str | None = None
+) -> int | None:
+    name = f"x-ratelimit-{field}-"
+    keys = (
+        [name + kind]
+        if split is None
+        else [name + split, name + kind + "-" + split.removesuffix("-tokens")]
+    )
+    present = [snapshot[key] for key in keys if key in snapshot]
+    return min(present, default=None)
+
+
+class _QwenQuota(_FreeQuota):
+    groq_itpm: int | None = None
+    groq_otpm: int | None = None
+
+
 @dataclass(frozen=True, kw_only=True)
 class QwenContentProvider(_FreeGroq):
+    quota: _QwenQuota | None = None
     profile: dict[str, Any]
     grading: Path
     first_hash: str
@@ -894,17 +915,41 @@ class QwenContentProvider(_FreeGroq):
         requested = self.profile["output_per_round"]
         body = load_json(wire.decode())
         assert isinstance(body, dict) and body["max_completion_tokens"] == requested
-        reserve = (len(wire) + 2) // 3 + 256 + requested
-        if reserve > self.profile["tpm"]:
+        estimated_input = (len(wire) + 2) // 3 + 256
+        reserve = estimated_input + requested
+        output_limit = self.profile.get("otpm")
+        input_limits = [self.profile["tpm"]]
+        configured_input = self.profile.get("itpm")
+        if configured_input is not None:
+            input_limits.append(configured_input)
+        if self.quota.groq_itpm is not None:
+            input_limits.append(self.quota.groq_itpm)
+        if self.quota.groq_otpm is not None:
+            output_limit = min(output_limit or self.quota.groq_otpm, self.quota.groq_otpm)
+        exceeded = (
+            "output_tpm_exceeded"
+            if output_limit is not None and requested > output_limit
+            else "estimated_input_tpm_exceeded"
+            if estimated_input > min(input_limits)
+            else "estimated_tpm_exceeded"
+            if reserve > self.profile["tpm"]
+            else None
+        )
+        if exceeded:
             _write(
                 stem.with_suffix(".admission.json"),
                 {
-                    "reason": "estimated_tpm_exceeded",
+                    "reason": exceeded,
+                    "estimated_input_tokens": estimated_input,
                     "estimated_total_tokens": reserve,
+                    "requested_output_tokens": requested,
+                    "output_tpm": output_limit,
                     "wire_hash": bytes_hash(wire),
                 },
             )
-            raise AdapterError("Full Qwen request exceeds estimated TPM")
+            if exceeded == "output_tpm_exceeded":
+                self.quota.reason = "Configured Qwen output cap exceeds the provider OTPM"
+            raise AdapterError("Full Qwen request exceeds configured token window")
         if reserve > self.quota.tokens_left or self.quota.calls_left <= 0:
             self.quota.reason = "Free Qwen daily or experiment budget exhausted"
             _write(
@@ -977,6 +1022,19 @@ class QwenContentProvider(_FreeGroq):
                 remaining = snapshot.get("x-ratelimit-remaining-requests")
                 if remaining is not None:
                     self.quota.calls_left = min(self.quota.calls_left, remaining)
+                self.quota.groq_itpm = (
+                    _groq_limit(snapshot, "limit", "tokens", split="input-tokens")
+                    or self.quota.groq_itpm
+                )
+                self.quota.groq_otpm = (
+                    _groq_limit(snapshot, "limit", "tokens", split="output-tokens")
+                    or self.quota.groq_otpm
+                )
+                daily_tokens = _groq_limit(snapshot, "remaining", "tokens-day")
+                if daily_tokens is not None:
+                    self.quota.tokens_left = min(self.quota.tokens_left, daily_tokens)
+                if self.quota.groq_otpm is not None and requested > self.quota.groq_otpm:
+                    self.quota.reason = "Configured Qwen output cap exceeds the provider OTPM"
 
 
 @dataclass(frozen=True)
@@ -1317,12 +1375,13 @@ def run_batch(
             )
         assert isinstance(quota, _FreeQuota)
         if qwen:
+            assert isinstance(quota, _QwenQuota)
             return QwenContentProvider(
                 "groq",
                 plan["endpoint"],
                 key,
                 True,
-                quota,
+                quota=quota,
                 profile=qwen,
                 grading=work / "grading",
                 first_hash=cases[task]["wire_hash"],
@@ -2023,8 +2082,17 @@ def run_qwen(
         and profile["model"] == QWEN
         and profile["endpoint"] == ENDPOINT
         and profile["transport"] == "curl"
-        and (profile["effort"], profile["reasoning_format"]) == ("low", "hidden")
-        and profile["output_per_round"] == 3000
+        and profile["effort"] in {"none", "low", "medium", "high", "default"}
+        and profile["reasoning_format"] in {"hidden", "parsed"}
+        and type(profile["output_per_round"]) is int
+        and 0 < profile["output_per_round"] <= min(profile["tpm"], 8192)
+        and all(
+            field not in profile
+            or (type(profile[field]) is int and 0 < profile[field] <= profile["tpm"])
+            for field in ("otpm", "itpm")
+        )
+        and profile["output_per_round"] <= profile.get("otpm", profile["tpm"])
+        and type(profile["spacing_seconds"]) is int
         and profile["spacing_seconds"] >= 61
         and (profile["rpm"], profile["rpd"], profile["tpm"], profile["tpd"])
         == (10, 100, 8000, 200000)
@@ -2068,7 +2136,7 @@ def run_qwen(
     }
     experiment["id"] = hash_json(experiment)
     _write(output / "plan.json", experiment)
-    quota = _FreeQuota(
+    quota = _QwenQuota(
         daily,
         profile["max_rounds"],
         profile["max_rounds"] * profile["output_per_round"],
