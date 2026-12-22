@@ -37,3 +37,5 @@ python -I run.py --plan /tmp/targeted-plan.json summarize --output /tmp/targeted
 [Продолжение фазы 1 с GPT-OSS-20B и low](evidence/continuation/README.md) фиксирует конфигурацию, исходные обмены и предметный разбор. В журнале первого прогона сохранён исходный отказ с другим потолком.
 
 [Фаза 2 · адресные пары B′/C](evidence/phase-two/README.md) фиксирует четыре технических отказа, исходные обмены и сравнение с A.
+
+[Ограниченное продолжение фазы 2](evidence/phase-two-continuation/README.md) фиксирует две коррекции формата, повторные отказы GPT-OSS-20B и отдельную резервную пару Qwen.

@@ -1,0 +1,66 @@
+{
+  "plan_id": "sha256:29e955a6cbf2859d2a35b598e9c6c8d69e3f0e60ff1add0467885e1d51960451",
+  "rows": [
+    {
+      "task": "rational",
+      "kind": "computational",
+      "status": "technical_failure",
+      "expected_total": "6",
+      "total": null,
+      "expected_levels": [
+        "part",
+        "part",
+        "full",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "fraction",
+        "integration",
+        "verify",
+        "initial"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_error",
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:29e955a6cbf2859d2a35b598e9c6c8d69e3f0e60ff1add0467885e1d51960451",
+    "wall_ms": 122800,
+    "finished_unix": 1797938433,
+    "attempts": [
+      {
+        "status": "ok",
+        "requested": 2900,
+        "reported": 2513,
+        "charged": 2513,
+        "wait_ms": 0,
+        "transport_ms": 1066
+      },
+      {
+        "status": "http_400",
+        "requested": 2900,
+        "reported": null,
+        "charged": 13156,
+        "wait_ms": 0,
+        "transport_ms": 15406
+      }
+    ],
+    "wait_ms": 105944,
+    "stop_reason": null,
+    "remaining_requests": 0,
+    "remaining_tokens": 79645,
+    "remaining_requested_output_tokens": 0
+  }
+}
