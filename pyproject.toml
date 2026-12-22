@@ -14,7 +14,7 @@ python_version = "3.12"
 files = ["."]
 mypy_path = "tools"
 strict = true
-exclude = ["^build/"]
+exclude = ["^build/", "^examples/experiment/runs/[^/]+/catalog/"]
 check_untyped_defs = true
 [build-system]
 requires = ["setuptools==80.9.0"]
