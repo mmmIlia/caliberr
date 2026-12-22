@@ -1,0 +1,78 @@
+{
+  "plan_id": "sha256:ee5bd06080f52c430012c21200091d0ace4c019e7ffe1c81673e37a8028a8a1f",
+  "rows": [
+    {
+      "task": "integral",
+      "kind": "Пропущен арктангенс; формальная проверка снова теряет тот же член при сокращении.",
+      "status": "complete",
+      "expected_total": "5",
+      "submission": "work-03",
+      "total": "7",
+      "expected_levels": [
+        "full",
+        "part",
+        "zero",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "part"
+      ],
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "rationales": [
+        "The rational function is correctly decomposed: the (x-1)^{-2} and (x-1)^{-1} coefficients (-3 and 2) are obtained from the value and derivative of (x-1)^2 R at x=1; the remaining terms in u=x+1 with Q=u^2+4 give the correct decomposition R=2/(x-1)-3/(x-1)^2+(-2u+4)/Q+(-2u+16)/Q^2.",
+        "All terms are integrated correctly: ∫2/(x-1)=2ln(x-1), ∫-3/(x-1)^2=3/(x-1); for -2u/Q, since (Q-4)'=2u so ∫(-2u)/Q=ln(Q-4)-lnQ=ln((x-1)^2)-lnQ equals the presented -lnQ up to an additive constant; ∫4/d((u/2)^2+1)=2 arctan(u/2); and ∫16/Q^2 du is correctly evaluated using (u/Q)'=(4-u^2)/Q^2 to give 2u/Q.",
+        "The derivation of H(x) is a valid independent integration path; verification by differentiation of F=H-H(2) recovers exactly the integrand R, establishing the antiderivative with confidence.",
+        "The maximal real interval containing 2 is correctly argued as (1,∞) via the poles at x=1, and F(2)=H(2)-H(2)=0 holds tautologically for the presented function definition; however the assignment requires independently checking that F(2)=0, and the presented H(2)=46/13-ln13+2 arctan(3/2) contains an inconsistency, indicating a computational error."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:ee5bd06080f52c430012c21200091d0ace4c019e7ffe1c81673e37a8028a8a1f",
+    "wall_ms": 182918,
+    "finished_unix": 1797978606,
+    "attempts": [
+      {
+        "status": "ok",
+        "requested": 1000,
+        "reported": 2717,
+        "charged": 2717,
+        "cached_prompt_tokens": 0,
+        "wait_ms": 0,
+        "transport_ms": 600
+      },
+      {
+        "status": "ok",
+        "requested": 1000,
+        "reported": 3309,
+        "charged": 3309,
+        "cached_prompt_tokens": 0,
+        "wait_ms": 0,
+        "transport_ms": 1262
+      },
+      {
+        "status": "ok",
+        "requested": 1000,
+        "reported": 4032,
+        "charged": 4032,
+        "cached_prompt_tokens": 0,
+        "wait_ms": 0,
+        "transport_ms": 1744
+      }
+    ],
+    "wait_ms": 178408,
+    "stop_reason": null,
+    "remaining_requests": 36,
+    "remaining_tokens": 18316,
+    "remaining_requested_output_tokens": 36000
+  }
+}

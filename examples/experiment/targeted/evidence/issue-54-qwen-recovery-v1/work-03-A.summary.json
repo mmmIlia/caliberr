@@ -1,0 +1,60 @@
+{
+  "plan_id": "sha256:11a62d1cf823abb64a2fab879df70a8d322e511695217f6805ee4ac64470d69f",
+  "rows": [
+    {
+      "task": "integral",
+      "kind": "Пропущен арктангенс; формальная проверка снова теряет тот же член при сокращении.",
+      "status": "complete",
+      "expected_total": "5",
+      "submission": "work-03",
+      "total": "6",
+      "expected_levels": [
+        "full",
+        "part",
+        "zero",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "rationales": [
+        "Student correctly identifies poles and computes residues/coefficients at $x=1$, obtaining the correct partial fraction decomposition terms for $(x-1)^2$. The reduction of the numerator for the remaining quadratic denominator is also correct, and the subsequent decomposition into logarithmic and arctangent forms is valid.",
+        "The antiderivatives of the rational terms $1/(x-1)$, $1/(x-1)^2$, and the quadratic terms involving $Q$ are computed correctly. However, the integration of the cross-term $-2u/Q^2$ is performed incorrectly: the student asserts it yields $1/Q$, but the derivative of $1/Q$ is $-2u/Q^2$, which matches the integrand? No, wait. Let's re-evaluate. $d(1/Q)/dx = -1/Q^2 * du/dx = -2u/Q^2$. So the integral of $-2u/Q^2$ is indeed $1/Q $. Wait, the numerator in the decomposition was $(-2u+16)/Q^2$. One ",
+        "The student performs a direct differentiation check. The logarithmic and arctan terms are verified correctly. The rational term verification uses the identity $(2u+1)/Q)' = (8-2u^2-2u)/Q^2$ and reduces it to $16-2u$ using $u^2=Q-4$. This algebraic manipulation is correct: $8 - 2(Q-4) - 2u = 8 - 2Q + 8 - 2u = 16 - 2u$. Thus, the derivative of the rational part $(2u+1)/Q$ is $(16-2u)/Q^2$. This matches the remainder in the decomposition. Therefore, the verification is actually correct and the ",
+        "The student correctly identifies the maximal interval of definition containing 2 as $(1, \\infty)$ by analyzing the poles. The normalization condition $F(2)=0$ is explicitly satisfied by the definition $F(x) = H(x) - H(2)$, and $H(2)$ is correctly evaluated to ensure the specific value at the point."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:11a62d1cf823abb64a2fab879df70a8d322e511695217f6805ee4ac64470d69f",
+    "wall_ms": 60861,
+    "finished_unix": 1797978423,
+    "attempts": [
+      {
+        "status": "ok",
+        "requested": 1000,
+        "reported": 2672,
+        "charged": 2672,
+        "cached_prompt_tokens": 0,
+        "wait_ms": 0,
+        "transport_ms": 1821
+      }
+    ],
+    "wait_ms": 59012,
+    "stop_reason": null,
+    "remaining_requests": 39,
+    "remaining_tokens": 28374,
+    "remaining_requested_output_tokens": 39000
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "plan_id": "sha256:ebe65b178700c9664a92da520c9a72f5672d40cadb695e0a9c6c4b5fdda8b677",
+  "rows": [
+    {
+      "task": "taylor",
+      "kind": "Перевёрнут знак старшего коэффициента тангенса и пропущен член порядка восемь обратного знаменателя. Их вклады смешиваются в девятом коэффициенте G.",
+      "status": "technical_failure",
+      "expected_total": "3",
+      "submission": "work-05",
+      "total": null,
+      "expected_levels": [
+        "part",
+        "part",
+        "zero",
+        "part"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:invalid_tool_call_or_final",
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:ebe65b178700c9664a92da520c9a72f5672d40cadb695e0a9c6c4b5fdda8b677",
+    "wall_ms": 57079,
+    "finished_unix": 1797978910,
+    "attempts": [
+      {
+        "status": "ok",
+        "requested": 1000,
+        "reported": 2419,
+        "charged": 2419,
+        "cached_prompt_tokens": 0,
+        "wait_ms": 0,
+        "transport_ms": 590
+      }
+    ],
+    "wait_ms": 56474,
+    "stop_reason": null,
+    "remaining_requests": 31,
+    "remaining_tokens": 3967,
+    "remaining_requested_output_tokens": 31000
+  }
+}

@@ -1,0 +1,585 @@
+{
+  "commit": "efbe00454ff784132a4608378ae570ce0401818f",
+  "order": [
+    "work-10",
+    "work-04",
+    "work-03",
+    "work-07",
+    "work-05",
+    "work-01",
+    "work-11",
+    "work-09",
+    "work-06",
+    "work-12",
+    "work-02",
+    "work-08"
+  ],
+  "profile": {
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+    "effort": "none",
+    "reasoning_format": "hidden",
+    "transport": "curl",
+    "rpm": 10,
+    "rpd": 100,
+    "tpm": 8000,
+    "tpd": 200000,
+    "spacing_seconds": 61,
+    "output_per_round": 1000,
+    "max_rounds": 48,
+    "max_sends": 60,
+    "pilot_rounds": 8,
+    "pilot_sends": 10,
+    "otpm": 1000,
+    "grading_version": "file-grading-5"
+  },
+  "initial_daily": {
+    "remaining_requests": 71,
+    "remaining_tokens": 55846
+  },
+  "plans": {
+    "work-10-A": "sha256:97ca9f951faf5d6490bdb0f9e7cf0e1c074a39c6e959dac7d588b0ed39c0e338",
+    "work-10-B-prime": "sha256:4d54b0dd171cd6ca90290352b307560f31b325bb35c420108a002224f475a2a0",
+    "work-04-A": "sha256:7739f164db92135b66ebcd96a73e77c536338315e6163b827b3a442f0b4cde25",
+    "work-04-B-prime": "sha256:22ba3c36a00c3a6f32b1ece86b0989a243433dd7508e3daa239c4fe1b5fade3d",
+    "work-03-A": "sha256:11a62d1cf823abb64a2fab879df70a8d322e511695217f6805ee4ac64470d69f",
+    "work-03-B-prime": "sha256:ee5bd06080f52c430012c21200091d0ace4c019e7ffe1c81673e37a8028a8a1f",
+    "work-07-A": "sha256:f7cd1ce51c6e54772987b1579d7da6b1bc115d1fda151a035b6c9d79f040fe9e",
+    "work-07-B-prime": "sha256:b7ea7c94094b0bf36fa8955605ae7c6d8f2206b4d985420080e68487fa91c9af",
+    "work-05-A": "sha256:ebe65b178700c9664a92da520c9a72f5672d40cadb695e0a9c6c4b5fdda8b677",
+    "work-05-B-prime": "sha256:40a0fa03fc6b173d1ff3e46ca46361976b8f1c17e45543c20464f9fbaf20d711",
+    "work-01-A": "sha256:82648cce8dc0ed71744c97970614e4a5f8c77d2269ec87ffa82dfeec988f7c96",
+    "work-01-B-prime": "sha256:109d120b86aaa93cc5a9ef1cb568c5a63f47f9f8ee43faf26e28ddba9b81facf",
+    "work-11-A": "sha256:176e950fdf72fd4d91ad9fc2361d4f6492fdd72483944e1469e1a4fe1b16f2d3",
+    "work-11-B-prime": "sha256:0ca5a6cb16beba6d88091b0d5ec4bf260db54921ed1aa4124f0c62526007b5f3",
+    "work-09-A": "sha256:2b2eac006c8b55fdf2dfaa93a4ffa7c2da2497f21af2f153e4e02712e86461b0",
+    "work-09-B-prime": "sha256:b1af22f54075cd4e2289eb54517a0bfa5ae3541487658cb3d91a5b2f1921a2c2",
+    "work-06-A": "sha256:c06eb95579dbdf382aaab8af5755f299120628543db1f82794d46b8a2d5f3eb2",
+    "work-06-B-prime": "sha256:86312af105e9201e879b68f6b35b01cdcd82b0dfdb38ec69e672a2ed598e50bc",
+    "work-12-A": "sha256:c3f09467641c367f603fe1979656b1875bed55601e2327a0325bee128bfa3937",
+    "work-12-B-prime": "sha256:c13cd7bd704535b9551a8283d4c91d66cced6c1a2ba73a9b31291eead95059b3",
+    "work-02-A": "sha256:4e248b7e2173741b35220dd6b61b05fe1823aa1d90b276b95703cc54f89cb59d",
+    "work-02-B-prime": "sha256:3b74ef1a49e822c92c978dcfb1aba8b2e16ff09ced2fbfeafcdedc482a104032",
+    "work-08-A": "sha256:84e1546ad6b1d94b07ae570bdae2aa3910d00b1f6f075ae69393ad8e052372c7",
+    "work-08-B-prime": "sha256:6828717ccb3d4174389b7940f81ee5f508f0b18aa22be3697ee92e0f4602b953"
+  },
+  "id": "sha256:cada7430c2f43dd8c353dca3abc7664113b1ee4115356fdcfed81a4487d8e79d",
+  "cases": {
+    "work-10-A": {
+      "task": "euler",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "status": "complete",
+      "expected_total": "6",
+      "submission": "work-10",
+      "total": "1",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        "zero",
+        "zero",
+        "part",
+        "zero"
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "rationales": [
+        "The student's change of variable $y=x^2v(t)$ is mathematically incorrect; specifically, it fails to satisfy the original differential equation because the coefficients of $v'$ and $v$ do not vanish as claimed (e.g., $x=1$ leads to $3v'(0) \neq 0$ generally, and substituting the derived $y$ yields a residual term). Consequently, the initial conditions are transformed incorrectly ($y(1)=v(0)$ implies $v(0)=2$, but the subsequent derivation relies on the flawed operator action), and the entire '",
+        "The explicit formula $y(x)$ derived is not a solution to the initial value problem. Although the student verifies that their local expression for $v(t)$ satisfies $v''=g(t)$, the transformation was invalid, so the resulting $y(x)$ does not satisfy the original ODE. The verification of the residual is performed on the incorrect transformed system rather than the original one.",
+        "The student correctly verifies the two initial conditions for the function they presented: $y(1)=1^2 \times 2 = 2$ and $y'(1)=3$ are consistent with the derived formula $y=x^2(3-t+t^2\frac{t^3}{6})$. However, the check for the zero residual (satisfying the ODE) is flawed because it relies on the incorrect transformation step, meaning the function does not actually satisfy the original differential equation.",
+        "The student correctly identifies the maximal interval of existence as $(0, \\infty)$ and the limit as $x \\to 0^+$ being 0. However, the justification for uniqueness is flawed because it claims the difference of two solutions is a solution to $w''=0$ after the substitution, which is based on the invalid reduction. Since the reduction itself is factually wrong, the uniqueness argument for the correct problem is not properly established in this context, and only 2/3 requirements are correctly/ir"
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    },
+    "work-10-B-prime": {
+      "task": "euler",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "status": "complete",
+      "expected_total": "6",
+      "submission": "work-10",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "rationales": [
+        "The student's substitution and transformed Cauchy problem are consistent: with y=x^2v(t), t=log x, one obtains y'=x(2v+v'), y''=2v/x+3v'/x+v''/x, so L[y]=v''/x and L[y]=-t^2 cos t-5t sin t+t+4 cos t, hence v''=t^2 cos t+5t sin t-t-4 cos t. Also v(0)=y(1)=2 and v'(0)=y'(1)-2y(1)=3-4=-1, so v'(0)=-1 is correctly derived.",
+        "A direct substitution confirms that the proposed explicit formula y=x^2(3-log x+(log x)^2 cos(log x)-cos(log x)+(log x)^3/6) satisfies the original ODE exactly on x>0 (the residual is zero).",
+        "The student independently verifies both initial conditions: at x=1, y(1)=1^2(3-0+0-1+0)=2 and y'(1)=2v(0)+v'(0)=2*2+(-1)=3; the source operator reduces to v'' on x^2 v(log x), so v''=g (a residue-free check) is verified from the derivative of the bracket. Both requirements are satisfied.",
+        "Uniqueness is justified by the homogeneous correction w''=0 with zero data, the maximal interval is (0,∞) (the ODE has singularities at x=0 due to 1/x, 1/x^2 coefficients and log x), and the limit as x↓0 is computed correctly as 0 since the polynomial in t=log x is dominated by e^{2t}=x^2."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    },
+    "work-04-A": {
+      "task": "taylor",
+      "kind": "В обращении косинуса потерян один смешанный член при восьмой степени. Последующие вычисления согласованы с этим коэффициентом.",
+      "status": "complete",
+      "expected_total": "5",
+      "submission": "work-04",
+      "total": "7",
+      "expected_levels": [
+        "part",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "part",
+        "full"
+      ],
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "rationales": [
+        "The student correctly derived the coefficients for $\\log(1+\\sin t)$ up to $t^9$ using a valid method (integrating the expanded derivative $(1-(t-t^3/6+\\dots))/ (1-t^2/2+\\dots)$).",
+        "The coefficients for the factor $B(t) = e^{-t}/(1+t^2)$ are correctly calculated up to $t^8$, and the convolution with $L(t)$ yields the correct coefficients for $G(t)$ up to degree 9.",
+        "The calculated limit $-429743/90720$ is incorrect (the correct value is $-73/140$). The method and reduction logic are correct, but a calculation error in the coefficient of $t^{10}$ prevents a full score.",
+        "The real domain $|t| < \\pi/4$ is sufficient for the logarithm's argument to be positive. The order of remainder $O(t^{10})$ in the product is correctly justified because both series start with a linear term $t$, cancelling lower even terms."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    },
+    "work-04-B-prime": {
+      "task": "taylor",
+      "kind": "В обращении косинуса потерян один смешанный член при восьмой степени. Последующие вычисления согласованы с этим коэффициентом.",
+      "status": "complete",
+      "expected_total": "5",
+      "submission": "work-04",
+      "total": "2",
+      "expected_levels": [
+        "part",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        "part",
+        "zero",
+        "zero",
+        "part"
+      ],
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "rationales": [
+        "Студент корректно обосновал вещественную область сходимости логарифма, нашел производную L' = (1−sin t)/cos t и начал выделение четной/нечетной частей. Коэффициенты при t и t² в его ряду L верны, однако старшие коэффициенты содержат множественные вычислительные ошибки (например, с8=347/8064 вместо 3827/80640, коэффициент при t⁵=1/24 вместо 0, при t⁷=61/5040 вместо 2447/100800), что соответствует частичному выполнению критерия.",
+        "Коэффициенты B=e^−t/(1+t²), вычисленные студентом, содержат ошибки: b₄ и b₅ неверны (например, 13/24 ≈ 0.54 вместо верного 7/12 ≈ 0.583; −101/120 ≈ −0.84 вместо верного −3/4 = −0.75). Это влечет за собой ошибки в большинстве старших коэффициентов итогового полинома P для G, и произведение не согласовано с исправным рядом из-за фундаментальной ошибки в структуре ряда B (смешение коэффициентов сворачивания с самим рядом).",
+        "Предел, вычисленный студентом (−429743/90720), не является точным значением. Из-за ошибок в коэффициентах G и B вычисление коэффициента при t¹⁰ в числителе произведено неверно, что привело к неверному финальному знаменателю и числителю лимита.",
+        "Студент обосновал вещественную область вокруг нуля (|t|<π/4) достаточно для работы логарифма и ряда Тейлора. Однако остаток после умножения ряда L на B и деления на т¹⁰ оценен неверно: заявлено О(t¹¹), что невозможно при наличии свободного tⁿ в разложении (G т начинает с первой степени, значит произведение начинается с t², деление на t¹⁰ даст член порядка t⁻⁸, а остаток должен быть о(t¹⁰), что требует обоснованного выбора степени для каждого ряда). Обосновано ровно одно из двух требуемых под"
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    },
+    "work-03-A": {
+      "task": "integral",
+      "kind": "Пропущен арктангенс; формальная проверка снова теряет тот же член при сокращении.",
+      "status": "complete",
+      "expected_total": "5",
+      "submission": "work-03",
+      "total": "6",
+      "expected_levels": [
+        "full",
+        "part",
+        "zero",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "rationales": [
+        "Student correctly identifies poles and computes residues/coefficients at $x=1$, obtaining the correct partial fraction decomposition terms for $(x-1)^2$. The reduction of the numerator for the remaining quadratic denominator is also correct, and the subsequent decomposition into logarithmic and arctangent forms is valid.",
+        "The antiderivatives of the rational terms $1/(x-1)$, $1/(x-1)^2$, and the quadratic terms involving $Q$ are computed correctly. However, the integration of the cross-term $-2u/Q^2$ is performed incorrectly: the student asserts it yields $1/Q$, but the derivative of $1/Q$ is $-2u/Q^2$, which matches the integrand? No, wait. Let's re-evaluate. $d(1/Q)/dx = -1/Q^2 * du/dx = -2u/Q^2$. So the integral of $-2u/Q^2$ is indeed $1/Q $. Wait, the numerator in the decomposition was $(-2u+16)/Q^2$. One ",
+        "The student performs a direct differentiation check. The logarithmic and arctan terms are verified correctly. The rational term verification uses the identity $(2u+1)/Q)' = (8-2u^2-2u)/Q^2$ and reduces it to $16-2u$ using $u^2=Q-4$. This algebraic manipulation is correct: $8 - 2(Q-4) - 2u = 8 - 2Q + 8 - 2u = 16 - 2u$. Thus, the derivative of the rational part $(2u+1)/Q$ is $(16-2u)/Q^2$. This matches the remainder in the decomposition. Therefore, the verification is actually correct and the ",
+        "The student correctly identifies the maximal interval of definition containing 2 as $(1, \\infty)$ by analyzing the poles. The normalization condition $F(2)=0$ is explicitly satisfied by the definition $F(x) = H(x) - H(2)$, and $H(2)$ is correctly evaluated to ensure the specific value at the point."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    },
+    "work-03-B-prime": {
+      "task": "integral",
+      "kind": "Пропущен арктангенс; формальная проверка снова теряет тот же член при сокращении.",
+      "status": "complete",
+      "expected_total": "5",
+      "submission": "work-03",
+      "total": "7",
+      "expected_levels": [
+        "full",
+        "part",
+        "zero",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "part"
+      ],
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "rationales": [
+        "The rational function is correctly decomposed: the (x-1)^{-2} and (x-1)^{-1} coefficients (-3 and 2) are obtained from the value and derivative of (x-1)^2 R at x=1; the remaining terms in u=x+1 with Q=u^2+4 give the correct decomposition R=2/(x-1)-3/(x-1)^2+(-2u+4)/Q+(-2u+16)/Q^2.",
+        "All terms are integrated correctly: ∫2/(x-1)=2ln(x-1), ∫-3/(x-1)^2=3/(x-1); for -2u/Q, since (Q-4)'=2u so ∫(-2u)/Q=ln(Q-4)-lnQ=ln((x-1)^2)-lnQ equals the presented -lnQ up to an additive constant; ∫4/d((u/2)^2+1)=2 arctan(u/2); and ∫16/Q^2 du is correctly evaluated using (u/Q)'=(4-u^2)/Q^2 to give 2u/Q.",
+        "The derivation of H(x) is a valid independent integration path; verification by differentiation of F=H-H(2) recovers exactly the integrand R, establishing the antiderivative with confidence.",
+        "The maximal real interval containing 2 is correctly argued as (1,∞) via the poles at x=1, and F(2)=H(2)-H(2)=0 holds tautologically for the presented function definition; however the assignment requires independently checking that F(2)=0, and the presented H(2)=46/13-ln13+2 arctan(3/2) contains an inconsistency, indicating a computational error."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    },
+    "work-07-A": {
+      "task": "extrema",
+      "kind": "Одна ошибка в точном значении отрицательного локального максимума меняет глобальное сравнение.",
+      "status": "complete",
+      "expected_total": "7",
+      "submission": "work-07",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "part"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "rationales": [
+        "Student correctly identifies the domain as $x \\neq 0$ and provides valid justifications for all four boundary limits: $\\lim_{x \\to 0^\\pm} f(x) = -\\infty$ (dominant term $-24/x^2$) and $\\lim_{x \\to \\pm\\infty} f(x) = \\pm\\infty$ (leading term $24x^3$).",
+        "The derivative factorization $\\frac{x^3 f'}{12} = (x+2)(x+1)(3x+2)(2x-1)(x-1)$ is algebraically correct. All roots are identified as simple, leading to the complete and accurate set of stationary points: $-2, -1, -2/3, 1/2, 1$.",
+        "The student correctly determines the sign of the derivative on all intervals across both components of the domain. The classification of stationary points into local maxima ($-2, -2/3, 1/2$) and local minima ($-1, 1$) is consistent with the sign changes derived from the factorization.",
+        "The global maximum on the negative component is correctly identified as at $x = -2/3$ via an exact comparison $f(-2) < f(-2/3)$ using the inequality $\\log 3 > 1$. The conclusion that no global extrema exist on the positive component or the entire domain is correct due to the unbounded behavior ($\\pm\\infty$) at the boundaries."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    },
+    "work-07-B-prime": {
+      "task": "extrema",
+      "kind": "Одна ошибка в точном значении отрицательного локального максимума меняет глобальное сравнение.",
+      "status": "complete",
+      "expected_total": "7",
+      "submission": "work-07",
+      "total": "7",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "part"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "part"
+      ],
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "rationales": [
+        "The domain x≠0 is correct. The student correctly justifies f→−∞ as x→0⁺ and x→0⁻ (using x²log|x|→0 and −24/x² dominating), and f→−∞ as x→−∞, f→+∞ as x→+∞ (using f(x)/x³→24). All four boundary limits are provided with reasoning.",
+        "The derivative is correct: f'(x) = 72x²+156x−72−204/(x³)−48/x³ = 72x²+156x−72−252/x³. Multiplying by x³/12 gives 6x⁵+13x⁴−6x³−17x²+4. The factorization (x+2)(x+1)(3x+2)(2x−1)(x−1) is correct (expanding the leading terms gives 6x⁵ and checking constant term: (2)(1)(2)(−1)(−1)=4✓). All five roots −2, −1, −2/3, 1/2, 1 are simple, and the sign analysis is correct: for x>1, f'>0; on (1/2,1), f'<0; on (0,1/2), f'>0; on (−2/3,−1/2), f'<0; on (−2,−2/3), f'>0; on (−∞,−2), f'<0. The maxima at −2, −2/3",
+        "The sign pattern is correctly determined on both components. For x>0: max at 1/2, min at 1. For x<0: as x increases from −∞ to 0, f' is − on (−∞,−2), + on (−2,−2/3), − on (−2/3,−1/2), + on (−1/2,0). Wait, the student says the roots are −2, −1, −2/3, 1/2, 1. Let me reconsider: (3x+2) gives x=−2/3, (2x−1) gives x=1/2. The negative roots are −2, −1, −2/3. The sign for x³f'<0 (since x³<0 for x<0) means f'<0 when numerator>0. The numerator (x+2)(x+1)(3x+2)(2x−1)(x−1) at x<0: (2x−1)<0, (x−1)<0, so",
+        "The student correctly finds that on the positive component, f→−∞ as x→0⁺ and f→+∞ as x→+∞, so no global max or min exists there. On the negative component, f→−∞ as x→0⁻ and f→−∞ as x→−∞, so a global maximum exists but no global minimum. The student correctly identifies the global maximum occurs at x=−2/3 by comparing f(−2) and f(−2/3) using the inequality log3>1 (proved via integral), showing f(−2)<f(−2/3). The student correctly concludes no global extrema exist on the whole domain since the"
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    },
+    "work-05-A": {
+      "task": "taylor",
+      "kind": "Перевёрнут знак старшего коэффициента тангенса и пропущен член порядка восемь обратного знаменателя. Их вклады смешиваются в девятом коэффициенте G.",
+      "status": "technical_failure",
+      "expected_total": "3",
+      "submission": "work-05",
+      "total": null,
+      "expected_levels": [
+        "part",
+        "part",
+        "zero",
+        "part"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:invalid_tool_call_or_final",
+      "report": "group-01/work-01/report.json"
+    },
+    "work-05-B-prime": {
+      "task": "taylor",
+      "kind": "Перевёрнут знак старшего коэффициента тангенса и пропущен член порядка восемь обратного знаменателя. Их вклады смешиваются в девятом коэффициенте G.",
+      "status": "technical_failure",
+      "expected_total": "3",
+      "submission": "work-05",
+      "total": null,
+      "expected_levels": [
+        "part",
+        "part",
+        "zero",
+        "part"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_error",
+      "report": "group-01/work-01/report.json"
+    }
+  },
+  "statuses": {
+    "work-10-A": "complete",
+    "work-10-B-prime": "complete",
+    "work-04-A": "complete",
+    "work-04-B-prime": "complete",
+    "work-03-A": "complete",
+    "work-03-B-prime": "complete",
+    "work-07-A": "complete",
+    "work-07-B-prime": "complete",
+    "work-05-A": "technical_failure",
+    "work-05-B-prime": "technical_failure"
+  },
+  "pilot_passed_on": "work-10",
+  "pilot_gate_reason": "successful_python",
+  "wall_ms": 996270,
+  "attempts": [
+    {
+      "status": "ok",
+      "requested": 1000,
+      "reported": 2692,
+      "charged": 2692,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 2984
+    },
+    {
+      "status": "ok",
+      "requested": 1000,
+      "reported": 2770,
+      "charged": 2770,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 537
+    },
+    {
+      "status": "ok",
+      "requested": 1000,
+      "reported": 2988,
+      "charged": 2988,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 852
+    },
+    {
+      "status": "ok",
+      "requested": 1000,
+      "reported": 3247,
+      "charged": 3247,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 1593
+    },
+    {
+      "status": "ok",
+      "requested": 1000,
+      "reported": 2848,
+      "charged": 2848,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 1140
+    },
+    {
+      "status": "ok",
+      "requested": 1000,
+      "reported": 3109,
+      "charged": 3109,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 693
+    },
+    {
+      "status": "ok",
+      "requested": 1000,
+      "reported": 3329,
+      "charged": 3329,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 683
+    },
+    {
+      "status": "ok",
+      "requested": 1000,
+      "reported": 3817,
+      "charged": 3817,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 1946
+    },
+    {
+      "status": "ok",
+      "requested": 1000,
+      "reported": 2672,
+      "charged": 2672,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 1821
+    },
+    {
+      "status": "ok",
+      "requested": 1000,
+      "reported": 2717,
+      "charged": 2717,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 600
+    },
+    {
+      "status": "ok",
+      "requested": 1000,
+      "reported": 3309,
+      "charged": 3309,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 1262
+    },
+    {
+      "status": "ok",
+      "requested": 1000,
+      "reported": 4032,
+      "charged": 4032,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 1744
+    },
+    {
+      "status": "ok",
+      "requested": 1000,
+      "reported": 2513,
+      "charged": 2513,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 3138
+    },
+    {
+      "status": "ok",
+      "requested": 1000,
+      "reported": 2708,
+      "charged": 2708,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 664
+    },
+    {
+      "status": "ok",
+      "requested": 1000,
+      "reported": 3000,
+      "charged": 3000,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 863
+    },
+    {
+      "status": "ok",
+      "requested": 1000,
+      "reported": 3709,
+      "charged": 3709,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 4492
+    },
+    {
+      "status": "ok",
+      "requested": 1000,
+      "reported": 2419,
+      "charged": 2419,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 590
+    }
+  ],
+  "wait_ms": 967127,
+  "stop_reason": "Free Qwen daily or experiment budget exhausted",
+  "remaining_requests": 31,
+  "remaining_tokens": 3967,
+  "remaining_requested_output_tokens": 31000
+}

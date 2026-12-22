@@ -1,0 +1,85 @@
+{
+  "commit": "efbe00454ff784132a4608378ae570ce0401818f",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:bc646be6d63d2a877430b36ce895ae0aedc0ae67571e2131dc2073ab4ac13df8"
+  },
+  "manifest_hash": "sha256:8bdc889b360a29517ed62d0022dc8e233f777a583884d2dd259139482ef759a9",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "qwen/qwen3.8-27b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-5",
+  "max_calls": 3,
+  "max_requested_output_tokens": 3000,
+  "daily": {
+    "remaining_requests": 71,
+    "remaining_tokens": 55846
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000,
+    "otpm": 1000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "extrema": {
+      "submission": "work-08",
+      "kind": "Правильное точное сравнение с рациональной оценкой логарифма.",
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "request_hash": "sha256:6d4514a9de234fdb18ddb76a50f67cae8826437a1dfd54ef94e0de16260b55a6",
+      "payload_hash": "sha256:f27e7b6ac92d7030b521a4168a3cd963c7c8f3fc5f6c2845b04f2004b3240025",
+      "payload_bytes": 11643,
+      "max_completion_tokens": 1000,
+      "daily_reservation": 5155,
+      "wire_hash": "sha256:0f42ffe808bce1708858d6c2c8a44b74a9138e6dd54c48508adf295f4e4e2ad8",
+      "estimated_input_tokens": 4155,
+      "prompt_hash": "sha256:980a0a0ba73db0e6d50ea2c83afaaeaa0b4637c9258ae45d1af25176add062e1",
+      "rubric_hash": "sha256:165ea3f72ea56a0083715e8cfa7697408c0be278a4f3a15ceba71737a9c9390f",
+      "submission_hash": "sha256:bcdfc6d04c361e44743a0a4adf6d2969bab890aa12dd44848489c77d01b4b582",
+      "first_wire_admitted": true,
+      "strategy": "B-prime"
+    }
+  },
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": true,
+    "model": "qwen/qwen3.8-27b",
+    "effort": "none",
+    "tasks": [
+      "extrema"
+    ],
+    "cap": 3000,
+    "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+    "stress_work": "work-08",
+    "qwen_content": {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+      "effort": "none",
+      "reasoning_format": "hidden",
+      "transport": "curl",
+      "rpm": 10,
+      "rpd": 100,
+      "tpm": 8000,
+      "tpd": 200000,
+      "spacing_seconds": 61,
+      "output_per_round": 1000,
+      "max_rounds": 48,
+      "max_sends": 60,
+      "pilot_rounds": 8,
+      "pilot_sends": 10,
+      "otpm": 1000,
+      "grading_version": "file-grading-5"
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:6828717ccb3d4174389b7940f81ee5f508f0b18aa22be3697ee92e0f4602b953"
+}

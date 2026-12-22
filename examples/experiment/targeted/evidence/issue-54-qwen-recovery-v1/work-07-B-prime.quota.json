@@ -1,0 +1,39 @@
+{
+  "id": "sha256:b7ea7c94094b0bf36fa8955605ae7c6d8f2206b4d985420080e68487fa91c9af",
+  "wall_ms": 184359,
+  "finished_unix": 1797978852,
+  "attempts": [
+    {
+      "status": "ok",
+      "requested": 1000,
+      "reported": 2708,
+      "charged": 2708,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 664
+    },
+    {
+      "status": "ok",
+      "requested": 1000,
+      "reported": 3000,
+      "charged": 3000,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 863
+    },
+    {
+      "status": "ok",
+      "requested": 1000,
+      "reported": 3709,
+      "charged": 3709,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 4492
+    }
+  ],
+  "wait_ms": 177501,
+  "stop_reason": null,
+  "remaining_requests": 32,
+  "remaining_tokens": 6386,
+  "remaining_requested_output_tokens": 32000
+}
