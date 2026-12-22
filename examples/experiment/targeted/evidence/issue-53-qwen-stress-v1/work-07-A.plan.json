@@ -1,0 +1,81 @@
+{
+  "commit": "f05baba3f79ba81cf535b2bd2d5b5a70866981b1",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:93728dcab21ee6bc66fc2e0f488d49ec6dc1a15b267be419fb64228443052a1e"
+  },
+  "manifest_hash": "sha256:91e9c582d6c6cefe3bef56da8bbe83d4786a391ed700c996992bb0491063a99c",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "qwen/qwen3.8-27b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-4",
+  "max_calls": 1,
+  "max_requested_output_tokens": 3000,
+  "daily": {
+    "remaining_requests": 77,
+    "remaining_tokens": 79645
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "extrema": {
+      "submission": "work-07",
+      "kind": "Одна ошибка в точном значении отрицательного локального максимума меняет глобальное сравнение.",
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "request_hash": "sha256:490773b9296cb6140225af026559d33da422fb9065b472ccca9edc9ff94bfa32",
+      "payload_hash": "sha256:bade17b1421b627083cc71d4ffcc261e11c189934aaf6bf22d93ba9b5563de7a",
+      "payload_bytes": 8913,
+      "max_completion_tokens": 3000,
+      "daily_reservation": 6403,
+      "wire_hash": "sha256:89e7c1d471015877fd591892fccb0d9ba9bcb32a1c650480c5aa54356cc5eb44",
+      "estimated_input_tokens": 3403,
+      "prompt_hash": "sha256:aa3f7e3bdd9cddcae3e2e785e7890c3e81ece0de8c445666b5bc006d3ccec366",
+      "rubric_hash": "sha256:165ea3f72ea56a0083715e8cfa7697408c0be278a4f3a15ceba71737a9c9390f",
+      "submission_hash": "sha256:2cae7df4295aa2109cd07fe958dce45a4bff4ed4b28ae30ae19babcf738c21b6",
+      "first_wire_admitted": true
+    }
+  },
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "qwen/qwen3.8-27b",
+    "effort": "low",
+    "tasks": [
+      "extrema"
+    ],
+    "cap": 3000,
+    "image": null,
+    "stress_work": "work-07",
+    "qwen_content": {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+      "effort": "low",
+      "reasoning_format": "hidden",
+      "transport": "curl",
+      "rpm": 10,
+      "rpd": 100,
+      "tpm": 8000,
+      "tpd": 200000,
+      "spacing_seconds": 61,
+      "output_per_round": 3000,
+      "max_rounds": 48,
+      "max_sends": 60,
+      "pilot_rounds": 8,
+      "pilot_sends": 10
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:9402f1839b249d5232b2a10fd496319d3409ae26db2743fda6fbbe4fcfec557c"
+}

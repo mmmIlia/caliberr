@@ -1,0 +1,212 @@
+{
+  "commit": "f05baba3f79ba81cf535b2bd2d5b5a70866981b1",
+  "order": [
+    "work-10",
+    "work-04",
+    "work-03",
+    "work-07",
+    "work-05",
+    "work-01",
+    "work-11",
+    "work-09",
+    "work-06",
+    "work-12",
+    "work-02",
+    "work-08"
+  ],
+  "profile": {
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+    "effort": "low",
+    "reasoning_format": "hidden",
+    "transport": "curl",
+    "rpm": 10,
+    "rpd": 100,
+    "tpm": 8000,
+    "tpd": 200000,
+    "spacing_seconds": 61,
+    "output_per_round": 3000,
+    "max_rounds": 48,
+    "max_sends": 60,
+    "pilot_rounds": 8,
+    "pilot_sends": 10
+  },
+  "initial_daily": {
+    "remaining_requests": 77,
+    "remaining_tokens": 79645
+  },
+  "plans": {
+    "work-10-A": "sha256:066656c36cbe56a2956d10fa869ecdc96e1e1f49b038b8b5d6be2007698a8e7f",
+    "work-10-B-prime": "sha256:5cf86de7901eac0e89ea234985d52835be8c2f7edab2dbc0e04ad3a52311945f",
+    "work-04-A": "sha256:dc40149630fe2c0a6136911902e677bee181d3419f64faec19d783ce328a9573",
+    "work-04-B-prime": "sha256:ec55600830d3402bcfdcc6e4590765d229afdb3fcefa9afcff78949645d7c49b",
+    "work-03-A": "sha256:36f3aea110200d162e1afa726ca65c261d6d87ddc91a8d24d49024071dbb2bf0",
+    "work-03-B-prime": "sha256:e0ed63994e8c76f05ed792ecb5daea16e49956330aa8b34768f4afce5a1eaa15",
+    "work-07-A": "sha256:9402f1839b249d5232b2a10fd496319d3409ae26db2743fda6fbbe4fcfec557c",
+    "work-07-B-prime": "sha256:49fadc57e31d08354aec44b5dddd9258a0534de707e3c1857bf91e2b477017aa",
+    "work-05-A": "sha256:b739a59141fcf9a4aa07c765d4f827f94bb6633f6419f0c5b74c7a46dc18290e",
+    "work-05-B-prime": "sha256:c1516e8d798cc7e6ae30847386e9a4a4a336cd6892b110db67fbf37cb4eedea7",
+    "work-01-A": "sha256:0f4babde8efcf1150be9c73c391d888064f837d160eaa0019ca89e9457246fd3",
+    "work-01-B-prime": "sha256:61e938164fe4df1f9407792e5507246cc942a40cca96e5abf8ff595e9d60a9b4",
+    "work-11-A": "sha256:8cb3c870278915c1c9286de4a9e75ba028d8e17d5da03149ceac8ac313f49f1f",
+    "work-11-B-prime": "sha256:19a2b0589e2f2f5c0d6a62bf33e6adfc97223e105e78f2c44836225a895ea7d1",
+    "work-09-A": "sha256:f7565d83809763329047244dc6ce6c12db25adfa8857c7b2e507b854fa0331d8",
+    "work-09-B-prime": "sha256:fe35dcb85a37879477faead59fa5397c4719b80b80f3b4664a57f9d0e6c7bcb8",
+    "work-06-A": "sha256:fe1940135c9669b8f9093e30c0f6e676bf2cefd300d353b672df726cc6900efc",
+    "work-06-B-prime": "sha256:20f27d5b853d24a504342007dbc58c586fd693ddb5d23c3025fd6ecd168ce199",
+    "work-12-A": "sha256:1464ccf423c6c1301d7063ff265278f00bcca5ab736ba547180120207a177849",
+    "work-12-B-prime": "sha256:9ba4719e1222cb2a06451a3083ede9ac9f6a715eec8b1d6e3050b7841d859afa",
+    "work-02-A": "sha256:a9be7cf49c83319d68a2b240b34aea1342bcdf182bc34752bebf3fc6cf660f01",
+    "work-02-B-prime": "sha256:bdd9f99f6222e501441e4ec8f21935ca9d43cc07f267e5333b835cb41fe0557c",
+    "work-08-A": "sha256:bd6b116e877c7693dff635ea89ec2341a866e2d37b111199b87d71d65e66437e",
+    "work-08-B-prime": "sha256:07cee121afada3755457620d6d81429772f663a9ffe5ffc2ef4cc1928c36734e"
+  },
+  "id": "sha256:2688b804e7df32a3a1330eada25665f8d466d787971b2bd52ad4f996c5604d0f",
+  "cases": {
+    "work-10-A": {
+      "task": "euler",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "status": "complete",
+      "expected_total": "6",
+      "submission": "work-10",
+      "total": "0",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        "zero",
+        "zero",
+        "zero",
+        "zero"
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "rationales": [
+        "Сведение неверно. При замене t=log x, y=x^2 v(t) вычисляем: y'=x(2v+v'), y''=2v+v'+v''. Левая часть: (2v+v'+v'')−3(2v+v')+4v = v''−2v', а не v''. Верное сводящее уравнение имеет вид v''−2v'=g(t); это существенно другое уравнение (решение содержит не e^{2t}-предлог, а скорее e^{2t}-рост). Кроме того, начальные условия трансформированы верно (v(0)=2, v'(0)=−1), но поскольку само уравнение сведено неверно (получен v''=g вместо v''−2v'=g), ни одно из условий не является корректно обоснованным для задачи Коши: подстановка отображает исходную задачу в v''=g только при v'=0, что не выполняется. Таким образом, требование к корректному сведению обоих условий нарушено.",
+        "Поскольку сводящее уравнение получено неверно (v'' вместо v''−2v'), вся последующая вычислительная цепочка, хоть и арифметически согласована с ошибочным v''=g, приводит к формуле y=x^2(3−t+t^2 cos t−cos t+t^3/6), которая не является решением исходной задачи Коши. Проверка у самой студентки подтверждает лишь, что эта функция удовлетворяет v''=g, а не исходную дифференциальную уравнение; нет ошибки, исправляющейся в рамках верного метода — сама модель уравнения неверна.",
+        "Проверка невязки выполнена для искажённого уравнения (подставлено в v''=g, а не в исходную LHS). Начальные условия y(1)=2 и y'(1)=3 формально выполнены для предъявленной функции, но поскольку функция не является решением исходной задачи (не satisfies LHS при подстановке), независимая проверка невязки отсутствует; фактически предъявленная функция не удовлетворяет исходному дифференциальному уравнению, поэтому проверка нулевой невязки не проведена.",
+        "Единственность обоснована верно для сводящей задачи, но не для исходной: из-за ошибки сведения единственность исходной задачи не установлена корректно. Конечные границы (0,∞) и предел 0 при x→0+ указаны, однако они относятся к неверной формуле, а не к реальному решению исходного Коши. Требование к пределу предъявленной формулы формально выполнено, но два из трёх требований (единственность исходной задачи и корректный интервал именно для решения исходной задачи) обоснованы на недопустимой основе."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    },
+    "work-10-B-prime": {
+      "task": "euler",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "status": "technical_failure",
+      "expected_total": "6",
+      "submission": "work-10",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_error",
+      "report": "group-01/work-01/report.json"
+    },
+    "work-04-A": {
+      "task": "taylor",
+      "kind": "В обращении косинуса потерян один смешанный член при восьмой степени. Последующие вычисления согласованы с этим коэффициентом.",
+      "status": "technical_failure",
+      "expected_total": "5",
+      "submission": "work-04",
+      "total": null,
+      "expected_levels": [
+        "part",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_error",
+      "report": "group-01/work-01/report.json"
+    }
+  },
+  "statuses": {
+    "work-10-A": "complete",
+    "work-10-B-prime": "technical_failure",
+    "work-04-A": "technical_failure",
+    "work-04-B-prime": "no_complete_A"
+  },
+  "pilot_passed_on": null,
+  "wall_ms": 122241,
+  "attempts": [
+    {
+      "status": "ok",
+      "requested": 3000,
+      "reported": 3846,
+      "charged": 3846,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 4247
+    },
+    {
+      "status": "ok",
+      "requested": 3000,
+      "reported": 4533,
+      "charged": 4533,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 5135
+    },
+    {
+      "status": "http_429",
+      "requested": 3000,
+      "reported": null,
+      "charged": 6644,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 220
+    }
+  ],
+  "wait_ms": 111381,
+  "stop_reason": "Stopped after Groq returned http_429",
+  "remaining_requests": 45,
+  "remaining_tokens": 64622,
+  "remaining_requested_output_tokens": 135000
+}

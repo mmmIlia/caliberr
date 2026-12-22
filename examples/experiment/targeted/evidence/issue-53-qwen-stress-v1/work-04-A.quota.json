@@ -1,0 +1,21 @@
+{
+  "id": "sha256:dc40149630fe2c0a6136911902e677bee181d3419f64faec19d783ce328a9573",
+  "wall_ms": 54906,
+  "finished_unix": 1797975201,
+  "attempts": [
+    {
+      "status": "http_429",
+      "requested": 3000,
+      "reported": null,
+      "charged": 6644,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 220
+    }
+  ],
+  "wait_ms": 54667,
+  "stop_reason": "Stopped after Groq returned http_429",
+  "remaining_requests": 45,
+  "remaining_tokens": 64622,
+  "remaining_requested_output_tokens": 135000
+}
