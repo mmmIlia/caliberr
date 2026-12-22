@@ -24,6 +24,8 @@ assert s.simplify(h.subs(x, 2)-h2) == 0
 assert s.cancel(s.diff(h, x)-r) == 0  # work-02; also work-01 final
 assert s.cancel(s.diff(s.log((x-1)**2/q), x) - (2/(x-1)-2*u/q)) == 0
 single_error = h - s.atan(u/2)
+# Work-03 retains the correct derivative numerator, then drops -2Q.
+assert s.expand((8-2*u**2-2*u)-(-2*u+16)) == s.expand(-2*q)
 assert s.cancel(s.diff(single_error, x)-r) == s.cancel(-2/q)  # work-03
 assert s.simplify(single_error.subs(x, 2)-(h2-s.atan(Q(3, 2)))) == 0
 changed = pole + rest + 4*u/q**2  # work-01 asserted decomposition
@@ -38,24 +40,42 @@ t = s.symbols("t", real=True)
 def trunc(expr, order):
     return s.series(expr, t, 0, order).removeO().expand()
 
-log_poly = t-t**2/2+t**3/6-t**4/12+t**5/24
-factor = 1-t-t**2/2+5*t**3/6+13*t**4/24
-assert trunc(s.log(1+s.sin(t)), 6) == log_poly
-assert trunc(s.exp(-t)/(1+t**2), 5) == factor
-assert trunc(s.sec(t)-s.tan(t), 5) == s.diff(log_poly, t)
-assert trunc(s.sin(t)**3/3, 6) == t**3/3-t**5/6
-assert trunc(-s.sin(t)**2/2-s.sin(t)**4/4, 6) == -t**2/2-t**4/12
-base = t-3*t**2/2+t**3/6
-for log_terms, factor_terms, product, sixth in (
-    (log_poly, factor, base+5*t**4/6+t**5/6, -Q(103, 36)),  # work-06
-    (log_poly+t**5/6, factor, base+5*t**4/6+t**5/3, -Q(115, 36)),  # work-04
-    (log_poly-t**4/2, factor-t**4, base+t**4/3-t**5/3, -Q(13, 36)),  # work-05
+log_poly = (
+    t-t**2/2+t**3/6-t**4/12+t**5/24-t**6/45
+    +61*t**7/5040-17*t**8/2520+277*t**9/72576
+)
+factor = (
+    1-t-t**2/2+5*t**3/6+13*t**4/24-101*t**5/120
+    -389*t**6/720+4241*t**7/5040+4357*t**8/8064
+)
+assert trunc(s.log(1+s.sin(t)), 10) == log_poly
+assert trunc(s.exp(-t)/(1+t**2), 9) == factor
+assert trunc(s.sec(t)-s.tan(t), 9) == s.diff(log_poly, t)
+# The written recurrence in work-04 omits s4/24; work-05 reverses a7.
+assert Q(61, 1440)+Q(1, 1440)-Q(1, 40320) == Q(347, 8064)
+assert Q(347, 72576)-Q(277, 72576) == Q(5, 5184)
+assert trunc(s.tan(t), 8).coeff(t, 7) == Q(17, 315)
+assert -Q(1, 5040)+Q(1, 15)-Q(1, 72)+Q(1, 720) == Q(17, 315)
+assert sum((
+    Q(4357, 8064), -Q(4241, 10080), -Q(389, 4320), Q(101, 1440),
+    Q(13, 576), -Q(1, 54), -Q(61, 10080), Q(17, 2520), Q(277, 72576),
+)) == Q(4909, 45360)
+assert Q(4357, 8064)-1 == -Q(3707, 8064)
+base = t-3*t**2/2+t**3/6+5*t**4/6+t**5/6-239*t**6/240-143*t**7/1680
+low_orders = -t**2+23*t**4/12-103*t**6/36+3827*t**8/1008
+for log_terms, factor_terms, product, tenth in (
+    (log_poly, factor, base+1201*t**8/1260+4909*t**9/45360, -Q(13424, 2835)),  # 06
+    (log_poly+5*t**9/5184, factor, base+1201*t**8/1260+19811*t**9/181440, -Q(429743, 90720)),  # 04
+    (log_poly+17*t**8/1260, factor-t**8, base+29*t**8/30-41063*t**9/45360, -Q(31169, 11340)),  # 05
 ):
-    assert trunc(log_terms*factor_terms, 6) == product
-    assert trunc(product*product.subs(t, -t), 7) == -t**2+23*t**4/12+sixth*t**6
-g = s.exp(-t)*s.log(1+s.sin(t))/(1+t**2)
-assert trunc(g, 6) == base+5*t**4/6+t**5/6
-print("taylor work-04/05/06: composing, mixed coefficients, cancellations and false sixth coefficients")
+    assert trunc(log_terms*factor_terms, 10) == product
+    assert trunc(product*product.subs(t, -t), 11) == low_orders+tenth*t**10
+# An admissible O(t^9) perturbation at work-05's precision changes t^10 by -2c.
+c = s.Symbol("c")
+perturbed = product+c*t**9
+delta = s.expand(perturbed*perturbed.subs(t, -t)-product*product.subs(t, -t))
+assert delta.coeff(t, 10) == -2*c
+print("taylor work-04/05/06: ninth-order coefficients, tenth-order limits and insufficient remainder")
 
 # Each probe sign certifies an interval together with the complete factorization
 # and continuity there. Branches for limits use the true real log(abs(x)).
@@ -98,10 +118,19 @@ assert s.expand(2-t+t*h-j-correct) == 0
 h_bad, j_bad = h-s.sin(t), j-t**2*s.cos(t)
 assert s.expand(s.diff(h_bad, t)-rhs) == -s.cos(t)
 assert s.expand(s.diff(j_bad, t)-t*rhs) == t**2*s.sin(t)-2*t*s.cos(t)
+# Work-10 adds an extraneous term to J and then misstates the second derivative.
+j_10 = j+t*s.sin(t)+s.cos(t)-1
+v_10 = 3-t+t**2*s.cos(t)-s.cos(t)+t**3/6
+assert s.expand(s.diff(j_10, t)-t*rhs) == t*s.cos(t)
+assert s.expand(2-t+t*h-j_10-v_10) == 0
+assert s.expand(
+    s.diff(v_10, t)-(-1+2*t*s.cos(t)-t**2*s.sin(t)+s.sin(t)+t**2/2)
+) == 0
+assert s.expand(s.diff(v_10, t, 2)-rhs) == t*s.sin(t)-s.cos(t)
 bad = 2-t+2*t**2*s.cos(t)+t**3/6
 assert s.expand(2-t+t*h_bad-j_bad-bad) == 0
 for v, derivative_at_one, residual in (
-    (correct+4*t, 7, 0),  # work-10
+    (v_10, 3, t*s.sin(t)-s.cos(t)),  # work-10
     (bad, 3, -3*t*s.sin(t)-t**2*s.cos(t)),  # work-11
     (correct, 3, 0),  # work-12
 ):
