@@ -1,0 +1,84 @@
+{
+  "commit": "3ebe4f21acace583e228ee069f16b7fd153d8e2a",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:93728dcab21ee6bc66fc2e0f488d49ec6dc1a15b267be419fb64228443052a1e"
+  },
+  "manifest_hash": "sha256:e05392156323094c18cd56464bf1c06fa7ecda9c2009a459e82dea670f3a24a4",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "qwen/qwen3.8-27b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-4",
+  "max_calls": 3,
+  "max_requested_output_tokens": 3000,
+  "daily": {
+    "remaining_requests": 74,
+    "remaining_tokens": 64622
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000,
+    "otpm": 1000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "integral": {
+      "submission": "work-02",
+      "kind": "Правильное решение в форме производной рациональной функции плюс простые дроби.",
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "request_hash": "sha256:0d803ec49296298ff5e0d9b425c06b727c7ae005cd6a699ee5bc8303068a0a8d",
+      "payload_hash": "sha256:187049aea1a12dbc6a0b60814cf9c4e5492416eff66b9e78a53b9a45b10be9f2",
+      "payload_bytes": 10312,
+      "max_completion_tokens": 1000,
+      "daily_reservation": 4712,
+      "wire_hash": "sha256:b6987bc1841182c96b5e56b2fafde74c791dfc65cfd4c99f86dfb3f1f67eec34",
+      "estimated_input_tokens": 3712,
+      "prompt_hash": "sha256:ca426f05f56474c76472b9906fa589928af190c866b4268707decdfea212dbc8",
+      "rubric_hash": "sha256:f523d8ec5c547caace4fbf0e87d9a5cb6106a590b3c262383518afbe23055996",
+      "submission_hash": "sha256:4daae2b20a9fbfb7a33fdc23a0299f41963ba22c0ac0b7014965ebb1d56a0dd7",
+      "first_wire_admitted": true,
+      "strategy": "B-prime"
+    }
+  },
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": true,
+    "model": "qwen/qwen3.8-27b",
+    "effort": "none",
+    "tasks": [
+      "integral"
+    ],
+    "cap": 3000,
+    "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+    "stress_work": "work-02",
+    "qwen_content": {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+      "effort": "none",
+      "reasoning_format": "hidden",
+      "transport": "curl",
+      "rpm": 10,
+      "rpd": 100,
+      "tpm": 8000,
+      "tpd": 200000,
+      "spacing_seconds": 61,
+      "output_per_round": 1000,
+      "max_rounds": 48,
+      "max_sends": 60,
+      "pilot_rounds": 8,
+      "pilot_sends": 10,
+      "otpm": 1000
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:a58df2f315e87306e3d17efdd5a1101e8d808185d7a5c9386dcb7f5c6cf30023"
+}

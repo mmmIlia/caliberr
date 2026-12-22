@@ -1,0 +1,84 @@
+{
+  "commit": "3ebe4f21acace583e228ee069f16b7fd153d8e2a",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:93728dcab21ee6bc66fc2e0f488d49ec6dc1a15b267be419fb64228443052a1e"
+  },
+  "manifest_hash": "sha256:a1d99d186925c390dfdcf89ceff092c4e205c38718807920c1eb9151c83cb1f9",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "qwen/qwen3.8-27b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-4",
+  "max_calls": 3,
+  "max_requested_output_tokens": 3000,
+  "daily": {
+    "remaining_requests": 74,
+    "remaining_tokens": 64622
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000,
+    "otpm": 1000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "euler": {
+      "submission": "work-11",
+      "kind": "Две ошибки в связанных первообразных и независимый вывод о продолжении через ноль.",
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "request_hash": "sha256:144d55313291ae5432c75733074799d8e56c9276a328f5b72b975895ec033b24",
+      "payload_hash": "sha256:08c78835445d21a98ea818b55bff202cf23c47dbafe869c17a3095ac430c7f59",
+      "payload_bytes": 10328,
+      "max_completion_tokens": 1000,
+      "daily_reservation": 4717,
+      "wire_hash": "sha256:d4cf10d5c6fb364112ef2bc0f2f78b2c2ae7fc92e4f26db5e38d48d1aacfc94e",
+      "estimated_input_tokens": 3717,
+      "prompt_hash": "sha256:ca426f05f56474c76472b9906fa589928af190c866b4268707decdfea212dbc8",
+      "rubric_hash": "sha256:1e2d62b027a73a81fd4caee7cbb6a0de0e3c33fef6ce09dd4fdb3f32e9dbc369",
+      "submission_hash": "sha256:60e16cc441a921d1dec1a2407263cc48fb51ca12d7e81b3c8303750f49da89f6",
+      "first_wire_admitted": true,
+      "strategy": "B-prime"
+    }
+  },
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": true,
+    "model": "qwen/qwen3.8-27b",
+    "effort": "none",
+    "tasks": [
+      "euler"
+    ],
+    "cap": 3000,
+    "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+    "stress_work": "work-11",
+    "qwen_content": {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+      "effort": "none",
+      "reasoning_format": "hidden",
+      "transport": "curl",
+      "rpm": 10,
+      "rpd": 100,
+      "tpm": 8000,
+      "tpd": 200000,
+      "spacing_seconds": 61,
+      "output_per_round": 1000,
+      "max_rounds": 48,
+      "max_sends": 60,
+      "pilot_rounds": 8,
+      "pilot_sends": 10,
+      "otpm": 1000
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:e64f2e2585a7e9486ef6e7381d35136490bb53c4fa23eacb49bc3e1da25ba9f1"
+}

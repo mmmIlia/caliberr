@@ -1,0 +1,213 @@
+{
+  "commit": "3ebe4f21acace583e228ee069f16b7fd153d8e2a",
+  "order": [
+    "work-10",
+    "work-04",
+    "work-03",
+    "work-07",
+    "work-05",
+    "work-01",
+    "work-11",
+    "work-09",
+    "work-06",
+    "work-12",
+    "work-02",
+    "work-08"
+  ],
+  "profile": {
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+    "effort": "none",
+    "reasoning_format": "hidden",
+    "transport": "curl",
+    "rpm": 10,
+    "rpd": 100,
+    "tpm": 8000,
+    "tpd": 200000,
+    "spacing_seconds": 61,
+    "output_per_round": 1000,
+    "max_rounds": 48,
+    "max_sends": 60,
+    "pilot_rounds": 8,
+    "pilot_sends": 10,
+    "otpm": 1000
+  },
+  "initial_daily": {
+    "remaining_requests": 74,
+    "remaining_tokens": 64622
+  },
+  "plans": {
+    "work-10-A": "sha256:0037390c7ea5f79fba6821b728f67e20644adfd76e5f304692c4d8a5ec379766",
+    "work-10-B-prime": "sha256:94abefdca045cd8dc5acfc5bb1681de804573ce6dc13ba5ae12a8cb5cddb84f9",
+    "work-04-A": "sha256:e7a7da718e0510db060d71893998e1d1a5ca876d82e9bcef854ef6462acc7213",
+    "work-04-B-prime": "sha256:6bdac95c22ddba90642aa85b54f6cf73b8799c30bc27b0c2fda06f0f7ed21763",
+    "work-03-A": "sha256:12e09588199ac7987aec1817955bb180c3819bda8104967d41c0b5b0d704bd97",
+    "work-03-B-prime": "sha256:303ef592cdabd641af1e249927e55dcc5597a7ad0cf0a1a4d3e62a14a921437e",
+    "work-07-A": "sha256:6c43e52813d9a5b5cdd40d26e7ad581f72616d9aef8886aaed3ba1e7ee709bf7",
+    "work-07-B-prime": "sha256:9f2686e23c7c961843e54dc0dd38d5fe38f412c5105dce2e59ce57c20a627166",
+    "work-05-A": "sha256:abbe1e620437875a9b7b90dbdbc7743a1ceac15ff1b25e862c4b4c730c79bded",
+    "work-05-B-prime": "sha256:dbe0a18a2e4a0393859cbccc7ee3c39816ed4a8a744de19120ff4671ee228adb",
+    "work-01-A": "sha256:d907abd21de533d3f17fd8751d5c888218e80373d3ff1ebbbd33fc04c7d51f24",
+    "work-01-B-prime": "sha256:4f2f78d27f493f4e2eb564e87ec22a680663078c9c3378a54f7af847c2b2b6db",
+    "work-11-A": "sha256:0c4c0cfd4a3a7973a6670554fff7407a4e3a7a6026e9902421cd9abd152de3fb",
+    "work-11-B-prime": "sha256:e64f2e2585a7e9486ef6e7381d35136490bb53c4fa23eacb49bc3e1da25ba9f1",
+    "work-09-A": "sha256:8ce7d3a096bf548d96de3f105697a26f04cce405a9a6f3611f3e78fe8f9846b3",
+    "work-09-B-prime": "sha256:26af7c281a03ba29bd3cc67206721478379362a4818380b1679b55481313415e",
+    "work-06-A": "sha256:cdc60499d3c33a154e5d968acd94f196efe096d200164190996e335e3b4de1be",
+    "work-06-B-prime": "sha256:54ef0d805ab6c1616200d497741cdb6c496a23fa839d84dd67356862385098a0",
+    "work-12-A": "sha256:f5c047399a3b7b8f36b7655e8d683bcc41c205c155138bea450ade66535ef9e9",
+    "work-12-B-prime": "sha256:85e008bf2cb38a6c21efc251c9247c7adb13152b93385173fe096dee15cbceac",
+    "work-02-A": "sha256:8e8ac2f8632b73c86bcd1041aafd6780925543317be9a176f7a2cecd007ffe10",
+    "work-02-B-prime": "sha256:a58df2f315e87306e3d17efdd5a1101e8d808185d7a5c9386dcb7f5c6cf30023",
+    "work-08-A": "sha256:ef732f9d6924b405250e6619e522433b2b727d668e1a31ee07d122ea22223134",
+    "work-08-B-prime": "sha256:814781906f2ec85c0e0cfbba2574ae11603efa8e37540882933ac2c8dce7d145"
+  },
+  "id": "sha256:4ac64b77b526400eb7d2c6ceccb12447d58562a7d49529e0a859c7414484dab0",
+  "cases": {
+    "work-10-A": {
+      "task": "euler",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "status": "complete",
+      "expected_total": "6",
+      "submission": "work-10",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "rationales": [
+        "The student correctly applies the substitution $t=\\log x$ and seeks a solution of the form $y=x^2v(t)$. The first and second derivatives are computed correctly. Substituting these into the original equation $y''-3y'/x+4y/x^2$ yields $v''$, effectively eliminating the lower-order terms involving $v$ and $v'$. The right-hand side is correctly transformed to $g(t) = -t^2\\cos t - 5t\\sin t + t + 4\\cos t$. The initial conditions are correctly transformed: $y(1)=2 \\implies v(0)=2$, and $y'(1)=3 \\}$",
+        "The student integrates the non-homogeneous equation $v''=g(t)$ with kernel $t-s$. The antiderivatives needed for the double integration are computed correctly. The resulting particular solution combined with the homogeneous parts to satisfy initial conditions is derived. The final explicit formula $v(t)=3-t+t^2\\cos t-\\cos t+t^3/6$ is verified to satisfy $v(0)=2$ and $v'(0)=-1$. The logic connecting $H(t)$, $J(t)$, and the final $v(t)$ is consistent and leads to the correct solution.",
+        "The student provides the expressions for $v'(t)$ and $v''(t)$ corresponding to the computed solution. It is verified that $v''(t)$ matches $g(t)$, confirming the equation is satisfied. The initial conditions are checked: at $t=0$ (i.e., $x=1$), the term in the bracket is $2$, so $y(1)=1^2 \\cdot 2=2$. The derivative formula $y'(1)=2v(0)+v'(0)$ (derived from $y'=x(2v+v')$) gives $2(2)+(-1)=3$. Both checks pass for the actually presented formula.",
+        "Uniqueness is justified by noting that the difference of two solutions would satisfy the homogeneous equation with zero initial data, implying it is identically zero. The maximum interval is correctly identified as $(0, \\infty)$ due to singularities at $x=0$ in the coefficients and the logarithm. The limit as $x \\to 0^+$ (i.e., $t \\to -\\infty$) is correctly evaluated by noting that the exponential decay of $x^2=e^{2t}$ dominates the polynomial growth in $t$ within $v(t)$, yielding a limit of"
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    },
+    "work-10-B-prime": {
+      "task": "euler",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "status": "technical_failure",
+      "expected_total": "6",
+      "submission": "work-10",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:tool_failure_during_dialogue",
+      "report": "group-01/work-01/report.json"
+    },
+    "work-04-A": {
+      "task": "taylor",
+      "kind": "В обращении косинуса потерян один смешанный член при восьмой степени. Последующие вычисления согласованы с этим коэффициентом.",
+      "status": "technical_failure",
+      "expected_total": "5",
+      "submission": "work-04",
+      "total": null,
+      "expected_levels": [
+        "part",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:invalid_tool_call_or_final",
+      "report": "group-01/work-01/report.json"
+    }
+  },
+  "statuses": {
+    "work-10-A": "complete",
+    "work-10-B-prime": "technical_failure",
+    "work-04-A": "technical_failure",
+    "work-04-B-prime": "no_complete_A"
+  },
+  "pilot_passed_on": null,
+  "wall_ms": 125746,
+  "attempts": [
+    {
+      "status": "ok",
+      "requested": 1000,
+      "reported": 2744,
+      "charged": 2744,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 2012
+    },
+    {
+      "status": "ok",
+      "requested": 1000,
+      "reported": 2872,
+      "charged": 2872,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 1012
+    },
+    {
+      "status": "ok",
+      "requested": 1000,
+      "reported": 3160,
+      "charged": 3160,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 3722
+    }
+  ],
+  "wait_ms": 118067,
+  "stop_reason": "Pilot ended without an accepted pair containing a real Python call",
+  "remaining_requests": 45,
+  "remaining_tokens": 55846,
+  "remaining_requested_output_tokens": 45000
+}
