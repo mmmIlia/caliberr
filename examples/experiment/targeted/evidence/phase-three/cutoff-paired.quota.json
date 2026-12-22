@@ -1,0 +1,38 @@
+{
+  "id": "sha256:06569636ea985964b9a19261cb07de2ba1c17fbd712cf885df78a2a5f498eaec",
+  "wall_ms": 113981,
+  "finished_unix": 1797941673,
+  "phase_three_initial_daily": {
+    "remaining_requests": 65,
+    "remaining_tokens": 56000
+  },
+  "phase_three_prior_ids": [
+    "sha256:06c5cd6ed35724d64a0ee3fd1e0b579f3fc580fbd64c421a23aea3b8a2259057",
+    "sha256:ca985a43f568f513c3e481ad7e6213e2faa28e0040e6c3e576cc2c1d57b75a7c",
+    "sha256:0f70fc3b01ea174b8bc595fa23a3e54a9e719cdcb58721b3049478ac0371ee94"
+  ],
+  "phase_three_cap": 4800,
+  "attempts": [
+    {
+      "status": "ok",
+      "requested": 2400,
+      "reported": 2601,
+      "charged": 2601,
+      "wait_ms": 0,
+      "transport_ms": 2039
+    },
+    {
+      "status": "ok",
+      "requested": 2400,
+      "reported": 3051,
+      "charged": 3051,
+      "wait_ms": 0,
+      "transport_ms": 1617
+    }
+  ],
+  "wait_ms": 110303,
+  "stop_reason": null,
+  "remaining_requests": 0,
+  "remaining_tokens": 29709,
+  "remaining_requested_output_tokens": 0
+}

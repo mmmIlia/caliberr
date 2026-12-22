@@ -1,0 +1,64 @@
+{
+  "plan_id": "sha256:06c5cd6ed35724d64a0ee3fd1e0b579f3fc580fbd64c421a23aea3b8a2259057",
+  "rows": [
+    {
+      "task": "rational",
+      "kind": "computational",
+      "status": "complete",
+      "expected_total": "6",
+      "total": "2",
+      "expected_levels": [
+        "part",
+        "part",
+        "full",
+        "full"
+      ],
+      "levels": [
+        "zero",
+        "zero",
+        "zero",
+        "full"
+      ],
+      "criteria": [
+        "fraction",
+        "integration",
+        "verify",
+        "initial"
+      ],
+      "rationales": [
+        "The partial fraction decomposition is incorrect: while B=2 is correct, D should be +1 (from evaluating at x=-1) but the student gave D=-1, and the coefficients A and C are also not derived correctly. Thus the required form and coefficients are not satisfied.",
+        "Integration relies on the (incorrect) decomposition; consequently the antiderivative presented does not correspond to the original integrand.",
+        "The verification of the derivative uses the erroneous antiderivative; the claimed cancellation to the original numerator is not justified given the wrong coefficients.",
+        "The student correctly identified the maximal interval containing 2 as (1,∞) and provided a constant C that makes F(2)=0."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:06c5cd6ed35724d64a0ee3fd1e0b579f3fc580fbd64c421a23aea3b8a2259057",
+    "wall_ms": 2107,
+    "finished_unix": 1797941311,
+    "phase_three_initial_daily": {
+      "remaining_requests": 65,
+      "remaining_tokens": 56000
+    },
+    "phase_three_prior_ids": [],
+    "phase_three_cap": 4800,
+    "attempts": [
+      {
+        "status": "ok",
+        "requested": 4800,
+        "reported": 2796,
+        "charged": 2796,
+        "wait_ms": 0,
+        "transport_ms": 2099
+      }
+    ],
+    "wait_ms": 0,
+    "stop_reason": null,
+    "remaining_requests": 0,
+    "remaining_tokens": 53204,
+    "remaining_requested_output_tokens": 0
+  }
+}

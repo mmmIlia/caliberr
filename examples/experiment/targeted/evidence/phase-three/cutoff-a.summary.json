@@ -1,0 +1,67 @@
+{
+  "plan_id": "sha256:0f70fc3b01ea174b8bc595fa23a3e54a9e719cdcb58721b3049478ac0371ee94",
+  "rows": [
+    {
+      "task": "cutoff",
+      "kind": "logical",
+      "status": "complete",
+      "expected_total": "6",
+      "total": "3",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "zero"
+      ],
+      "levels": [
+        "part",
+        "full",
+        "zero",
+        "zero"
+      ],
+      "criteria": [
+        "zeros",
+        "cases",
+        "ordinary",
+        "cutoff"
+      ],
+      "rationales": [
+        "Student identified the leading coefficient A(p)=1-4·2^{-p}+3·3^{-p} and claimed its zeros are p=0 and p=1, providing an argument based on convexity/concavity. The reasoning is informal and not a rigorous justification of all zeros, but it goes beyond a mere statement, so partial credit.",
+        "Student correctly classified convergence: divergence to +∞ for p<0, to -∞ for 0<p<1, absolute convergence for p>1, and convergence (to a finite value) for p=1, matching the correct analysis.",
+        "Student gave an incorrect evaluation for p>1, claiming the integral equals zero, which is false (the value is A(p)/(p-1) and generally non‑zero). The statement for p=0 is trivial but the overall requirement (both values with justification) is not met.",
+        "Student claimed I(1)=0 by cancellation, but the correct value is log(3/4). No correct computation of logarithmic terms is presented, so the criterion is not satisfied."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:0f70fc3b01ea174b8bc595fa23a3e54a9e719cdcb58721b3049478ac0371ee94",
+    "wall_ms": 1777,
+    "finished_unix": 1797941549,
+    "phase_three_initial_daily": {
+      "remaining_requests": 65,
+      "remaining_tokens": 56000
+    },
+    "phase_three_prior_ids": [
+      "sha256:06c5cd6ed35724d64a0ee3fd1e0b579f3fc580fbd64c421a23aea3b8a2259057",
+      "sha256:ca985a43f568f513c3e481ad7e6213e2faa28e0040e6c3e576cc2c1d57b75a7c"
+    ],
+    "phase_three_cap": 4800,
+    "attempts": [
+      {
+        "status": "ok",
+        "requested": 4800,
+        "reported": 2628,
+        "charged": 2628,
+        "wait_ms": 0,
+        "transport_ms": 1770
+      }
+    ],
+    "wait_ms": 0,
+    "stop_reason": null,
+    "remaining_requests": 0,
+    "remaining_tokens": 35361,
+    "remaining_requested_output_tokens": 0
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "commit": "565b417adc0f9ca4622731345795e892d2afc500",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:70f833d78eec461f2730b147fceaa37f07f4a1cb4ae5762c7fdaa5c9962ab2fc"
+  },
+  "manifest_hash": "sha256:34182fc799461c2b906468674c11a1e562e1d7efe8f1cb564822166b817f3459",
+  "gold_hash": "sha256:63d42699db10c4efd69ed6b5a52e36ca9e6c1cde0ebbcf5f88c008ed679ac8b4",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-3",
+  "max_calls": 2,
+  "max_requested_output_tokens": 4800,
+  "daily": {
+    "remaining_requests": 61,
+    "remaining_tokens": 35361
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "cutoff": {
+      "submission": "solution",
+      "kind": "logical",
+      "criteria": [
+        "zeros",
+        "cases",
+        "ordinary",
+        "cutoff"
+      ],
+      "request_hash": "sha256:e39b4fa789427885f820211c3c433471b81ca46421306256d01ab474a593cd9c",
+      "payload_hash": "sha256:28057bbfb31b839402265eacfb2f839865fb663b47be5f2fb307e7bceb39e6c9",
+      "payload_bytes": 7746,
+      "max_completion_tokens": 2400,
+      "daily_reservation": 10683,
+      "wire_hash": "sha256:e330d458a226f7f0a777f3445b9ba501bc56b9635a520a732d536eace2d49505",
+      "estimated_input_tokens": 2847,
+      "strategy": "C"
+    }
+  },
+  "delegation_hash": "sha256:4700eb0922fe018ab036f0eab8cfeffa53ad65a3f889b82ef74723b4e0f96e98",
+  "phase_three_initial_daily": {
+    "remaining_requests": 65,
+    "remaining_tokens": 56000
+  },
+  "phase_three_prior_ids": [
+    "sha256:06c5cd6ed35724d64a0ee3fd1e0b579f3fc580fbd64c421a23aea3b8a2259057",
+    "sha256:ca985a43f568f513c3e481ad7e6213e2faa28e0040e6c3e576cc2c1d57b75a7c",
+    "sha256:0f70fc3b01ea174b8bc595fa23a3e54a9e719cdcb58721b3049478ac0371ee94"
+  ],
+  "reserved_daily_tokens": 24191,
+  "settings": {
+    "model": "openai/gpt-oss-120b",
+    "effort": "low",
+    "cap": 4800,
+    "tasks": [
+      "cutoff"
+    ],
+    "phase_two": true,
+    "phase_three": true,
+    "image": null
+  },
+  "prior_calls": 4,
+  "prior_requested_output": 14400,
+  "not_before_unix": 1797941610,
+  "id": "sha256:06569636ea985964b9a19261cb07de2ba1c17fbd712cf885df78a2a5f498eaec"
+}

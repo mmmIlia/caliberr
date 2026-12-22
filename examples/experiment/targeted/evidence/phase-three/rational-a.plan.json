@@ -1,0 +1,81 @@
+{
+  "commit": "3cfac3fc2213ac08d3ce7f84ba1a6555e3191d19",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:70f833d78eec461f2730b147fceaa37f07f4a1cb4ae5762c7fdaa5c9962ab2fc"
+  },
+  "manifest_hash": "sha256:29d1e33b7ddfb512b9a0bab2a138c00f926effd5121f38f0267e326f62fa8316",
+  "gold_hash": "sha256:63d42699db10c4efd69ed6b5a52e36ca9e6c1cde0ebbcf5f88c008ed679ac8b4",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-3",
+  "max_calls": 1,
+  "max_requested_output_tokens": 4800,
+  "daily": {
+    "remaining_requests": 65,
+    "remaining_tokens": 56000
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "rational": {
+      "submission": "solution",
+      "kind": "computational",
+      "criteria": [
+        "fraction",
+        "integration",
+        "verify",
+        "initial"
+      ],
+      "request_hash": "sha256:6f3591602ecfe29771a800341d5817efd57f82007e97d07940496b8f1920eba7",
+      "payload_hash": "sha256:068300f1453cdc0977ae2bedf1f06ae565005600e1f13b049b01a4601844d512",
+      "payload_bytes": 8390,
+      "max_completion_tokens": 4800,
+      "daily_reservation": 13727,
+      "wire_hash": "sha256:dd181f0757d0e8b9c21d6c690c4c75eee957d1cd2dc1380a5ddbeb082eed476c",
+      "estimated_input_tokens": 3061
+    }
+  },
+  "possible_pair": {
+    "submission": "solution",
+    "kind": "computational",
+    "criteria": [
+      "fraction",
+      "integration",
+      "verify",
+      "initial"
+    ],
+    "request_hash": "sha256:6f3591602ecfe29771a800341d5817efd57f82007e97d07940496b8f1920eba7",
+    "payload_hash": "sha256:ff329ccb92c0bbae7fe34b8efd959addf740653dff485c9ee701bc2d5e6c6dd5",
+    "payload_bytes": 9078,
+    "max_completion_tokens": 2400,
+    "daily_reservation": 12727,
+    "wire_hash": "sha256:26b1d2a626ac129ac891646444cf83611d7ed9f7407d46da5232d004224a5a28",
+    "estimated_input_tokens": 3528,
+    "strategy": "B-prime"
+  },
+  "phase_three_initial_daily": {
+    "remaining_requests": 65,
+    "remaining_tokens": 56000
+  },
+  "phase_three_prior_ids": [],
+  "reserved_daily_tokens": 45398,
+  "settings": {
+    "model": "openai/gpt-oss-120b",
+    "effort": "low",
+    "cap": 4800,
+    "tasks": [
+      "rational"
+    ],
+    "phase_two": false,
+    "phase_three": true,
+    "image": "sha256:fa21cdea870a8737777d99099bdc130d9133b2fd2c2196eea5d46edde2b0ce63"
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:06c5cd6ed35724d64a0ee3fd1e0b579f3fc580fbd64c421a23aea3b8a2259057"
+}
