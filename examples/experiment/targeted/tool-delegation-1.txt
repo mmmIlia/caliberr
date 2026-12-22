@@ -1,0 +1,7 @@
+Experimental tool delegation (targeted-tool-delegation-1). Before grading, use the
+available Python tool to check substantial computational transitions in this work.
+Batch related checks in one call. Check exact student expressions under the stated
+assumptions, compare intermediate claims separately from the final answer, and print
+labelled results or residuals. Use the actual returned values in the relevant criterion
+rationales after checking their applicability. Resolve logical questions yourself.
+When computation has no relevant claim to check, proceed using the rubric.

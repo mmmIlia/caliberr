@@ -1,4 +1,4 @@
-"""Issue #49 phase 1 only: freeze a plan, run A once, and summarize saved results."""
+"""Freeze and run the bounded direct and paired diagnostics for Issue #49."""
 
 import argparse
 import os
@@ -13,16 +13,17 @@ from typing import Any
 
 from caliberr.codec import canonical_json, hash_json, load_json, to_wire
 from caliberr.diagnostics import _read, _write
-from caliberr.direct import bytes_hash
+from caliberr.direct import ChatCompletionsProvider, bytes_hash
 from caliberr.experiment import _FreeGroq, _FreeQuota, _QuotaStop
 from caliberr.experiment_plan import _package
 from caliberr.experiment_records import expect
 from caliberr.file_batch import PreparedBatch, _prepare, run_file_batch
-from caliberr.models import ModelPlan
+from caliberr.models import AdapterError, ModelPlan
+from caliberr.python_tool import PythonTool
 from caliberr.scoring import score_levels
 from caliberr.stage_definitions import GRADING_PROMPT, SUBMIT_EVALUATION
 from caliberr.stages import _messages
-from caliberr.tool_analysis import _dialogue_payload
+from caliberr.tool_analysis import _dialogue_payload, _tool_allowance, tool_definitions
 
 ROOT = Path(__file__).resolve().parent
 MANIFEST = ROOT / "inputs/manifest.json"
@@ -32,14 +33,31 @@ GOLD = ROOT / "gold.json"
 QWEN = "qwen/qwen3.8-27b"
 RETRY_REQUESTS = 8
 RETRY_OUTPUT = 46400
+PHASE_TWO = {"rational": "B-prime", "reciprocal": "B-prime", "cutoff": "C", "endpoint-series": "C"}
+B_PRIME_PATH = ROOT / "tool-delegation-1.txt"
+MINUTE_TOKENS = 8000
+PACE_SECONDS = 61
 
 
-def wire_payload(payload: bytes, effort: str | None) -> bytes:
+def wire_payload(payload: bytes, effort: str | None, *, delegate: bool = False) -> bytes:
     if effort is None:
         return payload
     body = load_json(payload.decode("utf-8"))
     assert isinstance(body, dict)
     body["reasoning_effort"] = effort
+    if delegate:
+        messages = body["messages"]
+        assert isinstance(messages, list) and isinstance(messages[0], dict)
+        prompt = messages[0]["content"]
+        assert isinstance(prompt, str)
+        optional = (
+            "Use a mathematical tool only if useful. Keep the actual student expression and\n"
+        )
+        expect(optional in prompt and "Computation is optional." in prompt, "Stock prompt changed")
+        messages[0]["content"] = prompt.replace("Computation is optional.", "").replace(
+            optional,
+            B_PRIME_PATH.read_text(encoding="utf-8") + "Keep the actual student expression and\n",
+        )
     return canonical_json(body).encode()
 
 
@@ -59,7 +77,19 @@ def selected_manifest(settings: dict[str, Any] | None) -> Iterator[Path]:
     source["model"]["max_output_tokens"] = cap
     for group in source["groups"]:
         group["tool_budget"]["max_output_tokens_total"] = cap
-    source["limits"] = {"max_calls": len(tasks), "max_output_tokens": cap * len(tasks)}
+        if settings.get("phase_two"):
+            task = Path(group["task"]).parent.name
+            tools = PHASE_TWO[task] == "B-prime"
+            group["tool_budget"].update(max_rounds=2, max_tool_calls=int(tools), timeout_ms=360000)
+            if tools:
+                group["tools"] = [{"name": "python_execute", "version": "1"}]
+                group["stages"] = [{"kind": "grading", "tools": True}]
+            else:
+                group["stages"] = [{"kind": "analysis", "tools": False}, *group["stages"]]
+    rounds = 2 if settings.get("phase_two") else 1
+    if rounds == 2:
+        source["timeout_ms"] = 120000
+    source["limits"] = {"max_calls": rounds * len(tasks), "max_output_tokens": cap * len(tasks)}
     with tempfile.NamedTemporaryFile(dir=MANIFEST.parent, suffix=".json") as manifest:
         manifest.write(canonical_json(source).encode())
         manifest.flush()
@@ -70,7 +100,9 @@ def preflight(
     manifest: Path = MANIFEST,
     settings: dict[str, Any] | None = None,
 ) -> tuple[PreparedBatch, dict[str, Any]]:
-    batch = _prepare(manifest, None, None)
+    paired = bool(settings and settings.get("phase_two"))
+    sandbox = settings.get("image") if paired and settings else None
+    batch = _prepare(manifest, PythonTool(sandbox) if sandbox else None, None)
     gold = _read(GOLD)
     model = settings["model"] if settings else MODEL
     cases = {}
@@ -82,42 +114,54 @@ def preflight(
         task = group.snapshot.bundle.id
         expect(task not in cases, "Expected distinct tasks")
         expect(
-            len(group.works) == 1 and not group.tools and not group.snapshot.materials,
-            "Expected one submission, no tools and no extra materials per task",
+            len(group.works) == 1 and not group.snapshot.materials, "Unexpected input population"
         )
         assert group.strategy is not None
-        (stage,) = group.strategy.stages
+        stages = group.strategy.stages
+        stage = stages[0]
         (work,) = group.works
+        delegate = paired and PHASE_TWO[task] == "B-prime"
+        expected_stages = (
+            (("analysis", False), ("grading", False))
+            if paired and not delegate
+            else (("grading", delegate),)
+        )
         request = work.request
         expect(
-            stage.kind == "grading"
-            and stage.prompt_version == GRADING_PROMPT
-            and not stage.tools
-            and stage.budget.max_rounds == 1,
-            "Expected the stock, single-stage terminal grading path",
+            tuple((item.kind, item.tools) for item in stages) == expected_stages
+            and stages[-1].prompt_version == GRADING_PROMPT
+            and tuple(tool.name for tool in group.tools)
+            == (("python_execute",) if delegate else ())
+            and sum(item.budget.max_rounds for item in stages) == (2 if paired else 1),
+            "Unexpected diagnostic strategy",
         )
         assert request is not None and isinstance(request.plan, ModelPlan)
         expect(
             (request.plan.model.provider, request.plan.model.model) == ("groq", model),
             "Expected the approved Groq model",
         )
-        cap = stage.budget.max_output_tokens_total
-        expect(cap == request.plan.model.max_output_tokens, "Mismatched output limits")
+        expect(
+            group.strategy.budget.max_output_tokens_total == request.plan.model.max_output_tokens,
+            "Mismatched output limits",
+        )
+        cap = _tool_allowance(
+            request.plan, stage.budget.max_output_tokens_total, stage.budget.max_rounds
+        )
         payload = _dialogue_payload(
             request.plan,
             _messages(request, group.message, stage, []),
-            [],
+            tool_definitions(group.tools),
             cap,
-            terminal=SUBMIT_EVALUATION,
+            terminal=SUBMIT_EVALUATION if stage.kind == "grading" else None,
         )
-        wire = wire_payload(payload, settings["effort"] if settings else None)
+        wire = wire_payload(payload, settings["effort"] if settings else None, delegate=delegate)
         estimate = (len(wire) + 2) // 3 + 256
-        if settings and model == MODEL and settings["effort"] == "low":
+        if settings and model == MODEL and settings["effort"] == "low" and not paired:
             # Anchor to the measured 1828 input tokens for the frozen rational request.
             # Related inputs use the same schema; allow 230 extra tokens and scale
             # increases over the recorded rational payload size conservatively.
             estimate = 1828 + 230 + (max(0, len(wire) - 8412) + 2) // 3
-        expect(cap + estimate <= 8000, f"{task}: exceeds estimated TPM")
+        expect(cap + estimate <= MINUTE_TOKENS, f"{task}: exceeds estimated TPM")
         label = gold[task]
         expect(
             set(label["levels"]) == {item.id for item in group.snapshot.rubric.criteria},
@@ -142,6 +186,8 @@ def preflight(
         if settings:
             cases[task]["wire_hash"] = bytes_hash(wire)
             cases[task]["estimated_input_tokens"] = estimate
+        if paired:
+            cases[task]["strategy"] = PHASE_TWO[task]
     expect(
         set(cases) == (set(settings["tasks"]) if settings else set(gold)),
         "Gold and scheduled population differ",
@@ -175,12 +221,23 @@ def prepare(
         "max_calls": batch.max_calls,
         "max_requested_output_tokens": batch.max_output_tokens,
         "daily": daily,
-        "limits_per_minute": {"requests": 10, "tokens": 8000},
-        "min_request_spacing_seconds": 61,
+        "limits_per_minute": {"requests": 10, "tokens": MINUTE_TOKENS},
+        "min_request_spacing_seconds": PACE_SECONDS,
         "cases": cases,
     }
     if settings:
+        paired = bool(settings.get("phase_two"))
         attempts = [attempt for receipt in prior or [] for attempt in receipt["attempts"]]
+        if paired:
+            expect(
+                (batch.max_calls, batch.max_output_tokens) == (8, 23200)
+                and set(cases) == set(PHASE_TWO)
+                and settings["model"] == MODEL
+                and settings["effort"] == "low"
+                and not attempts,
+                "Phase 2 requires one plan for exactly four pairs",
+            )
+            plan["delegation_hash"] = bytes_hash(B_PRIME_PATH.read_bytes())
         expect(
             batch.max_calls + len(attempts) <= RETRY_REQUESTS
             and batch.max_output_tokens + sum(a["requested"] for a in attempts) <= RETRY_OUTPUT,
@@ -190,7 +247,7 @@ def prepare(
         plan["prior_calls"] = len(attempts)
         plan["prior_requested_output"] = sum(a["requested"] for a in attempts)
         plan["not_before_unix"] = (
-            max((receipt["finished_unix"] for receipt in prior or []), default=0) + 61
+            max((receipt["finished_unix"] for receipt in prior or []), default=0) + PACE_SECONDS
         )
     plan["id"] = hash_json(plan)
     _write(path, plan)
@@ -215,6 +272,62 @@ class DiagnosticGroq(_FreeGroq):
         return super().complete(wire, timeout_ms=timeout_ms)
 
 
+@dataclass(frozen=True)
+class PairedGroq(DiagnosticGroq):
+    """Keep the original recorder and persist the actual body at the send boundary."""
+
+    def complete(self, payload: bytes, *, timeout_ms: int) -> bytes:
+        assert self.wire_file is not None and self.quota is not None
+        messages = load_json(payload.decode("utf-8"))
+        assert isinstance(messages, dict)
+        delegate = PHASE_TWO[self.task] == "B-prime"
+        if not delegate:
+            stage = "grading" if "tools" in messages else "analysis"
+        else:
+            stage = "grading"
+        directory = self.wire_file.parent / stage
+        ordinal = len(list(directory.glob("exchange-*.request.json")))
+        stem = directory / f"exchange-{ordinal:02}"
+        wire = wire_payload(payload, self.effort, delegate=delegate)
+        first = stage == "analysis" or (PHASE_TWO[self.task] == "B-prime" and ordinal == 1)
+        if first:
+            expect(bytes_hash(wire) == self.planned_hash, f"{self.task}: initial request differs")
+        requested = messages["max_completion_tokens"]
+        assert type(requested) is int
+        estimate = (len(wire) + 2) // 3 + 256 + requested
+        if estimate > MINUTE_TOKENS:
+            _write(
+                stem.with_suffix(".admission.json"),
+                {
+                    "reason": "estimated_tpm_exceeded",
+                    "estimated_total_tokens": estimate,
+                    "wire_hash": bytes_hash(wire),
+                },
+            )
+            raise AdapterError("Request exceeds estimated minute quota")
+        now = time.monotonic()
+        delay = (
+            max(0.0, self.quota.last_sent + PACE_SECONDS - now)
+            if self.quota.last_sent is not None
+            else 0
+        )
+        if delay + 30 >= timeout_ms / 1000:
+            _write(stem.with_suffix(".admission.json"), {"reason": "quota_wait_exceeds_deadline"})
+            raise AdapterError("Insufficient time for minute quota and HTTP")
+        self.quota._wait(delay)
+        remaining = timeout_ms - int((time.monotonic() - now) * 1000)
+
+        def send(body: bytes, ms: int) -> bytes:
+            with stem.with_suffix(".wire.json").open("xb") as recorded:
+                recorded.write(body)
+            return ChatCompletionsProvider.complete(self, body, timeout_ms=ms)
+
+        try:
+            return self.quota.complete(send, wire, remaining)
+        finally:
+            _write(stem.with_suffix(".pacing.json"), {"wait_ms_before_quota": int(delay * 1000)})
+
+
 def run(plan: dict[str, Any], approved: str, output: Path) -> None:
     expect(plan["id"] == approved, "Use the exact preflight plan ID")
     expect(
@@ -228,6 +341,12 @@ def run(plan: dict[str, Any], approved: str, output: Path) -> None:
 
 def run_batch(plan: dict[str, Any], output: Path, manifest: Path) -> None:
     settings = plan.get("settings")
+    paired = bool(settings and settings.get("phase_two"))
+    sandbox_image = settings["image"] if settings and paired else None
+    if paired:
+        expect(
+            plan["delegation_hash"] == bytes_hash(B_PRIME_PATH.read_bytes()), "Instruction differs"
+        )
     batch, cases = preflight(manifest, settings)
     expect(
         (batch.manifest_hash, cases, bytes_hash(GOLD.read_bytes()))
@@ -245,7 +364,9 @@ def run_batch(plan: dict[str, Any], output: Path, manifest: Path) -> None:
     def provider(task: str, _: str) -> _FreeGroq:
         if settings is None:
             return _FreeGroq("groq", ENDPOINT, key, True, quota)
-        return DiagnosticGroq(
+        kind = PairedGroq if paired else DiagnosticGroq
+        work = output / f"group-{groups[task]:02}/work-01"
+        return kind(
             "groq",
             ENDPOINT,
             key,
@@ -254,15 +375,15 @@ def run_batch(plan: dict[str, Any], output: Path, manifest: Path) -> None:
             task,
             settings["effort"],
             cases[task]["wire_hash"],
-            output / f"group-{groups[task]:02}/work-01/grading/exchange-01.wire.json",
+            work / "wire.json" if paired else work / "grading/exchange-01.wire.json",
         )
 
     def before_work() -> None:
         if settings is None and len(quota.attempts) == 1 and quota.attempts[0]["status"] != "ok":
             quota.reason = "First substantive request failed at the provider"
         quota.before_work()
-        if quota.last_sent is not None:
-            quota._wait(quota.last_sent + 61 - time.monotonic())
+        if quota.last_sent is not None and not paired:
+            quota._wait(quota.last_sent + PACE_SECONDS - time.monotonic())
         elif settings:
             quota._wait(plan["not_before_unix"] - time.time())
 
@@ -272,6 +393,7 @@ def run_batch(plan: dict[str, Any], output: Path, manifest: Path) -> None:
             manifest,
             output,
             provider_factory=provider,
+            sandbox_image=sandbox_image,
             _expected=batch,
             _before_work=before_work,
         )
@@ -331,7 +453,8 @@ def main() -> None:
     freeze.add_argument("--commit", required=True)
     freeze.add_argument("--remaining-requests", type=int, required=True)
     freeze.add_argument("--remaining-tokens", type=int, required=True)
-    freeze.add_argument("--profile", choices=("gpt-low", "qwen"))
+    freeze.add_argument("--profile", choices=("gpt-low", "qwen", "paired"))
+    freeze.add_argument("--sandbox-image")
     freeze.add_argument("--selection", choices=("rational", "remaining"), default="rational")
     freeze.add_argument("--prior-quota", type=Path, action="append", default=[])
     live = actions.add_parser("run")
@@ -344,7 +467,17 @@ def main() -> None:
     if args.action == "prepare":
         settings = None
         prior = [_read(path) for path in args.prior_quota]
-        if args.profile:
+        if args.profile == "paired":
+            expect(args.sandbox_image is not None, "A pinned Python sandbox is required")
+            settings = {
+                "model": MODEL,
+                "effort": "low",
+                "cap": 5800,
+                "tasks": list(PHASE_TWO),
+                "phase_two": True,
+                "image": args.sandbox_image,
+            }
+        elif args.profile:
             source = _read(MANIFEST)
             tasks = [Path(g["task"]).parent.name for g in source["groups"]]
             gpt = args.profile == "gpt-low"
