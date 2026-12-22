@@ -90,7 +90,10 @@ def wire_payload(
                 expect(
                     body.get("response_format") == {"type": "json_object"}, "Expected analysis JSON"
                 )
-                expect(body["model"] == MODEL, "Strict analysis requires the supported Groq model")
+                expect(
+                    body["model"] in {MODEL, QWEN},
+                    "Strict analysis requires a supported Groq model",
+                )
                 body["response_format"] = ANALYSIS_FORMAT
                 prompt += (
                     "\nWrite separate, short, non-empty notes. Use at most 12 entries per list, "
@@ -208,6 +211,13 @@ def preflight(
             # Related inputs use the same schema; allow 230 extra tokens and scale
             # increases over the recorded rational payload size conservatively.
             estimate = 1828 + 230 + (max(0, len(wire) - 8412) + 2) // 3
+        if settings and repair and not paired and model == QWEN:
+            expect(
+                settings["estimated_wire_hash"] == bytes_hash(wire),
+                "Qwen token estimate must cover this exact wire body",
+            )
+            estimate = settings["estimated_input_tokens"]
+            expect(type(estimate) is int and estimate > 0, "Invalid Qwen input token estimate")
         expect(cap + estimate <= MINUTE_TOKENS, f"{task}: exceeds estimated TPM")
         label = gold[task]
         expect(
@@ -515,6 +525,8 @@ def main() -> None:
     )
     freeze.add_argument("--tasks", choices=tuple(PHASE_TWO), nargs="+")
     freeze.add_argument("--sandbox-image")
+    freeze.add_argument("--estimated-input-tokens", type=int)
+    freeze.add_argument("--estimated-wire-hash")
     freeze.add_argument("--selection", choices=("rational", "remaining"), default="rational")
     freeze.add_argument("--prior-quota", type=Path, action="append", default=[])
     live = actions.add_parser("run")
@@ -546,8 +558,7 @@ def main() -> None:
             )
             if not gpt:
                 expect(len(args.tasks) == 1, "Qwen fallback runs one work per plan")
-                if paired:
-                    expect(PHASE_TWO[args.tasks[0]] == "B-prime", "Qwen cannot run strict analysis")
+
             if paired and any(PHASE_TWO[task] == "B-prime" for task in args.tasks):
                 expect(args.sandbox_image is not None, "A pinned Python sandbox is required")
             settings = {
@@ -559,6 +570,16 @@ def main() -> None:
                 "image": args.sandbox_image,
                 "repair": True,
             }
+            if not paired:
+                expect(
+                    args.estimated_input_tokens is not None
+                    and args.estimated_wire_hash is not None,
+                    "Qwen direct fallback requires a conservative estimate bound to its wire body",
+                )
+                settings.update(
+                    estimated_input_tokens=args.estimated_input_tokens,
+                    estimated_wire_hash=args.estimated_wire_hash,
+                )
         elif args.profile:
             source = _read(MANIFEST)
             tasks = [Path(g["task"]).parent.name for g in source["groups"]]
