@@ -1,4 +1,4 @@
-"""Freeze and run the bounded direct and paired diagnostics for Issue #49."""
+"""Freeze and run bounded direct and paired diagnostics."""
 
 import argparse
 import os
@@ -31,6 +31,8 @@ MODEL = "openai/gpt-oss-20b"
 PHASE_THREE_MODEL = "openai/gpt-oss-120b"
 ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
 GOLD = ROOT / "gold.json"
+STRESS_ROOT = ROOT.parent / "stress-v1"
+STRESS_ORDER = tuple(f"work-{number:02}" for number in (4, 10, 3, 7, 5, 1, 11, 9, 6, 12, 2, 8))
 QWEN = "qwen/qwen3.8-27b"
 RETRY_REQUESTS = 8
 RETRY_OUTPUT = 46400
@@ -140,18 +142,24 @@ def selected_manifest(settings: dict[str, Any] | None) -> Iterator[Path]:
     if settings is None:
         yield MANIFEST
         return
-    source = _read(MANIFEST)
+    work_id = settings.get("stress_work")
+    path = STRESS_ROOT / "inputs/manifest.json" if work_id else MANIFEST
+    source = _read(path)
     tasks = set(settings["tasks"])
     source["groups"] = [
         group for group in source["groups"] if Path(group["task"]).parent.name in tasks
     ]
     expect(len(source["groups"]) == len(tasks), "Unknown or duplicate task")
+    if work_id:
+        (group,) = source["groups"]
+        group["solutions"] = [path for path in group["solutions"] if Path(path).stem == work_id]
+        expect(len(group["solutions"]) == 1, "Unknown or duplicate stress work")
     source["model"]["model"] = settings["model"]
     cap = settings["cap"]
     per_reply = cap
     if settings.get("phase_four") and settings.get("phase_two"):
         (task,) = settings["tasks"]
-        per_reply = cap // (3 if PHASE_THREE[task] == "B-prime" else 2)
+        per_reply = cap // (3 if work_id or PHASE_THREE[task] == "B-prime" else 2)
     source["model"]["max_output_tokens"] = per_reply
     phase_three = settings.get("phase_three", False)
     closing = settings.get("close_phase_three", False) or settings.get("phase_four", False)
@@ -162,7 +170,7 @@ def selected_manifest(settings: dict[str, Any] | None) -> Iterator[Path]:
             group["tool_budget"]["timeout_ms"] = 600000
         if settings.get("phase_two"):
             task = Path(group["task"]).parent.name
-            tools = (PHASE_THREE if phase_three else PHASE_TWO)[task] == "B-prime"
+            tools = bool(work_id) or (PHASE_THREE if phase_three else PHASE_TWO)[task] == "B-prime"
             rounds = 3 if closing and tools else 2
             group["tool_budget"].update(
                 max_rounds=rounds, max_tool_calls=rounds - 1 if tools else 0
@@ -177,7 +185,7 @@ def selected_manifest(settings: dict[str, Any] | None) -> Iterator[Path]:
     if rounds > 1 or phase_three:
         source["timeout_ms"] = 120000
     source["limits"] = {"max_calls": rounds * len(tasks), "max_output_tokens": cap * len(tasks)}
-    with tempfile.NamedTemporaryFile(dir=MANIFEST.parent, suffix=".json") as manifest:
+    with tempfile.NamedTemporaryFile(dir=path.parent, suffix=".json") as manifest:
         manifest.write(canonical_json(source).encode())
         manifest.flush()
         yield Path(manifest.name)
@@ -186,6 +194,8 @@ def selected_manifest(settings: dict[str, Any] | None) -> Iterator[Path]:
 def preflight(
     manifest: Path = MANIFEST,
     settings: dict[str, Any] | None = None,
+    *,
+    check_minute: bool = True,
 ) -> tuple[PreparedBatch, dict[str, Any]]:
     paired = bool(settings and settings.get("phase_two"))
     repair = bool(settings and settings.get("repair"))
@@ -194,7 +204,8 @@ def preflight(
     routes = PHASE_THREE if phase_three else PHASE_TWO
     sandbox = settings.get("image") if paired and settings else None
     batch = _prepare(manifest, PythonTool(sandbox) if sandbox else None, None)
-    gold = _read(GOLD)
+    work_id = settings.get("stress_work") if settings else None
+    gold = _read(gold_path(settings))
     model = settings["model"] if settings else MODEL
     cases = {}
     expect(
@@ -211,7 +222,7 @@ def preflight(
         stages = group.strategy.stages
         stage = stages[0]
         (work,) = group.works
-        delegate = paired and routes[task] == "B-prime"
+        delegate = paired and (bool(work_id) or routes[task] == "B-prime")
         expected_stages = (
             (("analysis", False), ("grading", False))
             if paired and not delegate
@@ -272,8 +283,12 @@ def preflight(
             )
             estimate = settings["estimated_input_tokens"]
             expect(type(estimate) is int and estimate > 0, "Invalid Qwen input token estimate")
-        expect(cap + estimate <= MINUTE_TOKENS, f"{task}: exceeds estimated TPM")
+        if check_minute:
+            expect(cap + estimate <= MINUTE_TOKENS, f"{task}: exceeds estimated TPM")
         label = gold[task]
+        if work_id:
+            expect(work.id == work_id, "Unexpected stress work")
+            label = label["works"][work_id]
         expect(
             set(label["levels"]) == {item.id for item in group.snapshot.rubric.criteria},
             f"{task}: gold and rubric differ",
@@ -286,7 +301,7 @@ def preflight(
         )
         cases[task] = {
             "submission": work.id,
-            "kind": label["kind"],
+            "kind": label["diagnostic"] if work_id else label["kind"],
             "criteria": [item.id for item in group.snapshot.rubric.criteria],
             "request_hash": hash_json(to_wire(request)),
             "payload_hash": bytes_hash(payload),
@@ -298,7 +313,7 @@ def preflight(
             cases[task]["wire_hash"] = bytes_hash(wire)
             cases[task]["estimated_input_tokens"] = estimate
         if paired:
-            cases[task]["strategy"] = routes[task]
+            cases[task]["strategy"] = "B-prime" if work_id else routes[task]
     expect(
         set(cases) == (set(settings["tasks"]) if settings else set(gold)),
         "Gold and scheduled population differ",
@@ -330,6 +345,10 @@ def reserve_after_success(case: dict[str, Any], next_reserve: int) -> int:
     requested: int = case["max_completion_tokens"]
     unknown_reserve: int = case["daily_reservation"]
     return max(unknown_reserve, estimated_input + requested + next_reserve)
+
+
+def gold_path(settings: dict[str, Any] | None) -> Path:
+    return STRESS_ROOT / "gold.json" if settings and settings.get("stress_work") else GOLD
 
 
 def prepare(
@@ -366,15 +385,19 @@ def prepare(
         batch, cases = preflight(manifest, settings)
     admitted_calls = 1 if phase_four else batch.max_calls
     expect(0 < admitted_calls <= daily["remaining_requests"] <= 100, "Insufficient daily requests")
-    expect(
-        sum(c["daily_reservation"] for c in cases.values()) <= daily["remaining_tokens"] <= 200000,
-        "Insufficient conservative daily token allowance",
-    )
+    # Stress plans describe possible routes. The shared meter admits only the next actual call.
+    if not (settings and settings.get("stress_work")):
+        expect(
+            sum(c["daily_reservation"] for c in cases.values())
+            <= daily["remaining_tokens"]
+            <= 200000,
+            "Insufficient conservative daily token allowance",
+        )
     plan: dict[str, Any] = {
         "commit": commit,
         "package": _package(),
         "manifest_hash": batch.manifest_hash,
-        "gold_hash": bytes_hash(GOLD.read_bytes()),
+        "gold_hash": bytes_hash(gold_path(settings).read_bytes()),
         "model": settings["model"] if settings else MODEL,
         "endpoint": ENDPOINT,
         "prompt_version": GRADING_PROMPT,
@@ -518,13 +541,14 @@ class PairedGroq(DiagnosticGroq):
     paired: bool = True
     closing: bool = False
     protected_daily: int = 0
+    stress: bool = False
 
     def complete(self, payload: bytes, *, timeout_ms: int) -> bytes:
         assert self.wire_file is not None and self.quota is not None
         messages = load_json(payload.decode("utf-8"))
         assert isinstance(messages, dict)
         routes = PHASE_THREE if self.phase_three else PHASE_TWO
-        delegate = self.paired and routes[self.task] == "B-prime"
+        delegate = self.paired and (self.stress or routes[self.task] == "B-prime")
         if not delegate:
             stage = "grading" if "tools" in messages else "analysis"
         else:
@@ -598,6 +622,18 @@ class PairedGroq(DiagnosticGroq):
 
         try:
             return self.quota.complete(send, wire, remaining)
+        except AdapterError:
+            if self.stress and sent_unix_ms is None:
+                _write(
+                    stem.with_suffix(".admission.json"),
+                    {
+                        "reason": self.quota.reason,
+                        "estimated_total_tokens": estimate,
+                        "daily_tokens_before_call": self.quota.tokens_left,
+                        "wire_hash": bytes_hash(wire),
+                    },
+                )
+            raise
         finally:
             pacing = {"wait_ms_before_quota": int(delay * 1000)}
             if self.phase_three and sent_unix_ms is not None:
@@ -635,7 +671,7 @@ def run_batch(
         )
     batch, cases = preflight(manifest, settings)
     expect(
-        (batch.manifest_hash, cases, bytes_hash(GOLD.read_bytes()))
+        (batch.manifest_hash, cases, bytes_hash(gold_path(settings).read_bytes()))
         == (plan["manifest_hash"], plan["cases"], plan["gold_hash"]),
         "Corpus or gold differs from the plan",
     )
@@ -674,6 +710,7 @@ def run_batch(
                 paired=paired,
                 closing=closing,
                 protected_daily=plan.get("protected_daily_tokens", 0),
+                stress=bool(settings.get("stress_work")),
             )
         return DiagnosticGroq(*common)
 
@@ -730,8 +767,11 @@ def run_batch(
 
 
 def summarize(plan: dict[str, Any], output: Path) -> dict[str, Any]:
-    gold = _read(GOLD)
-    expect(bytes_hash(GOLD.read_bytes()) == plan["gold_hash"], "Gold differs")
+    settings = plan.get("settings")
+    work_id = settings.get("stress_work") if settings else None
+    path = gold_path(settings)
+    gold = _read(path)
+    expect(bytes_hash(path.read_bytes()) == plan["gold_hash"], "Gold differs")
     index = _read(output / "index.json")
     expect(index["manifest_hash"] == plan["manifest_hash"], "Manifest differs")
     by_task = {item["task_id"]: item for item in index["results"]}
@@ -743,14 +783,16 @@ def summarize(plan: dict[str, Any], output: Path) -> dict[str, Any]:
         proposal = saved["analysis"].get("proposal", {}) if saved else {}
         decisions = {d["criterion_id"]: d for d in proposal.get("decisions", [])}
         levels = [decisions.get(cid, {}).get("level_id") for cid in case["criteria"]]
-        expected = [gold[task]["levels"][cid]["level"] for cid in case["criteria"]]
+        label = gold[task]["works"][work_id] if work_id else gold[task]
+        expected = [label["levels"][cid]["level"] for cid in case["criteria"]]
         scoring = saved.get("scoring") if saved else None
         rows.append(
             {
                 "task": task,
                 "kind": case["kind"],
                 "status": row["status"] if row else "missing",
-                "expected_total": gold[task]["total"],
+                "expected_total": label["total"],
+                **({"submission": work_id} if work_id else {}),
                 "total": scoring["total"] if scoring else None,
                 "expected_levels": expected,
                 "levels": levels,
@@ -763,17 +805,45 @@ def summarize(plan: dict[str, Any], output: Path) -> dict[str, Any]:
     return {"plan_id": plan["id"], "rows": rows, "quota": _read(output.with_suffix(".quota.json"))}
 
 
-def run_phase_four(output: Path, commit: str, image: str, daily: dict[str, int]) -> None:
+def run_phase_four(
+    output: Path,
+    commit: str,
+    image: str,
+    daily: dict[str, int],
+    *,
+    stress: bool = False,
+    works: list[str] | None = None,
+    prior_a: Path | None = None,
+) -> None:
     expect(not output.exists(), "Phase 4 already attempted")
     expect(
         _package()
         == _read(ROOT / "evidence/phase-three-closeout/rational-paired.plan.json")["package"],
         "Installed package differs from the previous 120B run",
     )
+    expect(not works or stress, "Addressed work selection requires stress-v1")
+    expect(not prior_a or (stress and works and len(works) == 1), "Select one work for --prior-a")
+    expect(0 < daily["remaining_requests"] <= 100, "Invalid daily request allowance")
+    expect(0 < daily["remaining_tokens"] <= 200000, "Invalid daily token allowance")
+    task_for = (
+        {
+            Path(solution).stem: Path(group["task"]).parent.name
+            for group in _read(STRESS_ROOT / "inputs/manifest.json")["groups"]
+            for solution in group["solutions"]
+        }
+        if stress
+        else {task: task for task in PHASE_FOUR_ORDER}
+    )
+    order = (
+        tuple(work for work in STRESS_ORDER if works is None or work in works)
+        if stress
+        else PHASE_FOUR_ORDER
+    )
     output.mkdir()
     plans = {}
-    for task in PHASE_FOUR_ORDER:
-        paired = PHASE_THREE[task]
+    for work in order:
+        task = task_for[work]
+        paired = "B-prime" if stress else PHASE_THREE[task]
         for arm in ("A", paired):
             settings = {
                 "phase_four": True,
@@ -785,32 +855,67 @@ def run_phase_four(output: Path, commit: str, image: str, daily: dict[str, int])
                 "cap": PHASE_FOUR_CAPS[arm],
                 "image": image if arm == "B-prime" else None,
             }
-            plans[task, arm] = prepare(output / f"{task}-{arm}.plan.json", commit, daily, settings)
+            if stress:
+                settings["stress_work"] = work
+                with selected_manifest(settings) as manifest:
+                    _, cases = preflight(manifest, settings, check_minute=False)
+                # Select the largest admissible cap from the actual first wire body.
+                rounds = 1 if arm == "A" else 3
+                first = cases[task]
+                per_reply = min(
+                    first["max_completion_tokens"],
+                    MINUTE_TOKENS - first["estimated_input_tokens"],
+                )
+                settings["cap"] = per_reply * rounds
+            plans[work, arm] = prepare(output / f"{work}-{arm}.plan.json", commit, daily, settings)
 
-    quota = _FreeQuota(daily, PHASE_FOUR_MAX_CALLS, PHASE_FOUR_MAX_OUTPUT, cache_aware=True)
-    records = {}
+    quota = _FreeQuota(
+        daily,
+        50 if stress else PHASE_FOUR_MAX_CALLS,
+        183600 if stress else PHASE_FOUR_MAX_OUTPUT,
+        cache_aware=True,
+    )
+    records: dict[str, Any] = {}
     started = time.monotonic()
     try:
-        for task in PHASE_FOUR_ORDER:
+        for work in order:
             if quota.reason:
                 break
-            route = PHASE_THREE[task]
-            records[task] = {"paired_route": route, "paired_status": "A_not_complete"}
+            route = "B-prime" if stress else PHASE_THREE[work]
+            record: dict[str, Any] = {"paired_route": route, "paired_status": "A_not_complete"}
+            records[work] = record
             for arm in ("A", route):
-                plan = plans[task, arm]
-                attempt = output / f"{task}-{arm}"
-                run(plan, plan["id"], attempt, shared_quota=quota)
-                summary = summarize(plan, attempt)
-                _write(attempt.with_suffix(".summary.json"), summary)
+                plan = plans[work, arm]
+                attempt = output / f"{work}-{arm}"
+                if prior_a and arm == "A":
+                    prior_plan = _read(prior_a.with_name(f"{work}-A.plan.json"))
+                    summary = _read(prior_a)
+                    (case,) = plan["cases"].values()
+                    expect(
+                        summary["plan_id"] == prior_plan["id"]
+                        and prior_plan["cases"] == plan["cases"]
+                        and prior_plan["gold_hash"] == plan["gold_hash"]
+                        and prior_plan["package"] == plan["package"]
+                        and prior_plan["settings"] == plan["settings"]
+                        and case["submission"] == work,
+                        "Previous A does not identify this frozen request",
+                    )
+                    record["prior_a_plan_id"] = summary["plan_id"]
+                else:
+                    run(plan, plan["id"], attempt, shared_quota=quota)
+                    summary = summarize(plan, attempt)
+                    _write(attempt.with_suffix(".summary.json"), summary)
                 (row,) = summary["rows"]
-                records[task][arm] = row
+                record[arm] = row
+                if stress:
+                    record[f"{arm}_sent"] = len(summary["quota"]["attempts"])
                 if arm == "A":
                     if row["status"] != "complete":
                         break
                     if row["levels"] == row["expected_levels"]:
-                        records[task]["paired_status"] = "A_matches_gold"
+                        record["paired_status"] = "A_matches_gold"
                         break
-                    records[task]["paired_status"] = "stopped" if quota.reason else "attempted"
+                    record["paired_status"] = "stopped" if quota.reason else "attempted"
                     if quota.reason:
                         break
     finally:
@@ -818,7 +923,7 @@ def run_phase_four(output: Path, commit: str, image: str, daily: dict[str, int])
             output / "experiment.json",
             {
                 "commit": commit,
-                "order": list(PHASE_FOUR_ORDER),
+                "order": list(order),
                 "caps": PHASE_FOUR_CAPS,
                 "initial_daily": daily,
                 "wall_ms": int((time.monotonic() - started) * 1000),
@@ -838,6 +943,9 @@ def main() -> None:
     phase_four.add_argument("--remaining-requests", type=int, required=True)
     phase_four.add_argument("--remaining-tokens", type=int, required=True)
     phase_four.add_argument("--output", type=Path, required=True)
+    phase_four.add_argument("--stress-v1", action="store_true")
+    phase_four.add_argument("--work", choices=STRESS_ORDER, nargs="+")
+    phase_four.add_argument("--prior-a", type=Path)
     freeze = actions.add_parser("prepare")
     freeze.add_argument("--commit", required=True)
     freeze.add_argument("--remaining-requests", type=int, required=True)
@@ -879,6 +987,9 @@ def main() -> None:
                 "remaining_requests": args.remaining_requests,
                 "remaining_tokens": args.remaining_tokens,
             },
+            stress=args.stress_v1,
+            works=args.work,
+            prior_a=args.prior_a,
         )
         return
     if args.plan is None:
