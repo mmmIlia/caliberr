@@ -16,6 +16,7 @@ from typing import Any
 from urllib.parse import urlsplit
 from uuid import uuid4
 
+from caliberr._prompts import prompt_text
 from caliberr.codec import InvalidContract, JSONValue, canonical_json, hash_json, load_json, to_wire
 from caliberr.diagnostics import _read, _write
 from caliberr.direct import (
@@ -37,6 +38,7 @@ from caliberr.stage_definitions import (
     CRITERION_GRADING_PROMPT,
     GRADING_PROMPT,
     RECOVERABLE_GRADING_PROMPT,
+    RUBRIC_GRADING_PROMPT,
     SESSION_GRADING_PROMPT,
     STRICT_CONTENT_GRADING_PROMPT,
     SUBMIT_EVALUATION,
@@ -296,7 +298,9 @@ def preflight(
         CRITERION_GRADING_PROMPT
         if configured
         else SESSION_GRADING_PROMPT
-        if settings and settings.get("python_scope") == "evaluation"
+        if settings
+        and settings.get("python_scope") == "evaluation"
+        and not settings.get("gemini", {}).get("prompt_pilot")
         else native["grading_version"]
         if native
         else qwen.get("grading_version", STRICT_CONTENT_GRADING_PROMPT)
@@ -584,7 +588,7 @@ def prepare(
                 prompt_version=CRITERION_GRADING_PROMPT
                 if settings.get("criterion_stages")
                 else SESSION_GRADING_PROMPT
-                if settings.get("python_scope") == "evaluation"
+                if settings.get("python_scope") == "evaluation" and not config.get("prompt_pilot")
                 else config.get("grading_version", STRICT_CONTENT_GRADING_PROMPT),
                 limits_per_minute={
                     "requests": config["rpm"],
@@ -2130,6 +2134,83 @@ def _comparable_witness_wire(wire: bytes) -> dict[str, Any]:
     return body
 
 
+def _comparable_grading_wire(
+    wire: bytes, *, compare_model: bool = False, compare_prompt: bool = False
+) -> dict[str, Any]:
+    body = load_json(wire.decode())
+    assert isinstance(body, dict)
+    contents = body["contents"]
+    assert isinstance(contents, list)
+    (user,) = contents
+    assert isinstance(user, dict) and isinstance(user["parts"], list)
+    original, reference = user["parts"]
+    assert isinstance(original, dict) and isinstance(original["text"], str)
+    assert isinstance(reference, dict) and isinstance(reference["text"], str)
+    request = load_json(original["text"])
+    context = load_json(reference["text"])
+    assert (
+        isinstance(request, dict)
+        and isinstance(context, dict)
+        and isinstance(request["plan"], dict)
+    )
+    plan = request["plan"]
+    model = plan["model"]
+    assert isinstance(model, dict)
+    expect(
+        context == {"kind": "reference_materials", "context_hash": plan["id"], "materials": []},
+        "Prompt comparison requires the unmodified original work and empty reference materials",
+    )
+    del plan["hash"]
+    if compare_model:
+        del model["model"]
+    if compare_prompt:
+        del model["prompt_version"], body["systemInstruction"]
+        generation = body["generationConfig"]
+        assert isinstance(generation, dict)
+        if "tools" in body:
+            expect(
+                body.pop("toolConfig") == {"functionCallingConfig": {"mode": "AUTO"}},
+                "Expected native tool auto mode",
+            )
+            declarations = body.pop("tools")
+            assert isinstance(declarations, list)
+            (registry,) = declarations
+            assert isinstance(registry, dict) and isinstance(registry["functionDeclarations"], list)
+            (tool,) = registry["functionDeclarations"]
+            expect(
+                isinstance(tool, dict) and tool["name"] == "python_execute",
+                "Expected one Python tool",
+            )
+        else:
+            expect(
+                generation.pop("responseMimeType") == "application/json"
+                and generation.pop("responseJsonSchema") == SUBMIT_EVALUATION.parameters,
+                "Expected strict JSON grading schema",
+            )
+    original["text"] = canonical_json(request)
+    return body
+
+
+def _prompt_pilot_selection(
+    order: tuple[str, ...], rows: dict[str, Any], max_errors: int
+) -> tuple[list[str], str | None]:
+    wrong: list[str] = []
+    correct: list[str] = []
+    for work in order:
+        row = rows[f"{work}-A"]
+        if row["status"] == "complete" and row["total"] is not None and None not in row["levels"]:
+            (correct if row["levels"] == row["expected_levels"] else wrong).append(work)
+    if not wrong:
+        return [], None
+    distinct = list(dict.fromkeys(rows[f"{work}-A"]["task"] for work in wrong))
+    selected = [
+        next(work for work in wrong if rows[f"{work}-A"]["task"] == task)
+        for task in distinct[:max_errors]
+    ]
+    selected.extend([work for work in wrong if work not in selected][: max_errors - len(selected)])
+    return selected, correct[0] if correct else None
+
+
 def run_native_gemini(
     output: Path,
     commit: str,
@@ -2142,9 +2223,13 @@ def run_native_gemini(
 ) -> None:
     criterion_pilot = profile.get("criterion_pilot")
     direct_pilot = profile.get("direct_pilot")
+    prompt_pilot = profile.get("prompt_pilot")
     expect(
-        not (criterion_pilot and direct_pilot)
-        and (not (criterion_pilot or direct_pilot) or (baseline is None and resume_from is None))
+        sum(map(bool, (criterion_pilot, direct_pilot, prompt_pilot))) <= 1
+        and (
+            not (criterion_pilot or direct_pilot or prompt_pilot)
+            or (baseline is None and resume_from is None)
+        )
         and (image is None) == bool(direct_pilot),
         "Choose a fresh native pilot and a Docker image only for the tool routes",
     )
@@ -2214,7 +2299,7 @@ def run_native_gemini(
     def route_plan(
         work: str, arm: str, runtime: str | None, wire_capture: dict[str, bytes] | None = None
     ) -> dict[str, Any]:
-        paired = arm != "A" and not direct_pilot
+        paired = (arm == "B-plus" if prompt_pilot else arm != "A") and not direct_pilot
         settings = {
             "phase_four": True,
             "phase_three": True,
@@ -2227,8 +2312,10 @@ def run_native_gemini(
             "stress_work": work,
             "gemini": profile,
         }
-        if arm == "B-session":
+        if arm == "B-session" or (prompt_pilot and paired):
             settings["python_scope"] = "evaluation"
+        if prompt_pilot and arm != "A":
+            settings["gemini"] = {**profile, "grading_version": prompt_pilot["grading_version"]}
         if criterion_pilot:
             settings["phase_two"] = False
             settings["cap"] = 3 * profile["output_per_round"]
@@ -2245,7 +2332,49 @@ def run_native_gemini(
 
     first_records: dict[str, Any] = {}
     supplement: list[tuple[str, str]] = []
-    if direct_pilot:
+    baseline_wire: dict[str, bytes] = {}
+    followup: dict[str, Any] | None = None
+    capture: dict[str, bytes]
+    if prompt_pilot:
+        order = STRESS_ORDER
+        expect(
+            profile["effort"] == "medium"
+            and profile["output_per_round"] == 8192
+            and profile["http_timeout_ms"] == 120000
+            and 12 <= remaining_daily <= profile["max_sends"] == profile["max_rounds"] <= 28
+            and prompt_pilot["grading_version"] == RUBRIC_GRADING_PROMPT
+            and prompt_pilot["max_errors"] == 3,
+            "Invalid bounded prompt comparison profile",
+        )
+        historical = ROOT / "evidence" / prompt_pilot["baseline"]
+        for work in order:
+            name = f"{work}-A"
+            saved = _read(historical / f"{name}.plan.json")
+            expect(
+                saved["model"] == prompt_pilot["historical_model"]
+                and saved["endpoint"] != profile["endpoint"],
+                "Expected historical baseline model",
+            )
+            first = (
+                historical / f"{name}/group-01/work-01/grading/exchange-01.wire.json"
+            ).read_bytes()
+            expect(
+                bytes_hash(first) == next(iter(saved["cases"].values()))["wire_hash"],
+                "Historical baseline wire differs",
+            )
+            capture = {}
+            plan = route_plan(work, "A", None, capture)
+            (wire,) = capture.values()
+            expect(
+                _comparable_grading_wire(first, compare_model=True)
+                == _comparable_grading_wire(wire, compare_model=True)
+                and plan["max_calls"] == 1
+                and plan["max_requested_output_tokens"] == 8192,
+                f"{name}: expected only a model change",
+            )
+            baseline_wire[work] = wire
+            plans[name] = plan
+    elif direct_pilot:
         order = tuple(direct_pilot["works"])
         variants = direct_pilot["arms"]
         names = tuple(variants)
@@ -2271,7 +2400,7 @@ def run_native_gemini(
             expect(first, f"Missing historical direct wire: {work}")
             rotation = index % len(names)
             for arm in (*names[rotation:], *names[:rotation]):
-                capture: dict[str, bytes] = {}
+                capture = {}
                 plan = route_plan(work, arm, None, capture)
                 (wire,) = capture.values()
                 if arm == "D0":
@@ -2406,7 +2535,22 @@ def run_native_gemini(
         "pilot_order": list(pilot),
         "corpus_order": list(STRESS_ORDER),
         "plans": {name: plan["id"] for name, plan in plans.items()},
-        **({"route_order": list(plans)} if criterion_pilot or direct_pilot else {}),
+        **({"route_order": list(plans)} if criterion_pilot or direct_pilot or prompt_pilot else {}),
+        **(
+            {
+                "selection_rule": "up_to_three_incorrect_A_distinct_tasks_first_then_first_exact_A",
+                "prompt_hashes": {
+                    name: bytes_hash(prompt_text(name).encode())
+                    for name in (
+                        RECOVERABLE_GRADING_PROMPT,
+                        RUBRIC_GRADING_PROMPT,
+                        RUBRIC_GRADING_PROMPT + "-python",
+                    )
+                },
+            }
+            if prompt_pilot
+            else {}
+        ),
         **(
             {
                 "baseline_plan": original["id"],
@@ -2526,11 +2670,54 @@ def run_native_gemini(
         return False
 
     try:
-        if checkpoint is not None or criterion_pilot or direct_pilot:
+        if checkpoint is not None or criterion_pilot or direct_pilot or prompt_pilot:
             for name in plans:
                 run_route(name)
                 if quota.reason:
                     break
+            if prompt_pilot and not quota.reason:
+                errors, control = _prompt_pilot_selection(order, rows, prompt_pilot["max_errors"])
+                second: dict[str, Any] = {}
+                chosen = [*errors, *([control] if control else [])]
+                for index, work in enumerate(chosen):
+                    sequence = ("A-plus", "B-plus") if index % 2 == 0 else ("B-plus", "A-plus")
+                    for arm in sequence:
+                        capture = {}
+                        tool_route = arm == "B-plus"
+                        plan = route_plan(work, arm, image if tool_route else None, capture)
+                        (wire,) = capture.values()
+                        expect(
+                            _comparable_grading_wire(wire, compare_prompt=True)
+                            == _comparable_grading_wire(baseline_wire[work], compare_prompt=True)
+                            and plan["max_calls"] == (3 if tool_route else 1)
+                            and plan["max_requested_output_tokens"] == 8192 * plan["max_calls"],
+                            f"{work}-{arm}: unexpected prompt comparison input",
+                        )
+                        second[f"{work}-{arm}"] = plan
+                remaining = min(quota.calls_left, quota.daily_left)
+                needed = sum(plan["max_calls"] for plan in second.values())
+                followup = {
+                    "baseline_plan": frozen["id"],
+                    "selected_errors": errors,
+                    "control": control,
+                    "route_order": list(second),
+                    "plans": {name: plan["id"] for name, plan in second.items()},
+                    "required_sends": needed,
+                    "available_sends": remaining,
+                    "status": "no_errors"
+                    if not errors
+                    else "pending_quota"
+                    if needed > remaining
+                    else "admitted",
+                }
+                followup["id"] = hash_json(followup)
+                _write(output / "followup.plan.json", followup)
+                plans.update(second)
+                if followup["status"] == "admitted":
+                    for name in second:
+                        run_route(name)
+                        if quota.reason:
+                            break
         elif original is not None:
             for work, arm in supplement:
                 name = f"{work}-{arm}"
@@ -2572,6 +2759,7 @@ def run_native_gemini(
                 "cases": rows,
                 "statuses": statuses,
                 "pilot_review": gate,
+                **({"followup": followup} if prompt_pilot else {}),
                 **(
                     {
                         "prior_attempts": previous_sends,

@@ -62,6 +62,7 @@ from .stage_definitions import (
     CONTENT_GRADING_VERSIONS,
     CRITERION_GRADING_PROMPT,
     RECOVERABLE_GRADING_PROMPT,
+    RUBRIC_GRADING_PROMPT,
     SESSION_GRADING_PROMPT,
     SUBMIT_EVALUATION,
 )
@@ -606,7 +607,7 @@ def _load_manifest(
                 if item["analysis_contract"] != "criterion-analysis-1":
                     raise InvalidContract("/groups/analysis_contract")
                 group_prompt = CRITERION_GRADING_PROMPT
-            elif session:
+            elif session and group_prompt != RUBRIC_GRADING_PROMPT:
                 configured_stages = item["stages"]
                 grading_uses_tools = (
                     isinstance(configured_stages, list)

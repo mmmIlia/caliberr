@@ -1,0 +1,21 @@
+{
+  "wire_protocol": "generateContent",
+  "model": "gemini-3.8-flash",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+  "effort": "medium",
+  "grading_version": "file-grading-5",
+  "rpm": 5,
+  "input_tpm": 250000,
+  "rpd": 20,
+  "max_rounds": 28,
+  "max_sends": 28,
+  "output_per_round": 8192,
+  "http_timeout_ms": 120000,
+  "dialogue_timeout_ms": 480000,
+  "prompt_pilot": {
+    "baseline": "issue-55-gemini-native-v1",
+    "historical_model": "gemini-3.5-flash-lite",
+    "grading_version": "file-grading-8",
+    "max_errors": 3
+  }
+}
