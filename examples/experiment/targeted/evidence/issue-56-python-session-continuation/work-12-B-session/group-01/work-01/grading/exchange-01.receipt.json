@@ -1,0 +1,32 @@
+{
+  "route": "work-12-B-session",
+  "round": 1,
+  "send": 1,
+  "transport": "curl_http1_1_generateContent",
+  "status": "ok",
+  "sent_unix_ms": 1797985461810,
+  "wire_hash": "sha256:0270f463868281582192b4909d4c824219cb082a6abe4c11f58a2e774837fe7c",
+  "input_accounted": 2498,
+  "requested": 8192,
+  "timeout_ms": 118536,
+  "curl": {
+    "exit_code": 0,
+    "http_status": 200,
+    "dns_us": 2700,
+    "connect_us": 3039,
+    "tls_us": 193165,
+    "first_byte_us": 2502316,
+    "total_us": 2502560
+  },
+  "http_status": 200,
+  "native_response_hash": "sha256:acf867c658c687f0f4393d4ab0f29548ccdf634afe38c664afd7ca2748d0bc25",
+  "finish_reason": "STOP",
+  "model_version": "gemini-3.5-flash-lite",
+  "usage": {
+    "promptTokenCount": 2498,
+    "candidatesTokenCount": 605,
+    "totalTokenCount": 3103
+  },
+  "normalized_response_hash": "sha256:104b4992f4dc31eafafe1990162e1150dd5f432026c1f986392537bb55aac23f",
+  "transport_ms": 2513
+}

@@ -1,0 +1,72 @@
+{
+  "commit": "cdc7ece7a2ffd4067189738a5da75edf96cb80fe",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:98c329c52d631c3273dcfb1107ee7b07443aa8ec9fe3986ed626f60e0caa890a"
+  },
+  "manifest_hash": "sha256:b9806f6bfdcd44a295bb9cf66de430dbb976b36cb8f5cce96c7cd511937141a5",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  "prompt_version": "file-grading-5",
+  "max_calls": 1,
+  "max_requested_output_tokens": 8192,
+  "limits_per_minute": {
+    "requests": 15,
+    "input_tokens": 250000
+  },
+  "cases": {
+    "taylor": {
+      "submission": "work-04",
+      "kind": "В обращении косинуса потерян один смешанный член при восьмой степени. Последующие вычисления согласованы с этим коэффициентом.",
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "request_hash": "sha256:a79bcbf3cf9dffd2fd10fe08e8fc92567229df8431ff9f0b4c375535681b74b5",
+      "payload_hash": "sha256:e26148eec3d3134a9373cf1be123e0d5021a9af0512dc3036a5ebf66228e512e",
+      "payload_bytes": 10075,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:26ae973d5526f22ee5931fb1b19a851092f4437608ef1fe915d3e9c7692e5140",
+      "estimated_input_tokens": 10784,
+      "prompt_hash": "sha256:48d5fd4b8aef6bc462c70d403df0377f1fd04bc748c63eedb34d9015b947e82a",
+      "rubric_hash": "sha256:f25ac7db1f9199fcaa05efeb2694c2373c0759d2b815659efd5127ffa47a0691",
+      "submission_hash": "sha256:5cd6e5cb16919ba644869faf8021375642702dd5d38730c68f40d027202320f5"
+    }
+  },
+  "min_request_spacing_ms": 4050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "taylor"
+    ],
+    "cap": 8192,
+    "image": null,
+    "stress_work": "work-04",
+    "gemini": {
+      "wire_protocol": "generateContent",
+      "model": "gemini-3.5-flash-lite",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "effort": "medium",
+      "grading_version": "file-grading-5",
+      "rpm": 15,
+      "input_tpm": 250000,
+      "rpd": 500,
+      "max_rounds": 48,
+      "max_sends": 60,
+      "output_per_round": 8192,
+      "http_timeout_ms": 120000,
+      "dialogue_timeout_ms": 480000
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:efc22fdf678d498a93aafdb586024dbe858a7e6bed8dd293238bf00dfa5a2c4f"
+}

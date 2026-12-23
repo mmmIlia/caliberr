@@ -1,0 +1,73 @@
+{
+  "commit": "cdc7ece7a2ffd4067189738a5da75edf96cb80fe",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:98c329c52d631c3273dcfb1107ee7b07443aa8ec9fe3986ed626f60e0caa890a"
+  },
+  "manifest_hash": "sha256:2f8d3e87cf64d90a9175374099665b7d1a55a10a815a52c8cb5b919f06929584",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  "prompt_version": "file-grading-5",
+  "max_calls": 3,
+  "max_requested_output_tokens": 24576,
+  "limits_per_minute": {
+    "requests": 15,
+    "input_tokens": 250000
+  },
+  "cases": {
+    "euler": {
+      "submission": "work-10",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "request_hash": "sha256:3aebc92bd8d96333c65d25e3ee46d412cd995ac0ade62dbcbacfbb11c75d8aa1",
+      "payload_hash": "sha256:002d1d0b7e01a33d3f6031a0cd3f439e95485a026d00f33e6511ce327247716d",
+      "payload_bytes": 11162,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:fc44fd9e21f470ac969e06aea33d303cae2e73759031893c929b1fc354ecdd94",
+      "estimated_input_tokens": 11488,
+      "prompt_hash": "sha256:980a0a0ba73db0e6d50ea2c83afaaeaa0b4637c9258ae45d1af25176add062e1",
+      "rubric_hash": "sha256:1e2d62b027a73a81fd4caee7cbb6a0de0e3c33fef6ce09dd4fdb3f32e9dbc369",
+      "submission_hash": "sha256:b2d9d9d84bb52e9b54875e6c28d2b0d220f7c5fe575ecf0917386df876225715",
+      "strategy": "B-prime"
+    }
+  },
+  "min_request_spacing_ms": 4050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": true,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "euler"
+    ],
+    "cap": 24576,
+    "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+    "stress_work": "work-10",
+    "gemini": {
+      "wire_protocol": "generateContent",
+      "model": "gemini-3.5-flash-lite",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "effort": "medium",
+      "grading_version": "file-grading-5",
+      "rpm": 15,
+      "input_tpm": 250000,
+      "rpd": 500,
+      "max_rounds": 48,
+      "max_sends": 60,
+      "output_per_round": 8192,
+      "http_timeout_ms": 120000,
+      "dialogue_timeout_ms": 480000
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:8661a255cbf67c11e732369a71f8b9d6847d1f0462dc6b620618d822272e133e"
+}

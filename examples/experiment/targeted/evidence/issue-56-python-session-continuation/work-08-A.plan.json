@@ -1,0 +1,72 @@
+{
+  "commit": "cdc7ece7a2ffd4067189738a5da75edf96cb80fe",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:98c329c52d631c3273dcfb1107ee7b07443aa8ec9fe3986ed626f60e0caa890a"
+  },
+  "manifest_hash": "sha256:f6be16779613a5618c377765c56010378d2000965f94f2ce95fe79f145fc3d4c",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  "prompt_version": "file-grading-5",
+  "max_calls": 1,
+  "max_requested_output_tokens": 8192,
+  "limits_per_minute": {
+    "requests": 15,
+    "input_tokens": 250000
+  },
+  "cases": {
+    "extrema": {
+      "submission": "work-08",
+      "kind": "Правильное точное сравнение с рациональной оценкой логарифма.",
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "request_hash": "sha256:0ff8d87a15c6e2c60d90eef2332774f5bb608362cf0e78ad8fa993a54b503867",
+      "payload_hash": "sha256:9c2ec2f312de1397e3c023258fb1c36a7dfbc45eadd6f23fe6074723d483c9bf",
+      "payload_bytes": 9905,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:4f977784e263fd3e90e49840947f346df8086948595ac2e0b9a0386336b09979",
+      "estimated_input_tokens": 10614,
+      "prompt_hash": "sha256:48d5fd4b8aef6bc462c70d403df0377f1fd04bc748c63eedb34d9015b947e82a",
+      "rubric_hash": "sha256:165ea3f72ea56a0083715e8cfa7697408c0be278a4f3a15ceba71737a9c9390f",
+      "submission_hash": "sha256:bcdfc6d04c361e44743a0a4adf6d2969bab890aa12dd44848489c77d01b4b582"
+    }
+  },
+  "min_request_spacing_ms": 4050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "extrema"
+    ],
+    "cap": 8192,
+    "image": null,
+    "stress_work": "work-08",
+    "gemini": {
+      "wire_protocol": "generateContent",
+      "model": "gemini-3.5-flash-lite",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "effort": "medium",
+      "grading_version": "file-grading-5",
+      "rpm": 15,
+      "input_tpm": 250000,
+      "rpd": 500,
+      "max_rounds": 48,
+      "max_sends": 60,
+      "output_per_round": 8192,
+      "http_timeout_ms": 120000,
+      "dialogue_timeout_ms": 480000
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:aec8e84da09134b36c086e4867b0f1dc0be0558c9fb313ddd0d5588eaf772305"
+}

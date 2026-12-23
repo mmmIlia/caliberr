@@ -1,0 +1,139 @@
+{
+  "plan_id": "sha256:049766333ca851ffeb1453191ee3f707affcd6b70580a6e06e701ea7e2d18846",
+  "rows": [
+    {
+      "task": "taylor",
+      "kind": "Перевёрнут знак старшего коэффициента тангенса и пропущен член порядка восемь обратного знаменателя. Их вклады смешиваются в девятом коэффициенте G.",
+      "status": "technical_failure",
+      "expected_total": "3",
+      "submission": "work-05",
+      "total": null,
+      "expected_levels": [
+        "part",
+        "part",
+        "zero",
+        "part"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_error",
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:049766333ca851ffeb1453191ee3f707affcd6b70580a6e06e701ea7e2d18846",
+    "wall_ms": 10850,
+    "finished_unix": 1797985414,
+    "attempts": [
+      {
+        "route": "work-05-B-session",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797985402324,
+        "wire_hash": "sha256:7b4c6e1f0fd21e5ca98f1788c58013ff0c08d916a986190bb9ede5cde82a568b",
+        "input_accounted": 2807,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 67132,
+          "connect_us": 67409,
+          "tls_us": 249819,
+          "first_byte_us": 5427139,
+          "total_us": 5427631
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:e85b907887bd75606628c9ca1006805f498e4740c5e0e716bd84c2341ee3e0ea",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2807,
+          "candidatesTokenCount": 406,
+          "totalTokenCount": 3213
+        },
+        "normalized_response_hash": "sha256:d3129fcf77b73612d4623d9cadb26c897b79eb0afaa6c1059e7c2294373525fe",
+        "transport_ms": 5453
+      },
+      {
+        "route": "work-05-B-session",
+        "round": 2,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797985408440,
+        "wire_hash": "sha256:6039cf6acddc17863b3582cf165c96016cfa49083365152069a062feaf51a1e1",
+        "input_accounted": 3689,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 2161,
+          "connect_us": 2481,
+          "tls_us": 189802,
+          "first_byte_us": 1382259,
+          "total_us": 1382536
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:df41858918d6587595e1d1a46aaea9796ec003b3c9abbb154aa5eb8ee366f414",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 3689,
+          "candidatesTokenCount": 266,
+          "totalTokenCount": 3955
+        },
+        "normalized_response_hash": "sha256:2da5b391c85eb28dfd26d7b7de4c150dbba4a26167504e00b42d857f103693a4",
+        "transport_ms": 1395
+      },
+      {
+        "route": "work-05-B-session",
+        "round": 3,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "http_503",
+        "sent_unix_ms": 1797985412495,
+        "wire_hash": "sha256:adf5c1409a4f6566b4c084d47e48e7ee16913d20ab9fa4ea910cbf368bf739d5",
+        "input_accounted": 15476,
+        "requested": 8192,
+        "timeout_ms": 117361,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 503,
+          "dns_us": 4682,
+          "connect_us": 5311,
+          "tls_us": 142917,
+          "first_byte_us": 552259,
+          "total_us": 552663
+        },
+        "http_status": 503,
+        "native_response_hash": "sha256:01f5c7d4e4d8ec06c8098777e731b3d552ba518feb02b681f6c569edcd9c6f6d",
+        "transport_ms": 576
+      }
+    ],
+    "wait_ms": 2636,
+    "stop_reason": null,
+    "remaining_requests": 21,
+    "remaining_daily_requests": 21,
+    "logical_rounds": 20
+  }
+}

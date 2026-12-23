@@ -1,0 +1,147 @@
+{
+  "plan_id": "sha256:055d5384eb36164907676950c92cf00ee945e825d994cccbc554fbe270416dfd",
+  "rows": [
+    {
+      "task": "taylor",
+      "kind": "Правильная композиция через производную логарифма, коэффициентное деление и точное чётное произведение.",
+      "status": "complete",
+      "expected_total": "8",
+      "submission": "work-06",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "rationales": [
+        "The student correctly derives the Taylor series expansion of log(1 + sin t) up to degree 9 using standard methods (secant, tangent expansion and integration), matching all coefficients.",
+        "The student correctly computes the series for B(t) and obtains the exact coefficients for G(t) up to degree 9.",
+        "The student correctly identifies the even part and odd part combination, isolates the coefficient of t^10 in G(t)G(-t), and computes the exact limit value (-13424/2835).",
+        "The student justifies the neighborhood of real validity (|t| < pi/4 where 1 + sin t > 0) and properly accounts for the remainder and asymptotic behavior after division by t^10."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:055d5384eb36164907676950c92cf00ee945e825d994cccbc554fbe270416dfd",
+    "wall_ms": 12878,
+    "finished_unix": 1797985461,
+    "attempts": [
+      {
+        "route": "work-06-B-session",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797985449652,
+        "wire_hash": "sha256:fa34cbb13a4e76c8915b2f3569c9a94ee217e5e1b0b25d600fc6024aed532604",
+        "input_accounted": 3117,
+        "requested": 8192,
+        "timeout_ms": 117789,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 2163,
+          "connect_us": 2445,
+          "tls_us": 289822,
+          "first_byte_us": 1986509,
+          "total_us": 1989056
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:2d2be1b89417b21cc6c8474447ecd4b8d174385205edf5e030f1eda1fdf1a5f5",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 3117,
+          "candidatesTokenCount": 508,
+          "totalTokenCount": 3625
+        },
+        "normalized_response_hash": "sha256:c3f9054b1362f0c429f38c69641744c58dd22b76dd0298f081bea24d3dc3c5f7",
+        "transport_ms": 2001
+      },
+      {
+        "route": "work-06-B-session",
+        "round": 2,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797985453703,
+        "wire_hash": "sha256:e463108281d208b239da7859acaecc832c032deb63a6f5d16370b74d3af91d0e",
+        "input_accounted": 4426,
+        "requested": 8192,
+        "timeout_ms": 119127,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 3104,
+          "connect_us": 3362,
+          "tls_us": 156630,
+          "first_byte_us": 1813267,
+          "total_us": 1813526
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:75c7759eb8afc8a5b3e4541e5cdaf5076a5bf73e82c1b58a2bbb6e9d66c3e827",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 4426,
+          "candidatesTokenCount": 466,
+          "totalTokenCount": 4892
+        },
+        "normalized_response_hash": "sha256:56f55fc0397b8838f17a9c099d94f3b73ed78d7c3355c7f6ebdcc842054e34e4",
+        "transport_ms": 1835
+      },
+      {
+        "route": "work-06-B-session",
+        "round": 3,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797985457758,
+        "wire_hash": "sha256:a501aceecfc09c15661498be69aeee5cd30e78c26ff7332b5df177a0f2cc2897",
+        "input_accounted": 4895,
+        "requested": 8192,
+        "timeout_ms": 117790,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 3498,
+          "connect_us": 3921,
+          "tls_us": 137137,
+          "first_byte_us": 2336397,
+          "total_us": 2337149
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:c139d91e9a98b5b66b5a0198a2b6587a95ebf0524a774aa99276da9de9f2d228",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 4895,
+          "candidatesTokenCount": 252,
+          "totalTokenCount": 5147
+        },
+        "normalized_response_hash": "sha256:b4c51bf97dd1c7564a65d31ab12c3282db321defa79e122219dc119914e1966d",
+        "transport_ms": 2362
+      }
+    ],
+    "wait_ms": 5291,
+    "stop_reason": null,
+    "remaining_requests": 10,
+    "remaining_daily_requests": 10,
+    "logical_rounds": 31
+  }
+}

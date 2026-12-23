@@ -1,0 +1,77 @@
+{
+  "commit": "cdc7ece7a2ffd4067189738a5da75edf96cb80fe",
+  "experiment": "ad6f3b96a0a94e6297ac51be92dd6fc6",
+  "profile": {
+    "wire_protocol": "generateContent",
+    "model": "gemini-3.5-flash-lite",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+    "effort": "medium",
+    "grading_version": "file-grading-5",
+    "rpm": 15,
+    "input_tpm": 250000,
+    "rpd": 500,
+    "max_rounds": 48,
+    "max_sends": 60,
+    "output_per_round": 8192,
+    "http_timeout_ms": 120000,
+    "dialogue_timeout_ms": 480000
+  },
+  "remaining_daily_at_start": 24,
+  "pilot_order": [
+    "work-10",
+    "work-07"
+  ],
+  "corpus_order": [
+    "work-04",
+    "work-10",
+    "work-03",
+    "work-07",
+    "work-05",
+    "work-01",
+    "work-11",
+    "work-09",
+    "work-06",
+    "work-12",
+    "work-02",
+    "work-08"
+  ],
+  "plans": {
+    "work-05-B-session": "sha256:049766333ca851ffeb1453191ee3f707affcd6b70580a6e06e701ea7e2d18846",
+    "work-01-B-session": "sha256:1df9eadb6d149e7dc254443ffa5b645ef844efa7e3515016cac6fd1b1e50d127",
+    "work-11-B-session": "sha256:ab86ec3d2a0712c3687c977da03ea9b6badc7de0a8c006a4bd7c47110c6efc97",
+    "work-09-B-session": "sha256:35c7743565d13e858d91d7d9743d1d92d2cb3d5625c5b0fa59c41583d2184634",
+    "work-06-B-session": "sha256:055d5384eb36164907676950c92cf00ee945e825d994cccbc554fbe270416dfd",
+    "work-12-B-session": "sha256:1910b7070d848eba6d9e2f92536256c8c5f0396a0a12ae2e58554fee2490e82a",
+    "work-02-B-session": "sha256:f1bd3ba69c4bee432ba3446b2c13eb1b8e88cb1dda1c7ad17b387e0feb9cf491",
+    "work-08-B-session": "sha256:36367f8f368c1233f7e3f8314816f9ef6f2491e7aefb02e874d444f0f72c58d8"
+  },
+  "baseline_plan": "sha256:9dc75ade58c73ff54787e13bfa998c66a1da04f7087ea5a848944f592661cd50",
+  "supplement": [
+    "work-04-A",
+    "work-07-A",
+    "work-01-B-prime",
+    "work-06-B-prime",
+    "work-08-A"
+  ],
+  "session_order": [
+    "work-10",
+    "work-04",
+    "work-03",
+    "work-07",
+    "work-05",
+    "work-01",
+    "work-11",
+    "work-09",
+    "work-06",
+    "work-12",
+    "work-02",
+    "work-08"
+  ],
+  "supplement_call_limit": 9,
+  "session_call_limit": 36,
+  "parent_plan_id": "sha256:b4e453fc522d7908e07f11b58a842239da777e68b153be964267c43342ea8f8b",
+  "parent_journal_hash": "sha256:a4b7ff0f6f7aad2076323edd5ed5047f881ef5f62458086a62bb2b2fa8e38406",
+  "continuation_call_limit": 24,
+  "original_call_limit": 45,
+  "id": "sha256:7425be87c5c4733939c0a844b62ef0eb79a9dfbcbd0b3c5406450200741e8e06"
+}

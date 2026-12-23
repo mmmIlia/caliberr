@@ -1,0 +1,147 @@
+{
+  "plan_id": "sha256:36367f8f368c1233f7e3f8314816f9ef6f2491e7aefb02e874d444f0f72c58d8",
+  "rows": [
+    {
+      "task": "extrema",
+      "kind": "Правильное точное сравнение с рациональной оценкой логарифма.",
+      "status": "complete",
+      "expected_total": "8",
+      "submission": "work-08",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "rationales": [
+        "The domain is correctly identified as (-\\infty, 0) \\cup (0, \\infty). All four boundary limits are correctly evaluated (to -\\infty at 0 from both sides, and to -\\infty, +\\infty at \\pm\\infty respectively) with proper justification.",
+        "The derivative is correctly computed and factored, yielding the complete and correct set of stationary points: -2, -1, -2/3, 1/2, and 1.",
+        "The intervals of monotonicity and the signs of the derivative across all seven intervals are correctly determined, and all five stationary points are accurately classified into local maxima and minima.",
+        "Global extrema on each component and the whole domain are correctly found, including the exact comparison of the two negative local maxima via a rigorous analytical bound for \\log 3."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:36367f8f368c1233f7e3f8314816f9ef6f2491e7aefb02e874d444f0f72c58d8",
+    "wall_ms": 9934,
+    "finished_unix": 1797985719,
+    "attempts": [
+      {
+        "route": "work-08-B-session",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797985708555,
+        "wire_hash": "sha256:a7bd3c9ef3534c2945e01981a0e8cb6599203c7983d08bc47344e4756e73813c",
+        "input_accounted": 2557,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 117407,
+          "connect_us": 117804,
+          "tls_us": 304867,
+          "first_byte_us": 1988529,
+          "total_us": 1988848
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:418a5f62893fd2a75945f9c7dc149f2c5493e446e501196ac668b2157ad4d1eb",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2557,
+          "candidatesTokenCount": 318,
+          "totalTokenCount": 2875
+        },
+        "normalized_response_hash": "sha256:e5a4980a4093000d0c925fed1e86a8d4cae933d1bb549e18b9e1512992514d27",
+        "transport_ms": 2005
+      },
+      {
+        "route": "work-08-B-session",
+        "round": 2,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797985712610,
+        "wire_hash": "sha256:f35bf9a0a132a0cd962b687d0c6c029ef1bba41d6e8e5a238cc5935eb539d6b7",
+        "input_accounted": 3223,
+        "requested": 8192,
+        "timeout_ms": 118281,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 4948,
+          "connect_us": 5630,
+          "tls_us": 152306,
+          "first_byte_us": 3018423,
+          "total_us": 3019894
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:986cac081792a333eb28d3d757a65859dfbcb5d508e6e98d713db4c5ef653bb4",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 3223,
+          "candidatesTokenCount": 122,
+          "totalTokenCount": 3345
+        },
+        "normalized_response_hash": "sha256:65ca78c5d30e46d20eaeb6ba6d3086b2640431eb972032c43e1b095de9f45878",
+        "transport_ms": 3044
+      },
+      {
+        "route": "work-08-B-session",
+        "round": 3,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797985716664,
+        "wire_hash": "sha256:22084f60224bac44757a41f223f76a5e93593d13e2eb03fac4d073a907b33bf5",
+        "input_accounted": 3372,
+        "requested": 8192,
+        "timeout_ms": 118998,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 3445,
+          "connect_us": 3910,
+          "tls_us": 135146,
+          "first_byte_us": 1725233,
+          "total_us": 1725666
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:44cc439bc91f16030b5868abf2526a1792adf7fef3ab8a48b1bdb08c2eff70b1",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 3372,
+          "candidatesTokenCount": 346,
+          "totalTokenCount": 3718
+        },
+        "normalized_response_hash": "sha256:d19920500c0edadaf3e039aa61ea7d9d8dfa503f5229c09d1ace3a6cca34a635",
+        "transport_ms": 1742
+      }
+    ],
+    "wait_ms": 2714,
+    "stop_reason": null,
+    "remaining_requests": 3,
+    "remaining_daily_requests": 3,
+    "logical_rounds": 38
+  }
+}
