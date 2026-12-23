@@ -2056,20 +2056,7 @@ def _baseline_link(root: Path, name: str, row: dict[str, Any], source: str) -> d
     }
 
 
-def _native_session_checkpoint(
-    source: Path, baseline_plan: dict[str, Any], profile: dict[str, Any]
-) -> tuple[dict[str, Any], dict[str, Any], int]:
-    frozen = _read(source / "plan.json")
-    journal = _read(source / "experiment.json")
-    _check_plan_hash(frozen)
-    expect(
-        all(journal.get(key) == value for key, value in frozen.items())
-        and frozen["profile"] == profile
-        and frozen["baseline_plan"] == baseline_plan["id"]
-        and bool(journal["stop_reason"]),
-        "Expected a stopped native session experiment with the same profile and baseline",
-    )
-    attempts = journal["attempts"]
+def _native_dispatches(source: Path) -> list[dict[str, Any]]:
     recorded = []
     for path in source.glob("*/group-*/work-*/grading/*.dispatch.json"):
         prefix = path.with_name(path.name.removesuffix(".dispatch.json"))
@@ -2094,6 +2081,24 @@ def _native_session_checkpoint(
         )
         recorded.append(receipt)
     recorded.sort(key=lambda entry: (entry["sent_unix_ms"], entry["route"], entry["round"]))
+    return recorded
+
+
+def _native_session_checkpoint(
+    source: Path, baseline_plan: dict[str, Any], profile: dict[str, Any]
+) -> tuple[dict[str, Any], dict[str, Any], int]:
+    frozen = _read(source / "plan.json")
+    journal = _read(source / "experiment.json")
+    _check_plan_hash(frozen)
+    expect(
+        all(journal.get(key) == value for key, value in frozen.items())
+        and frozen["profile"] == profile
+        and frozen["baseline_plan"] == baseline_plan["id"]
+        and bool(journal["stop_reason"]),
+        "Expected a stopped native session experiment with the same profile and baseline",
+    )
+    attempts = journal["attempts"]
+    recorded = _native_dispatches(source)
     started = {entry["route"] for entry in recorded}
     sessions = [f"{work}-B-session" for work in frozen["session_order"]]
     pending = [name for name in sessions if name not in started]
@@ -2249,6 +2254,8 @@ def run_native_gemini(
     resume_from: Path | None = None,
     freeze_only: bool = False,
     approved_plan: Path | None = None,
+    partial_from: Path | None = None,
+    priority: tuple[str, ...] = (),
 ) -> None:
     criterion_pilot = profile.get("criterion_pilot")
     direct_pilot = profile.get("direct_pilot")
@@ -2303,8 +2310,13 @@ def run_native_gemini(
         "Invalid native Gemini quota or deadlines",
     )
     expect(
-        not all_errors or freeze_only != (approved_plan is not None),
-        "Freeze each profile or supply its frozen baseline plan",
+        (
+            not all_errors
+            or sum((freeze_only, approved_plan is not None, partial_from is not None)) == 1
+        )
+        and (partial_from is None or all_errors)
+        and bool(priority) == (partial_from is not None),
+        "Freeze, approve or explicitly continue one native baseline",
     )
     approved = _read(approved_plan) if approved_plan is not None else None
     if approved:
@@ -2312,6 +2324,11 @@ def run_native_gemini(
         _check_plan_hash(approved)
     expect(freeze_only or bool(os.environ.get("GEMINI_API_KEY")), "Missing GEMINI_API_KEY")
     expect(not output.exists(), "Use a fresh directory for this native experiment")
+    if partial_from is not None:
+        expect(
+            partial_from.resolve() not in output.resolve().parents,
+            "The continuation needs a separate output directory",
+        )
     output.mkdir()
     pilot = ("work-10", "work-07")
     order = (*pilot, *(work for work in STRESS_ORDER if work not in pilot))
@@ -2378,6 +2395,20 @@ def run_native_gemini(
     baseline_wire: dict[str, bytes] = {}
     followup: dict[str, Any] | None = None
     capture: dict[str, bytes]
+    partial_plan = None
+    partial_journal = None
+    if partial_from is not None:
+        partial_plan = _read(partial_from / "plan.json")
+        partial_journal = _read(partial_from / "experiment.json")
+        _check_plan_hash(partial_plan)
+        expect(
+            all(partial_journal.get(key) == value for key, value in partial_plan.items())
+            and partial_plan["profile"] == profile
+            and partial_plan["route_order"] == [f"{work}-A" for work in STRESS_ORDER]
+            and partial_journal["stop_reason"]
+            and partial_journal["followup"] is None,
+            "Expected a stopped direct baseline on the same native profile",
+        )
     if all_errors:
         order = STRESS_ORDER
         expect(
@@ -2593,6 +2624,85 @@ def run_native_gemini(
         previous_sends = journal["attempts"]
         plans = {name: plans[name] for name in journal["remaining"]}
 
+    def followup_route(work: str, arm: str) -> dict[str, Any]:
+        captured: dict[str, bytes] = {}
+        tool_route = arm == "B-plus"
+        plan = route_plan(work, arm, image if tool_route else None, captured)
+        (wire,) = captured.values()
+        settings = {
+            "compare_prompt": True,
+            "server_json_schema": profile.get("server_json_schema", True),
+        }
+        expect(
+            _comparable_grading_wire(wire, **settings)
+            == _comparable_grading_wire(baseline_wire[work], **settings)
+            and plan["max_calls"] == (3 if tool_route else 1)
+            and plan["max_requested_output_tokens"] == 8192 * plan["max_calls"],
+            f"{work}-{arm}: unexpected prompt comparison input",
+        )
+        return plan
+
+    priority_routes: dict[str, Any] = {}
+    if partial_from is not None:
+        assert partial_plan is not None and partial_journal is not None
+        previous_sends = _native_dispatches(partial_from)
+        started_names = [entry["route"] for entry in previous_sends]
+        pending = [name for name in plans if name not in started_names]
+        expect(
+            previous_sends == partial_journal["attempts"]
+            and started_names == list(plans)[: len(previous_sends)]
+            and len(previous_sends) == len(set(started_names)) == partial_journal["logical_rounds"]
+            and pending == partial_journal["remaining"]
+            and set(started_names) == set(partial_journal["statuses"])
+            and set(started_names) == set(partial_journal["cases"]),
+            "Saved dispatches do not match the stopped baseline queue",
+        )
+        for name, plan in plans.items():
+            saved = _read(partial_from / f"{name}.plan.json")
+            _check_plan_hash(saved)
+            expect(
+                saved["id"] == partial_plan["plans"][name]
+                and all(
+                    saved[key] == plan[key]
+                    for key in ("manifest_hash", "gold_hash", "cases", "settings")
+                ),
+                f"{name}: saved baseline plan differs",
+            )
+        for receipt in previous_sends:
+            name = receipt["route"]
+            plan = plans[name]
+            expect(
+                receipt["round"] == receipt["send"] == 1
+                and receipt["wire_hash"] == next(iter(plan["cases"].values()))["wire_hash"],
+                f"{name}: original receipt does not match the baseline wire",
+            )
+            row = _native_baseline_row(partial_from, name, plan)
+            expect(
+                row == partial_journal["cases"][name]
+                and row["status"] == partial_journal["statuses"][name],
+                f"{name}: original outcome differs",
+            )
+            resumed_rows[name] = row
+            if row["status"] == "complete":
+                resumed_accepted[name] = _baseline_link(partial_from, name, row, "original_run")
+        errors, _ = _prompt_pilot_selection(
+            tuple(name.removesuffix("-A") for name in started_names), resumed_rows, None
+        )
+        expect(
+            len(priority) == len(set(priority)) and set(priority) == set(errors),
+            "Priority must list every original accepted erroneous A once",
+        )
+        priority_routes = {f"{work}-B-plus": followup_route(work, "B-plus") for work in priority}
+        resume_limit = min(
+            partial_journal["remaining_requests"],
+            profile["max_sends"] - len(previous_sends),
+            3 * len(priority_routes) + 4 * len(pending),
+        )
+        expect(
+            resume_limit >= 3 and remaining_daily >= 3,
+            "Insufficient Free allowance for the first B+",
+        )
+        plans = {**priority_routes, **{name: plans[name] for name in pending}}
     frozen: dict[str, Any] = {
         "commit": commit,
         "experiment": (
@@ -2600,6 +2710,8 @@ def run_native_gemini(
             if checkpoint
             else approved["experiment"]
             if approved
+            else partial_plan["experiment"]
+            if partial_plan
             else uuid4().hex
         ),
         "profile": profile,
@@ -2638,6 +2750,18 @@ def run_native_gemini(
         ),
         **(
             {
+                "parent_plan_id": partial_plan["id"],
+                "parent_journal_hash": bytes_hash((partial_from / "experiment.json").read_bytes()),
+                "continuation_call_limit": resume_limit,
+                "original_call_limit": profile["max_sends"],
+                "priority_routes": list(priority_routes),
+                "backoff_after_503_seconds": 60,
+            }
+            if partial_from is not None and partial_plan is not None
+            else {}
+        ),
+        **(
+            {
                 "parent_plan_id": checkpoint[0]["id"],
                 "parent_journal_hash": bytes_hash((resume_from / "experiment.json").read_bytes()),
                 "continuation_call_limit": resume_limit,
@@ -2669,9 +2793,14 @@ def run_native_gemini(
     checked: set[str] = set()
     unsupported_high = False
     started = time.monotonic()
+    cooldown_until = started
+    if partial_from is not None and previous_sends[-1]["status"] == "http_503":
+        last = previous_sends[-1]
+        elapsed = time.time() - (last["sent_unix_ms"] + last["transport_ms"]) / 1000
+        cooldown_until += max(0.0, 60 - elapsed)
 
     def run_route(name: str) -> None:
-        nonlocal unsupported_high
+        nonlocal unsupported_high, cooldown_until
         if unsupported_high and name.endswith("-D2"):
             statuses[name] = "skipped_unsupported_high"
             return
@@ -2683,6 +2812,11 @@ def run_native_gemini(
                 f"Remaining allowance cannot cover {name}: needs {plan['max_calls']} sends"
             )
             return
+        delay = cooldown_until - time.monotonic()
+        if partial_from is not None and delay > 0:
+            print(f"Cooling down for {delay:.1f}s after HTTP 503", flush=True)
+            time.sleep(delay)
+            quota.wait_ms += int(delay * 1000)
         run(plan, plan["id"], output / name, shared_quota=quota)
         summary = summarize(plan, output / name)
         _write(output / f"{name}.summary.json", summary)
@@ -2690,6 +2824,8 @@ def run_native_gemini(
         rows[name] = row
         sent = summary["quota"]["attempts"]
         statuses[name] = row["status"] if sent else "not_sent"
+        if partial_from is not None and sent and sent[-1]["status"] == "http_503":
+            cooldown_until = time.monotonic() + 60
         if direct_pilot and name.endswith("-D2") and sent and sent[-1]["status"] == "http_400":
             response = output / name / row["report"]
             raw = response.parent / "grading/exchange-01.native-response.bin"
@@ -2755,7 +2891,34 @@ def run_native_gemini(
         return False
 
     try:
-        if checkpoint is not None or criterion_pilot or direct_pilot or prompt_pilot:
+        if partial_from is not None:
+            control = None
+            for name in tuple(plans):
+                run_route(name)
+                if quota.reason:
+                    break
+                if not name.endswith("-A"):
+                    continue
+                row = rows[name]
+                if row["status"] != "complete" or row["total"] is None or None in row["levels"]:
+                    continue
+                work = name.removesuffix("-A")
+                if row["levels"] == row["expected_levels"]:
+                    if control is not None:
+                        continue
+                    control = work
+                next_route = f"{work}-B-plus"
+                plans[next_route] = followup_route(work, "B-plus")
+                run_route(next_route)
+                if quota.reason:
+                    break
+            followup = {
+                "control": control,
+                "plans": {
+                    name: plan["id"] for name, plan in plans.items() if name.endswith("-B-plus")
+                },
+            }
+        elif checkpoint is not None or criterion_pilot or direct_pilot or prompt_pilot:
             for name in plans:
                 run_route(name)
                 if quota.reason:
@@ -2775,26 +2938,7 @@ def run_native_gemini(
                         else ("B-plus", "A-plus")
                     )
                     for arm in sequence:
-                        capture = {}
-                        tool_route = arm == "B-plus"
-                        plan = route_plan(work, arm, image if tool_route else None, capture)
-                        (wire,) = capture.values()
-                        expect(
-                            _comparable_grading_wire(
-                                wire,
-                                compare_prompt=True,
-                                server_json_schema=profile.get("server_json_schema", True),
-                            )
-                            == _comparable_grading_wire(
-                                baseline_wire[work],
-                                compare_prompt=True,
-                                server_json_schema=profile.get("server_json_schema", True),
-                            )
-                            and plan["max_calls"] == (3 if tool_route else 1)
-                            and plan["max_requested_output_tokens"] == 8192 * plan["max_calls"],
-                            f"{work}-{arm}: unexpected prompt comparison input",
-                        )
-                        second[f"{work}-{arm}"] = plan
+                        second[f"{work}-{arm}"] = followup_route(work, arm)
                 remaining = min(quota.calls_left, quota.daily_left)
                 needed = sum(plan["max_calls"] for plan in second.values())
                 if all_errors:
@@ -2874,7 +3018,7 @@ def run_native_gemini(
                         - len(previous_sends)
                         - len(quota.attempts),
                     }
-                    if checkpoint is not None
+                    if checkpoint is not None or partial_from is not None
                     else {}
                 ),
                 **(
@@ -3484,6 +3628,8 @@ def main() -> None:
     gemini.add_argument("--resume-pairs", action="store_true")
     gemini.add_argument("--freeze-only", action="store_true")
     gemini.add_argument("--approved-plan", type=Path)
+    gemini.add_argument("--partial-from", type=Path)
+    gemini.add_argument("--priority", nargs="+", choices=STRESS_ORDER, default=())
     gemini.add_argument("--resume-from", type=Path, help="Stopped native session experiment")
     gemini.add_argument(
         "--baseline", type=Path, help="Native run supplying prior accepted A/B-prime and gaps"
@@ -3556,6 +3702,8 @@ def main() -> None:
                 resume_from=args.resume_from,
                 freeze_only=args.freeze_only,
                 approved_plan=args.approved_plan,
+                partial_from=args.partial_from,
+                priority=tuple(args.priority),
             )
             return
         expect(
