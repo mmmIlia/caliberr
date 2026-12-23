@@ -11,6 +11,7 @@ import time
 from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, replace
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -934,6 +935,21 @@ def _curl_receipt(output: bytes, exit_code: int | None) -> dict[str, int | None]
     return receipt
 
 
+class NativeHTTPTimeout(TimeoutError):
+    def __init__(self, response: bytes) -> None:
+        super().__init__("Native HTTP timeout")
+        self.response = response
+
+
+def _retry_after(value: str) -> int:
+    if re.fullmatch(r"[0-9]{1,9}", value):
+        return int(value)
+    try:
+        return max(0, int(parsedate_to_datetime(value).timestamp() - time.time()) + 1)
+    except (ValueError, OverflowError, TypeError):
+        return 0
+
+
 def _content_curl(
     provider: ChatCompletionsProvider,
     wire: bytes,
@@ -942,6 +958,7 @@ def _content_curl(
     *,
     key_header: str = "Authorization: Bearer ",
     receipt: dict[str, Any] | None = None,
+    read_retry_after: bool = False,
 ) -> bytes:
     write_out = "%{http_code}"
     if receipt is not None:
@@ -979,7 +996,11 @@ def _content_curl(
                     str(response),
                     "--max-filesize",
                     "131072",
-                    *(["--dump-header", str(headers)] if limits is not None else []),
+                    *(
+                        ["--dump-header", str(headers)]
+                        if limits is not None or read_retry_after
+                        else []
+                    ),
                     "--write-out",
                     write_out,
                     provider.endpoint,
@@ -992,6 +1013,10 @@ def _content_curl(
         except subprocess.TimeoutExpired as exc:
             if receipt is not None:
                 receipt["curl"] = _curl_receipt(exc.output or b"", None)
+            if read_retry_after:
+                raise NativeHTTPTimeout(
+                    response.read_bytes() if response.exists() else b""
+                ) from exc
             raise TimeoutError() from exc
         except OSError as exc:
             if receipt is not None:
@@ -1000,6 +1025,11 @@ def _content_curl(
         if receipt is not None:
             receipt["curl"] = _curl_receipt(result.stdout, result.returncode)
         raw = response.read_bytes() if response.exists() else b""
+        if read_retry_after and receipt is not None and headers.exists():
+            for line in headers.read_text(errors="replace").splitlines():
+                name, _, value = line.partition(":")
+                if name.lower() == "retry-after":
+                    receipt["retry_after_seconds"] = _retry_after(value.strip())
         if limits is not None and headers.exists():
             quota_headers = {}
             for line in headers.read_text(errors="replace").splitlines():
@@ -1012,6 +1042,8 @@ def _content_curl(
                     quota_headers[name] = int(value)
             _write(limits, quota_headers)
     if result.returncode == 28:
+        if read_retry_after:
+            raise NativeHTTPTimeout(raw)
         raise TimeoutError()
     status_text = result.stdout.split(maxsplit=1)[0] if result.stdout.strip() else b""
     status = int(status_text) if status_text.isdigit() else 0
@@ -1474,7 +1506,7 @@ class GeminiNativeProvider(ChatCompletionsProvider):
         estimate = len(wire) + 256
         key = self.api_key.encode()
         round_number = (
-            1 + sum(item["route"] == self.route for item in self.quota.attempts)
+            1 + sum(route == self.route for route, _ in self.quota.rounds)
             if self.stage
             else ordinal
         )
@@ -1492,23 +1524,91 @@ class GeminiNativeProvider(ChatCompletionsProvider):
             self.quota.reason = (
                 "Native Gemini round already dispatched or logical allowance exhausted"
             )
-        try:
-            remaining = min(
-                self.quota.admit(estimate, timeout_ms), self.quota.config["http_timeout_ms"]
-            )
-        except AdapterError:
-            _write(
-                stem.with_suffix(".admission.json"),
-                {"reason": self.quota.reason, "wire_hash": wire_hash, "input_reserve": estimate},
-            )
-            raise
-        stem.with_suffix(".wire.json").write_bytes(wire)
+        policy = self.quota.config.get("native_retry")
+        deadline = time.monotonic() + timeout_ms / 1000
+        http_limit = self.quota.config["http_timeout_ms"]
         requested = _read(stem.with_suffix(".request.json"))["max_completion_tokens"]
+        for send in range(1, 2 + (policy["max_retries"] if policy else 0)):
+            attempt = stem if send == 1 else stem.with_name(f"{stem.name}-send-{send:02}")
+            try:
+                remaining = self.quota.admit(
+                    estimate, timeout_ms if send == 1 else int((deadline - time.monotonic()) * 1000)
+                )
+            except AdapterError:
+                _write(
+                    attempt.with_suffix(".admission.json"),
+                    {
+                        "reason": self.quota.reason,
+                        "wire_hash": wire_hash,
+                        "input_reserve": estimate,
+                    },
+                )
+                raise
+            if policy and remaining < http_limit:
+                raise TimeoutError("Insufficient time for a full native HTTP attempt")
+            attempt.with_suffix(".wire.json").write_bytes(wire)
+            try:
+                return self._send(
+                    attempt,
+                    wire,
+                    wire_hash,
+                    estimate,
+                    round_id,
+                    ordinal,
+                    send,
+                    requested,
+                    min(remaining, http_limit),
+                    bool(policy),
+                )
+            except (HTTPProviderError, TimeoutError) as exc:
+                receipt = self.quota.attempts[-1]
+                curl = receipt.get("curl", {})
+                retryable = (
+                    isinstance(exc, HTTPProviderError)
+                    and exc.status == 503
+                    or (
+                        isinstance(exc, TimeoutError)
+                        and receipt["status"] == "timeout_unknown"
+                        and not curl.get("http_status")
+                        and not curl.get("first_byte_us")
+                        and "native_response_hash" not in receipt
+                    )
+                )
+                if not policy or send > policy["max_retries"] or not retryable or self.quota.reason:
+                    raise
+                if min(self.quota.calls_left, self.quota.daily_left) <= 0:
+                    self.quota.reason = "Gemini physical or Free daily request allowance exhausted"
+                    raise
+                delay = max(policy["delay_seconds"], receipt.get("retry_after_seconds", 0))
+                if time.monotonic() + delay + http_limit / 1000 >= deadline:
+                    raise
+                print(
+                    f"{self.route} round {round_number}: {receipt['status']}; retry in {delay}s",
+                    flush=True,
+                )
+                time.sleep(delay)
+                self.quota.wait_ms += delay * 1000
+        raise AssertionError("Native retry policy exceeded")
+
+    def _send(
+        self,
+        stem: Path,
+        wire: bytes,
+        wire_hash: str,
+        estimate: int,
+        round_id: tuple[str, int],
+        ordinal: int,
+        send: int,
+        requested: int,
+        remaining: int,
+        retry_enabled: bool,
+    ) -> bytes:
+        _, round_number = round_id
         receipt: dict[str, Any] = {
             "route": self.route,
             "round": round_number,
             **({"stage": self.stage, "stage_round": ordinal} if self.stage else {}),
-            "send": 1,
+            "send": send,
             "transport": "curl_http1_1_generateContent",
             "status": "unknown",
             "sent_unix_ms": int(time.time() * 1000),
@@ -1525,7 +1625,12 @@ class GeminiNativeProvider(ChatCompletionsProvider):
         self.quota.rounds.add(round_id)
         try:
             raw = _content_curl(
-                self, wire, remaining, key_header="x-goog-api-key: ", receipt=receipt
+                self,
+                wire,
+                remaining,
+                key_header="x-goog-api-key: ",
+                receipt=receipt,
+                read_retry_after=retry_enabled,
             )
             receipt["http_status"] = 200
             self._retain_native(stem, raw, receipt)
@@ -1554,11 +1659,21 @@ class GeminiNativeProvider(ChatCompletionsProvider):
             receipt.update(status=f"http_{exc.status}", http_status=exc.status)
             if exc.status in {400, 401, 403, 404, 429}:
                 self.quota.reason = f"Stopped after native Gemini returned HTTP {exc.status}"
+            if retry_enabled:
+                receipt["usage_unknown"] = True
             if exc.response:
                 self._retain_native(stem, exc.response, receipt)
             raise HTTPProviderError(exc.status, b"") from None
-        except TimeoutError:
+        except TimeoutError as exc:
             receipt["status"] = "timeout_unknown"
+            if retry_enabled:
+                receipt["usage_unknown"] = True
+                status = receipt.get("curl", {}).get("http_status")
+                if status in {400, 401, 403, 404, 429}:
+                    receipt["http_status"] = status
+                    self.quota.reason = f"Stopped after native Gemini returned HTTP {status}"
+            if isinstance(exc, NativeHTTPTimeout) and exc.response:
+                self._retain_native(stem, exc.response, receipt)
             raise
         except AdapterError:
             if receipt["status"] == "unknown":
@@ -2256,11 +2371,20 @@ def run_native_gemini(
     approved_plan: Path | None = None,
     partial_from: Path | None = None,
     priority: tuple[str, ...] = (),
+    unfinished_from: tuple[Path, Path] | None = None,
+    missing: tuple[str, ...] = (),
 ) -> None:
     criterion_pilot = profile.get("criterion_pilot")
     direct_pilot = profile.get("direct_pilot")
     prompt_pilot = profile.get("prompt_pilot")
     all_errors = bool(prompt_pilot and prompt_pilot.get("followup") == "B-plus")
+    retry = profile.get("native_retry")
+    expect(
+        (retry is None) == (unfinished_from is None)
+        and (retry is None or retry == {"max_retries": 1, "delay_seconds": 60})
+        and bool(missing) == (unfinished_from is not None),
+        "Invalid native closeout retry policy",
+    )
     if all_errors:
         ceiling = len(STRESS_ORDER) * 4
         profile = {**profile, "max_rounds": ceiling, "max_sends": ceiling}
@@ -2312,9 +2436,17 @@ def run_native_gemini(
     expect(
         (
             not all_errors
-            or sum((freeze_only, approved_plan is not None, partial_from is not None)) == 1
+            or sum(
+                (
+                    freeze_only,
+                    approved_plan is not None,
+                    partial_from is not None,
+                    unfinished_from is not None,
+                )
+            )
+            == 1
         )
-        and (partial_from is None or all_errors)
+        and ((partial_from is None and unfinished_from is None) or all_errors)
         and bool(priority) == (partial_from is not None),
         "Freeze, approve or explicitly continue one native baseline",
     )
@@ -2328,6 +2460,11 @@ def run_native_gemini(
         expect(
             partial_from.resolve() not in output.resolve().parents,
             "The continuation needs a separate output directory",
+        )
+    if unfinished_from:
+        expect(
+            all(path.resolve() not in output.resolve().parents for path in unfinished_from),
+            "The closeout needs a separate output directory",
         )
     output.mkdir()
     pilot = ("work-10", "work-07")
@@ -2412,7 +2549,7 @@ def run_native_gemini(
     if all_errors:
         order = STRESS_ORDER
         expect(
-            len(order) <= remaining_daily
+            (len(order) <= remaining_daily or unfinished_from is not None)
             and profile["output_per_round"] == 8192
             and profile["http_timeout_ms"] == 120000,
             "Free allowance must admit all baseline works",
@@ -2703,6 +2840,108 @@ def run_native_gemini(
             "Insufficient Free allowance for the first B+",
         )
         plans = {**priority_routes, **{name: plans[name] for name in pending}}
+
+    closeout: dict[str, Any] | None = None
+    if unfinished_from:
+        saved_routes: dict[str, tuple[Path, dict[str, Any]]] = {}
+        parents: list[dict[str, Any]] = []
+        control = None
+        original_profile = {k: v for k, v in profile.items() if k != "native_retry"}
+        for source in unfinished_from:
+            parent = _read(source / "plan.json")
+            log = _read(source / "experiment.json")
+            _check_plan_hash(parent)
+            recorded = _native_dispatches(source)
+            expect(
+                all(log.get(key) == value for key, value in parent.items())
+                and parent["profile"] == original_profile
+                and recorded == log["attempts"]
+                and len(recorded) + len(previous_sends) == log["logical_rounds"]
+                and {receipt["route"] for receipt in recorded} == set(log["cases"]),
+                "Expected an unchanged native experiment ledger",
+            )
+            if parents:
+                expect(
+                    parent["parent_plan_id"] == parents[-1]["plan_id"]
+                    and parent["parent_journal_hash"] == parents[-1]["journal_hash"]
+                    and log["prior_attempts"] == previous_sends
+                    and parent["experiment"] == parents[-1]["experiment"],
+                    "The continuation does not match the baseline ledger",
+                )
+            parents.append(
+                {
+                    "plan_id": parent["id"],
+                    "experiment": parent["experiment"],
+                    "journal_hash": bytes_hash((source / "experiment.json").read_bytes()),
+                }
+            )
+            previous_sends.extend(recorded)
+            followup_plans = log.get("followup") or {}
+            control = followup_plans.get("control", control)
+            saved_ids = {**parent["plans"], **followup_plans.get("plans", {})}
+            for name, row in log["cases"].items():
+                expect(
+                    name not in saved_routes and name in saved_ids,
+                    "Duplicate or unplanned saved route",
+                )
+                saved = _read(source / f"{name}.plan.json")
+                _check_plan_hash(saved)
+                expect(
+                    saved["id"] == saved_ids[name] and row["status"] == log["statuses"][name],
+                    f"{name}: saved status or plan differs",
+                )
+                saved_routes[name] = (source, saved)
+                resumed_rows[name] = row
+                if row["status"] == "complete":
+                    resumed_accepted[name] = _baseline_link(source, name, row, "original_run")
+        expect(
+            control is not None and f"{control}-B-plus" in resumed_accepted,
+            "An existing accepted control is required for this closeout",
+        )
+        expect(
+            len(missing) == len(set(missing))
+            and set(missing)
+            == {name for name, row in resumed_rows.items() if row["status"] == "technical_failure"},
+            "Choose exactly the missing technical outcomes",
+        )
+        routes: dict[str, Any] = {}
+        for name in missing:
+            work_id = name.removesuffix("-B-plus").removesuffix("-A")
+            tool_route = name.endswith("-B-plus")
+            source, saved = saved_routes[name]
+            prior_row = _native_baseline_row(source, name, saved)
+            expect(prior_row == resumed_rows[name], f"{name}: original technical outcome differs")
+            plan = followup_route(work_id, "B-plus") if tool_route else plans[name]
+            expect(
+                all(
+                    plan[key] == saved[key]
+                    for key in ("manifest_hash", "gold_hash", "cases", "prompt_version")
+                ),
+                f"{name}: new attempt changes the original grading input",
+            )
+            if tool_route:
+                a_source, a_saved = saved_routes[f"{work_id}-A"]
+                row = _native_baseline_row(a_source, f"{work_id}-A", a_saved)
+                expect(
+                    row == resumed_rows[f"{work_id}-A"]
+                    and row["status"] == "complete"
+                    and row["levels"] != row["expected_levels"],
+                    f"{name}: no original incorrect A",
+                )
+            routes[name] = plan
+        plans = routes
+        resume_limit = profile["max_sends"] - len(previous_sends)
+        expect(resume_limit > 0 and remaining_daily > 0, "No remaining Lite request allowance")
+        closeout = {
+            "parents": parents,
+            "attempt_kind": "fresh_attempt_for_technical_failure",
+            "control": control,
+            "logical_limit": sum(p["max_calls"] for p in plans.values())
+            + 3 * sum(name.endswith("-A") for name in plans),
+            "continuation_call_limit": resume_limit,
+            "original_call_limit": profile["max_sends"],
+        }
+
     frozen: dict[str, Any] = {
         "commit": commit,
         "experiment": (
@@ -2712,9 +2951,12 @@ def run_native_gemini(
             if approved
             else partial_plan["experiment"]
             if partial_plan
+            else closeout["parents"][0]["experiment"]
+            if closeout
             else uuid4().hex
         ),
         "profile": profile,
+        **(closeout or {}),
         "remaining_daily_at_start": remaining_daily,
         "pilot_order": list(pilot),
         "corpus_order": list(STRESS_ORDER),
@@ -2786,6 +3028,17 @@ def run_native_gemini(
     quota.execution = {name: profile[name] for name in ("dialogue_timeout_ms", "http_timeout_ms")}
     if all_errors:
         quota.execution["http_timeout_ms"] += 61000
+    if closeout:
+        assert retry is not None
+        quota.rounds.clear()
+        quota.config = {**profile, "max_rounds": closeout["logical_limit"]}
+        exchange_allowance = (
+            2 * profile["http_timeout_ms"] + 2 * retry["delay_seconds"] * 1000 + 5000
+        )
+        quota.execution = {
+            "http_timeout_ms": exchange_allowance,
+            "dialogue_timeout_ms": 3 * exchange_allowance + 30000,
+        }
     rows: dict[str, Any] = {}
     statuses: dict[str, str] = {}
     gate: list[dict[str, str]] = []
@@ -2836,7 +3089,8 @@ def run_native_gemini(
                 ):
                     unsupported_high = True
                     quota.reason = None
-        for entry in sent:
+        final_sends = {entry["round"]: entry for entry in sent}.values() if retry else sent
+        for entry in final_sends:
             unavailable = entry["status"] in {
                 "http_503",
                 "http_None",
@@ -2891,7 +3145,33 @@ def run_native_gemini(
         return False
 
     try:
-        if partial_from is not None:
+        if closeout:
+            for name in tuple(plans):
+                run_route(name)
+                if quota.reason:
+                    break
+                row = rows[name]
+                if (
+                    name.endswith("-A")
+                    and row["status"] == "complete"
+                    and row["total"] is not None
+                    and None not in row["levels"]
+                    and row["levels"] != row["expected_levels"]
+                ):
+                    work = name.removesuffix("-A")
+                    next_route = f"{work}-B-plus"
+                    expect(next_route not in resumed_rows, "This B+ was already attempted")
+                    plans[next_route] = followup_route(work, "B-plus")
+                    run_route(next_route)
+                    if quota.reason:
+                        break
+            followup = {
+                "control": closeout["control"],
+                "plans": {
+                    name: plan["id"] for name, plan in plans.items() if name.endswith("-B-plus")
+                },
+            }
+        elif partial_from is not None:
             control = None
             for name in tuple(plans):
                 run_route(name)
@@ -3018,7 +3298,7 @@ def run_native_gemini(
                         - len(previous_sends)
                         - len(quota.attempts),
                     }
-                    if checkpoint is not None or partial_from is not None
+                    if checkpoint is not None or partial_from is not None or closeout is not None
                     else {}
                 ),
                 **(
@@ -3629,6 +3909,8 @@ def main() -> None:
     gemini.add_argument("--freeze-only", action="store_true")
     gemini.add_argument("--approved-plan", type=Path)
     gemini.add_argument("--partial-from", type=Path)
+    gemini.add_argument("--unfinished-from", type=Path, nargs=2)
+    gemini.add_argument("--missing", nargs="+", default=())
     gemini.add_argument("--priority", nargs="+", choices=STRESS_ORDER, default=())
     gemini.add_argument("--resume-from", type=Path, help="Stopped native session experiment")
     gemini.add_argument(
@@ -3704,6 +3986,8 @@ def main() -> None:
                 approved_plan=args.approved_plan,
                 partial_from=args.partial_from,
                 priority=tuple(args.priority),
+                unfinished_from=tuple(args.unfinished_from) if args.unfinished_from else None,
+                missing=tuple(args.missing),
             )
             return
         expect(
