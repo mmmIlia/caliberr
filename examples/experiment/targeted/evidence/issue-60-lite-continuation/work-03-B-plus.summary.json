@@ -1,0 +1,147 @@
+{
+  "plan_id": "sha256:1ecbf802dcaea41b4af1a8a5423cb764b6d64908a52b2d6c5db221c24d6c8fa1",
+  "rows": [
+    {
+      "task": "integral",
+      "kind": "Пропущен арктангенс; формальная проверка снова теряет тот же член при сокращении.",
+      "status": "complete",
+      "expected_total": "5",
+      "submission": "work-03",
+      "total": "6",
+      "expected_levels": [
+        "full",
+        "part",
+        "zero",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "rationales": [
+        "The student correctly expands the integrand via partial fractions using substitution u=x+1 and Q=u^2+4, obtaining the correct decomposition matching R.",
+        "The student integrates the terms of the decomposition but makes an integration error in one of the terms (the term (2u+1)/Q or the rational part leading to a discrepancy of -2/(x^2+2x+5) in the derivative), resulting in an incorrect final function H.",
+        "The student presents the function H and attempts to differentiate it, but the verification contains an arithmetic/algebraic error and does not correctly identify the non-zero discrepancy.",
+        "The student correctly identifies the maximum interval containing 2 and defines F(x) = H(x) - H(2) to satisfy F(2)=0."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:1ecbf802dcaea41b4af1a8a5423cb764b6d64908a52b2d6c5db221c24d6c8fa1",
+    "wall_ms": 9640,
+    "finished_unix": 1797995203,
+    "attempts": [
+      {
+        "route": "work-03-B-plus",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797995193193,
+        "wire_hash": "sha256:0750582d6fbceb7940182c503e137dd42d08b5b218eb8ec267867c209198d23d",
+        "input_accounted": 2465,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 89417,
+          "connect_us": 89791,
+          "tls_us": 277021,
+          "first_byte_us": 1469771,
+          "total_us": 1470200
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:5f5d574ef2920824a5d5839dcc53b9fe49659f7f9a783df02532dab97868cdf0",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2465,
+          "candidatesTokenCount": 233,
+          "totalTokenCount": 2698
+        },
+        "normalized_response_hash": "sha256:976a1042462cecde9d79b7f1de54f1553fb2315220087e3c492ee12d17711365",
+        "transport_ms": 1498
+      },
+      {
+        "route": "work-03-B-plus",
+        "round": 2,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797995197247,
+        "wire_hash": "sha256:b3ed021f7fddeef34af98516c141e9db5baeb6ef67783b30039d1ced54f1fa3e",
+        "input_accounted": 2843,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 4957,
+          "connect_us": 5629,
+          "tls_us": 138075,
+          "first_byte_us": 931551,
+          "total_us": 931962
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:ea103a2b2218e4dbc37c7d199c36570e7194d1723bedb6802d0fdd77c9418ada",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2843,
+          "candidatesTokenCount": 57,
+          "totalTokenCount": 2900
+        },
+        "normalized_response_hash": "sha256:0f495745674d099e119ed6b06c9bef450e9050674f1c3d598a387d0a74ecebe8",
+        "transport_ms": 956
+      },
+      {
+        "route": "work-03-B-plus",
+        "round": 3,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797995201303,
+        "wire_hash": "sha256:f45faa7a44436193d4b39b7a3cf2a3065c8823bfcb29715977aa595a90ad9105",
+        "input_accounted": 3033,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 3165,
+          "connect_us": 3538,
+          "tls_us": 155805,
+          "first_byte_us": 1391025,
+          "total_us": 1392951
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:5a74f021f8c3db307c642ad7f2d3c5ee13a9cadc4f4ed0c57e81756fcc432aae",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 3033,
+          "candidatesTokenCount": 256,
+          "totalTokenCount": 3289
+        },
+        "normalized_response_hash": "sha256:68e11021f5486fd2d7d853caa14339b16c1fb2e1902838e4caba4b6cf305fbf7",
+        "transport_ms": 1409
+      }
+    ],
+    "wait_ms": 4950,
+    "stop_reason": null,
+    "remaining_requests": 33,
+    "remaining_daily_requests": 33,
+    "logical_rounds": 9
+  }
+}
