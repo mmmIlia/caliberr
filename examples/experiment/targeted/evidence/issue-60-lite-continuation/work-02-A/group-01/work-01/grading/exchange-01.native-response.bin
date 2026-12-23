@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"decisions\": [\n    {\n      \"criterion_id\": \"transform\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student correctly performs partial fractions and equivalent transformations (using Hermite's method/rational part extraction and undetermined coefficients) to decompose the integrand.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"primitive\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student successfully integrates the terms, including the rational parts, logarithmic parts, and arctangent components, obtaining a correct antiderivative expression.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"verify\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student presents the final function and explicitly shows the differentiation leading back to the original integrand R.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"normalize\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student justifies the maximal interval (1, infinity) containing 2 and normalizes F so that F(2)=0 via F = H - H(2).\",\n      \"unresolved_reason\": null\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3tb14CxzkPUUCJ8uhK8HssTxZhRunj5wuEyVIZmUD8d05uO6UR7dwGfBH9Tnt4KASKQuWsCVq1EAyLvvsawMf1Yi/0AAikxixJL5SzVNw2vO6DHM2a54LEkPcXbEMm8tqbOrj3McVBJ6NLT7b6rrghcoXmXkDCGUJuyCDmSMnm/BjW6h3zWSlIv42mzzxI4P/qvP9kVmxMPBaknZ1E="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 2083,
+    "candidatesTokenCount": 291,
+    "totalTokenCount": 2374,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2083
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "9jsra7vIKuzU7M8PyfukyQo"
+}

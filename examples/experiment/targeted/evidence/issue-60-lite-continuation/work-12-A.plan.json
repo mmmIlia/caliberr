@@ -1,0 +1,76 @@
+{
+  "commit": "5e068608b3e9261a735e3761eacb07bb7d5e1ac8",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:c9ac387f94882d103a998a6206815f8c6a06ca6a42ace7a2f6f7ee192fa95151"
+  },
+  "manifest_hash": "sha256:78dfbb7a2ad5f0b76b29744edd4630a8c8545f248edc5650532c8517f932ed41",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  "prompt_version": "file-grading-8",
+  "max_calls": 1,
+  "max_requested_output_tokens": 8192,
+  "limits_per_minute": {
+    "requests": 15,
+    "input_tokens": 250000
+  },
+  "cases": {
+    "euler": {
+      "submission": "work-12",
+      "kind": "Правильное решение последовательным интегрированием с независимой обратной подстановкой.",
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "request_hash": "sha256:490129809d1a1d61c8b0a0e80c33b0cd61eb31cfd168acbe8744bedfbfffa337",
+      "payload_hash": "sha256:681650e540cabb6d9c255b182021f7e6deebd2fbb7f4ff30741317a998abad2c",
+      "payload_bytes": 9212,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:406ae376cec4238f832d6ba84d86275f3a5ccdd361aa2851f1436cd58edfaf96",
+      "estimated_input_tokens": 9921,
+      "prompt_hash": "sha256:05dbd5b544bfe6c1ff6aaa3f00cc601f25e541046de7fd962cc91f25b24454a1",
+      "rubric_hash": "sha256:1e2d62b027a73a81fd4caee7cbb6a0de0e3c33fef6ce09dd4fdb3f32e9dbc369",
+      "submission_hash": "sha256:c07fdbfe6bcfcfc6b140bf4d5cce6bbdd3b75576f8167bc7a85da52d352d6f25"
+    }
+  },
+  "min_request_spacing_ms": 4050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "euler"
+    ],
+    "cap": 8192,
+    "image": null,
+    "stress_work": "work-12",
+    "gemini": {
+      "wire_protocol": "generateContent",
+      "model": "gemini-3.5-flash-lite",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "effort": "medium",
+      "server_json_schema": true,
+      "grading_version": "file-grading-8",
+      "rpm": 15,
+      "input_tpm": 250000,
+      "rpd": 500,
+      "output_per_round": 8192,
+      "http_timeout_ms": 120000,
+      "dialogue_timeout_ms": 600000,
+      "prompt_pilot": {
+        "followup": "B-plus"
+      },
+      "max_rounds": 48,
+      "max_sends": 48
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:d8eda5bf079cdd2feb8cbb8e49d8cfdd6c806fac6e4088dc90d8efd161d1b4be"
+}

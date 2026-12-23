@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"decisions\":[{\"criterion_id\":\"reduction\",\"level_id\":\"full\",\"rationale\":\"Студент верно выполнил замену t = \\\\log x, y = x^2 v(t), свёл уравнение к правильному виду для v''(t) и корректно пересчитал начальные условия в точке t = 0.\",\"unresolved_reason\":null},{\"criterion_id\":\"formula\",\"level_id\":\"part\",\"rationale\":\"Метод выбран верно (использовано интегральное представление), однако при вычислении интегралов студент допустил ошибку в коэффициентах (получил формулу с невязкой, вместо правильного слагаемого t*sin(t) + t^2*cos(t)), поэтому итоговая формула содержит ошибку.\",\"unresolved_reason\":null},{\"criterion_id\":\"checks\",\"level_id\":\"part\",\"rationale\":\"Студент попытался проверить нулевую невязку подстановкой в уравнение, но обнаружил расхождение из-за неверной формулы и зафиксировал остаток; проверка начальных условий выполнена правильно.\",\"unresolved_reason\":null},{\"criterion_id\":\"scope\",\"level_id\":\"part\",\"rationale\":\"Верно обоснованы единственность (на интервале x \u003e 0) и предел решения при x -\u003e 0+, однако утверждение о расширении интервала на всю вещественную ось через |x| ошибочно (уравнение сингулярно при x = 0, а исходный интервал — только x \u003e 0).\",\"unresolved_reason\":null}]}",
+            "thoughtSignature": "EqMBCqABAVjVB3t56zSPW7y8dGHiUeFGCEioVrg7DSdaDl0UNaMZr/X2PQ8wVOjuT2zC0kuJK/ltPuG/4eiE3qmHfy+h9r3jqic0on2aTHJV4P6wWx/XmCfNNknKExr6XWUFhj5Xy8bEN4sYqYFzFJ/YpwS1s1GHITi8wA96SGt086OMt2YJG2TvFLEpGIQvmOmqJ0WF9DQH8Xcr+my6qFh7vyUV3Q=="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3246,
+    "candidatesTokenCount": 335,
+    "totalTokenCount": 3581,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3246
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "2jsra4mzDtSxvdIPnqyVsQY"
+}

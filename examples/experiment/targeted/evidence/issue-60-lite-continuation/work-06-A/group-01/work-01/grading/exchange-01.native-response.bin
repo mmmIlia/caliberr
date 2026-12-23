@@ -1,0 +1,32 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"decisions\": [\n    {\n      \"criterion_id\": \"log-series\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Студент обосновал область сходимости, выписал производную, использовал разложения секанса и тангенса и корректно получил коэффициенты логарифма до 9-й степени включительно.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"product\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Коэффициенты множителя B найдены верно, умножение на ряд логарифма проведено корректно, получены точные коэффициенты функции G до степени 9.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"limit\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Чётное произведение разбито корректно, старший член вычислен точно, обоснованы все сокращения с полиномом до t¹⁰.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"remainder\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Обоснована вещественная область в окрестности нуля (|t|\u003cπ/4) и достаточность остатка после умножения и деления на t¹⁰.\",\n      \"unresolved_reason\": null\n    }\n  ]\n}",
+            "thoughtSignature": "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"
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 2696,
+    "candidatesTokenCount": 336,
+    "totalTokenCount": 3453,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2696
+      }
+    ],
+    "thoughtsTokenCount": 421,
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "7jsra4qqHMCA3boP4f_-wAQ"
+}

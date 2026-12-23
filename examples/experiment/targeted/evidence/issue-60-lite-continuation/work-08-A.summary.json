@@ -1,0 +1,83 @@
+{
+  "plan_id": "sha256:fde55be882c8687cf54488089382747c85656cf4e1e68d8c236185aec5f7bacb",
+  "rows": [
+    {
+      "task": "extrema",
+      "kind": "Правильное точное сравнение с рациональной оценкой логарифма.",
+      "status": "complete",
+      "expected_total": "8",
+      "submission": "work-08",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "rationales": [
+        "Область определения найдена правильно, все четыре односторонних и бесконечных предела найдены и обоснованы.",
+        "Производная найдена верно, её разложение и полный набор стационарных точек обоснованы.",
+        "Интервалы монотонности и знаки производной обоснованы на обеих компонентах, все стационарные точки правильно классифицированы.",
+        "Глобальные экстремумы определены корректно на компонентах и на всей области, проведено точное сравнение отрицательных максимумов без округлений."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:fde55be882c8687cf54488089382747c85656cf4e1e68d8c236185aec5f7bacb",
+    "wall_ms": 1966,
+    "finished_unix": 1797995514,
+    "attempts": [
+      {
+        "route": "work-08-A",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797995512276,
+        "wire_hash": "sha256:ae3e6a35b324bba42e27ac08673bb20353fc2ef62ba796e0886ee7095e3ee2d3",
+        "input_accounted": 2133,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 4462,
+          "connect_us": 5108,
+          "tls_us": 140330,
+          "first_byte_us": 1144649,
+          "total_us": 1145361
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:418e8fdadfedfb03b285aeff06f3a038406239800d36d579e542228634c8d12b",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2133,
+          "candidatesTokenCount": 205,
+          "totalTokenCount": 2338
+        },
+        "normalized_response_hash": "sha256:b2961d75eaae71d30ff4d74ad49495b4339822696e3759d8a828713cb543744f",
+        "transport_ms": 1171
+      }
+    ],
+    "wait_ms": 772,
+    "stop_reason": null,
+    "remaining_requests": 13,
+    "remaining_daily_requests": 13,
+    "logical_rounds": 29
+  }
+}

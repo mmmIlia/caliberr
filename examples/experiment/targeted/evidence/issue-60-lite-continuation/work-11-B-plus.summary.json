@@ -1,0 +1,147 @@
+{
+  "plan_id": "sha256:727f60849b2cb7d876e7a470a9f08e95e9ef8361143a4d0ec995e391f9edcd5d",
+  "rows": [
+    {
+      "task": "euler",
+      "kind": "Две ошибки в связанных первообразных и независимый вывод о продолжении через ноль.",
+      "status": "complete",
+      "expected_total": "5",
+      "submission": "work-11",
+      "total": "5",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "part"
+      ],
+      "levels": [
+        "full",
+        "part",
+        "part",
+        "part"
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "rationales": [
+        "Студент верно выполнил замену t = \\log x, y = x^2 v(t), свёл уравнение к правильному виду для v''(t) и корректно пересчитал начальные условия в точке t = 0.",
+        "Метод выбран верно (использовано интегральное представление), однако при вычислении интегралов студент допустил ошибку в коэффициентах (получил формулу с невязкой, вместо правильного слагаемого t*sin(t) + t^2*cos(t)), поэтому итоговая формула содержит ошибку.",
+        "Студент попытался проверить нулевую невязку подстановкой в уравнение, но обнаружил расхождение из-за неверной формулы и зафиксировал остаток; проверка начальных условий выполнена правильно.",
+        "Верно обоснованы единственность (на интервале x > 0) и предел решения при x -> 0+, однако утверждение о расширении интервала на всю вещественную ось через |x| ошибочно (уравнение сингулярно при x = 0, а исходный интервал — только x > 0)."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:727f60849b2cb7d876e7a470a9f08e95e9ef8361143a4d0ec995e391f9edcd5d",
+    "wall_ms": 10196,
+    "finished_unix": 1797995482,
+    "attempts": [
+      {
+        "route": "work-11-B-plus",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797995471630,
+        "wire_hash": "sha256:31a377679f0663b172777f45dc1c472ba205346f6ec54673360ae0086a881e54",
+        "input_accounted": 2434,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 2113,
+          "connect_us": 2348,
+          "tls_us": 137919,
+          "first_byte_us": 3609463,
+          "total_us": 3609966
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:3180e5bc0350e65b99deb4a2619ba63a88865a0b1d5178c2c64d93e9bab416fc",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2434,
+          "candidatesTokenCount": 360,
+          "totalTokenCount": 2794
+        },
+        "normalized_response_hash": "sha256:d17fa731f9cef683e09b159f504720d6070b095e081ef389bc4909949773939f",
+        "transport_ms": 3624
+      },
+      {
+        "route": "work-11-B-plus",
+        "round": 2,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797995475765,
+        "wire_hash": "sha256:a0e38405f17cf8710f729aaf8a4468df6a7054617afef9df10d3a9356dcd985f",
+        "input_accounted": 2994,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 2399,
+          "connect_us": 2678,
+          "tls_us": 131236,
+          "first_byte_us": 2116234,
+          "total_us": 2116663
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:aae571fd5e728d1f2743cda69610c72a886a6e187bbd4cb3927f9a1aa0f0b7a8",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2994,
+          "candidatesTokenCount": 205,
+          "totalTokenCount": 3199
+        },
+        "normalized_response_hash": "sha256:2370dab358b50320eedc8671457d1f3627e7241b3cf747a5b2470d8d9ac1e1b1",
+        "transport_ms": 2129
+      },
+      {
+        "route": "work-11-B-plus",
+        "round": 3,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797995479816,
+        "wire_hash": "sha256:8933e51a9db7d8a27b9103f7c3c9e46fd13358442a1988323afc17067892fd73",
+        "input_accounted": 3246,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 4297,
+          "connect_us": 4965,
+          "tls_us": 146151,
+          "first_byte_us": 1827484,
+          "total_us": 1827864
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:4ce11f29eec72acc527dde056e8738b2d671a9ae5cf80eeaea2cf6475821df03",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 3246,
+          "candidatesTokenCount": 335,
+          "totalTokenCount": 3581
+        },
+        "normalized_response_hash": "sha256:c41d76c6703540054d411f5fb47d43484c29cbf5b710051a7af574e640ec779a",
+        "transport_ms": 1862
+      }
+    ],
+    "wait_ms": 1778,
+    "stop_reason": null,
+    "remaining_requests": 21,
+    "remaining_daily_requests": 21,
+    "logical_rounds": 21
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"decisions\":[{\"criterion_id\":\"domain\",\"level_id\":\"full\",\"rationale\":\"Студент верно нашел область определения R \\\\ {0} и все четыре предела: на бесконечности +-inf и в нуле оба стремятся к -inf (так как член -24/x^2 преобладает). Все обосновано.\",\"unresolved_reason\":null},{\"criterion_id\":\"stationary\",\"level_id\":\"full\",\"rationale\":\"Производная найдена верно, ее числитель разложен на множители корректно, и получен полный набор стационарных точек: -2, -1, -2/3, 1/2, 1.\",\"unresolved_reason\":null},{\"criterion_id\":\"local\",\"level_id\":\"full\",\"rationale\":\"Знаки производной исследованы верно с помощью домножения на x^3 и учета знаков множителей на всех интервалах. Стационарные точки классифицированы правильно.\",\"unresolved_reason\":null},{\"criterion_id\":\"global\",\"level_id\":\"full\",\"rationale\":\"Верно определены глобальные экстремумы на компонентах и на всей области, включая корректное рассмотрение значений в точках и на границах.\",\"unresolved_reason\":null}]}",
+            "thoughtSignature": "EqQBCqEBAVjVB3t7yJRimMp81rWCIh47jooVJ43oUPBB31QmZGsPRZQOCDdLqmvYxzuvx4wLQdoaTfDaG90/7ljMNtQDg5CIviCsUW3IjBSfliGDL9S3tgNMRlNt1zAGoOi3yAIJd0f1HnYapb0kwq8rUbxPjYV0qQpftMLJFKezOjNuuS3wOHY+JABrl0+n9+ghHuN9EUjCnLZ6jvfz4+8Oe6Wl9ng="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3451,
+    "candidatesTokenCount": 269,
+    "totalTokenCount": 3720,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3451
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "6jsra4LnHJiynsEP452ywQ8"
+}
