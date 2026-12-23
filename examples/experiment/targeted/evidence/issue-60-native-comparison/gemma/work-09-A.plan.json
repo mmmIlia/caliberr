@@ -1,0 +1,76 @@
+{
+  "commit": "8b164b65e375c52cf04537ece4585f8e00ef9608",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:c9ac387f94882d103a998a6206815f8c6a06ca6a42ace7a2f6f7ee192fa95151"
+  },
+  "manifest_hash": "sha256:8b618ca214b4bdf9adfa92a0c0a908f3cd1eb4f0b37c2f1f61beb5e066f546fe",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemma-4-31b-it",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent",
+  "prompt_version": "file-grading-8",
+  "max_calls": 1,
+  "max_requested_output_tokens": 8192,
+  "limits_per_minute": {
+    "requests": 30,
+    "input_tokens": 16000
+  },
+  "cases": {
+    "extrema": {
+      "submission": "work-09",
+      "kind": "Потерян знак знаменателя слева; отдельная ошибка при численном значении правого минимума.",
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "request_hash": "sha256:29924f3f64a67a319aa6602725b7b37141344a82f8b9c8a01e96d9609515ab76",
+      "payload_hash": "sha256:76bc1a2a65bdca0dae8996d0df88254a319c674ec3f6cef74145f176f160cb6b",
+      "payload_bytes": 9355,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:081307863ce1657450029b8a02ac42af63d8c2128b5f1a91225d8bb6572931e6",
+      "estimated_input_tokens": 9605,
+      "prompt_hash": "sha256:05dbd5b544bfe6c1ff6aaa3f00cc601f25e541046de7fd962cc91f25b24454a1",
+      "rubric_hash": "sha256:165ea3f72ea56a0083715e8cfa7697408c0be278a4f3a15ceba71737a9c9390f",
+      "submission_hash": "sha256:dd02fe76285baf227838e56677db0499a2f8cc888e3f909db7b560eb25572e88"
+    }
+  },
+  "min_request_spacing_ms": 2050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "gemma-4-31b-it",
+    "effort": "high",
+    "tasks": [
+      "extrema"
+    ],
+    "cap": 8192,
+    "image": null,
+    "stress_work": "work-09",
+    "gemini": {
+      "wire_protocol": "generateContent",
+      "model": "gemma-4-31b-it",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent",
+      "effort": "high",
+      "server_json_schema": false,
+      "grading_version": "file-grading-8",
+      "rpm": 30,
+      "input_tpm": 16000,
+      "rpd": 14400,
+      "output_per_round": 8192,
+      "http_timeout_ms": 120000,
+      "dialogue_timeout_ms": 600000,
+      "prompt_pilot": {
+        "followup": "B-plus"
+      },
+      "max_rounds": 48,
+      "max_sends": 48
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:d4f2829405300c01c5e428b30b8fdbc5566256a1b9494c000a9f1c2286350ca3"
+}

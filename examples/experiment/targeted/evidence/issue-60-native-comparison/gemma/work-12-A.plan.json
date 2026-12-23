@@ -1,0 +1,76 @@
+{
+  "commit": "8b164b65e375c52cf04537ece4585f8e00ef9608",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:c9ac387f94882d103a998a6206815f8c6a06ca6a42ace7a2f6f7ee192fa95151"
+  },
+  "manifest_hash": "sha256:ed3be8dab20dc837abfa4334a90357739f1fe84326cd72df17edc46ddf594285",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemma-4-31b-it",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent",
+  "prompt_version": "file-grading-8",
+  "max_calls": 1,
+  "max_requested_output_tokens": 8192,
+  "limits_per_minute": {
+    "requests": 30,
+    "input_tokens": 16000
+  },
+  "cases": {
+    "euler": {
+      "submission": "work-12",
+      "kind": "Правильное решение последовательным интегрированием с независимой обратной подстановкой.",
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "request_hash": "sha256:338cced24181b02cf2d07d4c88d1cc37541410a835811315a8b8e3313a08b437",
+      "payload_hash": "sha256:54d6323a58776f0af4b3e7936aec99a0d9eb5ee5665e0cf5f5aacf30c47298d2",
+      "payload_bytes": 9198,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:4574ccbfff3a92fc4a8ab9767ac5dcae122691ac8641b3b070514c19bc8335e0",
+      "estimated_input_tokens": 9448,
+      "prompt_hash": "sha256:05dbd5b544bfe6c1ff6aaa3f00cc601f25e541046de7fd962cc91f25b24454a1",
+      "rubric_hash": "sha256:1e2d62b027a73a81fd4caee7cbb6a0de0e3c33fef6ce09dd4fdb3f32e9dbc369",
+      "submission_hash": "sha256:c07fdbfe6bcfcfc6b140bf4d5cce6bbdd3b75576f8167bc7a85da52d352d6f25"
+    }
+  },
+  "min_request_spacing_ms": 2050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "gemma-4-31b-it",
+    "effort": "high",
+    "tasks": [
+      "euler"
+    ],
+    "cap": 8192,
+    "image": null,
+    "stress_work": "work-12",
+    "gemini": {
+      "wire_protocol": "generateContent",
+      "model": "gemma-4-31b-it",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent",
+      "effort": "high",
+      "server_json_schema": false,
+      "grading_version": "file-grading-8",
+      "rpm": 30,
+      "input_tpm": 16000,
+      "rpd": 14400,
+      "output_per_round": 8192,
+      "http_timeout_ms": 120000,
+      "dialogue_timeout_ms": 600000,
+      "prompt_pilot": {
+        "followup": "B-plus"
+      },
+      "max_rounds": 48,
+      "max_sends": 48
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:3aa5cc6fbf30e255fa06bc4051621924cb9a819aeb29e124d83ead21390cdf8d"
+}
