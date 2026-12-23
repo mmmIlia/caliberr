@@ -533,29 +533,43 @@ class StageTests(unittest.TestCase):
         self.options(("analysis", "grading"), {"analysis"})
         self.group["analysis_contract"] = "criterion-analysis-1"
         ids = [row["criterion_id"] for row in json.loads(final)["decisions"]]
-        for reference in (1, 2):
-            with self.subTest(reference=reference):
+        for case in ("valid", "unknown_tool", "unknown_criterion", "empty", "damaged", "fatal"):
+            with self.subTest(case=case):
                 observations = {
                     "criteria": [
                         {
                             "criterion_id": criterion,
                             "limitations": None,
-                            "checks": [{
-                                "claim": "The calculation gives 4",
-                                "explanation": "The returned sum is 4",
-                                "verdict": "supported",
-                                "tool_call": reference,
-                            }],
+                            "checks": [
+                                {
+                                    "claim": "The calculation gives 4",
+                                    "explanation": "The returned sum is 4",
+                                    "verdict": "supported",
+                                    "tool_call": 2 if case == "unknown_tool" else 1,
+                                }
+                            ],
                         }
                         for criterion in ids
                     ]
                 }
-                analysis = NativeFixture([
-                    native_reply([{"functionCall": {
-                        "name": "python_execute", "args": {"code": "print(2+2)"},
-                    }}]),
-                    native_reply([{"text": json.dumps(observations)}]),
-                ])
+                if case == "unknown_criterion":
+                    observations["criteria"][0]["criterion_id"] = "foreign"
+                content = {"empty": "", "damaged": "{"}.get(case, json.dumps(observations))
+                analysis = NativeFixture(
+                    [
+                        native_reply(
+                            [
+                                {
+                                    "functionCall": {
+                                        "name": "python_execute",
+                                        "args": {"code": "print(2+2)"},
+                                    }
+                                }
+                            ]
+                        ),
+                        native_reply([{"text": content}]),
+                    ]
+                )
                 grading = NativeFixture([native_reply([{"text": final}])])
 
                 class StagedNative:
@@ -565,21 +579,36 @@ class StageTests(unittest.TestCase):
                     def for_stage(self, kind: str) -> NativeFixture:
                         return {"analysis": analysis, "grading": grading}[kind]
 
-                ok = ToolResult("ok", "4\n", "", 0, FAKE_IMAGE, 1)
-                with patch.object(PythonTool, "execute", return_value=ok) as python:
-                    name = f"criterion-{reference}"
-                    index = self.run_batch(name, factory=lambda *_: StagedNative(), image=FAKE_IMAGE)
+                tool_result = (
+                    ToolResult("timeout", "", "", None, FAKE_IMAGE, 1)
+                    if case == "fatal"
+                    else ToolResult("ok", "4\n", "", 0, FAKE_IMAGE, 1)
+                )
+                with patch.object(PythonTool, "execute", return_value=tool_result) as python:
+                    name = f"criterion-{case}"
+                    index = self.run_batch(
+                        name, factory=lambda *_: StagedNative(), image=FAKE_IMAGE
+                    )
                 python.assert_called_once()
+                (path,) = self.attempts(name, index)
+                self.assertEqual(len(grading.requests), int(case == "valid"))
+                if case != "valid":
+                    self.assertIsNone(read(path)["result"]["analysis"]["scoring"])
+                if case == "fatal":
+                    self.assertEqual(len(analysis.requests), 1)
+                    continue
                 first, continued = analysis.requests
                 self.assertIn("tools", first)
                 self.assertNotIn("responseJsonSchema", first["generationConfig"])
-                self.assertIn("criteria", continued["generationConfig"]["responseJsonSchema"]["properties"])
-                self.assertEqual(len(grading.requests), int(reference == 1))
-                if reference == 1:
-                    (path,) = self.attempts(name, index)
+                self.assertIn(
+                    "criteria", continued["generationConfig"]["responseJsonSchema"]["properties"]
+                )
+                if case == "valid":
                     request = grading.requests[0]
                     self.assertNotIn("tools", request)
-                    self.assertIn("decisions", request["generationConfig"]["responseJsonSchema"]["properties"])
+                    self.assertIn(
+                        "decisions", request["generationConfig"]["responseJsonSchema"]["properties"]
+                    )
                     self.assertIn("prior_tool_actions", json.dumps(request["contents"]))
                     self.assertEqual(read(path)["result"]["analysis"]["scoring"]["total"], "3.75")
 
