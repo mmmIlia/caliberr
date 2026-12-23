@@ -595,6 +595,19 @@ class StageTests(unittest.TestCase):
         )
         self.assertEqual(read(first)["result"]["stages"][0]["prompt_version"], "file-grading-6")
 
+    def test_python_scope_config_is_validated_before_the_provider(self) -> None:
+        self.options(("grading",), {"grading"})
+        self.group["solutions"] = ["slope/solutions/alternative.txt"]
+        for config in ({"scope": "session"}, {"scope": "call", "rounds": 3}, ["call"]):
+            with self.subTest(config=config):
+                self.group["tools"][0]["config"] = config
+                with self.assertRaises(BatchInputError):
+                    self.run_batch(
+                        "invalid-scope",
+                        image=FAKE_IMAGE,
+                        factory=lambda *_: self.fail("provider factory called"),
+                    )
+
     def test_terminal_batch_is_exclusive_and_reserves_the_last_round(self) -> None:
         self.options(("grading",), {"grading"})
         self.group["solutions"] = ["slope/solutions/alternative.txt"]

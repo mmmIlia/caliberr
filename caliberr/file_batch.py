@@ -59,6 +59,7 @@ from .scoring import (
 )
 from .stage_definitions import (
     CONTENT_GRADING_VERSIONS,
+    RECOVERABLE_GRADING_PROMPT,
     SESSION_GRADING_PROMPT,
     SUBMIT_EVALUATION,
 )
@@ -592,8 +593,20 @@ def _load_manifest(
             name == PYTHON_NAME and config == '{"scope":"evaluation"}'
             for name, _, config in selected
         )
-        group_prompt = SESSION_GRADING_PROMPT if session and mode == "staged" else prompt
+        group_prompt = prompt
         if mode == "staged":
+            if session:
+                assert isinstance(item, dict)
+                configured_stages = item["stages"]
+                grading_uses_tools = (
+                    isinstance(configured_stages, list)
+                    and bool(configured_stages)
+                    and isinstance(configured_stages[-1], dict)
+                    and configured_stages[-1].get("tools") is True
+                )
+                group_prompt = (
+                    SESSION_GRADING_PROMPT if grading_uses_tools else RECOVERABLE_GRADING_PROMPT
+                )
             if group_prompt in (GRADING_PROMPT, *CONTENT_GRADING_VERSIONS) and any(
                 selection[0] == SUBMIT_EVALUATION.name for selection in selected
             ):
@@ -609,9 +622,8 @@ def _load_manifest(
                 grading_version=group_prompt,
                 recover_execution_errors=recover,
             )
-            if (not selected and any(stage.tools for stage in strategy.stages)) or (
-                session and not strategy.stages[-1].tools
-            ):
+            uses_tools = any(stage.tools for stage in strategy.stages)
+            if (uses_tools and not selected) or (session and not uses_tools):
                 raise InvalidContract("/groups/tools")
         tools, profile = _group_tools(
             selected, registrations, None if mode == "staged" and not selected else tool
