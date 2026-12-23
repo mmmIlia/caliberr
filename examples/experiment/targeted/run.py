@@ -383,7 +383,9 @@ def preflight(
             response_format=criterion_response_format(stage.kind, request) if configured else None,
         )
         wire = (
-            NativeDialogue(model, native["effort"]).request(payload)
+            NativeDialogue(model, native["effort"], native.get("server_json_schema", True)).request(
+                payload
+            )
             if native
             else content_wire(
                 payload,
@@ -877,7 +879,10 @@ class GeminiQuota:
         if self.calls_left <= 0 or self.daily_left <= 0:
             self.reason = "Gemini physical or Free daily request allowance exhausted"
         if estimate > self.tpm:
-            self.reason = "Full request exceeds configured Gemini input TPM"
+            self.reason = (
+                f"Full request exceeds configured Gemini input TPM: "
+                f"conservative input reserve {estimate}, limit {self.tpm}"
+            )
         if self.reason:
             raise AdapterError(self.reason)
         started = time.monotonic()
@@ -1453,7 +1458,9 @@ class GeminiNativeProvider(ChatCompletionsProvider):
         expect(kind in self.stage_kinds, "Stage differs from the frozen native plan")
         return replace(
             self,
-            dialogue=NativeDialogue(self.dialogue.model, self.dialogue.effort),
+            dialogue=NativeDialogue(
+                self.dialogue.model, self.dialogue.effort, self.dialogue.server_json_schema
+            ),
             directory=self.directory.parent / kind,
             initial_hash=self.initial_hash if kind == self.stage_kinds[0] else "",
             stage=kind,
@@ -1486,7 +1493,9 @@ class GeminiNativeProvider(ChatCompletionsProvider):
                 "Native Gemini round already dispatched or logical allowance exhausted"
             )
         try:
-            remaining = self.quota.admit(estimate, timeout_ms)
+            remaining = min(
+                self.quota.admit(estimate, timeout_ms), self.quota.config["http_timeout_ms"]
+            )
         except AdapterError:
             _write(
                 stem.with_suffix(".admission.json"),
@@ -1641,7 +1650,11 @@ def run_batch(
                     plan["endpoint"],
                     key,
                     True,
-                    dialogue=NativeDialogue(settings["model"], settings["effort"]),
+                    dialogue=NativeDialogue(
+                        settings["model"],
+                        settings["effort"],
+                        settings["gemini"].get("server_json_schema", True),
+                    ),
                     route=output.name,
                     quota=quota,
                     directory=work / "grading",
@@ -2135,7 +2148,12 @@ def _comparable_witness_wire(wire: bytes) -> dict[str, Any]:
 
 
 def _comparable_grading_wire(
-    wire: bytes, *, compare_model: bool = False, compare_prompt: bool = False
+    wire: bytes,
+    *,
+    compare_model: bool = False,
+    compare_prompt: bool = False,
+    compare_effort: bool = False,
+    server_json_schema: bool = True,
 ) -> dict[str, Any]:
     body = load_json(wire.decode())
     assert isinstance(body, dict)
@@ -2163,10 +2181,12 @@ def _comparable_grading_wire(
     del plan["hash"]
     if compare_model:
         del model["model"]
+    generation = body["generationConfig"]
+    assert isinstance(generation, dict)
+    if compare_effort:
+        del generation["thinkingConfig"]
     if compare_prompt:
         del model["prompt_version"], body["systemInstruction"]
-        generation = body["generationConfig"]
-        assert isinstance(generation, dict)
         if "tools" in body:
             expect(
                 body.pop("toolConfig") == {"functionCallingConfig": {"mode": "AUTO"}},
@@ -2181,18 +2201,23 @@ def _comparable_grading_wire(
                 isinstance(tool, dict) and tool["name"] == "python_execute",
                 "Expected one Python tool",
             )
-        else:
+        elif server_json_schema:
             expect(
                 generation.pop("responseMimeType") == "application/json"
                 and generation.pop("responseJsonSchema") == SUBMIT_EVALUATION.parameters,
                 "Expected strict JSON grading schema",
             )
+    if not server_json_schema:
+        expect(
+            "responseJsonSchema" not in generation and "responseMimeType" not in generation,
+            "Expected prompt-only JSON with strict local validation",
+        )
     original["text"] = canonical_json(request)
     return body
 
 
 def _prompt_pilot_selection(
-    order: tuple[str, ...], rows: dict[str, Any], max_errors: int
+    order: tuple[str, ...], rows: dict[str, Any], max_errors: int | None
 ) -> tuple[list[str], str | None]:
     wrong: list[str] = []
     correct: list[str] = []
@@ -2202,6 +2227,8 @@ def _prompt_pilot_selection(
             (correct if row["levels"] == row["expected_levels"] else wrong).append(work)
     if not wrong:
         return [], None
+    if max_errors is None:
+        return wrong, correct[0] if correct else None
     distinct = list(dict.fromkeys(rows[f"{work}-A"]["task"] for work in wrong))
     selected = [
         next(work for work in wrong if rows[f"{work}-A"]["task"] == task)
@@ -2220,10 +2247,16 @@ def run_native_gemini(
     *,
     baseline: Path | None = None,
     resume_from: Path | None = None,
+    freeze_only: bool = False,
+    approved_plan: Path | None = None,
 ) -> None:
     criterion_pilot = profile.get("criterion_pilot")
     direct_pilot = profile.get("direct_pilot")
     prompt_pilot = profile.get("prompt_pilot")
+    all_errors = bool(prompt_pilot and prompt_pilot.get("followup") == "B-plus")
+    if all_errors:
+        ceiling = len(STRESS_ORDER) * 4
+        profile = {**profile, "max_rounds": ceiling, "max_sends": ceiling}
     expect(
         sum(map(bool, (criterion_pilot, direct_pilot, prompt_pilot))) <= 1
         and (
@@ -2240,9 +2273,11 @@ def run_native_gemini(
         and endpoint.path == f"/v1beta/models/{profile['model']}:generateContent"
         and not endpoint.query
         and not endpoint.fragment
-        and re.fullmatch(r"gemini-[a-z0-9][a-z0-9.-]{0,80}", profile["model"]) is not None
+        and re.fullmatch(r"(?:gemini|gemma)-[a-z0-9][a-z0-9.-]{0,80}", profile["model"]) is not None
         and profile["effort"] in {"minimal", "low", "medium", "high"}
-        and profile["grading_version"] == RECOVERABLE_GRADING_PROMPT,
+        and type(profile.get("server_json_schema", True)) is bool
+        and profile["grading_version"]
+        == (RUBRIC_GRADING_PROMPT if all_errors else RECOVERABLE_GRADING_PROMPT),
         "Expected the approved native Gemini grading profile",
     )
     expect(
@@ -2267,7 +2302,15 @@ def run_native_gemini(
         and 3 * profile["http_timeout_ms"] < profile["dialogue_timeout_ms"] <= 600000,
         "Invalid native Gemini quota or deadlines",
     )
-    expect(bool(os.environ.get("GEMINI_API_KEY")), "Missing GEMINI_API_KEY")
+    expect(
+        not all_errors or freeze_only != (approved_plan is not None),
+        "Freeze each profile or supply its frozen baseline plan",
+    )
+    approved = _read(approved_plan) if approved_plan is not None else None
+    if approved:
+        expect(all_errors and not freeze_only, "Baseline approval applies to the all-errors pilot")
+        _check_plan_hash(approved)
+    expect(freeze_only or bool(os.environ.get("GEMINI_API_KEY")), "Missing GEMINI_API_KEY")
     expect(not output.exists(), "Use a fresh directory for this native experiment")
     output.mkdir()
     pilot = ("work-10", "work-07")
@@ -2314,7 +2357,7 @@ def run_native_gemini(
         }
         if arm == "B-session" or (prompt_pilot and paired):
             settings["python_scope"] = "evaluation"
-        if prompt_pilot and arm != "A":
+        if prompt_pilot and arm != "A" and not all_errors:
             settings["gemini"] = {**profile, "grading_version": prompt_pilot["grading_version"]}
         if criterion_pilot:
             settings["phase_two"] = False
@@ -2335,7 +2378,30 @@ def run_native_gemini(
     baseline_wire: dict[str, bytes] = {}
     followup: dict[str, Any] | None = None
     capture: dict[str, bytes]
-    if prompt_pilot:
+    if all_errors:
+        order = STRESS_ORDER
+        expect(
+            len(order) <= remaining_daily
+            and profile["output_per_round"] == 8192
+            and profile["http_timeout_ms"] == 120000,
+            "Free allowance must admit all baseline works",
+        )
+        for work in order:
+            capture = {}
+            plan = route_plan(work, "A", None, capture)
+            (wire,) = capture.values()
+            expect(
+                plan["max_calls"] == 1 and plan["max_requested_output_tokens"] == 8192,
+                f"{work}: expected one-shot baseline",
+            )
+            _comparable_grading_wire(
+                wire, server_json_schema=profile.get("server_json_schema", True)
+            )
+            if freeze_only:
+                (output / f"{work}-A.wire.json").write_bytes(wire)
+            baseline_wire[work] = wire
+            plans[f"{work}-A"] = plan
+    elif prompt_pilot:
         order = STRESS_ORDER
         expect(
             profile["effort"] == "medium"
@@ -2529,7 +2595,13 @@ def run_native_gemini(
 
     frozen: dict[str, Any] = {
         "commit": commit,
-        "experiment": checkpoint[0]["experiment"] if checkpoint else uuid4().hex,
+        "experiment": (
+            checkpoint[0]["experiment"]
+            if checkpoint
+            else approved["experiment"]
+            if approved
+            else uuid4().hex
+        ),
         "profile": profile,
         "remaining_daily_at_start": remaining_daily,
         "pilot_order": list(pilot),
@@ -2538,7 +2610,9 @@ def run_native_gemini(
         **({"route_order": list(plans)} if criterion_pilot or direct_pilot or prompt_pilot else {}),
         **(
             {
-                "selection_rule": "up_to_three_incorrect_A_distinct_tasks_first_then_first_exact_A",
+                "selection_rule": "all_incorrect_A_in_order_then_first_exact_A"
+                if all_errors
+                else "up_to_three_incorrect_A_distinct_tasks_first_then_first_exact_A",
                 "prompt_hashes": {
                     name: bytes_hash(prompt_text(name).encode())
                     for name in (
@@ -2575,13 +2649,19 @@ def run_native_gemini(
         ),
     }
     frozen["id"] = hash_json(frozen)
+    if approved:
+        expect(frozen == approved, "Recomputed baseline differs from the frozen profile")
     _write(output / "plan.json", frozen)
+    if freeze_only:
+        return
     quota = GeminiQuota(profile, remaining_daily, previous_sends)
     if resume_limit is not None:
         quota.calls_left = min(quota.calls_left, resume_limit)
     elif original is not None:
         quota.calls_left = min(quota.calls_left, 45)
     quota.execution = {name: profile[name] for name in ("dialogue_timeout_ms", "http_timeout_ms")}
+    if all_errors:
+        quota.execution["http_timeout_ms"] += 61000
     rows: dict[str, Any] = {}
     statuses: dict[str, str] = {}
     gate: list[dict[str, str]] = []
@@ -2598,6 +2678,11 @@ def run_native_gemini(
         if quota.reason or name in rows:
             return
         plan = plans[name]
+        if all_errors and min(quota.calls_left, quota.daily_left) < plan["max_calls"]:
+            quota.reason = (
+                f"Remaining allowance cannot cover {name}: needs {plan['max_calls']} sends"
+            )
+            return
         run(plan, plan["id"], output / name, shared_quota=quota)
         summary = summarize(plan, output / name)
         _write(output / f"{name}.summary.json", summary)
@@ -2676,19 +2761,35 @@ def run_native_gemini(
                 if quota.reason:
                     break
             if prompt_pilot and not quota.reason:
-                errors, control = _prompt_pilot_selection(order, rows, prompt_pilot["max_errors"])
+                errors, control = _prompt_pilot_selection(
+                    order, rows, None if all_errors else prompt_pilot["max_errors"]
+                )
                 second: dict[str, Any] = {}
                 chosen = [*errors, *([control] if control else [])]
                 for index, work in enumerate(chosen):
-                    sequence = ("A-plus", "B-plus") if index % 2 == 0 else ("B-plus", "A-plus")
+                    sequence = (
+                        ("B-plus",)
+                        if all_errors
+                        else ("A-plus", "B-plus")
+                        if index % 2 == 0
+                        else ("B-plus", "A-plus")
+                    )
                     for arm in sequence:
                         capture = {}
                         tool_route = arm == "B-plus"
                         plan = route_plan(work, arm, image if tool_route else None, capture)
                         (wire,) = capture.values()
                         expect(
-                            _comparable_grading_wire(wire, compare_prompt=True)
-                            == _comparable_grading_wire(baseline_wire[work], compare_prompt=True)
+                            _comparable_grading_wire(
+                                wire,
+                                compare_prompt=True,
+                                server_json_schema=profile.get("server_json_schema", True),
+                            )
+                            == _comparable_grading_wire(
+                                baseline_wire[work],
+                                compare_prompt=True,
+                                server_json_schema=profile.get("server_json_schema", True),
+                            )
                             and plan["max_calls"] == (3 if tool_route else 1)
                             and plan["max_requested_output_tokens"] == 8192 * plan["max_calls"],
                             f"{work}-{arm}: unexpected prompt comparison input",
@@ -2696,6 +2797,9 @@ def run_native_gemini(
                         second[f"{work}-{arm}"] = plan
                 remaining = min(quota.calls_left, quota.daily_left)
                 needed = sum(plan["max_calls"] for plan in second.values())
+                if all_errors:
+                    quota.calls_left = min(quota.calls_left, needed)
+                    quota.config = {**profile, "max_rounds": len(quota.rounds) + needed}
                 followup = {
                     "baseline_plan": frozen["id"],
                     "selected_errors": errors,
@@ -2707,7 +2811,7 @@ def run_native_gemini(
                     "status": "no_errors"
                     if not errors
                     else "pending_quota"
-                    if needed > remaining
+                    if (not all_errors and needed > remaining) or (all_errors and remaining < 3)
                     else "admitted",
                 }
                 followup["id"] = hash_json(followup)
@@ -3378,6 +3482,8 @@ def main() -> None:
     gemini.add_argument("--import-503", type=Path)
     gemini.add_argument("--transport", choices=("curl", "urllib"), default="urllib")
     gemini.add_argument("--resume-pairs", action="store_true")
+    gemini.add_argument("--freeze-only", action="store_true")
+    gemini.add_argument("--approved-plan", type=Path)
     gemini.add_argument("--resume-from", type=Path, help="Stopped native session experiment")
     gemini.add_argument(
         "--baseline", type=Path, help="Native run supplying prior accepted A/B-prime and gaps"
@@ -3448,9 +3554,14 @@ def main() -> None:
                 args.remaining_requests,
                 baseline=args.baseline,
                 resume_from=args.resume_from,
+                freeze_only=args.freeze_only,
+                approved_plan=args.approved_plan,
             )
             return
-        expect(args.resume_from is None, "--resume-from requires a native Gemini profile")
+        expect(
+            args.resume_from is None and not args.freeze_only,
+            "Freeze and resume require a native Gemini profile",
+        )
         expect(bool(args.sandbox_image), "Provide --sandbox-image for Gemini tool routes")
         run_gemini(
             args.output,

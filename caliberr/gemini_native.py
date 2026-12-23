@@ -40,6 +40,7 @@ class NativeDialogue:
 
     model: str
     effort: str
+    server_json_schema: bool = True
     _turns: list[tuple[dict[str, Any], dict[str, Any], tuple[_Call, ...]]] = field(
         default_factory=list, init=False
     )
@@ -116,15 +117,17 @@ class NativeDialogue:
             native["toolConfig"] = {"functionCallingConfig": {"mode": "AUTO"}}
         else:
             response_format = _object(body.get("response_format"))
-            generation["responseMimeType"] = "application/json"
             if response_format == {"type": "json_object"}:
                 # Frozen native v5/v6 wire used this compatibility default.
-                generation["responseJsonSchema"] = SUBMIT_EVALUATION.parameters
+                schema = SUBMIT_EVALUATION.parameters
             elif response_format.get("type") == "json_schema":
                 definition = _object(response_format.get("json_schema"))
-                generation["responseJsonSchema"] = _object(definition.get("schema"))
+                schema = _object(definition.get("schema"))
             else:
                 raise InvalidContract()
+            if self.server_json_schema:
+                generation["responseMimeType"] = "application/json"
+                generation["responseJsonSchema"] = schema
         # Original native parts may include provider metadata with finite floats.
         return json.dumps(
             native, ensure_ascii=False, allow_nan=False, separators=(",", ":")
