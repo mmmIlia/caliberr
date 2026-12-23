@@ -1,0 +1,14 @@
+{
+  "route": "work-10-C0",
+  "round": 1,
+  "stage": "decompose",
+  "stage_round": 1,
+  "send": 1,
+  "transport": "curl_http1_1_generateContent",
+  "status": "unknown",
+  "sent_unix_ms": 1797987243482,
+  "wire_hash": "sha256:960a10d0c48b229b420c331868b317a0c3e454941eeec0b4739b4d1381f6598d",
+  "input_accounted": 9014,
+  "requested": 8192,
+  "timeout_ms": 120000
+}

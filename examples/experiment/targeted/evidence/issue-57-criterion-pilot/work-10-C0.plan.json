@@ -1,0 +1,185 @@
+{
+  "commit": "165cc81775ef37500a7da55ae267a25ede0181dd",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:21e7aedfb33116cc65fca55f398c0b9ecbee7ea54b889e1c11d32b1482991092"
+  },
+  "manifest_hash": "sha256:9372b30d10d85bfb7b52f042501a2c8d045b07160b29a46aed495e5c6ee2b4c7",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  "prompt_version": "file-grading-7",
+  "max_calls": 3,
+  "max_requested_output_tokens": 24576,
+  "limits_per_minute": {
+    "requests": 15,
+    "input_tokens": 250000
+  },
+  "cases": {
+    "euler": {
+      "submission": "work-10",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "request_hash": "sha256:395b17d433727174c6da0badb7db34e77faf3870192aaa619f50250e3c4a2fac",
+      "payload_hash": "sha256:5a770c92e595dc19fe43e2fe8fe97a1e84f6fe12e065121c1c4fc5cd8185ffab",
+      "payload_bytes": 8772,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:960a10d0c48b229b420c331868b317a0c3e454941eeec0b4739b4d1381f6598d",
+      "estimated_input_tokens": 9014,
+      "prompt_hash": "sha256:90c2ee08aa3a4b2a1d54d32abce3289a6118cb8d9fa4c7cc09b168e4aef89dee",
+      "rubric_hash": "sha256:1e2d62b027a73a81fd4caee7cbb6a0de0e3c33fef6ce09dd4fdb3f32e9dbc369",
+      "submission_hash": "sha256:b2d9d9d84bb52e9b54875e6c28d2b0d220f7c5fe575ecf0917386df876225715",
+      "stage_plan": {
+        "schema_version": 1,
+        "stages": [
+          {
+            "kind": "decompose",
+            "tools": false,
+            "prompt_version": "file-decompose-2",
+            "budget": {
+              "max_rounds": 1,
+              "max_tool_calls": 0,
+              "max_output_tokens_total": 8192,
+              "timeout_ms": 200000,
+              "tool_timeout_ms": 8000,
+              "trace_bytes": 524288
+            }
+          },
+          {
+            "kind": "analysis",
+            "tools": false,
+            "prompt_version": "file-analysis-3",
+            "budget": {
+              "max_rounds": 1,
+              "max_tool_calls": 0,
+              "max_output_tokens_total": 8192,
+              "timeout_ms": 200000,
+              "tool_timeout_ms": 8000,
+              "trace_bytes": 524288
+            }
+          },
+          {
+            "kind": "grading",
+            "tools": false,
+            "prompt_version": "file-grading-7",
+            "budget": {
+              "max_rounds": 1,
+              "max_tool_calls": 0,
+              "max_output_tokens_total": 8192,
+              "timeout_ms": 200000,
+              "tool_timeout_ms": 8000,
+              "trace_bytes": 524288
+            }
+          }
+        ],
+        "budget": {
+          "max_rounds": 3,
+          "max_tool_calls": 0,
+          "max_output_tokens_total": 24576,
+          "timeout_ms": 600000,
+          "tool_timeout_ms": 8000,
+          "trace_bytes": 524288
+        },
+        "prompt_hashes": {
+          "decompose": "sha256:90c2ee08aa3a4b2a1d54d32abce3289a6118cb8d9fa4c7cc09b168e4aef89dee",
+          "analysis": "sha256:f9b124c0c8ac86c043416ab24f97090c49e6803d5746e31c7aab9ead2b0bdccc",
+          "grading": "sha256:5ebb7f26279a76f070c64b28d1e116ca5afda2b1ab18d7550a2a0ff609862630"
+        },
+        "recover_execution_errors": true,
+        "hash": "sha256:2cb4d28b8041e4d8a6db15e73bbfdd06cd8840148c946d37e3633de7c501a238"
+      },
+      "tool_profile_hash": null,
+      "schema_hashes": {
+        "decompose": "sha256:b532ef14d743561520c2cdebbba0801556883c5fd7d3a3c776d94394af433f0f",
+        "analysis": "sha256:2c52d75f32a06ac94a7a621b216545650f51da2a83076f038214267f739ce735",
+        "grading": "sha256:47b78764df1afb2177fa8393cab65c5c37c404a3e7fe313d2718054b6e6128db"
+      }
+    }
+  },
+  "min_request_spacing_ms": 4050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "euler"
+    ],
+    "cap": 24576,
+    "image": null,
+    "stress_work": "work-10",
+    "gemini": {
+      "wire_protocol": "generateContent",
+      "model": "gemini-3.5-flash-lite",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "effort": "medium",
+      "grading_version": "file-grading-5",
+      "rpm": 15,
+      "input_tpm": 250000,
+      "rpd": 500,
+      "max_rounds": 36,
+      "max_sends": 36,
+      "output_per_round": 8192,
+      "http_timeout_ms": 120000,
+      "dialogue_timeout_ms": 480000,
+      "criterion_pilot": {
+        "works": [
+          "work-10",
+          "work-03",
+          "work-01",
+          "work-09",
+          "work-11",
+          "work-06"
+        ],
+        "C0": [
+          {
+            "kind": "decompose",
+            "tools": false
+          },
+          {
+            "kind": "analysis",
+            "tools": false
+          },
+          {
+            "kind": "grading",
+            "tools": false
+          }
+        ],
+        "C1": [
+          {
+            "kind": "analysis",
+            "tools": true
+          },
+          {
+            "kind": "grading",
+            "tools": false
+          }
+        ]
+      }
+    },
+    "criterion_stages": [
+      {
+        "kind": "decompose",
+        "tools": false
+      },
+      {
+        "kind": "analysis",
+        "tools": false
+      },
+      {
+        "kind": "grading",
+        "tools": false
+      }
+    ]
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:6961ce627fc17267c0d839df029effb3f421da3e92d6e3d0e44ef1d5a1c2aeeb"
+}

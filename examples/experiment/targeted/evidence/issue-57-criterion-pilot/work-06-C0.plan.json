@@ -1,0 +1,185 @@
+{
+  "commit": "165cc81775ef37500a7da55ae267a25ede0181dd",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:21e7aedfb33116cc65fca55f398c0b9ecbee7ea54b889e1c11d32b1482991092"
+  },
+  "manifest_hash": "sha256:251ed247d7b689e56e5c0a88f15cdbbb91540174ae2d217dff6a00524b43b991",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  "prompt_version": "file-grading-7",
+  "max_calls": 3,
+  "max_requested_output_tokens": 24576,
+  "limits_per_minute": {
+    "requests": 15,
+    "input_tokens": 250000
+  },
+  "cases": {
+    "taylor": {
+      "submission": "work-06",
+      "kind": "Правильная композиция через производную логарифма, коэффициентное деление и точное чётное произведение.",
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "request_hash": "sha256:fedd4846f9980d2a05c87a3657bdb6ffface7ea46f0a1ae6325eeb75d2c5fd53",
+      "payload_hash": "sha256:8e6281bc2943ab08152a51236b13817db2912f90c30a3b922aa9778c68db3b52",
+      "payload_bytes": 9619,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:4451c18875ded522085a7697e5d67281e5b67c0144a157eb20de496a69764fd3",
+      "estimated_input_tokens": 9861,
+      "prompt_hash": "sha256:90c2ee08aa3a4b2a1d54d32abce3289a6118cb8d9fa4c7cc09b168e4aef89dee",
+      "rubric_hash": "sha256:f25ac7db1f9199fcaa05efeb2694c2373c0759d2b815659efd5127ffa47a0691",
+      "submission_hash": "sha256:7f3770a6c6356a0245222dfe955e0787786268fb6ca17d7888ead396f306d950",
+      "stage_plan": {
+        "schema_version": 1,
+        "stages": [
+          {
+            "kind": "decompose",
+            "tools": false,
+            "prompt_version": "file-decompose-2",
+            "budget": {
+              "max_rounds": 1,
+              "max_tool_calls": 0,
+              "max_output_tokens_total": 8192,
+              "timeout_ms": 200000,
+              "tool_timeout_ms": 8000,
+              "trace_bytes": 524288
+            }
+          },
+          {
+            "kind": "analysis",
+            "tools": false,
+            "prompt_version": "file-analysis-3",
+            "budget": {
+              "max_rounds": 1,
+              "max_tool_calls": 0,
+              "max_output_tokens_total": 8192,
+              "timeout_ms": 200000,
+              "tool_timeout_ms": 8000,
+              "trace_bytes": 524288
+            }
+          },
+          {
+            "kind": "grading",
+            "tools": false,
+            "prompt_version": "file-grading-7",
+            "budget": {
+              "max_rounds": 1,
+              "max_tool_calls": 0,
+              "max_output_tokens_total": 8192,
+              "timeout_ms": 200000,
+              "tool_timeout_ms": 8000,
+              "trace_bytes": 524288
+            }
+          }
+        ],
+        "budget": {
+          "max_rounds": 3,
+          "max_tool_calls": 0,
+          "max_output_tokens_total": 24576,
+          "timeout_ms": 600000,
+          "tool_timeout_ms": 8000,
+          "trace_bytes": 524288
+        },
+        "prompt_hashes": {
+          "decompose": "sha256:90c2ee08aa3a4b2a1d54d32abce3289a6118cb8d9fa4c7cc09b168e4aef89dee",
+          "analysis": "sha256:f9b124c0c8ac86c043416ab24f97090c49e6803d5746e31c7aab9ead2b0bdccc",
+          "grading": "sha256:5ebb7f26279a76f070c64b28d1e116ca5afda2b1ab18d7550a2a0ff609862630"
+        },
+        "recover_execution_errors": true,
+        "hash": "sha256:2cb4d28b8041e4d8a6db15e73bbfdd06cd8840148c946d37e3633de7c501a238"
+      },
+      "tool_profile_hash": null,
+      "schema_hashes": {
+        "decompose": "sha256:b532ef14d743561520c2cdebbba0801556883c5fd7d3a3c776d94394af433f0f",
+        "analysis": "sha256:73f4f4ea623009d441aaa2fd3f10bfd84cc8bf86b640707075b7b495fa0d69ca",
+        "grading": "sha256:47b78764df1afb2177fa8393cab65c5c37c404a3e7fe313d2718054b6e6128db"
+      }
+    }
+  },
+  "min_request_spacing_ms": 4050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "taylor"
+    ],
+    "cap": 24576,
+    "image": null,
+    "stress_work": "work-06",
+    "gemini": {
+      "wire_protocol": "generateContent",
+      "model": "gemini-3.5-flash-lite",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "effort": "medium",
+      "grading_version": "file-grading-5",
+      "rpm": 15,
+      "input_tpm": 250000,
+      "rpd": 500,
+      "max_rounds": 36,
+      "max_sends": 36,
+      "output_per_round": 8192,
+      "http_timeout_ms": 120000,
+      "dialogue_timeout_ms": 480000,
+      "criterion_pilot": {
+        "works": [
+          "work-10",
+          "work-03",
+          "work-01",
+          "work-09",
+          "work-11",
+          "work-06"
+        ],
+        "C0": [
+          {
+            "kind": "decompose",
+            "tools": false
+          },
+          {
+            "kind": "analysis",
+            "tools": false
+          },
+          {
+            "kind": "grading",
+            "tools": false
+          }
+        ],
+        "C1": [
+          {
+            "kind": "analysis",
+            "tools": true
+          },
+          {
+            "kind": "grading",
+            "tools": false
+          }
+        ]
+      }
+    },
+    "criterion_stages": [
+      {
+        "kind": "decompose",
+        "tools": false
+      },
+      {
+        "kind": "analysis",
+        "tools": false
+      },
+      {
+        "kind": "grading",
+        "tools": false
+      }
+    ]
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:af529cf742f93e5a8fdd15da8416bb5f5651798f8ed3eb7b3a9707cb1175ee95"
+}

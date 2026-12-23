@@ -1,0 +1,32 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"decisions\": [\n    {\n      \"criterion_id\": \"transform\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Студент верно нашел коэффициенты для полюса x=1 и разложил оставшуюся дробь с помощью подстановки u=x+1, Q=u^2+4.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"primitive\",\n      \"level_id\": \"part\",\n      \"rationale\": \"Интегрирование выполнено почти полностью, но допущена ошибка в интегрировании слагаемых с Q^2, из-за чего производная отличается от исходной функции (неверный коэффициент или член).\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"verify\",\n      \"level_id\": \"part\",\n      \"rationale\": \"Студент попытался дифференцировать полученную функцию, но проверка содержит невязку (ошибку в дифференцировании/интегрировании), и функция не была исправлена.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"normalize\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Максимальный интервал (1, \\u2212\\u2212) с содержанием 2 определен верно, и условие F(2)=0 корректно реализовано вычитанием значения H(2).\",\n      \"unresolved_reason\": null\n    }\n  ]\n}",
+            "thoughtSignature": "EpEFCo4FAVjVB3thMfYE7/i9y+LQzmNnI2doOG7MVvOp5U6Mo58cTl+ENUhLAI7Co9VLdkP6cDUNsXV913kNssyNFdmzitG7IMwDBziKusSyD3rUKypKyO6xagWPb9EOYHkUiwaZQB+8RJMuFsKGqu0YLI1E0aFNUyH/sx+aArX4q96h+0kRWg8E0Ens5gP4IoDU9Ep6/QJa0Jf4v9f6XhvfyVCo/z8I569+qmjEMn/eRlQPfEWBR/rmuoQU2N+sLC3EAOxhoXU5H50EDYXo2HrxfDEiDVjh8Z37Wiy9WweSW2scZnABQPOt4V9Qja/Tfbk1aRSvDjQ1joRteYML76uYOqAMWM+50jjThgzlsdDUzI8Iox0nuA92jzv5S0chhKymsz0JlVZNzl4j5MzgeBpAKPPAPoKjBbDd9+JerozSRZ0PMWTWClHo+wIhYUhMY+6QEu42zEQza5LQ8lfOs9wue8j4w3tsbgzMjIcz+BvmC7QUY1teHE2duAjAl3VR1QCcKlL0+g2Vo4uSCnd4mnHqp8PNVHtIhjfA2OUC3ibgsqDTWGyUxX/rXlo6o/790KjfwAz3V3QMCE6iWfLnIrSc7QQRa5VeTXFGNq1P1GWdEXDPtK028/iw5eloR+GPcbtokRfjQIc7JjU667LHMRawPX1EkSw44Vf1Tv0gLIfxB0I/1kYK9K2V0zb5qB90t+8BcBOCwClxN+WVKqvLHw/AVGh+1FAd3oE5o2B1jCQYuXboJWFCn46WHE8zTG/JfNnJgxROMWSJTAADaaBC7I/Gg0/UQqoXjJ8YkYC+OqgGzjYrGqSOIqtdPlihKlpNfHWP7wzFAz9/x+kXiO83n0fLMuR0GpB5d3DjpmDtsYXy4b8l"
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3338,
+    "candidatesTokenCount": 362,
+    "totalTokenCount": 3808,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3338
+      }
+    ],
+    "thoughtsTokenCount": 108,
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "Ohwra8O0EfOFxN8PoKGCiAY"
+}

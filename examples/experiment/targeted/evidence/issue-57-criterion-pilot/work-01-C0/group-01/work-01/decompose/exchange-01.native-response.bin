@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"assumptions\": [\n    \"На вещественной оси Q = x^2 + 2x + 5 = (x + 1)^2 + 4 \u003e 0\",\n    \"Ищу ответ при x \u003e 1\"\n  ],\n  \"claims\": [\n    \"Числитель в единице не равен -192\",\n    \"Главная часть дроби равна 2/(x-1) - 3/(x-1)^2\",\n    \"Разложение интегранда имеет вид R = 2/(x-1) - 3/(x-1)^2 + (-2u+4)/Q + (2u+16)/Q^2\",\n    \"Интегрирование приводит к функции F = 3/(x-1) + (2u+1)/Q + 2\\\\log(x-1) - \\\\log Q + 3\\\\arctan(u/2) - 46/13 + \\\\log 13 - 3\\\\arctan(3/2)\",\n    \"Проверка производной дает исходный числитель 5x^4 + 2x^3 + 8x^2 - 106x - 101\"\n  ],\n  \"conclusions\": [\n    \"В единице функция не продолжается, а в точке 2 члены попарно сокращаются для выполнения F(2) = 0\"\n  ],\n  \"limitations\": null,\n  \"transitions\": [\n    \"Положу u = x + 1\",\n    \"Для члена 2u/Q^2 делаю замену z = Q и получаю 1/Q\",\n    \"Для 16/Q^2 пользуюсь равенством 16/Q^2 = (2u/Q)' + 2/Q\"\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3um7bMpiAFhYWOEO2PLevybwMR9X149mmq/I0rSDzqAygFyWA8pDQVDfbRU0vx2hvEzWqfyk/FWa48Tkc1xvyDrbhO3ErO387GniDzeRtpiG8SUW6BJkJShIzvOsWYKvHjqWrDjf4UN3fquvEQhrb5AEAYtQW2L2HKNnSZwPwmMJ5hVSze7ujtabiO1ltvpGVek9i6fQWj2TEIE7d4="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 1826,
+    "candidatesTokenCount": 406,
+    "totalTokenCount": 2232,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1826
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "Qhwra8G5EJ6KkdUPrP290AY"
+}

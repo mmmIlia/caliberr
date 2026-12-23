@@ -1,0 +1,185 @@
+{
+  "commit": "165cc81775ef37500a7da55ae267a25ede0181dd",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:21e7aedfb33116cc65fca55f398c0b9ecbee7ea54b889e1c11d32b1482991092"
+  },
+  "manifest_hash": "sha256:2132b6e3fa8a9d3136aea6b052ade404ea562b0c1b1da6a6a06fefd53e057386",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  "prompt_version": "file-grading-7",
+  "max_calls": 3,
+  "max_requested_output_tokens": 24576,
+  "limits_per_minute": {
+    "requests": 15,
+    "input_tokens": 250000
+  },
+  "cases": {
+    "extrema": {
+      "submission": "work-09",
+      "kind": "Потерян знак знаменателя слева; отдельная ошибка при численном значении правого минимума.",
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "request_hash": "sha256:95dc2de5841ac2fdd929172be3672702e31695b830f2580293f7a6c88427ab36",
+      "payload_hash": "sha256:3284399d36aedca2c5985c2dc72e6379ba99fe7038960e8a0a56ce5682a25e35",
+      "payload_bytes": 8764,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:5b135b493b77d6c196726d6e5d065e52141ff92c74cca422109acabce60d2f19",
+      "estimated_input_tokens": 9006,
+      "prompt_hash": "sha256:90c2ee08aa3a4b2a1d54d32abce3289a6118cb8d9fa4c7cc09b168e4aef89dee",
+      "rubric_hash": "sha256:165ea3f72ea56a0083715e8cfa7697408c0be278a4f3a15ceba71737a9c9390f",
+      "submission_hash": "sha256:dd02fe76285baf227838e56677db0499a2f8cc888e3f909db7b560eb25572e88",
+      "stage_plan": {
+        "schema_version": 1,
+        "stages": [
+          {
+            "kind": "decompose",
+            "tools": false,
+            "prompt_version": "file-decompose-2",
+            "budget": {
+              "max_rounds": 1,
+              "max_tool_calls": 0,
+              "max_output_tokens_total": 8192,
+              "timeout_ms": 200000,
+              "tool_timeout_ms": 8000,
+              "trace_bytes": 524288
+            }
+          },
+          {
+            "kind": "analysis",
+            "tools": false,
+            "prompt_version": "file-analysis-3",
+            "budget": {
+              "max_rounds": 1,
+              "max_tool_calls": 0,
+              "max_output_tokens_total": 8192,
+              "timeout_ms": 200000,
+              "tool_timeout_ms": 8000,
+              "trace_bytes": 524288
+            }
+          },
+          {
+            "kind": "grading",
+            "tools": false,
+            "prompt_version": "file-grading-7",
+            "budget": {
+              "max_rounds": 1,
+              "max_tool_calls": 0,
+              "max_output_tokens_total": 8192,
+              "timeout_ms": 200000,
+              "tool_timeout_ms": 8000,
+              "trace_bytes": 524288
+            }
+          }
+        ],
+        "budget": {
+          "max_rounds": 3,
+          "max_tool_calls": 0,
+          "max_output_tokens_total": 24576,
+          "timeout_ms": 600000,
+          "tool_timeout_ms": 8000,
+          "trace_bytes": 524288
+        },
+        "prompt_hashes": {
+          "decompose": "sha256:90c2ee08aa3a4b2a1d54d32abce3289a6118cb8d9fa4c7cc09b168e4aef89dee",
+          "analysis": "sha256:f9b124c0c8ac86c043416ab24f97090c49e6803d5746e31c7aab9ead2b0bdccc",
+          "grading": "sha256:5ebb7f26279a76f070c64b28d1e116ca5afda2b1ab18d7550a2a0ff609862630"
+        },
+        "recover_execution_errors": true,
+        "hash": "sha256:2cb4d28b8041e4d8a6db15e73bbfdd06cd8840148c946d37e3633de7c501a238"
+      },
+      "tool_profile_hash": null,
+      "schema_hashes": {
+        "decompose": "sha256:b532ef14d743561520c2cdebbba0801556883c5fd7d3a3c776d94394af433f0f",
+        "analysis": "sha256:ee486d30bcb6ef3c1df7e723a16436482b4a5ecc7967dde5cf00ed1d3f30907b",
+        "grading": "sha256:47b78764df1afb2177fa8393cab65c5c37c404a3e7fe313d2718054b6e6128db"
+      }
+    }
+  },
+  "min_request_spacing_ms": 4050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "extrema"
+    ],
+    "cap": 24576,
+    "image": null,
+    "stress_work": "work-09",
+    "gemini": {
+      "wire_protocol": "generateContent",
+      "model": "gemini-3.5-flash-lite",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "effort": "medium",
+      "grading_version": "file-grading-5",
+      "rpm": 15,
+      "input_tpm": 250000,
+      "rpd": 500,
+      "max_rounds": 36,
+      "max_sends": 36,
+      "output_per_round": 8192,
+      "http_timeout_ms": 120000,
+      "dialogue_timeout_ms": 480000,
+      "criterion_pilot": {
+        "works": [
+          "work-10",
+          "work-03",
+          "work-01",
+          "work-09",
+          "work-11",
+          "work-06"
+        ],
+        "C0": [
+          {
+            "kind": "decompose",
+            "tools": false
+          },
+          {
+            "kind": "analysis",
+            "tools": false
+          },
+          {
+            "kind": "grading",
+            "tools": false
+          }
+        ],
+        "C1": [
+          {
+            "kind": "analysis",
+            "tools": true
+          },
+          {
+            "kind": "grading",
+            "tools": false
+          }
+        ]
+      }
+    },
+    "criterion_stages": [
+      {
+        "kind": "decompose",
+        "tools": false
+      },
+      {
+        "kind": "analysis",
+        "tools": false
+      },
+      {
+        "kind": "grading",
+        "tools": false
+      }
+    ]
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:65393f0bca51a7e8d7d180cfba52a14b8b070b1379ac3e20cd3703b30cb38afc"
+}

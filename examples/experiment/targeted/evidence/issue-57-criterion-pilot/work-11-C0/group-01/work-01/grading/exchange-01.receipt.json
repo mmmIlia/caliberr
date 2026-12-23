@@ -1,0 +1,26 @@
+{
+  "route": "work-11-C0",
+  "round": 3,
+  "stage": "grading",
+  "stage_round": 1,
+  "send": 1,
+  "transport": "curl_http1_1_generateContent",
+  "status": "http_503",
+  "sent_unix_ms": 1797987659474,
+  "wire_hash": "sha256:be72733675607d8307f06b07636f5fc4e1858590fca640776444f4a36b204ad8",
+  "input_accounted": 13275,
+  "requested": 8192,
+  "timeout_ms": 119492,
+  "curl": {
+    "exit_code": 0,
+    "http_status": 503,
+    "dns_us": 5611,
+    "connect_us": 6280,
+    "tls_us": 140704,
+    "first_byte_us": 1005717,
+    "total_us": 1006238
+  },
+  "http_status": 503,
+  "native_response_hash": "sha256:01f5c7d4e4d8ec06c8098777e731b3d552ba518feb02b681f6c569edcd9c6f6d",
+  "transport_ms": 1037
+}
