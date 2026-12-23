@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"decisions\": [\n    {\n      \"criterion_id\": \"domain\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Область определения x != 0 найдена верно, и все четыре односторонних/бесконечных предела на границах обоснованы.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"stationary\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Производная найдена правильно, её разложение обосновано, и получен полный набор из пяти стационарных точек.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"local\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Знаки производной на обеих компонентах и типы всех стационарных точек обоснованы корректно.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"global\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Глобальные экстремумы на компонентах и всей области определены правильно, а сравнение двух отрицательных локальных максимумов проведено без приближений.\",\n      \"unresolved_reason\": null\n    }\n  ]\n}",
+            "thoughtSignature": "EqMBCqABAVjVB3vch18zdGVi45ZJMrNcoKWbfBm7CLT6IlWTRtmLzbK8aXodIsRJ6P8YGmkJF05gBjyV9UnTk2VoUajyGGUsOhChzrBBJ/V9MNVibu9xr9mmis1yY5258wDVbls9I0SerB4TTE7hv6m/3MEBBLoyiuhDUQ8J5TDy+HU+/2qNasH8kmE/UbYxZQVp5td5qccYuFo9u+3k3bvQbeEgpQ=="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3261,
+    "candidatesTokenCount": 292,
+    "totalTokenCount": 3553,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3261
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "G0Ara-eWEYDgnsEPgNX28AM"
+}

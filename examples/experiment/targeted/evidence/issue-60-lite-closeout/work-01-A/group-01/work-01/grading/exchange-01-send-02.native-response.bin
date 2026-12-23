@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"decisions\":[{\"criterion_id\":\"transform\",\"level_id\":\"full\",\"rationale\":\"Студент верно разложил подынтегральную дробь на простейшие дроби с помощью корректных преобразований.\",\"unresolved_reason\":null},{\"criterion_id\":\"primitive\",\"level_id\":\"full\",\"rationale\":\"Все члены полученного разложения проинтегрированы правильно, включая интегралы от рациональных и иррациональных составляющих с квадратным трехчленом.\",\"unresolved_reason\":null},{\"criterion_id\":\"verify\",\"level_id\":\"full\",\"rationale\":\"Приведена итоговая функция и выполнена дифференцированная проверка, подтверждающая равенство производной исходному интегранду.\",\"unresolved_reason\":null},{\"criterion_id\":\"normalize\",\"level_id\":\"full\",\"rationale\":\"Указан интервал (x\u003e1), содержащий 2, и корректно найдена константа интегрирования из условия F(2)=0.\",\"unresolved_reason\":null}]}",
+            "thoughtSignature": "EqQBCqEBAVjVB3u/5oOkLeVi6d/WZMoF9hhKdoGemDvZ5CAc0Q1XI/KzVJ2m5oBl/ZLMPUqLmkIVAHro1HlPrRDMQMm7IqyeceFavJ+B3L821Rv1qZqidRVkPTaoRuEhCdlfoy/UePLocDT4dIK69i634WIyGREiCKNwp/fLj8obeJ53VbHRhnfshWwBF1lmUyQ+ISZZFqZpnMD2tcizPdCyRLZV8Ak="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 2019,
+    "candidatesTokenCount": 220,
+    "totalTokenCount": 2239,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2019
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "00Ara-iMH97cxs0PjNzUOA"
+}

@@ -1,0 +1,82 @@
+{
+  "commit": "f92c4d2bde3850d35ebe82844d4bbc171b0ab062",
+  "experiment": "5daa998d1fc74a35acc986c8f29f01ee",
+  "profile": {
+    "wire_protocol": "generateContent",
+    "model": "gemini-3.5-flash-lite",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+    "effort": "medium",
+    "server_json_schema": true,
+    "grading_version": "file-grading-8",
+    "rpm": 15,
+    "input_tpm": 250000,
+    "rpd": 500,
+    "output_per_round": 8192,
+    "http_timeout_ms": 120000,
+    "dialogue_timeout_ms": 600000,
+    "prompt_pilot": {
+      "followup": "B-plus"
+    },
+    "native_retry": {
+      "max_retries": 1,
+      "delay_seconds": 60
+    },
+    "max_rounds": 48,
+    "max_sends": 48
+  },
+  "parents": [
+    {
+      "plan_id": "sha256:5db6672515da1e8b51e93fbd3251b2a86a8599e0dd151c7c51092dacfdea1807",
+      "experiment": "5daa998d1fc74a35acc986c8f29f01ee",
+      "journal_hash": "sha256:cc017392b08fc1477750e58846d3431462ad7ba7915bbaa7810803f516fc7070"
+    },
+    {
+      "plan_id": "sha256:70e9f77c455860e16f81a5c96b89b271bf02fa7fa10e88074588c7cfa4b6d312",
+      "experiment": "5daa998d1fc74a35acc986c8f29f01ee",
+      "journal_hash": "sha256:33270c65c556080b83fd3f233cbdafa1ee0eac6f446031af86ef65079185af55"
+    }
+  ],
+  "attempt_kind": "fresh_attempt_for_technical_failure",
+  "control": "work-11",
+  "logical_limit": 14,
+  "continuation_call_limit": 19,
+  "original_call_limit": 48,
+  "remaining_daily_at_start": 19,
+  "pilot_order": [
+    "work-10",
+    "work-07"
+  ],
+  "corpus_order": [
+    "work-04",
+    "work-10",
+    "work-03",
+    "work-07",
+    "work-05",
+    "work-01",
+    "work-11",
+    "work-09",
+    "work-06",
+    "work-12",
+    "work-02",
+    "work-08"
+  ],
+  "plans": {
+    "work-10-B-plus": "sha256:a0456d512de313044f68c6cf5a6b1305f6e75179f4619c7d07ed6827be701fec",
+    "work-07-B-plus": "sha256:ea1ac3e49e4faef178bb88720fc5def47de38c53a91da9df1af065f66befedb7",
+    "work-01-A": "sha256:d1f4f8316d464fdcb29d4bd8502a6291af47c7efc26cd668c49c66ac422a1c23",
+    "work-05-A": "sha256:dfba31fb14a24a41c279cb6002ab950b7194cfc00d9d7dbd714f900a235c4e88"
+  },
+  "route_order": [
+    "work-10-B-plus",
+    "work-07-B-plus",
+    "work-01-A",
+    "work-05-A"
+  ],
+  "selection_rule": "all_incorrect_A_in_order_then_first_exact_A",
+  "prompt_hashes": {
+    "file-grading-5": "sha256:48d5fd4b8aef6bc462c70d403df0377f1fd04bc748c63eedb34d9015b947e82a",
+    "file-grading-8": "sha256:05dbd5b544bfe6c1ff6aaa3f00cc601f25e541046de7fd962cc91f25b24454a1",
+    "file-grading-8-python": "sha256:826b7fce8185892aead457c3fba3174a7e6e3694efe43f0bd66303ba86178bf8"
+  },
+  "id": "sha256:db4692e481727412db8beef17fb0b476f8038a19a346d8573b662e15c7db3cfc"
+}
