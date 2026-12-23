@@ -1,0 +1,15 @@
+{
+  "route": "work-01-B-prime",
+  "round": 3,
+  "send": 1,
+  "transport": "curl_http1_1_generateContent",
+  "status": "http_503",
+  "sent_unix_ms": 1797980803885,
+  "wire_hash": "sha256:9590a6ed86e9ef0deedf6aa414c44bb5f3058b93781699a97c74d7a751a2e8ad",
+  "input_accounted": 13917,
+  "requested": 8192,
+  "timeout_ms": 117683,
+  "http_status": 503,
+  "native_response_hash": "sha256:01f5c7d4e4d8ec06c8098777e731b3d552ba518feb02b681f6c569edcd9c6f6d",
+  "transport_ms": 928
+}

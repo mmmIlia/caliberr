@@ -1,0 +1,72 @@
+{
+  "commit": "2b9439ba2348ac596e522b8068e410ea1b22ca6e",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:8480d90b0114ba0453b931dca15c33f69cef8a2cb20d9d73cfcf5ecd19d9f749"
+  },
+  "manifest_hash": "sha256:28a71b407944a63331b91e0ba42de44eeb3ddf49eea2662025d6ddd392130eba",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+  "prompt_version": "file-grading-4",
+  "max_calls": 1,
+  "max_requested_output_tokens": 8192,
+  "limits_per_minute": {
+    "requests": 15,
+    "input_tokens": 250000
+  },
+  "cases": {
+    "extrema": {
+      "submission": "work-07",
+      "kind": "Одна ошибка в точном значении отрицательного локального максимума меняет глобальное сравнение.",
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "request_hash": "sha256:88ce38d6482c38e376326d0b7da409fa4a01d4db7cf47d37bf2b78e1e0d2a8fb",
+      "payload_hash": "sha256:35c7432eb1f41947c2035768313dfd716e62ae18c5648f84c3c5d852bd1f28f8",
+      "payload_bytes": 8925,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:92bde6cf17faba958da70d9f93dde70e5a5aa0804da6e48c96464f31a57311a4",
+      "estimated_input_tokens": 9671,
+      "prompt_hash": "sha256:aa3f7e3bdd9cddcae3e2e785e7890c3e81ece0de8c445666b5bc006d3ccec366",
+      "rubric_hash": "sha256:165ea3f72ea56a0083715e8cfa7697408c0be278a4f3a15ceba71737a9c9390f",
+      "submission_hash": "sha256:2cae7df4295aa2109cd07fe958dce45a4bff4ed4b28ae30ae19babcf738c21b6"
+    }
+  },
+  "min_request_spacing_ms": 4050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "extrema"
+    ],
+    "cap": 8192,
+    "image": null,
+    "stress_work": "work-07",
+    "gemini": {
+      "model": "gemini-3.5-flash-lite",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      "effort": "medium",
+      "rpm": 15,
+      "input_tpm": 250000,
+      "rpd": 500,
+      "max_rounds": 48,
+      "max_sends": 60,
+      "output_per_round": 8192,
+      "backoff_seconds": [
+        30,
+        60
+      ]
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:a186b005fbaf9625c00df306ae1764a09b68be7c61fc3a6b36137554ac482d6d"
+}

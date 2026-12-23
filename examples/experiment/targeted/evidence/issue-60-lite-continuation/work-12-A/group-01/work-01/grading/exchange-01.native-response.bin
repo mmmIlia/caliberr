@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"decisions\": [\n    {\n      \"criterion_id\": \"reduction\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student correctly substitutes t=log x and y=x^2 v(t), transforming the Euler equation and appropriately converting both initial conditions.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"formula\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student successfully integrates the right-hand side using integration by parts, finds the solution for v(t), and derives the explicit formula for y.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"checks\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student explicitly checks the residual by differentiation and verifies both initial conditions at x=1.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"scope\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student justifies uniqueness using linear ODE theory, identifies the maximal interval as (0, infinity), and correctly evaluates the limit as x -\u003e 0+.\",\n      \"unresolved_reason\": null\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3tytnL1OJ3JwpFD+gtagntZVXbfchDsG8ves0K/W9j1jZp0zQ6LeNb8uL+IF6T3wiyxsy+AVO5KHMreQ1nVHvb6CpbGDphvl9CROeWroZs3KcyLNvlpTkXm7ukRyuLTOwNX/Qd15i15S2ZsNbtGXGOp/fJzBYQbEGWw0qRuP38nB/N8VQopxea2ktUaxAOFutIAzqHQ7ugg/3AXr3s="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 2079,
+    "candidatesTokenCount": 289,
+    "totalTokenCount": 2368,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2079
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "8jsra5unIfqJvdIPvu2N6Q8"
+}

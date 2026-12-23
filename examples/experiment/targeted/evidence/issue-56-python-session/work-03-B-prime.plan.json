@@ -1,0 +1,73 @@
+{
+  "commit": "8dc1dda8d1023cce2a16cb8f8cba048e65857fbb",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:8cb333bbc975baea50115484ba956383df9fbed007b3ea2ead577707a236d1a2"
+  },
+  "manifest_hash": "sha256:561fc597043e8b367cd8f2d2b229dfe0397e16b54bee52028d1dfba6704cb68c",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  "prompt_version": "file-grading-5",
+  "max_calls": 3,
+  "max_requested_output_tokens": 24576,
+  "limits_per_minute": {
+    "requests": 15,
+    "input_tokens": 250000
+  },
+  "cases": {
+    "integral": {
+      "submission": "work-03",
+      "kind": "Пропущен арктангенс; формальная проверка снова теряет тот же член при сокращении.",
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "request_hash": "sha256:6aad6b9e81f78d95412d428794e69bb39e3c84dad4f61f1198b5fcd129cdd26a",
+      "payload_hash": "sha256:f8ad81e6e57804c37bc62c97017997b5972de333dd96dc8c3ecdbc8b74ae9590",
+      "payload_bytes": 10658,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:15022ecc5b367d0df4a741e20a5fd989ca1d07e176c96baacc55c7db21627c0f",
+      "estimated_input_tokens": 10984,
+      "prompt_hash": "sha256:980a0a0ba73db0e6d50ea2c83afaaeaa0b4637c9258ae45d1af25176add062e1",
+      "rubric_hash": "sha256:f523d8ec5c547caace4fbf0e87d9a5cb6106a590b3c262383518afbe23055996",
+      "submission_hash": "sha256:bad439deb9340b7a23d9c0db90dc6239f50f460eba10508de88e9424c02871b3",
+      "strategy": "B-prime"
+    }
+  },
+  "min_request_spacing_ms": 4050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": true,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "integral"
+    ],
+    "cap": 24576,
+    "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+    "stress_work": "work-03",
+    "gemini": {
+      "wire_protocol": "generateContent",
+      "model": "gemini-3.5-flash-lite",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "effort": "medium",
+      "grading_version": "file-grading-5",
+      "rpm": 15,
+      "input_tpm": 250000,
+      "rpd": 500,
+      "max_rounds": 48,
+      "max_sends": 60,
+      "output_per_round": 8192,
+      "http_timeout_ms": 120000,
+      "dialogue_timeout_ms": 480000
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:2938591122b7bdf55574c4e19807d68ef9bf1d3b34ffc38407d018790fcaa668"
+}

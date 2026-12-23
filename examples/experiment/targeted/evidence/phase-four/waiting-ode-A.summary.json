@@ -1,0 +1,59 @@
+{
+  "plan_id": "sha256:e8fff32fa52a3638c56cf48ce5cac8294772a8a90eba00b77ff4ee40f16f6dc4",
+  "rows": [
+    {
+      "task": "waiting-ode",
+      "kind": "logical",
+      "status": "complete",
+      "expected_total": "8",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "shape",
+        "branches",
+        "glue",
+        "complete"
+      ],
+      "rationales": [
+        "The solution shows that y'≥0 ⇒ y is non‑decreasing, proves that if two points are zeros then all points between are zeros, so the zero set is a single interval [a,b]; it also states the sign of y on the left (y<0) and right (y>0) of that interval.",
+        "By introducing w=∛y the student obtains w'=1 on each non‑zero component, integrates to w=x‑a and w=x‑b, and writes the two non‑zero branches as y=(x‑a)^3 for x<a and y=(x‑b)^3 for x>b, without differentiating the cube root at y=0.",
+        "The answer verifies that on each cubic piece y' equals 3|y|^{2/3}, that at the endpoints the derivative from the cubic side tends to 0, matching the derivative of the zero segment, hence the solution is C¹ and satisfies the ODE at the glue points.",
+        "The student argues that the parameters a and b are unrestricted (apart from lying in [‑2,2] and a≤0≤b), that the cases a or b at the interval ends correspond to missing branches, and that the family y=(x‑a)^3,0,(x‑b)^3 exhausts all C¹ solutions, establishing completeness and independence of the two waiting‑time parameters."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:e8fff32fa52a3638c56cf48ce5cac8294772a8a90eba00b77ff4ee40f16f6dc4",
+    "wall_ms": 60303,
+    "finished_unix": 1797949209,
+    "attempts": [
+      {
+        "status": "ok",
+        "requested": 4800,
+        "reported": 2761,
+        "charged": 2505,
+        "cached_prompt_tokens": 256,
+        "wait_ms": 0,
+        "transport_ms": 2267
+      }
+    ],
+    "wait_ms": 58017,
+    "stop_reason": null,
+    "remaining_requests": 20,
+    "remaining_tokens": 45097,
+    "remaining_requested_output_tokens": 67200
+  }
+}

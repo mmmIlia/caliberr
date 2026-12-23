@@ -1,0 +1,21 @@
+{
+  "id": "sha256:e8fff32fa52a3638c56cf48ce5cac8294772a8a90eba00b77ff4ee40f16f6dc4",
+  "wall_ms": 60303,
+  "finished_unix": 1797949209,
+  "attempts": [
+    {
+      "status": "ok",
+      "requested": 4800,
+      "reported": 2761,
+      "charged": 2505,
+      "cached_prompt_tokens": 256,
+      "wait_ms": 0,
+      "transport_ms": 2267
+    }
+  ],
+  "wait_ms": 58017,
+  "stop_reason": null,
+  "remaining_requests": 20,
+  "remaining_tokens": 45097,
+  "remaining_requested_output_tokens": 67200
+}

@@ -1,0 +1,67 @@
+{
+  "plan_id": "sha256:46c9911da21b6811845e29c3e5b88ee7baa7e08db7591ca33113a20e13c04f80",
+  "rows": [
+    {
+      "task": "taylor",
+      "kind": "Перевёрнут знак старшего коэффициента тангенса и пропущен член порядка восемь обратного знаменателя. Их вклады смешиваются в девятом коэффициенте G.",
+      "status": "technical_failure",
+      "expected_total": "3",
+      "submission": "work-05",
+      "total": null,
+      "expected_levels": [
+        "part",
+        "part",
+        "zero",
+        "part"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:invalid_tool_call_or_final",
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:46c9911da21b6811845e29c3e5b88ee7baa7e08db7591ca33113a20e13c04f80",
+    "wall_ms": 228539,
+    "finished_unix": 1797970804,
+    "attempts": [
+      {
+        "route": "work-05-A",
+        "transport": "curl",
+        "round": 1,
+        "send": 1,
+        "wire_hash": "sha256:0a2ca565afb97fdd8f3569c3cc57f3b5c1d9e2fcf98940831d8e97018269664a",
+        "status": "ok",
+        "sent_unix_ms": 1797970575131,
+        "requested": 8192,
+        "input_accounted": 2324,
+        "wait_ms": 0,
+        "reported_model": "gemini-3.5-flash-lite",
+        "prompt_tokens": 2324,
+        "completion_tokens": 338,
+        "transport_ms": 228528
+      }
+    ],
+    "wait_ms": 0,
+    "stop_reason": null,
+    "remaining_requests": 48,
+    "remaining_daily_requests": 488,
+    "logical_rounds": 9
+  }
+}

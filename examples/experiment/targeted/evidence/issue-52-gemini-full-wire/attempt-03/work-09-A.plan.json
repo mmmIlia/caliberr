@@ -1,0 +1,72 @@
+{
+  "commit": "786a5527e03cb4d5ac02ab4aaa5f90c2757d01bf",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:8480d90b0114ba0453b931dca15c33f69cef8a2cb20d9d73cfcf5ecd19d9f749"
+  },
+  "manifest_hash": "sha256:c5c9188e64757f265ad62a65e62c0aab93f3511618568ae80649e5387f02dee6",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+  "prompt_version": "file-grading-4",
+  "max_calls": 1,
+  "max_requested_output_tokens": 8192,
+  "limits_per_minute": {
+    "requests": 15,
+    "input_tokens": 250000
+  },
+  "cases": {
+    "extrema": {
+      "submission": "work-09",
+      "kind": "Потерян знак знаменателя слева; отдельная ошибка при численном значении правого минимума.",
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "request_hash": "sha256:84b734042cf76a49fde3eb60855febf06de668df52ae6fc95d2a17a246f07214",
+      "payload_hash": "sha256:242a4e044c4614be5a4f0e39df6c3d833181b3e6e06fec8bcdd4b2c820117642",
+      "payload_bytes": 8977,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:c564726a906f464565f68ee71cf26938da5a3d9ba93cf3b603e592b7cb3ff720",
+      "estimated_input_tokens": 9723,
+      "prompt_hash": "sha256:aa3f7e3bdd9cddcae3e2e785e7890c3e81ece0de8c445666b5bc006d3ccec366",
+      "rubric_hash": "sha256:165ea3f72ea56a0083715e8cfa7697408c0be278a4f3a15ceba71737a9c9390f",
+      "submission_hash": "sha256:dd02fe76285baf227838e56677db0499a2f8cc888e3f909db7b560eb25572e88"
+    }
+  },
+  "min_request_spacing_ms": 4050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "extrema"
+    ],
+    "cap": 8192,
+    "image": null,
+    "stress_work": "work-09",
+    "gemini": {
+      "model": "gemini-3.5-flash-lite",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      "effort": "medium",
+      "rpm": 15,
+      "input_tpm": 250000,
+      "rpd": 500,
+      "max_rounds": 48,
+      "max_sends": 60,
+      "output_per_round": 8192,
+      "backoff_seconds": [
+        30,
+        60
+      ]
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:610c3f2739f4e376856a3f5c3c7bf0b3b6e2eb3f785915c33ce880cd16e60b63"
+}

@@ -5,7 +5,7 @@ import os
 import re
 import stat
 from collections.abc import Callable, Iterator
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass, replace
 from pathlib import Path, PurePosixPath
 from time import monotonic
@@ -25,12 +25,14 @@ from .codec import (
     request_from_wire,
     to_wire,
 )
+from .criterion_checks import CHECK_CONTRACT, CHECK_GRADING_PROMPT
 from .direct import (
     FILE_DIRECT_PROMPT,
     FILE_TOOL_PROMPT,
     ChatCompletionsProvider,
     HTTPProviderError,
     ModelEvaluator,
+    StageScopedProvider,
     TextProvider,
     _provider_envelope,
     bytes_hash,
@@ -46,6 +48,7 @@ from .models import (
     VersionedRef,
 )
 from .provenance import AnalysisOrigin, origin_of
+from .python_session import EvaluationPython
 from .python_tool import PythonTool
 from .scoring import (
     DemoCriterion,
@@ -56,7 +59,14 @@ from .scoring import (
     evaluate_scored,
     freeze_demo_rubric,
 )
-from .stage_definitions import SUBMIT_EVALUATION
+from .stage_definitions import (
+    CONTENT_GRADING_VERSIONS,
+    CRITERION_GRADING_PROMPT,
+    RECOVERABLE_GRADING_PROMPT,
+    RUBRIC_GRADING_PROMPT,
+    SESSION_GRADING_PROMPT,
+    SUBMIT_EVALUATION,
+)
 from .stages import (
     GRADING_PROMPT,
     StagedResult,
@@ -87,7 +97,7 @@ from .tool_catalog import (
     tool_identity,
     validate_definition,
 )
-from .tool_contracts import Tool, ToolResult
+from .tool_contracts import EvaluationScopedTool, Tool, ToolCleanupError, ToolResult
 
 MAX_FILE_BYTES = 64 * 1024
 MAX_JOBS = 64
@@ -262,6 +272,10 @@ def _prepare_group(
     fields = "task rubric materials solutions"
     if strategy is not None:
         fields += " tools stages tool_budget"
+        if isinstance(value, dict):
+            for name in ("recover_execution_errors", "analysis_contract", "check_contract"):
+                if name in value:
+                    fields += " " + name
     elif tool_profile is not None:
         fields += " tools"
     raw = _obj(value, "/groups", fields)
@@ -397,7 +411,13 @@ def _directory_from_root(path: Path) -> Iterator[int]:
 
 def _selections(group: JSONValue, *, staged: bool) -> tuple[ToolSelection, ...]:
     fields = "task rubric materials solutions tools"
-    raw = _obj(group, "/groups", fields + " stages tool_budget" if staged else fields)
+    if staged:
+        fields += " stages tool_budget"
+        if isinstance(group, dict):
+            for name in ("recover_execution_errors", "analysis_contract", "check_contract"):
+                if name in group:
+                    fields += " " + name
+    raw = _obj(group, "/groups", fields)
     selected = []
     names: set[str] = set()
     for item in _array(
@@ -409,8 +429,13 @@ def _selections(group: JSONValue, *, staged: bool) -> tuple[ToolSelection, ...]:
         config = item.get("config")
         if name in names:
             raise BatchInputError("Tool names must be distinct within each group")
-        if name == PYTHON_NAME and (version != PYTHON_VERSION or config is not None):
-            raise BatchInputError("python_execute requires version 1 and null configuration")
+        if name == PYTHON_NAME and (
+            version != PYTHON_VERSION
+            or (config is not None and config not in ({"scope": "call"}, {"scope": "evaluation"}))
+        ):
+            raise BatchInputError(
+                "python_execute version 1 accepts null or an explicit call/evaluation scope"
+            )
         names.add(name)
         selected.append((name, version, freeze_config(config)))
     return tuple(selected)
@@ -468,15 +493,26 @@ def _group_tools(
     entries: list[JSONValue] = []
     for name, version, config in selected:
         if name == PYTHON_NAME:
-            tools.append(tool)
+            python_config = load_json(config)
+            python = (
+                EvaluationPython(tool.image, tool.output_bytes)
+                if python_config == {"scope": "evaluation"}
+                else tool
+            )
+            tools.append(python)
             entries.append(
                 {
                     "name": name,
                     "version": version,
-                    "description": tool.description,
-                    "parameters": tool.parameters,
-                    "config": None,
-                    "output_bytes": tool.output_bytes,
+                    "description": python.description,
+                    "parameters": python.parameters,
+                    "config": python_config,
+                    "output_bytes": python.output_bytes,
+                    **(
+                        {"lifecycle_version": "python-session-1"}
+                        if isinstance(python, EvaluationPython)
+                        else {}
+                    ),
                 }
             )
         else:
@@ -525,7 +561,6 @@ def _load_manifest(
     mode = cast(BatchMode, raw["mode"])
     model = _obj(raw["model"], "/model", "provider model max_input_bytes max_output_tokens")
     prompt = {"direct": FILE_DIRECT_PROMPT, "staged": grading_version}.get(mode, FILE_TOOL_PROMPT)
-    model = {**model, "prompt_version": prompt}
     budget = None
     if mode in ("python-assisted", "tool-assisted"):
         budget = _budget(raw["tool_budget"])
@@ -562,16 +597,55 @@ def _load_manifest(
     per_reply = cast(int, model["max_output_tokens"])
     for item, selected in zip(items, selections, strict=True):
         strategy = None
+        session = any(
+            name == PYTHON_NAME and config == '{"scope":"evaluation"}'
+            for name, _, config in selected
+        )
+        group_prompt = prompt
         if mode == "staged":
-            if grading_version == GRADING_PROMPT and any(
+            assert isinstance(item, dict)
+            if "check_contract" in item:
+                if (
+                    item["check_contract"] != CHECK_CONTRACT
+                    or "analysis_contract" in item
+                    or not session
+                    or len(selected) != 1
+                    or item.get("recover_execution_errors") is False
+                ):
+                    raise InvalidContract("/groups/check_contract")
+                group_prompt = CHECK_GRADING_PROMPT
+            elif "analysis_contract" in item:
+                if item["analysis_contract"] != "criterion-analysis-1":
+                    raise InvalidContract("/groups/analysis_contract")
+                group_prompt = CRITERION_GRADING_PROMPT
+            elif session and group_prompt != RUBRIC_GRADING_PROMPT:
+                configured_stages = item["stages"]
+                grading_uses_tools = (
+                    isinstance(configured_stages, list)
+                    and bool(configured_stages)
+                    and isinstance(configured_stages[-1], dict)
+                    and configured_stages[-1].get("tools") is True
+                )
+                group_prompt = (
+                    SESSION_GRADING_PROMPT if grading_uses_tools else RECOVERABLE_GRADING_PROMPT
+                )
+            if group_prompt in (GRADING_PROMPT, *CONTENT_GRADING_VERSIONS) and any(
                 selection[0] == SUBMIT_EVALUATION.name for selection in selected
             ):
                 raise InvalidContract("/groups/tools")
             assert isinstance(item, dict)
+            recover = item.get("recover_execution_errors", True if session else None)
+            if "recover_execution_errors" in item and type(recover) is not bool:
+                raise InvalidContract("/groups/recover_execution_errors")
+            assert recover is None or isinstance(recover, bool)
             strategy = stage_plan(
-                item["stages"], _budget(item["tool_budget"]), grading_version=grading_version
+                item["stages"],
+                _budget(item["tool_budget"]),
+                grading_version=group_prompt,
+                recover_execution_errors=recover,
             )
-            if not selected and any(stage.tools for stage in strategy.stages):
+            uses_tools = any(stage.tools for stage in strategy.stages)
+            if (uses_tools and not selected) or (session and not uses_tools):
                 raise InvalidContract("/groups/tools")
         tools, profile = _group_tools(
             selected, registrations, None if mode == "staged" and not selected else tool
@@ -579,7 +653,7 @@ def _load_manifest(
         group = _prepare_group(
             root,
             item,
-            model,
+            {**model, "prompt_version": group_prompt},
             raw["timeout_ms"],
             budget,
             remaining,
@@ -869,15 +943,43 @@ def _score_work(
     provider: TextProvider,
     attempt: Path,
     keys: frozenset[str],
+    execution_timeouts_ms: tuple[int, int] | None,
+    restore_tools: Callable[[tuple[Tool, ...]], tuple[Tool, ...]] | None,
+) -> ScoredResult | ToolAnalysisResult | StagedResult:
+    selected = restore_tools(group.tools) if restore_tools is not None else group.tools
+    with ExitStack() as lifetime:
+        bound = tuple(
+            lifetime.enter_context(tool.for_evaluation())
+            if isinstance(tool, EvaluationScopedTool)
+            else tool
+            for tool in selected
+        )
+        return _score_with_tools(
+            prepared, group, request, provider, attempt, keys, execution_timeouts_ms, bound
+        )
+
+
+def _score_with_tools(
+    prepared: PreparedBatch,
+    group: Group,
+    request: EvaluationRequest,
+    provider: TextProvider,
+    attempt: Path,
+    keys: frozenset[str],
+    execution_timeouts_ms: tuple[int, int] | None,
+    selected: tuple[Tool, ...],
 ) -> ScoredResult | ToolAnalysisResult | StagedResult:
     assert isinstance(request.plan, ModelPlan)
-    tools = tuple(_GuardedTool(tool, keys) for tool in group.tools) if keys else group.tools
+    tools = tuple(_GuardedTool(tool, keys) for tool in selected) if keys else selected
     if group.strategy is not None:
 
         def record_stage(kind: str) -> TextProvider:
             directory = attempt / kind
             directory.mkdir()
-            return _RecordingProvider(provider, directory, guarded_keys=keys, staged=True)
+            scoped = (
+                provider.for_stage(kind) if isinstance(provider, StageScopedProvider) else provider
+            )
+            return _RecordingProvider(scoped, directory, guarded_keys=keys, staged=True)
 
         events: dict[str, int] = {}
 
@@ -894,6 +996,7 @@ def _score_work(
             tools,
             request.plan,
             record_tool=record_tool,
+            execution_timeouts_ms=execution_timeouts_ms,
         )
         scored = evaluate_scored(
             request, evaluator=evaluator_staged, demo_rubric=group.snapshot.rubric
@@ -921,6 +1024,9 @@ def run_file_batch(
     tool_catalog: Path | None = None,
     _expected: PreparedBatch | None = None,
     _before_work: Callable[[], None] | None = None,
+    grading_version: str = GRADING_PROMPT,
+    _execution_timeouts_ms: tuple[int, int] | None = None,
+    _restore_tools: Callable[[tuple[Tool, ...]], tuple[Tool, ...]] | None = None,
 ) -> BatchIndex:
     """Prepare a bounded batch, then run one independent evaluation per file.
 
@@ -931,7 +1037,20 @@ def run_file_batch(
     """
     try:
         tool = PythonTool(sandbox_image) if sandbox_image is not None else None
-        prepared = _prepare(manifest, tool, tool_catalog)
+        prepared = _prepare(manifest, tool, tool_catalog, grading_version=grading_version)
+        if _execution_timeouts_ms is not None and (
+            grading_version not in CONTENT_GRADING_VERSIONS
+            or not 1 <= _execution_timeouts_ms[1] <= _execution_timeouts_ms[0] <= 3_300_000
+            or any(
+                group.strategy is None
+                or (
+                    len(group.strategy.stages) != 1
+                    and group.strategy.stages[-1].prompt_version != CRITERION_GRADING_PROMPT
+                )
+                for group in prepared.groups
+            )
+        ):
+            raise BatchInputError("Execution deadlines require strict content grading")
         if _expected is not None and prepared != _expected:
             raise BatchInputError("Prepared inputs differ from the approved run plan")
         # Reject aliases and traversal before creating the output root.
@@ -1027,28 +1146,34 @@ def run_file_batch(
                     attempt / "request.json",
                     ToolRequest(work.request, prepared.budget) if prepared.budget else work.request,
                 )
-                result = _score_work(
-                    prepared,
-                    group,
-                    work.request,
-                    providers[context.bundle.id, work.id],
-                    attempt,
-                    guarded_keys,
-                )
-                if isinstance(result, (ToolAnalysisResult, StagedResult)):
-                    scored, execution_failure = result.analysis, result.failure
+                try:
+                    result = _score_work(
+                        prepared,
+                        group,
+                        work.request,
+                        providers[context.bundle.id, work.id],
+                        attempt,
+                        guarded_keys,
+                        _execution_timeouts_ms,
+                        _restore_tools,
+                    )
+                except ToolCleanupError:
+                    failure, status = "tool_cleanup_failure", "technical_failure"
                 else:
-                    scored, execution_failure = result, None
-                if isinstance(scored.analysis, Rejected):
-                    failure = scored.scoring_reason
-                else:
-                    proposal = scored.analysis.proposal
-                    if proposal.execution != "ok":
-                        status = "technical_failure"
-                        failure = execution_failure or proposal.failures[0].code
+                    if isinstance(result, (ToolAnalysisResult, StagedResult)):
+                        scored, execution_failure = result.analysis, result.failure
                     else:
-                        assert scored.scoring is not None
-                        status = scored.scoring.completeness
+                        scored, execution_failure = result, None
+                    if isinstance(scored.analysis, Rejected):
+                        failure = scored.scoring_reason
+                    else:
+                        proposal = scored.analysis.proposal
+                        if proposal.execution != "ok":
+                            status = "technical_failure"
+                            failure = execution_failure or proposal.failures[0].code
+                        else:
+                            assert scored.scoring is not None
+                            status = scored.scoring.completeness
             identity = FileResult(
                 context.bundle.id,
                 context.bundle.version,

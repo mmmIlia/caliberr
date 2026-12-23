@@ -1,0 +1,60 @@
+{
+  "plan_id": "sha256:7739f164db92135b66ebcd96a73e77c536338315e6163b827b3a442f0b4cde25",
+  "rows": [
+    {
+      "task": "taylor",
+      "kind": "В обращении косинуса потерян один смешанный член при восьмой степени. Последующие вычисления согласованы с этим коэффициентом.",
+      "status": "complete",
+      "expected_total": "5",
+      "submission": "work-04",
+      "total": "7",
+      "expected_levels": [
+        "part",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "part",
+        "full"
+      ],
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "rationales": [
+        "The student correctly derived the coefficients for $\\log(1+\\sin t)$ up to $t^9$ using a valid method (integrating the expanded derivative $(1-(t-t^3/6+\\dots))/ (1-t^2/2+\\dots)$).",
+        "The coefficients for the factor $B(t) = e^{-t}/(1+t^2)$ are correctly calculated up to $t^8$, and the convolution with $L(t)$ yields the correct coefficients for $G(t)$ up to degree 9.",
+        "The calculated limit $-429743/90720$ is incorrect (the correct value is $-73/140$). The method and reduction logic are correct, but a calculation error in the coefficient of $t^{10}$ prevents a full score.",
+        "The real domain $|t| < \\pi/4$ is sufficient for the logarithm's argument to be positive. The order of remainder $O(t^{10})$ in the product is correctly justified because both series start with a linear term $t$, cancelling lower even terms."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:7739f164db92135b66ebcd96a73e77c536338315e6163b827b3a442f0b4cde25",
+    "wall_ms": 60532,
+    "finished_unix": 1797978178,
+    "attempts": [
+      {
+        "status": "ok",
+        "requested": 1000,
+        "reported": 2848,
+        "charged": 2848,
+        "cached_prompt_tokens": 0,
+        "wait_ms": 0,
+        "transport_ms": 1140
+      }
+    ],
+    "wait_ms": 59369,
+    "stop_reason": null,
+    "remaining_requests": 43,
+    "remaining_tokens": 41301,
+    "remaining_requested_output_tokens": 43000
+  }
+}

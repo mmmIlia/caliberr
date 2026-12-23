@@ -1,0 +1,2036 @@
+{
+  "experiment": "ad6f3b96a0a94e6297ac51be92dd6fc6",
+  "plan_id": "sha256:7425be87c5c4733939c0a844b62ef0eb79a9dfbcbd0b3c5406450200741e8e06",
+  "parent_plan_id": "sha256:b4e453fc522d7908e07f11b58a842239da777e68b153be964267c43342ea8f8b",
+  "original_first_pass_pair_metrics": {
+    "A": {
+      "paired_n": 7,
+      "exact_vectors": 3,
+      "exact_criteria": 20,
+      "criteria": 28,
+      "absolute_error_sum": "9",
+      "mae": "1.285714285714285714285714286"
+    },
+    "B_prime": {
+      "paired_n": 7,
+      "exact_vectors": 3,
+      "exact_criteria": 21,
+      "criteria": 28,
+      "absolute_error_sum": "7",
+      "mae": "1"
+    }
+  },
+  "coverage": {
+    "A": {
+      "complete": 11,
+      "technical_failure": 1
+    },
+    "B-prime": {
+      "complete": 11,
+      "technical_failure": 1
+    },
+    "B-session": {
+      "complete": 5,
+      "technical_failure": 7
+    }
+  },
+  "pairs": {
+    "A_vs_B-prime": {
+      "n": 10,
+      "works": [
+        "work-10",
+        "work-03",
+        "work-07",
+        "work-05",
+        "work-01",
+        "work-11",
+        "work-09",
+        "work-12",
+        "work-02",
+        "work-08"
+      ],
+      "A": {
+        "mae": "1.2",
+        "vectors": 4,
+        "levels": 29,
+        "criteria": 40
+      },
+      "B-prime": {
+        "mae": "1",
+        "vectors": 4,
+        "levels": 30,
+        "criteria": 40
+      },
+      "fixed": 1,
+      "harmed": 0
+    },
+    "A_vs_B-session": {
+      "n": 5,
+      "works": [
+        "work-10",
+        "work-11",
+        "work-09",
+        "work-06",
+        "work-08"
+      ],
+      "A": {
+        "mae": "0.8",
+        "vectors": 3,
+        "levels": 16,
+        "criteria": 20
+      },
+      "B-session": {
+        "mae": "0.8",
+        "vectors": 3,
+        "levels": 16,
+        "criteria": 20
+      },
+      "fixed": 0,
+      "harmed": 0
+    },
+    "B-prime_vs_B-session": {
+      "n": 4,
+      "works": [
+        "work-10",
+        "work-11",
+        "work-09",
+        "work-08"
+      ],
+      "B-prime": {
+        "mae": "1",
+        "vectors": 2,
+        "levels": 12,
+        "criteria": 16
+      },
+      "B-session": {
+        "mae": "1",
+        "vectors": 2,
+        "levels": 12,
+        "criteria": 16
+      },
+      "fixed": 0,
+      "harmed": 0
+    }
+  },
+  "comparison": [
+    {
+      "work": "work-10",
+      "task": "euler",
+      "expected_score": "6",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "A": {
+        "source": "first_pass",
+        "report": "work-10-A/group-01/work-01/report.json",
+        "report_hash": "sha256:526ec938e6658535f3f3fd28e9522d5b1dc198e372d84fd93e39286af79b5995",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly performs the substitution t = \\log x and y = x^2 v(t), transforming the Euler equation and properly determining the transformed initial conditions for v(0) and v'(0).",
+          "The explicit formula for the solution is correctly computed by double integration, and the steps/integrals are properly justified and evaluated.",
+          "The student independently verifies the zero residual of the differential equation via v''(t) and checks both initial conditions for y(1) and y'(1).",
+          "Uniqueness, the maximal interval (0, \\infty), and the limit as x \\rightarrow 0+ are all correctly justified."
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "B-prime": {
+        "source": "first_pass",
+        "report": "work-10-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:37559876aaedbd282f39204b07978b78952e03edd466e8537387864e421ffeb0",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly reduces the Euler-type Cauchy problem to a constant-coefficient second-order differential equation using the substitution $t=\\log x, y=x^2 v(t)$, and properly transforms both initial conditions.",
+          "The student successfully computes the explicit formula for $v(t)$ and hence for the solution $y(x)$, integrating the right-hand side correctly using integration by parts and the convolution/kernel approach.",
+          "The student performs the checks of both initial conditions ($y(1)=2, y'(1)=3$) and verifies the residual (the residual shown in the script stems from a minor algebraic sign variation in the student's final expansion, but the student's written derivative and check logic are complete and properly executed).",
+          "The student correctly addresses uniqueness via linear ODE theory, the maximal interval $(0, \\infty)$, and the limit as $x \\to 0^+$ showing it tends to zero due to the exponential growth factor $x^2$."
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "B-session": {
+        "source": "session",
+        "status": "complete",
+        "report": "work-10-B-session/group-01/work-01/report.json",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "The student correctly applies the substitution t = log x and y = x^2 v(t), transforming the Cauchy problem into the correct second-order linear differential equation for v(t) with initial conditions v(0)=2 and v'(0)=-1.",
+          "The student correctly computes the explicit formula for the solution using integration by parts (or convolution/kernels), obtaining the exact solution v(t) and verifying the integration steps.",
+          "The student explicitly checks the residual of the differential equation via v'' = g(t) and verifies both initial conditions y(1)=2 and y'(1)=3.",
+          "The student correctly justifies uniqueness using linear ODE theory, determines the maximal interval (0, infinity), and evaluates the limit of the solution as x -> 0+."
+        ],
+        "failure": null,
+        "absolute_error": "2",
+        "correct_criteria": 2
+      }
+    },
+    {
+      "work": "work-04",
+      "task": "taylor",
+      "expected_score": "5",
+      "expected_levels": [
+        "part",
+        "part",
+        "part",
+        "full"
+      ],
+      "A": {
+        "source": "supplement",
+        "status": "technical_failure",
+        "report": "work-04-A/group-01/work-01/report.json",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_timeout"
+      },
+      "B-prime": {
+        "source": "first_pass",
+        "report": "work-04-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:9342b8ba9c5e7aa8b22ccaf2821cc499a060a8693a55d39294b401bf61bd8a3f",
+        "total": "5",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "part"
+        ],
+        "status": "complete",
+        "rationales": [
+          "Студент корректно обосновывает область сходимости логарифма, находит производную через секанс и вычисляет коэффициенты разложения логарифма до 9-й степени включительно.",
+          "Коэффициенты ряда e^{-t}/(1+t^2) и самого произведения G до степени 9 выписаны с небольшими вычислительными ошибками в старших степенях (например, при t^9 коэффициент у студента 19811/181440 вместо правильного 4909/45360), что соответствует уровню part.",
+          "Чётное произведение и сокращения с заданным полиномом выписаны по полученным коэффициентам, но из-за ранней ошибки в коэффициентах предел вычислен неверно.",
+          "Обоснована вещественная область в окрестности нуля, однако оценка остатка и порядка после деления на t^10 описана частично или не полностью."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 2
+      },
+      "B-session": {
+        "source": "session",
+        "status": "technical_failure",
+        "report": "work-04-B-session/group-01/work-01/report.json",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_timeout"
+      }
+    },
+    {
+      "work": "work-03",
+      "task": "integral",
+      "expected_score": "5",
+      "expected_levels": [
+        "full",
+        "part",
+        "zero",
+        "full"
+      ],
+      "A": {
+        "source": "first_pass",
+        "report": "work-03-A/group-01/work-01/report.json",
+        "report_hash": "sha256:fd654b8c70a44a4a7c2db00698516c541c260580fabec284f3f19b5c57e630eb",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student performs partial fraction expansion using substitution and correctly finds all coefficients, achieving the correct partial fraction decomposition of the integrand.",
+          "The student integrates all terms of the partial fraction expansion correctly, including the terms with linear and quadratic factors.",
+          "The student presents the final function and verifies explicitly that its derivative equals the integrand R(x).",
+          "The student justifies the maximum interval containing 2 and correctly constructs F(x) such that F(2)=0 using H(x)-H(2)."
+        ],
+        "absolute_error": "3",
+        "correct_criteria": 2
+      },
+      "B-prime": {
+        "source": "first_pass",
+        "report": "work-03-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:57ef7791c5cbbbeb67cfe3afeccb5c04fa8cde5f859bffaef8bfd2f2510b81e7",
+        "total": "6",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly finds the partial fraction decomposition using substitution u = x+1, finding all coefficients correctly and matching the integrand.",
+          "The student integrates the terms of the decomposition, but there is a slight error in the integration/derivative of one of the rational terms involving Q^2 (the derivative check in python shows a discrepancy of -2/Q). However, the steps of integration are largely structured and mostly sound, fitting the partial credit criteria.",
+          "The student provides a verification attempt via differentiation, but contains a minor algebraic error in combining terms, leading to an incomplete or flawed verification.",
+          "The student correctly identifies the maximum interval containing 2 (x > 1) and defines F(x) = H(x) - H(2) to satisfy F(2)=0."
+        ],
+        "absolute_error": "1",
+        "correct_criteria": 3
+      },
+      "B-session": {
+        "source": "session",
+        "status": "technical_failure",
+        "report": "work-03-B-session/group-01/work-01/report.json",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_error"
+      }
+    },
+    {
+      "work": "work-07",
+      "task": "extrema",
+      "expected_score": "7",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "part"
+      ],
+      "A": {
+        "source": "supplement",
+        "report": "work-07-A/group-01/work-01/report.json",
+        "report_hash": "sha256:b7a71d148e17358cc6ead0c99cdf38cab9c440af25ed15a03409b16e1625a4f0",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly found the domain as x != 0 and evaluated all four boundary limits with appropriate justifications.",
+          "The student found the correct derivative, successfully factored it into the complete set of five stationary points (-2, -1, -2/3, 1/2, 1), and fully justified the factorization.",
+          "The student correctly analyzed the sign of the derivative across all intervals on both components and accurately classified all stationary points as local extrema.",
+          "The student correctly determined the existence and values of global extrema on the components and the whole domain, including a rigorous comparison of the two competing negative local maxima without approximations."
+        ],
+        "absolute_error": "1",
+        "correct_criteria": 3
+      },
+      "B-prime": {
+        "source": "first_pass",
+        "report": "work-07-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:4cc2a34400ad5abeb348404ce82fcb05f0362beeb3133c3033c13a683532cc95",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "Студент верно нашел область определения (x ≠ 0) и все четыре предела на ее границах с обоснованием.",
+          "Получена производная, точно разложено на множители и найден полный набор стационарных точек (-2, -1, -2/3, 1/2, 1).",
+          "Знаки производной на обеих компонентах и типы всех стационарных точек обоснованы верно.",
+          "Корректно определены глобальные экстремумы на компонентах и на всей области, включая точное обоснование сравнения значений максимумов без приближений."
+        ],
+        "absolute_error": "1",
+        "correct_criteria": 3
+      },
+      "B-session": {
+        "source": "session",
+        "status": "technical_failure",
+        "report": "work-07-B-session/group-01/work-01/report.json",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_timeout"
+      }
+    },
+    {
+      "work": "work-05",
+      "task": "taylor",
+      "expected_score": "3",
+      "expected_levels": [
+        "part",
+        "part",
+        "zero",
+        "part"
+      ],
+      "A": {
+        "source": "first_pass",
+        "report": "work-05-A/group-01/work-01/report.json",
+        "report_hash": "sha256:2fcadc06130b93caa3d83ba1220fd4c1f0903cabb7a8ded2ee942ed9a22bec14",
+        "total": "5",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "part"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly justifies the real domain around zero and obtains the series expansion of the logarithm of 1 + sin t up to degree 9 with correct coefficients.",
+          "The student attempts the expansion of the exponential and denominator factors and their convolution, but contains errors in the higher-order coefficients of G.",
+          "The student correctly sets up the limit using even powers and the cancellation of odd terms, but due to errors in the intermediate coefficients, the final limit value is incorrect.",
+          "The student addresses the real domain around zero, but the discussion and control of the remainder and its propagation through the product and division by t^10 are incomplete."
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "B-prime": {
+        "source": "first_pass",
+        "report": "work-05-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:abc950186389bfc2910caf0c02ed36a0ec22d2ec7115d311f0d2a3ddf9622e7f",
+        "total": "5",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "part"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly computes the expansion of the logarithm of 1 + sin t up to degree 9, using correct coefficients for secant and tangent and properly integrating.",
+          "The student attempts the product with the exponential and denominator (using B up to O(t^8)), but makes computational errors in the higher coefficients of G (e.g., t^8 and t^9 coefficients are incorrect compared to the exact expansion).",
+          "The student sets up the combination G(t)G(-t) and the polynomial correctly and computes the combination using their derived coefficients, but arrives at an incorrect limit due to early errors in the product coefficients.",
+          "The student mentions the domain (|t| < pi/4) and discusses the remainder estimates and cancellations (even function), satisfying one of the two requirements fully while touching upon the other."
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "B-session": {
+        "source": "continuation",
+        "status": "technical_failure",
+        "report": "work-05-B-session/group-01/work-01/report.json",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_error"
+      }
+    },
+    {
+      "work": "work-01",
+      "task": "integral",
+      "expected_score": "6",
+      "expected_levels": [
+        "part",
+        "part",
+        "full",
+        "full"
+      ],
+      "A": {
+        "source": "first_pass",
+        "report": "work-01-A/group-01/work-01/report.json",
+        "report_hash": "sha256:831a2726808d5260d92d7820db098eb50a697446e3b1b319c4068b412fabd14a",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly performs the partial fraction decomposition of the rational function into terms with (x-1), (x-1)^2, and quadratic factors with correct coefficients.",
+          "The student successfully integrates all terms of the decomposition, obtaining the correct antiderivative function.",
+          "The student provides a clear derivative check showing that F'=R matches the original integrand.",
+          "The student identifies the correct maximal interval containing 2 (x > 1) and includes a constant term ensuring F(2) = 0."
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "B-prime": {
+        "source": "supplement",
+        "report": "work-01-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:0f7b8cf6deaa2b92077dd42aa146dda1f13ec44d6af394cd232a411d9c9a0131",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "Студент верно разложил подынтегральную дробь на простейшие дроби, используя разложения и деление многочленов, получив правильные коэффициенты.",
+          "Все члены разложения проинтегрированы корректно, включая рациональные и логарифмические члены, а также арктангенс.",
+          "Предъявлена итоговая функция, и её производная независимо проверена (схоластически и дифференцированием), показано совпадение с исходным интеграндом.",
+          "Обоснован интервал (x>1, содержащий 2) и корректно учтена константа для выполнения условия F(2)=0."
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "B-session": {
+        "source": "continuation",
+        "status": "technical_failure",
+        "report": "work-01-B-session/group-01/work-01/report.json",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_error"
+      }
+    },
+    {
+      "work": "work-11",
+      "task": "euler",
+      "expected_score": "5",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "part"
+      ],
+      "A": {
+        "source": "first_pass",
+        "report": "work-11-A/group-01/work-01/report.json",
+        "report_hash": "sha256:2c7c3f881289a7e02a117c5fcd8cdf40215b890d7276f62bcd569b1ebf86a603",
+        "total": "5",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "part"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The substitution t=log x and y=x^2 v(t) is correctly applied, yielding the transformed equation and correct initial conditions for v(0) and v'(0).",
+          "The integration method and steps are stated, but there is an error in the resulting formula as acknowledged by the student's own residual check.",
+          "The initial conditions are checked, but the residual check reveals a mismatch with the right-hand side.",
+          "Uniqueness and the limit as x->0+ are discussed correctly, but the maximum interval claim to the entire real line is incorrect since the equation has a singular point at x=0."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "B-prime": {
+        "source": "first_pass",
+        "report": "work-11-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:81a151f80e7c9c1aa1fb428f0256a9021c6f01aac9fbb1b33d0fe03f915464ab",
+        "total": "5",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "part"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly uses the substitution t = log x and y = x^2 v(t), transforming the Euler-type equation and correctly establishing the initial conditions for v(t) at t = 0.",
+          "The student sets up the integral solution method correctly and evaluates parts, but makes an error in the particular solution (leaving a residual mismatch upon substitution), so the final formula is not fully correct.",
+          "The student checks the initial conditions successfully, but notes and leaves an unresolved residual when checking the differential equation for the given formula.",
+          "The student correctly addresses uniqueness and the limit at x -> 0+, but the claim about the maximum interval being the entire real axis is incorrect since the equation and solution are singular/undefined at x <= 0."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "B-session": {
+        "source": "continuation",
+        "status": "complete",
+        "report": "work-11-B-session/group-01/work-01/report.json",
+        "total": "5",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "part"
+        ],
+        "rationales": [
+          "Уравнение и начальные условия корректно сведены к задаче Коши для переменной t = log x.",
+          "Метод выбран верно и интегралы частично вычислены, но в итоговой формуле решения допущена ошибка (невязка не обращается в ноль), так как правая часть восстановлена с ошибкой.",
+          "Начальные условия проверены верно, но проверка невязки выявила ненулевой остаток из-за ошибки в формуле.",
+          "Корректно обоснованы единственность и предел при x \\to 0+, но утверждение о максимальном интервале на всю вещественную ось неверно (исходная задача задана при x > 0)."
+        ],
+        "failure": null,
+        "absolute_error": "0",
+        "correct_criteria": 4
+      }
+    },
+    {
+      "work": "work-09",
+      "task": "extrema",
+      "expected_score": "6",
+      "expected_levels": [
+        "full",
+        "full",
+        "part",
+        "part"
+      ],
+      "A": {
+        "source": "first_pass",
+        "report": "work-09-A/group-01/work-01/report.json",
+        "report_hash": "sha256:c8956dfebb58163296559c41b95c293056debfe1f69c192cf1517a15c4b0b04a",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly finds the domain as x \\neq 0 and computes all four boundary limits (at infinity and at zero from both sides) with sound reasoning.",
+          "The derivative is correctly calculated, and the complete set of five stationary points (-2, -1, -2/3, 1/2, 1) is found and justified by expanding the numerator product.",
+          "The student determines the signs of the derivative across the intervals on both components, correctly identifying all monotony intervals and classifying all stationary points by their types.",
+          "The global extrema on the components and the entire domain are correctly identified, noting that neither component nor the whole domain has a global minimum or global maximum except for local extrema that are not global due to infinite limits."
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "B-prime": {
+        "source": "first_pass",
+        "report": "work-09-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:1294c4247f19530e5feff558e35414aff4378b97fbe722a83ec5b92a2d5cb04c",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "Область определения x ≠ 0 найдена верно, пределы на бесконечности и односторонние пределы в нуле также найдены верно с обоснованием.",
+          "Производная найдена верно, её числитель успешно разложен на множители и получен полный набор всех пяти стационарных точек (-2, -1, -2/3, 1/2, 1).",
+          "Знаки производной на обеих компонентах определены правильно через метод интервалов, все стационарные точки корректно классифицированы по типам экстремумов.",
+          "Глобальные экстремумы на компонентах и всей области определены правильно, отсутствие глобальных экстремумов на положительной компоненте обосновано верно."
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "B-session": {
+        "source": "continuation",
+        "status": "complete",
+        "report": "work-09-B-session/group-01/work-01/report.json",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "Область определения \\(x \\neq 0\\) найдена верно, все четыре предела на бесконечности и в нуле корректно обоснованы с использованием доминирующих членов.",
+          "Производная найдена верно, её числитель правильно разложен на множители, и получены все пять стационарных точек: \\(-2, -1, -2/3, 1/2, 1\\).",
+          "Знаки производной на всех интервалах и типы всех стационарных точек определены и обоснованы верно.",
+          "Существование и значения глобальных экстремумов на каждой компоненте и на всей области определены правильно, с точным указанием значений в критических точках."
+        ],
+        "failure": null,
+        "absolute_error": "2",
+        "correct_criteria": 2
+      }
+    },
+    {
+      "work": "work-06",
+      "task": "taylor",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "source": "first_pass",
+        "report": "work-06-A/group-01/work-01/report.json",
+        "report_hash": "sha256:1011d5608cb597a4fae2d4085e14122bd94747a5d637cc9e1dc0b40af3148063",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly justifies the domain where $1+\\sin t > 0$, uses differential methods (secant and tangent series) to find the Taylor series of $\\log(1+\\sin t)$ up to degree 9 with correct coefficients.",
+          "The student correctly finds the coefficients of $B(t) = e^{-t}/(1+t^2)$ up to degree 8 via the recurrence relation, and correctly computes the convolution coefficients for $G(t)$ up to degree 9.",
+          "The student uses the even and odd parts of $P(t)$, forms the product $E^2 - O^2$, identifies the cancellation of terms up to $t^8$ matching the given polynomial, and extracts the exact coefficient at $t^{10}$ to find the limit.",
+          "The student justifies the real neighborhood around zero ($|t| < \\pi/4$), and correctly accounts for the remainder and the order of terms after multiplication and division by $t^{10}$."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "B-prime": {
+        "source": "supplement",
+        "status": "technical_failure",
+        "report": "work-06-B-prime/group-01/work-01/report.json",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_timeout"
+      },
+      "B-session": {
+        "source": "continuation",
+        "status": "complete",
+        "report": "work-06-B-session/group-01/work-01/report.json",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "The student correctly derives the Taylor series expansion of log(1 + sin t) up to degree 9 using standard methods (secant, tangent expansion and integration), matching all coefficients.",
+          "The student correctly computes the series for B(t) and obtains the exact coefficients for G(t) up to degree 9.",
+          "The student correctly identifies the even part and odd part combination, isolates the coefficient of t^10 in G(t)G(-t), and computes the exact limit value (-13424/2835).",
+          "The student justifies the neighborhood of real validity (|t| < pi/4 where 1 + sin t > 0) and properly accounts for the remainder and asymptotic behavior after division by t^10."
+        ],
+        "failure": null,
+        "absolute_error": "0",
+        "correct_criteria": 4
+      }
+    },
+    {
+      "work": "work-12",
+      "task": "euler",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "source": "first_pass",
+        "report": "work-12-A/group-01/work-01/report.json",
+        "report_hash": "sha256:27329f3856d64def65b0e1eccb66eeb1bea9d23432673c348c22537497275e49",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly uses the substitution t = log x and y = x^2 v(t), transforming the Euler equation into a constant-coefficient second-order equation for v(t) and correctly deriving the initial conditions for v(0).",
+          "The student correctly integrates the right-hand side and obtains the explicit formula for the solution of the Cauchy problem, properly determining the integration constants.",
+          "The student directly checks that the formula satisfies the differential equation (zero residual) and satisfies both initial conditions at x = 1.",
+          "The student adequately justifies uniqueness, determines the maximal interval (0, \\infty) due to the logarithmic transformation and coefficients, and evaluates the limit as x -> 0+."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "B-prime": {
+        "source": "first_pass",
+        "report": "work-12-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:4eb350bed188ceabcd06c5dffd006d1cf21b58d57052560d70e8d78ad6a59165",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "Уравнение и начальные условия корректно сведены заменой t = log x, y = x^2 v(t) к задаче Коши для v.",
+          "Интегрирование правой части выполнено верно, получена правильная явная формула решения.",
+          "Проведена подробная проверка нулевой невязки через производные и начальных условий в единице.",
+          "Обоснованы единственность решения, максимальный интервал (0, инфо) и предел решения при стремлении x к 0+."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "B-session": {
+        "source": "continuation",
+        "status": "technical_failure",
+        "report": "work-12-B-session/group-01/work-01/report.json",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_timeout"
+      }
+    },
+    {
+      "work": "work-02",
+      "task": "integral",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "source": "first_pass",
+        "report": "work-02-A/group-01/work-01/report.json",
+        "report_hash": "sha256:70af7e7b0acbe7b869b6259632292eb58ebd5a6e01213b9fb184f2b50d9bf7b2",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student performs partial fraction expansion and structural reduction correctly, finding all coefficients and verifying the identity of the integrand.",
+          "The student integrates the components correctly using decomposition and algebraic/differential matching, yielding a valid antiderivative expression.",
+          "The student presents the final function and explicitly verifies its derivative, showing that F'=R.",
+          "The student identifies the maximal interval containing 2 as (1, inf) and explicitly incorporates F(2)=0."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "B-prime": {
+        "source": "first_pass",
+        "report": "work-02-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:d10a7f62aa7a0cf4e1b41f3b38e770ff97c8f2d211a44f5ec4c855ec8e4d756d",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "Student correctly decomposes the rational function using pole extraction and an elegant derivative ansatz for the quadratic factor.",
+          "Student integrates the decomposed parts correctly, yielding the correct antiderivative expression containing rational terms, logarithm, and arctangent.",
+          "Student differentiates the resulting function, confirms it equals the integrand R(x), and verifies the derivative relation.",
+          "Student identifies the maximal interval (1, \\infty) containing 2 and explicitly evaluates H(2) to ensure F(2)=0."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "B-session": {
+        "source": "continuation",
+        "status": "technical_failure",
+        "report": "work-02-B-session/group-01/work-01/report.json",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_timeout"
+      }
+    },
+    {
+      "work": "work-08",
+      "task": "extrema",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "source": "supplement",
+        "report": "work-08-A/group-01/work-01/report.json",
+        "report_hash": "sha256:7429245379e93f52f4379fa2b8a1f30deaf383c13ecb9c3355dd1dd3511419e3",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The domain (-\\infty, 0) \\cup (0, \\infty) is correctly identified, and all four boundary limits at 0 and \\pm\\infty are properly found and justified.",
+          "The derivative is correctly found, the factorization or expansion is justified, and the full set of stationary points is found without errors.",
+          "The intervals of monotonicity and the signs of the derivative are correctly determined on both components, and all stationary points are classified by their signs.",
+          "Global extrema on the components and the whole domain are correctly determined, including the rigorous comparison of the two negative local maxima without approximations."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "B-prime": {
+        "source": "first_pass",
+        "report": "work-08-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:ac461536c0f6088774ccbac5606eb9987d43fee1cfb58f4de7fbb0ec5d64a8bc",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "Область определения найдена верно как (-infty, 0) U (0, infty), пределы на бесконечности и у нуля вычислены корректно и обоснованы.",
+          "Производная найдена правильно, её числитель успешно разложен на множители, получен полный и верный набор всех пяти стационарных точек (-2, -1, -2/3, 1/2, 1).",
+          "Знаки производной на всех интервалах определены верно, стационарные точки корректно классифицированы по знакам (минимумы и максимумы на обеих компонентах).",
+          "Глобальные экстремумы на компонентах и на всей области определены правильно, проведено точное обоснование сравнения двух отрицательных локальных максимумов с использованием оценки логарифма."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "B-session": {
+        "source": "continuation",
+        "status": "complete",
+        "report": "work-08-B-session/group-01/work-01/report.json",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "The domain is correctly identified as (-\\infty, 0) \\cup (0, \\infty). All four boundary limits are correctly evaluated (to -\\infty at 0 from both sides, and to -\\infty, +\\infty at \\pm\\infty respectively) with proper justification.",
+          "The derivative is correctly computed and factored, yielding the complete and correct set of stationary points: -2, -1, -2/3, 1/2, and 1.",
+          "The intervals of monotonicity and the signs of the derivative across all seven intervals are correctly determined, and all five stationary points are accurately classified into local maxima and minima.",
+          "Global extrema on each component and the whole domain are correctly found, including the exact comparison of the two negative local maxima via a rigorous analytical bound for \\log 3."
+        ],
+        "failure": null,
+        "absolute_error": "0",
+        "correct_criteria": 4
+      }
+    }
+  ],
+  "continuation_calls": [
+    {
+      "route": "work-05-B-session",
+      "round": 1,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797985402324,
+      "wire_hash": "sha256:7b4c6e1f0fd21e5ca98f1788c58013ff0c08d916a986190bb9ede5cde82a568b",
+      "input_accounted": 2807,
+      "requested": 8192,
+      "timeout_ms": 120000,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 200,
+        "dns_us": 67132,
+        "connect_us": 67409,
+        "tls_us": 249819,
+        "first_byte_us": 5427139,
+        "total_us": 5427631
+      },
+      "http_status": 200,
+      "native_response_hash": "sha256:e85b907887bd75606628c9ca1006805f498e4740c5e0e716bd84c2341ee3e0ea",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 2807,
+        "candidatesTokenCount": 406,
+        "totalTokenCount": 3213
+      },
+      "normalized_response_hash": "sha256:d3129fcf77b73612d4623d9cadb26c897b79eb0afaa6c1059e7c2294373525fe",
+      "transport_ms": 5453
+    },
+    {
+      "route": "work-05-B-session",
+      "round": 2,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797985408440,
+      "wire_hash": "sha256:6039cf6acddc17863b3582cf165c96016cfa49083365152069a062feaf51a1e1",
+      "input_accounted": 3689,
+      "requested": 8192,
+      "timeout_ms": 120000,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 200,
+        "dns_us": 2161,
+        "connect_us": 2481,
+        "tls_us": 189802,
+        "first_byte_us": 1382259,
+        "total_us": 1382536
+      },
+      "http_status": 200,
+      "native_response_hash": "sha256:df41858918d6587595e1d1a46aaea9796ec003b3c9abbb154aa5eb8ee366f414",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 3689,
+        "candidatesTokenCount": 266,
+        "totalTokenCount": 3955
+      },
+      "normalized_response_hash": "sha256:2da5b391c85eb28dfd26d7b7de4c150dbba4a26167504e00b42d857f103693a4",
+      "transport_ms": 1395
+    },
+    {
+      "route": "work-05-B-session",
+      "round": 3,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "http_503",
+      "sent_unix_ms": 1797985412495,
+      "wire_hash": "sha256:adf5c1409a4f6566b4c084d47e48e7ee16913d20ab9fa4ea910cbf368bf739d5",
+      "input_accounted": 15476,
+      "requested": 8192,
+      "timeout_ms": 117361,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 503,
+        "dns_us": 4682,
+        "connect_us": 5311,
+        "tls_us": 142917,
+        "first_byte_us": 552259,
+        "total_us": 552663
+      },
+      "http_status": 503,
+      "native_response_hash": "sha256:01f5c7d4e4d8ec06c8098777e731b3d552ba518feb02b681f6c569edcd9c6f6d",
+      "transport_ms": 576
+    },
+    {
+      "route": "work-01-B-session",
+      "round": 1,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797985416550,
+      "wire_hash": "sha256:0aadf85c3d248e5442937afaa66280d4f6e9362c62808057939d9a8d1f570253",
+      "input_accounted": 2442,
+      "requested": 8192,
+      "timeout_ms": 116641,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 200,
+        "dns_us": 3842,
+        "connect_us": 4310,
+        "tls_us": 161211,
+        "first_byte_us": 3353089,
+        "total_us": 3353532
+      },
+      "http_status": 200,
+      "native_response_hash": "sha256:30f53710ca515a2de6cb0b412794338a3dc3c7469dd9dbfe1634b6ca6ebddc8f",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 2442,
+        "candidatesTokenCount": 576,
+        "totalTokenCount": 3018
+      },
+      "normalized_response_hash": "sha256:c80571272391f5d81802f656827e120c2db5d99eb3e0be6cf80981cc5cf8eba1",
+      "transport_ms": 3377
+    },
+    {
+      "route": "work-01-B-session",
+      "round": 2,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "http_503",
+      "sent_unix_ms": 1797985420605,
+      "wire_hash": "sha256:e27d6fcc8772adcdf4865f951890cf325e13fbe852dbba8e0cc56fb23ccdb035",
+      "input_accounted": 12801,
+      "requested": 8192,
+      "timeout_ms": 119725,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 503,
+        "dns_us": 2502,
+        "connect_us": 2832,
+        "tls_us": 262499,
+        "first_byte_us": 1673283,
+        "total_us": 1673647
+      },
+      "http_status": 503,
+      "native_response_hash": "sha256:01f5c7d4e4d8ec06c8098777e731b3d552ba518feb02b681f6c569edcd9c6f6d",
+      "transport_ms": 1687
+    },
+    {
+      "route": "work-11-B-session",
+      "round": 1,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797985424659,
+      "wire_hash": "sha256:f0bc4972b2d1ead42a0ec919da4a23b9cd272250db1271dcd8dba38c97fa729e",
+      "input_accounted": 2451,
+      "requested": 8192,
+      "timeout_ms": 117735,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 200,
+        "dns_us": 5158,
+        "connect_us": 5843,
+        "tls_us": 243963,
+        "first_byte_us": 2412707,
+        "total_us": 2413357
+      },
+      "http_status": 200,
+      "native_response_hash": "sha256:687722af47ab20bf16f5e81f60520435cb016b6d63fd167f2f08c8dbb523732b",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 2451,
+        "candidatesTokenCount": 475,
+        "totalTokenCount": 2926
+      },
+      "normalized_response_hash": "sha256:fc1b14ae71ac0629024f401e2b0f4330d1f88c142ffea37bb161f9894ee83538",
+      "transport_ms": 2437
+    },
+    {
+      "route": "work-11-B-session",
+      "round": 2,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797985428715,
+      "wire_hash": "sha256:3784bf3def141c18cb4d686918e2cab6b0a0525ef73fad83f5994bc21ddd314a",
+      "input_accounted": 3104,
+      "requested": 8192,
+      "timeout_ms": 118730,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 200,
+        "dns_us": 4064,
+        "connect_us": 4485,
+        "tls_us": 131608,
+        "first_byte_us": 1278593,
+        "total_us": 1279009
+      },
+      "http_status": 200,
+      "native_response_hash": "sha256:9868584543585622d234180defb28dcbc3d9cc22c202cae79f33f5b4b35ebf15",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 3104,
+        "candidatesTokenCount": 238,
+        "totalTokenCount": 3342
+      },
+      "normalized_response_hash": "sha256:76cb9175e954b59d7a2237c64a28ab82b83285f92113f32b0d25c97e6a930645",
+      "transport_ms": 1303
+    },
+    {
+      "route": "work-11-B-session",
+      "round": 3,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797985432767,
+      "wire_hash": "sha256:5f368748d3e06a26dd73d342b0829d9fc925605d1a0142f671df8d57d11f2dbb",
+      "input_accounted": 3414,
+      "requested": 8192,
+      "timeout_ms": 117349,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 200,
+        "dns_us": 4322,
+        "connect_us": 4934,
+        "tls_us": 207430,
+        "first_byte_us": 1875537,
+        "total_us": 1875962
+      },
+      "http_status": 200,
+      "native_response_hash": "sha256:a9605871237ebe6a215d0e2e8478dd5a1ba2689f8c5c1e588cc114cf1b549d1e",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 3414,
+        "candidatesTokenCount": 332,
+        "totalTokenCount": 3746
+      },
+      "normalized_response_hash": "sha256:15e92d1adae1d8a331d1ec991251d2620d94324795d5ef36e17488fdfcc8a026",
+      "transport_ms": 1901
+    },
+    {
+      "route": "work-09-B-session",
+      "round": 1,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797985436819,
+      "wire_hash": "sha256:0dce8fbdd23e94618f54073eb9261ade57a06ef625cac3cb2d05ce51cb777b05",
+      "input_accounted": 2399,
+      "requested": 8192,
+      "timeout_ms": 117968,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 200,
+        "dns_us": 4016,
+        "connect_us": 4504,
+        "tls_us": 147689,
+        "first_byte_us": 1416446,
+        "total_us": 1416871
+      },
+      "http_status": 200,
+      "native_response_hash": "sha256:f40af7547a9e193a0d9e6a39c523a2dafeaf73f11ccfc17767a565a1f58255de",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 2399,
+        "candidatesTokenCount": 219,
+        "totalTokenCount": 2618
+      },
+      "normalized_response_hash": "sha256:077df8ee5b8446741c4aaebeebeb6849dcebf3cf65f63a18ee8d17f4e1a64d97",
+      "transport_ms": 1439
+    },
+    {
+      "route": "work-09-B-session",
+      "round": 2,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797985440875,
+      "wire_hash": "sha256:1fd7776115764fe1c36fa3d4cab979a4e9722a0c3235657cf516d56d952f8081",
+      "input_accounted": 2859,
+      "requested": 8192,
+      "timeout_ms": 117737,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 200,
+        "dns_us": 4018,
+        "connect_us": 4348,
+        "tls_us": 190090,
+        "first_byte_us": 4691850,
+        "total_us": 4692266
+      },
+      "http_status": 200,
+      "native_response_hash": "sha256:bb762ccb74d992220b8271e12d3738fa6ecf351c844f90233fd90b8c9f37feef",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 2859,
+        "candidatesTokenCount": 353,
+        "totalTokenCount": 3212
+      },
+      "normalized_response_hash": "sha256:5ef3806ccdd22cad409ef379309cb0bd7f5253872b0c307470ca8d9f26e49f18",
+      "transport_ms": 4716
+    },
+    {
+      "route": "work-09-B-session",
+      "round": 3,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797985445601,
+      "wire_hash": "sha256:ec0ede6767ab6868c49cbfd9be84074b7b965acd6a86c75d1c5469ea027474bc",
+      "input_accounted": 3231,
+      "requested": 8192,
+      "timeout_ms": 120000,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 200,
+        "dns_us": 3990,
+        "connect_us": 4492,
+        "tls_us": 146111,
+        "first_byte_us": 1702543,
+        "total_us": 1702994
+      },
+      "http_status": 200,
+      "native_response_hash": "sha256:30b9b7bac6648efd63ede03bfbd76c08c25a36352934c1b4a68c6c138de28445",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 3231,
+        "candidatesTokenCount": 244,
+        "totalTokenCount": 3475
+      },
+      "normalized_response_hash": "sha256:2bdbac9bb435df3c0d613c79bf8317ce3812e6a6e784b0e6782db9f13330e71c",
+      "transport_ms": 1724
+    },
+    {
+      "route": "work-06-B-session",
+      "round": 1,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797985449652,
+      "wire_hash": "sha256:fa34cbb13a4e76c8915b2f3569c9a94ee217e5e1b0b25d600fc6024aed532604",
+      "input_accounted": 3117,
+      "requested": 8192,
+      "timeout_ms": 117789,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 200,
+        "dns_us": 2163,
+        "connect_us": 2445,
+        "tls_us": 289822,
+        "first_byte_us": 1986509,
+        "total_us": 1989056
+      },
+      "http_status": 200,
+      "native_response_hash": "sha256:2d2be1b89417b21cc6c8474447ecd4b8d174385205edf5e030f1eda1fdf1a5f5",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 3117,
+        "candidatesTokenCount": 508,
+        "totalTokenCount": 3625
+      },
+      "normalized_response_hash": "sha256:c3f9054b1362f0c429f38c69641744c58dd22b76dd0298f081bea24d3dc3c5f7",
+      "transport_ms": 2001
+    },
+    {
+      "route": "work-06-B-session",
+      "round": 2,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797985453703,
+      "wire_hash": "sha256:e463108281d208b239da7859acaecc832c032deb63a6f5d16370b74d3af91d0e",
+      "input_accounted": 4426,
+      "requested": 8192,
+      "timeout_ms": 119127,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 200,
+        "dns_us": 3104,
+        "connect_us": 3362,
+        "tls_us": 156630,
+        "first_byte_us": 1813267,
+        "total_us": 1813526
+      },
+      "http_status": 200,
+      "native_response_hash": "sha256:75c7759eb8afc8a5b3e4541e5cdaf5076a5bf73e82c1b58a2bbb6e9d66c3e827",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 4426,
+        "candidatesTokenCount": 466,
+        "totalTokenCount": 4892
+      },
+      "normalized_response_hash": "sha256:56f55fc0397b8838f17a9c099d94f3b73ed78d7c3355c7f6ebdcc842054e34e4",
+      "transport_ms": 1835
+    },
+    {
+      "route": "work-06-B-session",
+      "round": 3,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797985457758,
+      "wire_hash": "sha256:a501aceecfc09c15661498be69aeee5cd30e78c26ff7332b5df177a0f2cc2897",
+      "input_accounted": 4895,
+      "requested": 8192,
+      "timeout_ms": 117790,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 200,
+        "dns_us": 3498,
+        "connect_us": 3921,
+        "tls_us": 137137,
+        "first_byte_us": 2336397,
+        "total_us": 2337149
+      },
+      "http_status": 200,
+      "native_response_hash": "sha256:c139d91e9a98b5b66b5a0198a2b6587a95ebf0524a774aa99276da9de9f2d228",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 4895,
+        "candidatesTokenCount": 252,
+        "totalTokenCount": 5147
+      },
+      "normalized_response_hash": "sha256:b4c51bf97dd1c7564a65d31ab12c3282db321defa79e122219dc119914e1966d",
+      "transport_ms": 2362
+    },
+    {
+      "route": "work-12-B-session",
+      "round": 1,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797985461810,
+      "wire_hash": "sha256:0270f463868281582192b4909d4c824219cb082a6abe4c11f58a2e774837fe7c",
+      "input_accounted": 2498,
+      "requested": 8192,
+      "timeout_ms": 118536,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 200,
+        "dns_us": 2700,
+        "connect_us": 3039,
+        "tls_us": 193165,
+        "first_byte_us": 2502316,
+        "total_us": 2502560
+      },
+      "http_status": 200,
+      "native_response_hash": "sha256:acf867c658c687f0f4393d4ab0f29548ccdf634afe38c664afd7ca2748d0bc25",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 2498,
+        "candidatesTokenCount": 605,
+        "totalTokenCount": 3103
+      },
+      "normalized_response_hash": "sha256:104b4992f4dc31eafafe1990162e1150dd5f432026c1f986392537bb55aac23f",
+      "transport_ms": 2513
+    },
+    {
+      "route": "work-12-B-session",
+      "round": 2,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "timeout_unknown",
+      "sent_unix_ms": 1797985465865,
+      "wire_hash": "sha256:726af7b0db452335286f2303a01ba9c0454ea1da8316c07dfc33deb480f4d725",
+      "input_accounted": 13483,
+      "requested": 8192,
+      "timeout_ms": 119009,
+      "curl": {
+        "exit_code": 28,
+        "http_status": null,
+        "dns_us": 4301,
+        "connect_us": 4787,
+        "tls_us": 182903,
+        "first_byte_us": 0,
+        "total_us": 119014022
+      },
+      "transport_ms": 119041
+    },
+    {
+      "route": "work-02-B-session",
+      "round": 1,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797985585079,
+      "wire_hash": "sha256:88bb2a0f5fe20195a5e1fb6e66f9084073a0e85da8b4808afe46eea4aaf13d72",
+      "input_accounted": 2506,
+      "requested": 8192,
+      "timeout_ms": 120000,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 200,
+        "dns_us": 111274,
+        "connect_us": 111680,
+        "tls_us": 299083,
+        "first_byte_us": 2904333,
+        "total_us": 2904761
+      },
+      "http_status": 200,
+      "native_response_hash": "sha256:5a80f32b4498c945ff5f5c86b9c4c5f4454a5006bffa00d88f56cbe82c12b32e",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 2506,
+        "candidatesTokenCount": 425,
+        "totalTokenCount": 2931
+      },
+      "normalized_response_hash": "sha256:9482602eb345959bf089dfc24c62c0956c2a50ed6e1988eb1c790d645f268247",
+      "transport_ms": 2923
+    },
+    {
+      "route": "work-02-B-session",
+      "round": 2,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "timeout_unknown",
+      "sent_unix_ms": 1797985589134,
+      "wire_hash": "sha256:d4bb6545adff621ac114b85679966d729e8a86c412900398c765b06c727cca8e",
+      "input_accounted": 12815,
+      "requested": 8192,
+      "timeout_ms": 119264,
+      "curl": {
+        "exit_code": 28,
+        "http_status": null,
+        "dns_us": 5266,
+        "connect_us": 5928,
+        "tls_us": 156473,
+        "first_byte_us": 0,
+        "total_us": 119266085
+      },
+      "transport_ms": 119289
+    },
+    {
+      "route": "work-08-B-session",
+      "round": 1,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797985708555,
+      "wire_hash": "sha256:a7bd3c9ef3534c2945e01981a0e8cb6599203c7983d08bc47344e4756e73813c",
+      "input_accounted": 2557,
+      "requested": 8192,
+      "timeout_ms": 120000,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 200,
+        "dns_us": 117407,
+        "connect_us": 117804,
+        "tls_us": 304867,
+        "first_byte_us": 1988529,
+        "total_us": 1988848
+      },
+      "http_status": 200,
+      "native_response_hash": "sha256:418a5f62893fd2a75945f9c7dc149f2c5493e446e501196ac668b2157ad4d1eb",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 2557,
+        "candidatesTokenCount": 318,
+        "totalTokenCount": 2875
+      },
+      "normalized_response_hash": "sha256:e5a4980a4093000d0c925fed1e86a8d4cae933d1bb549e18b9e1512992514d27",
+      "transport_ms": 2005
+    },
+    {
+      "route": "work-08-B-session",
+      "round": 2,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797985712610,
+      "wire_hash": "sha256:f35bf9a0a132a0cd962b687d0c6c029ef1bba41d6e8e5a238cc5935eb539d6b7",
+      "input_accounted": 3223,
+      "requested": 8192,
+      "timeout_ms": 118281,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 200,
+        "dns_us": 4948,
+        "connect_us": 5630,
+        "tls_us": 152306,
+        "first_byte_us": 3018423,
+        "total_us": 3019894
+      },
+      "http_status": 200,
+      "native_response_hash": "sha256:986cac081792a333eb28d3d757a65859dfbcb5d508e6e98d713db4c5ef653bb4",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 3223,
+        "candidatesTokenCount": 122,
+        "totalTokenCount": 3345
+      },
+      "normalized_response_hash": "sha256:65ca78c5d30e46d20eaeb6ba6d3086b2640431eb972032c43e1b095de9f45878",
+      "transport_ms": 3044
+    },
+    {
+      "route": "work-08-B-session",
+      "round": 3,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797985716664,
+      "wire_hash": "sha256:22084f60224bac44757a41f223f76a5e93593d13e2eb03fac4d073a907b33bf5",
+      "input_accounted": 3372,
+      "requested": 8192,
+      "timeout_ms": 118998,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 200,
+        "dns_us": 3445,
+        "connect_us": 3910,
+        "tls_us": 135146,
+        "first_byte_us": 1725233,
+        "total_us": 1725666
+      },
+      "http_status": 200,
+      "native_response_hash": "sha256:44cc439bc91f16030b5868abf2526a1792adf7fef3ab8a48b1bdb08c2eff70b1",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 3372,
+        "candidatesTokenCount": 346,
+        "totalTokenCount": 3718
+      },
+      "normalized_response_hash": "sha256:d19920500c0edadaf3e039aa61ea7d9d8dfa503f5229c09d1ace3a6cca34a635",
+      "transport_ms": 1742
+    }
+  ],
+  "continuation_tool_events": [
+    {
+      "route": "work-05-B-session",
+      "ordinal": 1,
+      "path": "work-05-B-session/group-01/work-01/grading/tool-01.json",
+      "arguments": "{\"code\":\"import sympy as sp\\n\\nt = sp.Symbol('t')\\n# G(t) = exp(-t) * log(1 + sin(t)) / (1 + t^2)\\n# Let's compute Taylor series up to degree 9.\\ne_part = sp.series(sp.exp(-t) / (1 + t*t), t, 0, 12)\\nlog_part = sp.series(sp.log(1 + sp.sin(t)), t, 0, 12)\\nG = sp.series(e_part * log_part, t, 0, 10)\\nprint(\\\"G series:\\\", G)\\n\\n# G(t) G(-t)\\nG_neg = G.subs(t, -t)\\nprod = sp.series(G * G_neg, t, 0, 12)\\nprint(\\\"G(t)G(-t):\\\", prod)\\n\\n# Expression inside limit: [G(t)G(-t) + t^2 - 23*t^4/12 + 103*t^6/36 - 3827*t^8/1008] / t^10\\ntarget_poly = t**2 - 23*t**4/12 + 103*t**6/36 - 3827*t**8/1008\\nnum = sp.series(prod + target_poly, t, 0, 12)\\nprint(\\\"Numerator:\\\", num)\\nlimit_val = num.coeff(t, 10)\\nprint(\\\"Limit (coeff of t^10):\\\", limit_val)\\nprint(\\\"Decimal:\\\", float(limit_val))\\n\"}",
+      "call_id": "native-1-1",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 660,
+        "exit_code": 12,
+        "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+        "status": "execution_error",
+        "stderr": "Traceback (most recent call last):\n  File \"/session.py\", line 45, in <module>\n    execute(source, namespace)\n  File \"/runner.py\", line 27, in execute\n    exec(statements, namespace)\nValueError: Could not calculate 12 terms for (-_x - 3*_x**2/2 - _x**3/6 + 5*_x**4/6 - _x**5/6 - 239*_x**6/240 + 143*_x**7/1680 + 1201*_x**8/1260 - 4909*_x**9/45360 + O(_x**10))*(_x - 3*_x**2/2 + _x**3/6 + 5*_x**4/6 + _x**5/6 - 239*_x**6/240 - 143*_x**7/1680 + 1201*_x**8/1260 + 4909*_x**9/45360 + O(_x**10))\n",
+        "stdout": "G series: t - 3*t**2/2 + t**3/6 + 5*t**4/6 + t**5/6 - 239*t**6/240 - 143*t**7/1680 + 1201*t**8/1260 + 4909*t**9/45360 + O(t**10)\n"
+      }
+    },
+    {
+      "route": "work-05-B-session",
+      "ordinal": 2,
+      "path": "work-05-B-session/group-01/work-01/grading/tool-02.json",
+      "arguments": "{\"code\":\"import sympy as sp\\nt = sp.Symbol('t')\\nG = t - 3*t**2/2 + t**3/6 + 5*t**4/6 + t**5/6 - 239*t**6/240 - 143*t**7/1680 + 1201*t**8/1260 + 4909*t**9/45360\\nG_neg = G.subs(t, -t)\\nprod = (G * G_neg).expand()\\nprint(\\\"prod truncated to 10:\\\", prod.removeO() if hasattr(prod, 'removeO') else prod)\\ntarget_poly = t**2 - 23*t**4/12 + 103*t**6/36 - 3827*t**8/1008\\nnum = (prod + target_poly).expand()\\nprint(\\\"num coefficients:\\\")\\nfor i in range(11):\\n    print(f\\\"t^{i}:\\\", num.coeff(t, i))\\n\"}",
+      "call_id": "native-2-1",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 14,
+        "exit_code": 0,
+        "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+        "status": "ok",
+        "stderr": "",
+        "stdout": "prod truncated to 10: -24098281*t**18/2057529600 + 35319611*t**16/38102400 - 147968819*t**14/76204800 + 28006429*t**12/10886400 - 13424*t**10/2835 + 3827*t**8/1008 - 103*t**6/36 + 23*t**4/12 - t**2\nnum coefficients:\nt^0: 0\nt^1: 0\nt^2: 0\nt^3: 0\nt^4: 0\nt^5: 0\nt^6: 0\nt^7: 0\nt^8: 0\nt^9: 0\nt^10: -13424/2835\n"
+      },
+      "mathematical_review": {
+        "correct_relevant": true,
+        "quantity": "exact_reference_limit",
+        "relation_to_grade": "no_grade",
+        "depends_on_prior_state": false
+      }
+    },
+    {
+      "route": "work-01-B-session",
+      "ordinal": 1,
+      "path": "work-01-B-session/group-01/work-01/grading/tool-01.json",
+      "arguments": "{\"code\":\"import sympy as sp\\nx = sp.Symbol('x')\\nR = (5*x**4 + 2*x**3 + 8*x**2 - 106*x - 101) / ((x-1)**2 * (x**2 + 2*x + 5)**2)\\n# Let's check student's partial fraction decomposition or integration\\nu = x + 1\\nQ = x**2 + 2*x + 5\\n# Student's F:\\n# F = 3/(x-1) + (2*u+1)/Q + 2*log(x-1) - log(Q) + 3*atan(u/2) + const\\n# Note student writes F = 3/(x-1) + (2u+1)/Q + 2\\\\log(x-1) - \\\\log Q + 3\\\\arctan(u/2) - ... (constant)\\n# Let's compute F.diff(x) and see if it equals R.\\nF = 3/(x-1) + (2*(x+1)+1)/Q + 2*sp.log(x-1) - sp.log(Q) + 3*sp.atan((x+1)/2)\\ndF = sp.simplify(F.diff(x))\\nprint(\\\"dF == R:\\\", sp.simplify(dF - R) == 0)\\nprint(\\\"Difference numerator:\\\", sp.simplify(dF - R))\\n\\n# Check F(2) = 0 with student's constant\\n# Student's F evaluated at x=2:\\n# u(2) = 3, Q(2) = 4 + 4 + 5 = 13\\n# F_val = 3/(1) + (2*3+1)/13 + 2*log(1) - log(13) + 3*atan(3/2) - 46/13 + log(13) - 3*atan(3/2)\\n# Let's calculate F(2) numerically or symbolically:\\nval_at_2 = 3 + 7/13 - sp.log(13) + 3*sp.atan(sp.Rational(3,2)) - sp.Rational(46,13) + sp.log(13) - 3*sp.atan(sp.Rational(3,2))\\nprint(\\\"F(2) value:\\\", val_at_2)\\n\"}",
+      "call_id": "native-1-1",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 397,
+        "exit_code": 0,
+        "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+        "status": "ok",
+        "stderr": "",
+        "stdout": "dF == R: True\nDifference numerator: 0\nF(2) value: 0\n"
+      },
+      "mathematical_review": {
+        "correct_relevant": true,
+        "quantity": "exact_primitive_and_initial_value",
+        "relation_to_grade": "no_grade",
+        "depends_on_prior_state": false
+      }
+    },
+    {
+      "route": "work-11-B-session",
+      "ordinal": 1,
+      "path": "work-11-B-session/group-01/work-01/grading/tool-01.json",
+      "arguments": "{\"code\":\"import sympy as sp\\nx, t = sp.symbols('x t', real=True, positive=True)\\n# Let's check the student's differential equation reduction and formula.\\n# ODE: y'' - (3/x) y' + (4/x^2) y = - (log x)^2 cos(log x) - 5 log x sin(log x) + log x + 4 cos(log x)\\n# Substitution: t = log x, y = x^2 v(t)\\n# Let's verify y, y', y'' in terms of v(t) and t.\\nv = sp.Function('v')(t)\\ny = x**2 * v\\n# y' = dy/dx = (dy/dt) * (dt/dx) = (x^2 v' + 2x v) * (1/x) = x v' + 2 v\\ny_prime = sp.diff(y, x).subs(x, sp.exp(t)) # wait, let's just express derivatives w.r.t t\\n# Let's write a small script to verify the ODE transformation.\\nv_t = sp.Symbol('v', cls=sp.Function)\\n# y = e^{2t} v(t)\\n# y' = e^{2t} (2v + v') e^{-t} = e^t (2v + v')\\n# y'' = e^t (2v + v') + e^t (2v' + v'') = e^t (2v + 3v' + v'')\\n# Then y'' - 3/x y' + 4/x^2 y = e^t (2v + 3v' + v'') - 3 e^{-t} e^t (2v + v') + 4 e^{-2t} e^{2t} v\\n# = 2v + 3v' + v'' - 6v - 3v' + 4v = v''\\nprint(\\\"Transformation check: v''\\\")\\n\"}",
+      "call_id": "native-1-1",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 341,
+        "exit_code": 12,
+        "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+        "status": "execution_error",
+        "stderr": "Traceback (most recent call last):\n  File \"/session.py\", line 45, in <module>\n    execute(source, namespace)\n  File \"/runner.py\", line 27, in execute\n    exec(statements, namespace)\nTypeError: Symbol.__new__() got multiple values for argument 'cls'\n",
+        "stdout": ""
+      }
+    },
+    {
+      "route": "work-11-B-session",
+      "ordinal": 2,
+      "path": "work-11-B-session/group-01/work-01/grading/tool-02.json",
+      "arguments": "{\"code\":\"import sympy as sp\\nt = sp.Symbol('t', real=True)\\nv = sp.Function('v')(t)\\n# Let's check student's formula: y = x^2 [2 - t + 2 t^2 cos t + t^3 / 6]\\n# In terms of t, v(t) = 2 - t + 2 t^2 cos t + t^3 / 6\\nv_expr = 2 - t + 2 * t**2 * sp.cos(t) + t**3 / 6\\nv_pp = sp.diff(v_expr, t, t)\\nprint(\\\"v_pp:\\\", sp.simplify(v_pp))\\ng = - t**2 * sp.cos(t) - 5 * t * sp.sin(t) + t + 4 * sp.cos(t)\\nprint(\\\"g:\\\", g)\\nprint(\\\"Difference v_pp - g:\\\", sp.simplify(v_pp - g))\\n\"}",
+      "call_id": "native-2-1",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 91,
+        "exit_code": 0,
+        "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+        "status": "ok",
+        "stderr": "",
+        "stdout": "v_pp: -2*t**2*cos(t) - 8*t*sin(t) + t + 4*cos(t)\ng: -t**2*cos(t) - 5*t*sin(t) + t + 4*cos(t)\nDifference v_pp - g: -t*(t*cos(t) + 3*sin(t))\n"
+      },
+      "mathematical_review": {
+        "correct_relevant": true,
+        "quantity": "exact_nonzero_ode_residual",
+        "relation_to_grade": "consistent_with_grade_rationale",
+        "depends_on_prior_state": false
+      }
+    },
+    {
+      "route": "work-09-B-session",
+      "ordinal": 1,
+      "path": "work-09-B-session/group-01/work-01/grading/tool-01.json",
+      "arguments": "{\"code\":\"import sympy as sp\\nx = sp.Symbol('x', real=True)\\nf = 24*x**3 + 78*x**2 - 72*x - 204*sp.ln(sp.Abs(x)) - 24/x**2\\ndf = sp.diff(f, x)\\nprint(\\\"Derivative:\\\", df)\\n# Let's check student's factored derivative\\n# student: 12*(x+2)*(x+1)*(3*x+2)*(2*x-1)*(x-1)/x^3\\nstudent_df = 12*(x+2)*(x+1)*(3*x+2)*(2*x-1)*(x-1)/x**3\\nprint(\\\"Expanded student df numerator:\\\", sp.expand(student_df * x**3))\\nprint(\\\"Expanded actual df numerator:\\\", sp.expand(df * x**3))\\n\"}",
+      "call_id": "native-1-1",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 346,
+        "exit_code": 0,
+        "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+        "status": "ok",
+        "stderr": "",
+        "stdout": "Derivative: 72*x**2 + 156*x - 72 - 204*sign(x)/Abs(x) + 48/x**3\nExpanded student df numerator: 72*x**5 + 156*x**4 - 72*x**3 - 204*x**2 + 48\nExpanded actual df numerator: 72*x**5 + 156*x**4 - 72*x**3 - 204*x**3*sign(x)/Abs(x) + 48\n"
+      },
+      "mathematical_review": {
+        "correct_relevant": true,
+        "quantity": "correct_derivative_and_factorization",
+        "relation_to_grade": "consistent_for_stationary_criterion_only",
+        "depends_on_prior_state": false
+      }
+    },
+    {
+      "route": "work-09-B-session",
+      "ordinal": 2,
+      "path": "work-09-B-session/group-01/work-01/grading/tool-02.json",
+      "arguments": "{\"code\":\"# Note: sign(x)/Abs(x) = 1/x for x>0 and -1/x for x<0.\\n# So for x > 0, df is 72*x^2 + 156*x - 72 - 204/x + 48/x^3.\\n# For x < 0, Abs(x) = -x, sign(x) = -1, so sign(x)/Abs(x) = -1/(-x) = 1/x? Wait.\\n# Let's check: -204 * sign(x)/Abs(x). For x < 0, sign(x) = -1, Abs(x) = -x, so sign(x)/Abs(x) = (-1)/(-x) = 1/x. \\n# But the original function has -204 log|x| - 24/x^2. Derivative of -204 log|x| is -204/x. \\n# Why did sympy write sign(x)/Abs(x)? Because d/dx ln(|x|) = sign(x)/Abs(x) = 1/x for x!=0.\\n# Let's verify student's derivative formula directly for x>0 and x<0.\\nprint(\\\"Student formula for x>0:\\\", 72*x**2 + 156*x - 72 - 204/x + 48/x**3)\\n\"}",
+      "call_id": "native-2-1",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 4,
+        "exit_code": 0,
+        "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+        "status": "ok",
+        "stderr": "",
+        "stdout": "Student formula for x>0: 72*x**2 + 156*x - 72 - 204/x + 48/x**3\n"
+      },
+      "mathematical_review": {
+        "correct_relevant": true,
+        "quantity": "correct_derivative_on_positive_component",
+        "relation_to_grade": "no_clear_incremental_use",
+        "depends_on_prior_state": true
+      }
+    },
+    {
+      "route": "work-06-B-session",
+      "ordinal": 1,
+      "path": "work-06-B-session/group-01/work-01/grading/tool-01.json",
+      "arguments": "{\"code\":\"import sympy as sp\\n\\nt = sp.Symbol('t')\\n# Let's verify student's expansion for log(1+sin t) and B = e^(-t)/(1+t^2) and G = L * B.\\n# L = log(1+sin t)\\nL_expr = sp.log(1 + sp.sin(t))\\nL_series = L_expr.series(t, 0, 10)\\nprint(\\\"L series:\\\", L_series)\\n\\nB_expr = sp.exp(-t) / (1 + t**2)\\nB_series = B_expr.series(t, 0, 10)\\nprint(\\\"B series:\\\", B_series)\\n\\nG_expr = L_expr * B_expr\\nG_series = G_expr.series(t, 0, 10)\\nprint(\\\"G series:\\\", G_series)\\n\\n# Let's check student's coefficients:\\n# Student's L: 1, -1/2, 1/6, -1/12, 1/24, -1/45, 61/5040, -17/2520, 277/72576\\n# Let's check Taylor of L in sympy:\\nprint(\\\"L coefficients from sympy:\\\")\\nfor i in range(1, 10):\\n    print(f\\\"t^{i}:\\\", L_series.coeff(t, i))\\n\\nprint(\\\"\\\\nB coefficients from sympy:\\\")\\nfor i in range(0, 9):\\n    print(f\\\"t^{i}:\\\", B_series.coeff(t, i))\\n\\nprint(\\\"\\\\nG coefficients from sympy:\\\")\\nfor i in range(1, 10):\\n    print(f\\\"t^{i}:\\\", G_series.coeff(t, i))\\n\\n# Let's check student's limit calculation / coefficient of t^10 in G(t)G(-t)\\nGG = G_expr * G_expr.subs(t, -t)\\nGG_series = GG.series(t, 0, 12)\\nprint(\\\"\\\\nG(t)G(-t) series:\\\", GG_series)\\n\"}",
+      "call_id": "native-1-1",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 1169,
+        "exit_code": 0,
+        "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+        "status": "ok",
+        "stderr": "",
+        "stdout": "L series: t - t**2/2 + t**3/6 - t**4/12 + t**5/24 - t**6/45 + 61*t**7/5040 - 17*t**8/2520 + 277*t**9/72576 + O(t**10)\nB series: 1 - t - t**2/2 + 5*t**3/6 + 13*t**4/24 - 101*t**5/120 - 389*t**6/720 + 4241*t**7/5040 + 4357*t**8/8064 - 305353*t**9/362880 + O(t**10)\nG series: t - 3*t**2/2 + t**3/6 + 5*t**4/6 + t**5/6 - 239*t**6/240 - 143*t**7/1680 + 1201*t**8/1260 + 4909*t**9/45360 + O(t**10)\nL coefficients from sympy:\nt^1: 1\nt^2: -1/2\nt^3: 1/6\nt^4: -1/12\nt^5: 1/24\nt^6: -1/45\nt^7: 61/5040\nt^8: -17/2520\nt^9: 277/72576\n\nB coefficients from sympy:\nt^0: 1\nt^1: -1\nt^2: -1/2\nt^3: 5/6\nt^4: 13/24\nt^5: -101/120\nt^6: -389/720\nt^7: 4241/5040\nt^8: 4357/8064\n\nG coefficients from sympy:\nt^1: 1\nt^2: -3/2\nt^3: 1/6\nt^4: 5/6\nt^5: 1/6\nt^6: -239/240\nt^7: -143/1680\nt^8: 1201/1260\nt^9: 4909/45360\n\nG(t)G(-t) series: -t**2 + 23*t**4/12 - 103*t**6/36 + 3827*t**8/1008 - 13424*t**10/2835 + O(t**12)\n"
+      },
+      "mathematical_review": {
+        "correct_relevant": true,
+        "quantity": "exact_series_and_even_product",
+        "relation_to_grade": "consistent_with_grade_rationale",
+        "depends_on_prior_state": false
+      }
+    },
+    {
+      "route": "work-06-B-session",
+      "ordinal": 2,
+      "path": "work-06-B-session/group-01/work-01/grading/tool-02.json",
+      "arguments": "{\"code\":\"# Let's check student's limit expression and final coefficient of t^10\\n# Student says: \\\"После вычитания этих членов остаётся 2g_2g_8+2g_4g_6-2g_1g_9-2g_3g_7-g_5^2 = -13424/2835\\\"\\n# Let's verify this formula for the coefficient of t^10 in G(t)G(-t) where G = g_1 t + g_2 t^2 + ... + g_9 t^9\\n# G(t)G(-t) = (g_1 t + g_2 t^2 + g_3 t^3 + g_4 t^4 + g_5 t^5 + g_6 t^6 + g_7 t^7 + g_8 t^8 + g_9 t^9) * \\n#             (-g_1 t + g_2 t^2 - g_3 t^3 + g_4 t^4 - g_5 t^5 + g_6 t^6 - g_7 t^7 + g_8 t^8 - g_9 t^9)\\n# Coefficient of t^10 in this product:\\n# Terms with sum of indices = 10:\\n# g_1 * (-g_9) + g_2 * g_8 + (-g_3) * g_7 + g_4 * g_6 + (-g_5) * g_5 + g_6 * g_4 + (-g_7) * g_3 + g_8 * g_2 + (-g_9) * g_1\\n# = 2 g_2 g_8 + 2 g_4 g_6 - g_5^2 - 2 g_1 g_9 - 2 g_3 g_7\\nprint(\\\"Calculated coefficient of t^10 from GG_series:\\\", GG_series.coeff(t, 10))\\n\"}",
+      "call_id": "native-2-1",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 2,
+        "exit_code": 0,
+        "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+        "status": "ok",
+        "stderr": "",
+        "stdout": "Calculated coefficient of t^10 from GG_series: -13424/2835\n"
+      },
+      "mathematical_review": {
+        "correct_relevant": true,
+        "quantity": "exact_limit_coefficient",
+        "relation_to_grade": "consistent_with_grade_rationale",
+        "depends_on_prior_state": true
+      }
+    },
+    {
+      "route": "work-12-B-session",
+      "ordinal": 1,
+      "path": "work-12-B-session/group-01/work-01/grading/tool-01.json",
+      "arguments": "{\"code\":\"import sympy as sp\\n\\nx = sp.Symbol('x', positive=True)\\nt = sp.Symbol('t')\\n# Let's check the student's solution:\\n# y = x^2 * (2 - t + t^2*cos(t) + t*sin(t) + t^3/6) where t = log(x)\\nt_expr = sp.log(x)\\ny = x**2 * (2 - t_expr + t_expr**2 * sp.cos(t_expr) + t_expr * sp.sin(t_expr) + t_expr**3 / 6)\\n\\nprint(\\\"y(1):\\\", y.subs(x, 1))\\nyp = sp.diff(y, x)\\nprint(\\\"y'(1):\\\", yp.subs(x, 1))\\n\\n# Check ODE: y'' - 3y'/x + 4y/x^2 = rhs\\nrhs = -(sp.log(x))**2 * sp.cos(sp.log(x)) - 5*sp.log(x)*sp.sin(sp.log(x)) + sp.log(x) + 4*sp.cos(sp.log(x))\\nlhs = sp.diff(y, x, 2) - 3 * sp.diff(y, x) / x + 4 * y / x**2\\ndiff_val = sp.simplify(lhs - rhs)\\nprint(\\\"Diff between LHS and RHS:\\\", diff_val)\\n\\n# Let's check the student's integration and v(t)\\n# v(t) = 2 - t + t^2*cos(t) + t*sin(t) + t^3/6\\n# v'(0) = -1 + 0 + 0 + 0 = -1? Wait, student wrote v'(0) = 3 - 2v(0) = 3 - 4 = -1.\\n# Let's check v'(t):\\nv = 2 - t + t**2 * sp.cos(t) + t * sp.sin(t) + t**3 / 6\\nprint(\\\"v(0):\\\", v.subs(t, 0))\\nprint(\\\"v'(0):\\\", sp.diff(v, t).subs(t, 0))\\nprint(\\\"v''(t):\\\", sp.simplify(sp.diff(v, t, 2)))\\nprint(\\\"g(t):\\\", sp.simplify(-t**2*sp.cos(t) - 5*t*sp.sin(t) + t + 4*sp.cos(t)))\\n\"}",
+      "call_id": "native-1-1",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 545,
+        "exit_code": 0,
+        "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+        "status": "ok",
+        "stderr": "",
+        "stdout": "y(1): 2\ny'(1): 3\nDiff between LHS and RHS: 0\nv(0): 2\nv'(0): -1\nv''(t): -t**2*cos(t) - 5*t*sin(t) + t + 4*cos(t)\ng(t): -t**2*cos(t) - 5*t*sin(t) + t + 4*cos(t)\n"
+      },
+      "mathematical_review": {
+        "correct_relevant": true,
+        "quantity": "exact_initial_values_and_zero_ode_residual",
+        "relation_to_grade": "no_grade",
+        "depends_on_prior_state": false
+      }
+    },
+    {
+      "route": "work-02-B-session",
+      "ordinal": 1,
+      "path": "work-02-B-session/group-01/work-01/grading/tool-01.json",
+      "arguments": "{\"code\":\"import sympy as sp\\nx = sp.Symbol('x')\\nR = (5*x**4 + 2*x**3 + 8*x**2 - 106*x - 101) / ((x - 1)**2 * (x**2 + 2*x + 5)**2)\\nu = x + 1\\nQ = x**2 + 2*x + 5\\n# Student's H(x):\\n# H(x) = 3/(x-1) + (2u+1)/(u^2+4) + log((x-1)^2 / (u^2+4)) + 3*arctan(u/2)\\n# Wait, let's check student's log term or whatever they wrote:\\n# H = 3/(x-1) + (2*u+1)/(u**2+4) + sp.log((x-1)**2 / (u**2+4)) + 3*sp.atan(u/2)\\n# Let's differentiate student's H with respect to x and see if it matches R.\\n\\n# Wait, let's look closely at the student's expression for H:\\n# H(x) = 3/(x-1) + (2u+1)/(u^2+4) + log((x-1)^2/(u^2+4)) + 3*arctan(u/2)\\nH = 3/(x-1) + (2*u+1)/(u**2+4) + sp.log((x-1)**2 / (u**2+4)) + 3*sp.atan(u/2)\\ndH = sp.diff(H, x)\\ndiff_simplify = sp.simplify(dH - R)\\nprint(\\\"diff_simplify:\\\", diff_simplify)\\n\"}",
+      "call_id": "native-1-1",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 388,
+        "exit_code": 0,
+        "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+        "status": "ok",
+        "stderr": "",
+        "stdout": "diff_simplify: 0\n"
+      },
+      "mathematical_review": {
+        "correct_relevant": true,
+        "quantity": "exact_derivative_check",
+        "relation_to_grade": "no_grade",
+        "depends_on_prior_state": false
+      }
+    },
+    {
+      "route": "work-08-B-session",
+      "ordinal": 1,
+      "path": "work-08-B-session/group-01/work-01/grading/tool-01.json",
+      "arguments": "{\"code\":\"import sympy as sp\\n\\nx = sp.Symbol('x', real=True)\\nf = 24*x**3 + 78*x**2 - 72*x - 204*sp.ln(sp.Abs(x)) - 24/x**2\\ndf = sp.diff(f, x)\\nprint(\\\"df:\\\", df)\\n# Let's check the student's claimed derivative factorisation:\\n# x^3 * df = 12(x+2)(x+1)(3x+2)(2x-1)(x-1)\\n# Wait, let's expand 12*(x+2)*(x+1)*(3*x+2)*(2*x-1)*(x-1)\\np = 12 * (x+2) * (x+1) * (3*x+2) * (2*x-1) * (x-1)\\nprint(\\\"expanded x^3*df:\\\", sp.expand(p))\\nprint(\\\"actual x^3*df:\\\", sp.expand(df * x**3))\\n\\n# Let's check values at critical points\\ncps = [-2, -1, -2/3, 1/2, 1]\\nfor cp in cps:\\n    print(f\\\"f({cp}) = {f.subs(x, cp)}\\\")\\n\"}",
+      "call_id": "native-1-1",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 325,
+        "exit_code": 0,
+        "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+        "status": "ok",
+        "stderr": "",
+        "stdout": "df: 72*x**2 + 156*x - 72 - 204*sign(x)/Abs(x) + 48/x**3\nexpanded x^3*df: 72*x**5 + 156*x**4 - 72*x**3 - 204*x**2 + 48\nactual x^3*df: 72*x**5 + 156*x**4 - 72*x**3 - 204*x**3*sign(x)/Abs(x) + 48\nf(-2) = 258 - 204*log(2)\nf(-1) = 102\nf(-0.6666666666666666) = 104.270437609621\nf(0.5) = 31.9020248342288\nf(1) = 6\n"
+      },
+      "mathematical_review": {
+        "correct_relevant": true,
+        "quantity": "derivative_and_stationary_values",
+        "relation_to_grade": "consistent_with_grade_rationale",
+        "depends_on_prior_state": false
+      }
+    },
+    {
+      "route": "work-08-B-session",
+      "ordinal": 2,
+      "path": "work-08-B-session/group-01/work-01/grading/tool-02.json",
+      "arguments": "{\"code\":\"# Check limit at 0 and infinity in student's submission\\n# Student says: limit at 0 is -24, so f -> -infty at 0\\n# At +/- infinity, f -> +/- infinity\\n# Let's check log(3) bound:\\n# log(3) < 10/9? Let's check:\\nimport math\\nprint(\\\"log(3):\\\", math.log(3))\\nprint(\\\"10/9:\\\", 10/9)\\n\"}",
+      "call_id": "native-2-1",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 1,
+        "exit_code": 0,
+        "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+        "status": "ok",
+        "stderr": "",
+        "stdout": "log(3): 1.0986122886681098\n10/9: 1.1111111111111112\n"
+      },
+      "mathematical_review": {
+        "correct_relevant": true,
+        "quantity": "numerical_log_bound_sanity_check",
+        "relation_to_grade": "no_clear_incremental_use",
+        "depends_on_prior_state": false
+      }
+    }
+  ],
+  "original_tool_statuses": {
+    "first_pass": {
+      "call_1": {
+        "ok": 10,
+        "execution_error": 1
+      },
+      "call_2": {
+        "execution_error": 10,
+        "ok": 1
+      }
+    },
+    "supplement": {
+      "call_1": {
+        "ok": 2
+      },
+      "call_2": {
+        "execution_error": 2
+      }
+    },
+    "session": {
+      "call_1": {
+        "ok": 2
+      },
+      "call_2": {
+        "ok": 2
+      }
+    }
+  },
+  "tool_statuses": {
+    "call_1": {
+      "execution_error": 2,
+      "ok": 6
+    },
+    "call_2": {
+      "ok": 5
+    }
+  },
+  "budget": {
+    "original": {
+      "sends": 17,
+      "transport_ms": 414013,
+      "http": {
+        "timeout_unknown": 4,
+        "ok": 12,
+        "http_503": 1
+      },
+      "requested": 139264,
+      "usage": {
+        "promptTokenCount": {
+          "known": 12,
+          "sum": 34741
+        },
+        "candidatesTokenCount": {
+          "known": 12,
+          "sum": 3786
+        },
+        "thoughtsTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "totalTokenCount": {
+          "known": 12,
+          "sum": 38527
+        }
+      }
+    },
+    "continuation": {
+      "sends": 21,
+      "transport_ms": 282763,
+      "http": {
+        "ok": 17,
+        "http_503": 2,
+        "timeout_unknown": 2
+      },
+      "requested": 172032,
+      "usage": {
+        "promptTokenCount": {
+          "known": 17,
+          "sum": 52990
+        },
+        "candidatesTokenCount": {
+          "known": 17,
+          "sum": 6151
+        },
+        "thoughtsTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "totalTokenCount": {
+          "known": 17,
+          "sum": 59141
+        }
+      }
+    },
+    "combined": {
+      "sends": 38,
+      "transport_ms": 696776,
+      "http": {
+        "timeout_unknown": 6,
+        "ok": 29,
+        "http_503": 3
+      },
+      "requested": 311296,
+      "usage": {
+        "promptTokenCount": {
+          "known": 29,
+          "sum": 87731
+        },
+        "candidatesTokenCount": {
+          "known": 29,
+          "sum": 9937
+        },
+        "thoughtsTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "totalTokenCount": {
+          "known": 29,
+          "sum": 97668
+        }
+      }
+    }
+  },
+  "wall_ms": 316167,
+  "wait_ms": 27917,
+  "stop_reason": null,
+  "remaining": [],
+  "mathematical_counts": {
+    "continuation_successful_correct_relevant": 11,
+    "continuation_used_in_accepted_rationale": 5,
+    "continuation_reused_prior_state": 2,
+    "continuation_successful_without_accepted_grade": 4,
+    "original_session_successful_correct_relevant": 4,
+    "original_session_used_in_accepted_rationale": 0
+  }
+}

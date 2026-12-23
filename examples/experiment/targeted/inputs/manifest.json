@@ -1,0 +1,201 @@
+{
+  "schema_version": 3,
+  "mode": "staged",
+  "model": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "max_input_bytes": 65536,
+    "max_output_tokens": 4096
+  },
+  "timeout_ms": 30000,
+  "limits": {
+    "max_calls": 8,
+    "max_output_tokens": 32768
+  },
+  "groups": [
+    {
+      "task": "rational/task.json",
+      "rubric": "rational/rubric.json",
+      "materials": [],
+      "solutions": [
+        "rational/solution.tex"
+      ],
+      "tools": [],
+      "stages": [
+        {
+          "kind": "grading",
+          "tools": false
+        }
+      ],
+      "tool_budget": {
+        "max_rounds": 1,
+        "max_tool_calls": 0,
+        "max_output_tokens_total": 4096,
+        "timeout_ms": 120000,
+        "tool_timeout_ms": 8000,
+        "trace_bytes": 524288
+      }
+    },
+    {
+      "task": "cutoff/task.json",
+      "rubric": "cutoff/rubric.json",
+      "materials": [],
+      "solutions": [
+        "cutoff/solution.tex"
+      ],
+      "tools": [],
+      "stages": [
+        {
+          "kind": "grading",
+          "tools": false
+        }
+      ],
+      "tool_budget": {
+        "max_rounds": 1,
+        "max_tool_calls": 0,
+        "max_output_tokens_total": 4096,
+        "timeout_ms": 120000,
+        "tool_timeout_ms": 8000,
+        "trace_bytes": 524288
+      }
+    },
+    {
+      "task": "resonance/task.json",
+      "rubric": "resonance/rubric.json",
+      "materials": [],
+      "solutions": [
+        "resonance/solution.tex"
+      ],
+      "tools": [],
+      "stages": [
+        {
+          "kind": "grading",
+          "tools": false
+        }
+      ],
+      "tool_budget": {
+        "max_rounds": 1,
+        "max_tool_calls": 0,
+        "max_output_tokens_total": 4096,
+        "timeout_ms": 120000,
+        "tool_timeout_ms": 8000,
+        "trace_bytes": 524288
+      }
+    },
+    {
+      "task": "waiting-ode/task.json",
+      "rubric": "waiting-ode/rubric.json",
+      "materials": [],
+      "solutions": [
+        "waiting-ode/solution.tex"
+      ],
+      "tools": [],
+      "stages": [
+        {
+          "kind": "grading",
+          "tools": false
+        }
+      ],
+      "tool_budget": {
+        "max_rounds": 1,
+        "max_tool_calls": 0,
+        "max_output_tokens_total": 4096,
+        "timeout_ms": 120000,
+        "tool_timeout_ms": 8000,
+        "trace_bytes": 524288
+      }
+    },
+    {
+      "task": "reciprocal/task.json",
+      "rubric": "reciprocal/rubric.json",
+      "materials": [],
+      "solutions": [
+        "reciprocal/solution.tex"
+      ],
+      "tools": [],
+      "stages": [
+        {
+          "kind": "grading",
+          "tools": false
+        }
+      ],
+      "tool_budget": {
+        "max_rounds": 1,
+        "max_tool_calls": 0,
+        "max_output_tokens_total": 4096,
+        "timeout_ms": 120000,
+        "tool_timeout_ms": 8000,
+        "trace_bytes": 524288
+      }
+    },
+    {
+      "task": "endpoint-series/task.json",
+      "rubric": "endpoint-series/rubric.json",
+      "materials": [],
+      "solutions": [
+        "endpoint-series/solution.tex"
+      ],
+      "tools": [],
+      "stages": [
+        {
+          "kind": "grading",
+          "tools": false
+        }
+      ],
+      "tool_budget": {
+        "max_rounds": 1,
+        "max_tool_calls": 0,
+        "max_output_tokens_total": 4096,
+        "timeout_ms": 120000,
+        "tool_timeout_ms": 8000,
+        "trace_bytes": 524288
+      }
+    },
+    {
+      "task": "trig-angle/task.json",
+      "rubric": "trig-angle/rubric.json",
+      "materials": [],
+      "solutions": [
+        "trig-angle/solution.tex"
+      ],
+      "tools": [],
+      "stages": [
+        {
+          "kind": "grading",
+          "tools": false
+        }
+      ],
+      "tool_budget": {
+        "max_rounds": 1,
+        "max_tool_calls": 0,
+        "max_output_tokens_total": 4096,
+        "timeout_ms": 120000,
+        "tool_timeout_ms": 8000,
+        "trace_bytes": 524288
+      }
+    },
+    {
+      "task": "boundary-mass/task.json",
+      "rubric": "boundary-mass/rubric.json",
+      "materials": [],
+      "solutions": [
+        "boundary-mass/solution.tex"
+      ],
+      "tools": [],
+      "stages": [
+        {
+          "kind": "grading",
+          "tools": false
+        }
+      ],
+      "tool_budget": {
+        "max_rounds": 1,
+        "max_tool_calls": 0,
+        "max_output_tokens_total": 4096,
+        "timeout_ms": 120000,
+        "tool_timeout_ms": 8000,
+        "trace_bytes": 524288
+      }
+    }
+  ]
+}

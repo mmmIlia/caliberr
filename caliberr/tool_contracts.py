@@ -1,7 +1,8 @@
 """Small trusted tool port. Arguments/results are untrusted data, never authority."""
 
+from contextlib import AbstractContextManager
 from dataclasses import dataclass
-from typing import Literal, Protocol
+from typing import Literal, Protocol, runtime_checkable
 
 from .codec import JSONValue
 
@@ -48,3 +49,14 @@ class Tool(Protocol):
     def parameters(self) -> JSONValue: ...
 
     def execute(self, arguments: JSONValue, *, timeout_ms: int) -> ToolResult: ...
+
+
+class ToolCleanupError(RuntimeError):
+    """An evaluation-scoped tool could not confirm resource cleanup."""
+
+
+@runtime_checkable
+class EvaluationScopedTool(Protocol):
+    """An immutable definition that opens a lazy, independent handle per evaluation."""
+
+    def for_evaluation(self) -> AbstractContextManager[Tool]: ...

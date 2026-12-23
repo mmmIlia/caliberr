@@ -1,0 +1,50 @@
+{
+  "plan_id": "sha256:40a9a62e5f751b3a620ad498fd3e7d77c68feef731ad1ff5f5d0ef7a9d8faf0e",
+  "rows": [
+    {
+      "task": "euler",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "status": "complete",
+      "expected_total": "6",
+      "submission": "work-10",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "rationales": [
+        "Замена переменной t = log x и y = x^2 v(t) (или эквивалентная) выполнена корректно, получены правильные начальные условия для v(0) и v'(0), а также редуцированное уравнение.",
+        "Интегрирование правой части и нахождение явной формулы решения выполнены правильно и подробно обоснованы.",
+        "Невязка уравнения и оба начальных условия для полученной функции проверены корректно и независимо.",
+        "Единственность, максимальный интервал (0, +infinity) и предел при x -> 0+ обоснованы верно."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:40a9a62e5f751b3a620ad498fd3e7d77c68feef731ad1ff5f5d0ef7a9d8faf0e",
+    "wall_ms": 3,
+    "finished_unix": 1797969966,
+    "attempts": [],
+    "wait_ms": 0,
+    "stop_reason": null,
+    "remaining_requests": 54,
+    "remaining_daily_requests": 494,
+    "logical_rounds": 3
+  }
+}

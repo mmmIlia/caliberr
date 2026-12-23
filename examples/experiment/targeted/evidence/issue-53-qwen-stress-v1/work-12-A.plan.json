@@ -1,0 +1,81 @@
+{
+  "commit": "f05baba3f79ba81cf535b2bd2d5b5a70866981b1",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:93728dcab21ee6bc66fc2e0f488d49ec6dc1a15b267be419fb64228443052a1e"
+  },
+  "manifest_hash": "sha256:ff43986552111135c08fddd9cc55b596bc1a8ddaa58738d763e0cbe038064b96",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "qwen/qwen3.8-27b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-4",
+  "max_calls": 1,
+  "max_requested_output_tokens": 3000,
+  "daily": {
+    "remaining_requests": 77,
+    "remaining_tokens": 79645
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "euler": {
+      "submission": "work-12",
+      "kind": "Правильное решение последовательным интегрированием с независимой обратной подстановкой.",
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "request_hash": "sha256:cbd6c0bd412518cb266c36c2d6afc2a35d02262f8075ad05757182477f8a56b8",
+      "payload_hash": "sha256:0ad4d8b6b12302649625d0c51e8b70088f8d3c76bb000a0a0d0d338d9dc21ccb",
+      "payload_bytes": 8808,
+      "max_completion_tokens": 3000,
+      "daily_reservation": 6368,
+      "wire_hash": "sha256:5b16e0b6d44e38a65e3dcb5034822e1eb9c9c076c7f959af4a7641eecea2f8b9",
+      "estimated_input_tokens": 3368,
+      "prompt_hash": "sha256:aa3f7e3bdd9cddcae3e2e785e7890c3e81ece0de8c445666b5bc006d3ccec366",
+      "rubric_hash": "sha256:1e2d62b027a73a81fd4caee7cbb6a0de0e3c33fef6ce09dd4fdb3f32e9dbc369",
+      "submission_hash": "sha256:c07fdbfe6bcfcfc6b140bf4d5cce6bbdd3b75576f8167bc7a85da52d352d6f25",
+      "first_wire_admitted": true
+    }
+  },
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "qwen/qwen3.8-27b",
+    "effort": "low",
+    "tasks": [
+      "euler"
+    ],
+    "cap": 3000,
+    "image": null,
+    "stress_work": "work-12",
+    "qwen_content": {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+      "effort": "low",
+      "reasoning_format": "hidden",
+      "transport": "curl",
+      "rpm": 10,
+      "rpd": 100,
+      "tpm": 8000,
+      "tpd": 200000,
+      "spacing_seconds": 61,
+      "output_per_round": 3000,
+      "max_rounds": 48,
+      "max_sends": 60,
+      "pilot_rounds": 8,
+      "pilot_sends": 10
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:1464ccf423c6c1301d7063ff265278f00bcca5ab736ba547180120207a177849"
+}

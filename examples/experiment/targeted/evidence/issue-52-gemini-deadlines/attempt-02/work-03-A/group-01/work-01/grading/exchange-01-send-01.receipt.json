@@ -1,0 +1,12 @@
+{
+  "route": "work-03-A",
+  "round": 1,
+  "send": 1,
+  "wire_hash": "sha256:af85dbbd27979446485b2854efde871da7272b94e4daaff2adfc5123c3f77182",
+  "status": "http_None",
+  "sent_unix_ms": 1797968867563,
+  "requested": 8192,
+  "input_accounted": 9227,
+  "wait_ms": 0,
+  "transport_ms": 139311
+}

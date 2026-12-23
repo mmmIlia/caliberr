@@ -1,0 +1,59 @@
+{
+  "commit": "a18dcf22c12f1f706977698be560f20dfe542fd6",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:adfb9d0dd18d768a791c3dd5c9918196d2a1edf4822cbef3842c689b9a92185d"
+  },
+  "manifest_hash": "sha256:47aafae718a3010623578cbe119c779b2e3cf333a7122c2b4c81f2308bde36bc",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-3",
+  "max_calls": 1,
+  "max_requested_output_tokens": 4333,
+  "daily": {
+    "remaining_requests": 50,
+    "remaining_tokens": 31481
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "taylor": {
+      "submission": "work-05",
+      "kind": "Перевёрнут знак старшего коэффициента тангенса и пропущен член порядка восемь обратного знаменателя. Их вклады смешиваются в девятом коэффициенте G.",
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "request_hash": "sha256:cfa18b45c8fb4786c97958cd3cefa9cd296c765c9528f38f3d00fcf75f2fb4b7",
+      "payload_hash": "sha256:030a08556e5763b3c4dec3d54e88cf4ef14cbf061184f3690deb96b24f6e832b",
+      "payload_bytes": 10203,
+      "max_completion_tokens": 4333,
+      "daily_reservation": 8000,
+      "wire_hash": "sha256:d4cf0e9d71fd524cca0c189b782a0c7d9c53350f6debfd77da7c110128530ac7",
+      "estimated_input_tokens": 3667
+    }
+  },
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "openai/gpt-oss-120b",
+    "effort": "medium",
+    "tasks": [
+      "taylor"
+    ],
+    "cap": 4333,
+    "image": null,
+    "stress_work": "work-05"
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:2c8619b727de310df883eabbdd741607861d5a0400f9ab3532714c1acfafa2f3"
+}

@@ -1,0 +1,114 @@
+{
+  "id": "sha256:e167e0ca525a81b63b9378fdd02297306ad293d89053125f96f96910aa290535",
+  "wall_ms": 10876,
+  "finished_unix": 1797987525,
+  "attempts": [
+    {
+      "route": "work-01-C1",
+      "round": 1,
+      "stage": "analysis",
+      "stage_round": 1,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797987513495,
+      "wire_hash": "sha256:c4b4629324175868e4869e415c5ede3ff9f2048b1d6ed0529d2e62123a64e82d",
+      "input_accounted": 2238,
+      "requested": 8192,
+      "timeout_ms": 120000,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 200,
+        "dns_us": 3920,
+        "connect_us": 4422,
+        "tls_us": 133098,
+        "first_byte_us": 1802352,
+        "total_us": 1802857
+      },
+      "http_status": 200,
+      "native_response_hash": "sha256:37787d536272b780e8af8e9297cd34bdc6e67be1ef2525e1be570596a83a51b9",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 2238,
+        "candidatesTokenCount": 461,
+        "totalTokenCount": 2699
+      },
+      "normalized_response_hash": "sha256:5b95aea5b99fc8a5f9512de8b910f179d120c4ae2cb39271f704d24ccf2a1eae",
+      "transport_ms": 1822
+    },
+    {
+      "route": "work-01-C1",
+      "round": 2,
+      "stage": "analysis",
+      "stage_round": 2,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797987517552,
+      "wire_hash": "sha256:cafee1b3b6af3afbcfe9f692a7f0534f988a0d7f56dcbc136be8030c12d40238",
+      "input_accounted": 2746,
+      "requested": 8192,
+      "timeout_ms": 118340,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 200,
+        "dns_us": 5075,
+        "connect_us": 5635,
+        "tls_us": 146794,
+        "first_byte_us": 2079250,
+        "total_us": 2079764
+      },
+      "http_status": 200,
+      "native_response_hash": "sha256:ac600044945c1c3f718e10ac010fdf20d8c6912b8363de4064d19659fed601fe",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 2746,
+        "candidatesTokenCount": 464,
+        "totalTokenCount": 3210
+      },
+      "normalized_response_hash": "sha256:9c9e5f2ee19a10123a7a0771dc003fabd3b3b122347e76207a891418dbfee780",
+      "transport_ms": 2108
+    },
+    {
+      "route": "work-01-C1",
+      "round": 3,
+      "stage": "grading",
+      "stage_round": 1,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797987521606,
+      "wire_hash": "sha256:6ff75ffea65ed51f232739439a97ef5074fddc3173be705b0254e913e3e859d4",
+      "input_accounted": 3375,
+      "requested": 8192,
+      "timeout_ms": 118064,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 200,
+        "dns_us": 5321,
+        "connect_us": 6014,
+        "tls_us": 135069,
+        "first_byte_us": 2578861,
+        "total_us": 2579308
+      },
+      "http_status": 200,
+      "native_response_hash": "sha256:245a9c2f109c41f3a90ba8a5982242b9558c747fd6c0dae3440e2c3cc487a830",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 3375,
+        "candidatesTokenCount": 268,
+        "totalTokenCount": 3643
+      },
+      "normalized_response_hash": "sha256:c9fead9c6d7aefc7e894583628357efe963229ee55bd278307b1a28faa6116f1",
+      "transport_ms": 2611
+    }
+  ],
+  "wait_ms": 3589,
+  "stop_reason": null,
+  "remaining_requests": 23,
+  "remaining_daily_requests": 23,
+  "logical_rounds": 13
+}

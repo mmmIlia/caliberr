@@ -1,0 +1,60 @@
+{
+  "plan_id": "sha256:101bbd6b58d92a7719955c46ad8f8e6cd41ff5c4712ef83c83a4589dcb2f2fef",
+  "rows": [
+    {
+      "task": "integral",
+      "kind": "Пропущен арктангенс; формальная проверка снова теряет тот же член при сокращении.",
+      "status": "technical_failure",
+      "expected_total": "5",
+      "submission": "work-03",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "part",
+        "zero",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_error",
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:101bbd6b58d92a7719955c46ad8f8e6cd41ff5c4712ef83c83a4589dcb2f2fef",
+    "wall_ms": 61987,
+    "finished_unix": 1797954155,
+    "attempts": [
+      {
+        "status": "http_400",
+        "requested": 4655,
+        "reported": null,
+        "charged": 8000,
+        "cached_prompt_tokens": 0,
+        "wait_ms": 0,
+        "transport_ms": 7490
+      }
+    ],
+    "wait_ms": 54480,
+    "stop_reason": null,
+    "remaining_requests": 47,
+    "remaining_tokens": 9337,
+    "remaining_requested_output_tokens": 170192
+  }
+}

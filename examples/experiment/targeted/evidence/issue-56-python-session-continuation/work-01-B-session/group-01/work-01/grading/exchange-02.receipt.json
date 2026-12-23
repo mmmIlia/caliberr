@@ -1,0 +1,24 @@
+{
+  "route": "work-01-B-session",
+  "round": 2,
+  "send": 1,
+  "transport": "curl_http1_1_generateContent",
+  "status": "http_503",
+  "sent_unix_ms": 1797985420605,
+  "wire_hash": "sha256:e27d6fcc8772adcdf4865f951890cf325e13fbe852dbba8e0cc56fb23ccdb035",
+  "input_accounted": 12801,
+  "requested": 8192,
+  "timeout_ms": 119725,
+  "curl": {
+    "exit_code": 0,
+    "http_status": 503,
+    "dns_us": 2502,
+    "connect_us": 2832,
+    "tls_us": 262499,
+    "first_byte_us": 1673283,
+    "total_us": 1673647
+  },
+  "http_status": 503,
+  "native_response_hash": "sha256:01f5c7d4e4d8ec06c8098777e731b3d552ba518feb02b681f6c569edcd9c6f6d",
+  "transport_ms": 1687
+}

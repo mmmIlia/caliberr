@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"decisions\": [\n    {\n      \"criterion_id\": \"reduction\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student correctly performs the substitution t = \\\\log x and y = x^2 v(t), transforming the Euler equation and properly determining the transformed initial conditions for v(0) and v'(0).\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"formula\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The explicit formula for the solution is correctly computed by double integration, and the steps/integrals are properly justified and evaluated.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"checks\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student independently verifies the zero residual of the differential equation via v''(t) and checks both initial conditions for y(1) and y'(1).\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"scope\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Uniqueness, the maximal interval (0, \\\\infty), and the limit as x \\\\rightarrow 0+ are all correctly justified.\",\n      \"unresolved_reason\": null\n    }\n  ]\n}",
+            "thoughtSignature": "EqMBCqABAVjVB3vLHjBzAiKDGouaTdxOx1vcUmZWeEXWKJz6wjR6Y41lORy3CcUJGENuRNObgW/YI1C9V1HnmoShSSRU5Hh7yBYDZ+xpW8/NKkeeiip2Tbj6nKM2b4mY+ZALizCApnASBuGG3trBMFQ4AGLICq3ERAQj8VnZzRgPTxNF3djNiL0FePYs0s3QuK97mNzJojtzBJGYNeESG4Bp4l39Ng=="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 2180,
+    "candidatesTokenCount": 309,
+    "totalTokenCount": 2489,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2180
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "SAEra74Zjp6R1Q-qvKnZAg"
+}

@@ -1,0 +1,106 @@
+{
+  "plan_id": "sha256:d1f4f8316d464fdcb29d4bd8502a6291af47c7efc26cd668c49c66ac422a1c23",
+  "rows": [
+    {
+      "task": "integral",
+      "kind": "Две ошибки знака компенсируются. Проверка F отделена от проверки вывода F.",
+      "status": "complete",
+      "expected_total": "6",
+      "submission": "work-01",
+      "total": "8",
+      "expected_levels": [
+        "part",
+        "part",
+        "full",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "rationales": [
+        "Студент верно разложил подынтегральную дробь на простейшие дроби с помощью корректных преобразований.",
+        "Все члены полученного разложения проинтегрированы правильно, включая интегралы от рациональных и иррациональных составляющих с квадратным трехчленом.",
+        "Приведена итоговая функция и выполнена дифференцированная проверка, подтверждающая равенство производной исходному интегранду.",
+        "Указан интервал (x>1), содержащий 2, и корректно найдена константа интегрирования из условия F(2)=0."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:d1f4f8316d464fdcb29d4bd8502a6291af47c7efc26cd668c49c66ac422a1c23",
+    "wall_ms": 182566,
+    "finished_unix": 1797996755,
+    "attempts": [
+      {
+        "route": "work-01-A",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "timeout_unknown",
+        "sent_unix_ms": 1797996572886,
+        "wire_hash": "sha256:0368dbc5673445a5eba72405921aff7d15223282c2668aa715b106c516a9a8cf",
+        "input_accounted": 9413,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "curl": {
+          "exit_code": 28,
+          "http_status": null,
+          "dns_us": 4822,
+          "connect_us": 5465,
+          "tls_us": 229848,
+          "first_byte_us": 0,
+          "total_us": 120005498
+        },
+        "usage_unknown": true,
+        "transport_ms": 120034
+      },
+      {
+        "route": "work-01-A",
+        "round": 1,
+        "send": 2,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797996752927,
+        "wire_hash": "sha256:0368dbc5673445a5eba72405921aff7d15223282c2668aa715b106c516a9a8cf",
+        "input_accounted": 2019,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 5032,
+          "connect_us": 5952,
+          "tls_us": 310228,
+          "first_byte_us": 1657263,
+          "total_us": 1657907
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:66e0a9fa8df040dcd68b153e64db1d6729e86b174f81b5916c609e88c23b8c69",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2019,
+          "candidatesTokenCount": 220,
+          "totalTokenCount": 2239
+        },
+        "normalized_response_hash": "sha256:146cce3d32d4c2f70625ca18b0ceac5debb58e847a5770313b49dba4cdd5ed2a",
+        "transport_ms": 1686
+      }
+    ],
+    "wait_ms": 60820,
+    "stop_reason": null,
+    "remaining_requests": 10,
+    "remaining_daily_requests": 10,
+    "logical_rounds": 7
+  }
+}

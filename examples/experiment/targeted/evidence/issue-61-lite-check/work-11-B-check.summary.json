@@ -1,0 +1,163 @@
+{
+  "plan_id": "sha256:1a5f4751327557b049d4fb12aa59f49d8a92eeefe4be79eb272f1fa45dbdd579",
+  "rows": [
+    {
+      "task": "euler",
+      "kind": "Две ошибки в связанных первообразных и независимый вывод о продолжении через ноль.",
+      "status": "technical_failure",
+      "expected_total": "5",
+      "submission": "work-11",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "part"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_timeout",
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:1a5f4751327557b049d4fb12aa59f49d8a92eeefe4be79eb272f1fa45dbdd579",
+    "wall_ms": 109002,
+    "finished_unix": 1797999350,
+    "attempts": [
+      {
+        "route": "work-11-B-check",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "timeout_unknown",
+        "sent_unix_ms": 1797999241191,
+        "wire_hash": "sha256:4e30b4dd67ddf77c4cdfec7319b1dba57c7e33b079d1351829b808f63e3d230a",
+        "input_accounted": 11948,
+        "requested": 8192,
+        "timeout_ms": 45000,
+        "curl": {
+          "exit_code": 28,
+          "http_status": null,
+          "dns_us": 3709,
+          "connect_us": 4205,
+          "tls_us": 187498,
+          "first_byte_us": 0,
+          "total_us": 45002934
+        },
+        "usage_unknown": true,
+        "transport_ms": 45032
+      },
+      {
+        "route": "work-11-B-check",
+        "round": 1,
+        "send": 2,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797999296227,
+        "wire_hash": "sha256:4e30b4dd67ddf77c4cdfec7319b1dba57c7e33b079d1351829b808f63e3d230a",
+        "input_accounted": 2632,
+        "requested": 8192,
+        "timeout_ms": 45000,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 63400,
+          "connect_us": 64075,
+          "tls_us": 208318,
+          "first_byte_us": 1434504,
+          "total_us": 1435201
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:d4181e3e801fe70ac2272e7daca3ab68222dd58c36e737e75210e8b96883639f",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2632,
+          "candidatesTokenCount": 152,
+          "thoughtsTokenCount": 193,
+          "totalTokenCount": 2977
+        },
+        "normalized_response_hash": "sha256:375ba056231a464beff669b38e4073f80c1d6dac5cc5b95ee87255988a008db8",
+        "transport_ms": 1474
+      },
+      {
+        "route": "work-11-B-check",
+        "round": 2,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797999300279,
+        "wire_hash": "sha256:1c1369546b98cc467fe08c2cb4f2b1854bd118b11fcd0b185fcb4052bc7ae11a",
+        "input_accounted": 3147,
+        "requested": 8192,
+        "timeout_ms": 45000,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 4157,
+          "connect_us": 4700,
+          "tls_us": 197684,
+          "first_byte_us": 1565007,
+          "total_us": 1565549
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:3470bd3a0a5a7f002bd2cb3fdff3e56bef8d6ff3163722ce62f20faeabf5da9c",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 3147,
+          "candidatesTokenCount": 266,
+          "thoughtsTokenCount": 41,
+          "totalTokenCount": 3454
+        },
+        "normalized_response_hash": "sha256:2d8552b279db03aac053b069d4180fccd6f139b79498bc71bc9c987593336fac",
+        "transport_ms": 1587
+      },
+      {
+        "route": "work-11-B-check",
+        "round": 3,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "timeout_unknown",
+        "sent_unix_ms": 1797999304333,
+        "wire_hash": "sha256:476a9da2d58a232faac6baef001617edbfff67fac0b89a3344eb903bd3bd6a37",
+        "input_accounted": 16400,
+        "requested": 8192,
+        "timeout_ms": 45000,
+        "curl": {
+          "exit_code": 28,
+          "http_status": null,
+          "dns_us": 4812,
+          "connect_us": 5445,
+          "tls_us": 166979,
+          "first_byte_us": 0,
+          "total_us": 45006187
+        },
+        "usage_unknown": true,
+        "transport_ms": 45032
+      }
+    ],
+    "wait_ms": 15151,
+    "stop_reason": null,
+    "remaining_requests": 8,
+    "remaining_daily_requests": 8,
+    "logical_rounds": 12
+  }
+}

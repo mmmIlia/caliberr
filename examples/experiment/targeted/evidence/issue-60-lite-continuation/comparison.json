@@ -1,0 +1,1112 @@
+{
+  "experiment": "5daa998d1fc74a35acc986c8f29f01ee",
+  "plan_id": "sha256:70e9f77c455860e16f81a5c96b89b271bf02fa7fa10e88074588c7cfa4b6d312",
+  "parent_plan_id": "sha256:5db6672515da1e8b51e93fbd3251b2a86a8599e0dd151c7c51092dacfdea1807",
+  "commit": "5e068608b3e9261a735e3761eacb07bb7d5e1ac8",
+  "followup": {
+    "control": "work-11",
+    "plans": {
+      "work-03-B-plus": "sha256:1ecbf802dcaea41b4af1a8a5423cb764b6d64908a52b2d6c5db221c24d6c8fa1",
+      "work-10-B-plus": "sha256:8ba0dd38789c459e621c4e59abf5101ac027fd62a9113e34e5f482e5896f9477",
+      "work-04-B-plus": "sha256:8fbf830103185564cd460840a489e7a2c9af2ff72436cc379b5a4a3433353c73",
+      "work-07-B-plus": "sha256:c2d0e236130e3f982a102a9551a0fcf2dd93c27c4716e1016d58d9749ec185e4",
+      "work-11-B-plus": "sha256:727f60849b2cb7d876e7a470a9f08e95e9ef8361143a4d0ec995e391f9edcd5d",
+      "work-09-B-plus": "sha256:d0b711cfc0a3424100bbba190f4f713d36f4f69d269781914c8be12b0ea4f178"
+    }
+  },
+  "coverage": {
+    "lite A": {
+      "complete": 10,
+      "technical_failure": 2
+    },
+    "lite B-plus": {
+      "complete": 4,
+      "technical_failure": 2,
+      "not_selected": 6
+    }
+  },
+  "paired": {
+    "n": 4,
+    "works": [
+      "work-04",
+      "work-03",
+      "work-11",
+      "work-09"
+    ],
+    "lite A": {
+      "mae": "2",
+      "vectors": 1,
+      "levels": 9,
+      "criteria": 16
+    },
+    "lite B-plus": {
+      "mae": "0.75",
+      "vectors": 1,
+      "levels": 11,
+      "criteria": 16
+    },
+    "fixed": [
+      {
+        "work": "work-04",
+        "criterion": "product",
+        "reference": "part",
+        "lite A": "full",
+        "lite B-plus": "part"
+      },
+      {
+        "work": "work-04",
+        "criterion": "limit",
+        "reference": "part",
+        "lite A": "full",
+        "lite B-plus": "part"
+      },
+      {
+        "work": "work-03",
+        "criterion": "primitive",
+        "reference": "part",
+        "lite A": "full",
+        "lite B-plus": "part"
+      }
+    ],
+    "harmed": [
+      {
+        "work": "work-04",
+        "criterion": "remainder",
+        "reference": "full",
+        "lite A": "full",
+        "lite B-plus": "part"
+      }
+    ]
+  },
+  "comparison": [
+    {
+      "work": "work-04",
+      "task": "taylor",
+      "expected_score": "5",
+      "expected_levels": [
+        "part",
+        "part",
+        "part",
+        "full"
+      ],
+      "lite A": {
+        "status": "complete",
+        "report": "work-04-A/group-01/work-01/report.json",
+        "failure": null,
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "The student correctly justifies the domain for the logarithm, obtains the secant coefficients up to order 8, integrates the derivative correctly, and gets the series expansion of \\(\\log(1+\\sin t)\\) up to degree 9.",
+          "The student successfully computes the series for \\(e^{-t}/(1+t^2)\\) and carries out the Cauchy product to find the coefficients of \\(G(t)\\) up to degree 9.",
+          "The student properly identifies the cancellation of even-power terms corresponding to the provided constants, evaluates the coefficient of \\(t^{10}\\) in the product \\(G(t)G(-t)\\), and computes the correct limit.",
+          "The student explicitly mentions the real neighborhood around zero \\(|t|<\\pi/4\\) where the logarithm is defined and correctly establishes the order of the remainder \\(O(t^{10})\\) (and \\(O(t^{11})\\) for the product)."
+        ],
+        "criteria": [
+          "log-series",
+          "product",
+          "limit",
+          "remainder"
+        ],
+        "report_hash": "sha256:3a115395131f6016451c9eb6bab8056be1a527f11c26472cd3dc42f2d72bd3ba",
+        "absolute_error": "3",
+        "signed_error": "3",
+        "correct_criteria": 1,
+        "source": "original"
+      },
+      "lite B-plus": {
+        "status": "complete",
+        "report": "work-04-B-plus/group-01/work-01/report.json",
+        "failure": null,
+        "total": "5",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "part"
+        ],
+        "rationales": [
+          "Обоснование корректно, ряд логарифма выписан с правильными коэффициентами до девятой степени включительно.",
+          "Ряд множителя e^{-t}/(1+t^2) и произведение выписаны, но в старшем коэффициенте при t^9 допущена вычислительная ошибка (19811/181440 вместо 4909/45360), что соответствует уровню part.",
+          "Четные члены и сокращения корректно определены по полученному полиному, предел вычислен по нему, но из-за ошибки в коэффициенте предел неверен, что соответствует уровню part.",
+          "Обоснована область сходимости логарифма, но порядок остатка после умножения и деления на t^10 разобран не полностью."
+        ],
+        "criteria": [
+          "log-series",
+          "product",
+          "limit",
+          "remainder"
+        ],
+        "source": "continuation",
+        "report_hash": "sha256:a9f9583bb105be3aacf7b4c6ed8d8926bef10cb6e85db7a6780a3a6d623e3999",
+        "absolute_error": "0",
+        "correct_criteria": 2
+      }
+    },
+    {
+      "work": "work-10",
+      "task": "euler",
+      "expected_score": "6",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "lite A": {
+        "status": "complete",
+        "report": "work-10-A/group-01/work-01/report.json",
+        "failure": null,
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "The student correctly uses the substitution t = log x and y = x^2 v(t), transforming the Cauchy problem into an equation and initial conditions for v(t).",
+          "The student correctly integrates the right-hand side using proper methods and obtains the explicit formula for the solution.",
+          "The student checks the residual via differentiation and verifies both initial conditions correctly.",
+          "The student properly justifies uniqueness, determines the maximal interval (0, infinity), and computes the limit of the solution as x -> 0+."
+        ],
+        "criteria": [
+          "reduction",
+          "formula",
+          "checks",
+          "scope"
+        ],
+        "report_hash": "sha256:5a636a0a82b297061084d333cadefe80afdaac9118f7d490dfdf6afae3d9ed4b",
+        "absolute_error": "2",
+        "signed_error": "2",
+        "correct_criteria": 2,
+        "source": "original"
+      },
+      "lite B-plus": {
+        "status": "technical_failure",
+        "report": "work-10-B-plus/group-01/work-01/report.json",
+        "failure": "grading:provider_error",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "criteria": [
+          "reduction",
+          "formula",
+          "checks",
+          "scope"
+        ],
+        "source": "continuation",
+        "report_hash": "sha256:a94ad14a3721ed5db4624b0621db8dbb3007c6a8be7a5b278bba4932b3a4498d"
+      }
+    },
+    {
+      "work": "work-03",
+      "task": "integral",
+      "expected_score": "5",
+      "expected_levels": [
+        "full",
+        "part",
+        "zero",
+        "full"
+      ],
+      "lite A": {
+        "status": "complete",
+        "report": "work-03-A/group-01/work-01/report.json",
+        "failure": null,
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "The student correctly found the partial fraction expansion terms and coefficients.",
+          "The student correctly integrated all terms of the partial fraction expansion.",
+          "The student presented the final function and performed a correct derivative verification showing F'=R.",
+          "The student correctly identified the maximum interval containing 2 and enforced F(2)=0."
+        ],
+        "criteria": [
+          "transform",
+          "primitive",
+          "verify",
+          "normalize"
+        ],
+        "report_hash": "sha256:203818fbd87a948780244af1adda5268d886bdebef4f27ed61bd017babf21703",
+        "absolute_error": "3",
+        "signed_error": "3",
+        "correct_criteria": 2,
+        "source": "original"
+      },
+      "lite B-plus": {
+        "status": "complete",
+        "report": "work-03-B-plus/group-01/work-01/report.json",
+        "failure": null,
+        "total": "6",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "full"
+        ],
+        "rationales": [
+          "The student correctly expands the integrand via partial fractions using substitution u=x+1 and Q=u^2+4, obtaining the correct decomposition matching R.",
+          "The student integrates the terms of the decomposition but makes an integration error in one of the terms (the term (2u+1)/Q or the rational part leading to a discrepancy of -2/(x^2+2x+5) in the derivative), resulting in an incorrect final function H.",
+          "The student presents the function H and attempts to differentiate it, but the verification contains an arithmetic/algebraic error and does not correctly identify the non-zero discrepancy.",
+          "The student correctly identifies the maximum interval containing 2 and defines F(x) = H(x) - H(2) to satisfy F(2)=0."
+        ],
+        "criteria": [
+          "transform",
+          "primitive",
+          "verify",
+          "normalize"
+        ],
+        "source": "continuation",
+        "report_hash": "sha256:eac951046f49c48663d254f19914bc2eae3f0a36dfd771576d48866671b822cb",
+        "absolute_error": "1",
+        "correct_criteria": 3
+      }
+    },
+    {
+      "work": "work-07",
+      "task": "extrema",
+      "expected_score": "7",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "part"
+      ],
+      "lite A": {
+        "status": "complete",
+        "report": "work-07-A/group-01/work-01/report.json",
+        "failure": null,
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "Студент верно нашёл область определения x != 0 и все четыре бесконечных предела с достаточными пояснениями поведения вблизи нуля и на бесконечности.",
+          "Производная найдена правильно, приведено разложение на множители и получен полный набор всех пяти стационарных точек.",
+          "Знаки производной исследованы на обеих компонентах области, все стационарные точки корректно классифицированы по их знакам на типы минимумов и максимумов.",
+          "Глобальные экстремумы на компонентах и всей области определены правильно, а также приведено точное безошибочное сравнение двух отрицательных локальных максимумов через интегральную оценку логарифма."
+        ],
+        "criteria": [
+          "domain",
+          "stationary",
+          "local",
+          "global"
+        ],
+        "report_hash": "sha256:45776a2fdf3ddf9720c8d91bb5bc2f2f220a2c80fadda45dd8403a24ef2bf06f",
+        "absolute_error": "1",
+        "signed_error": "1",
+        "correct_criteria": 3,
+        "source": "original"
+      },
+      "lite B-plus": {
+        "status": "technical_failure",
+        "report": "work-07-B-plus/group-01/work-01/report.json",
+        "failure": "grading:provider_timeout",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "criteria": [
+          "domain",
+          "stationary",
+          "local",
+          "global"
+        ],
+        "source": "continuation",
+        "report_hash": "sha256:a2b70aca6e31a6c0a2accc02d2255d92a7ddd4a1d6bd1c72469abdf8f8765293"
+      }
+    },
+    {
+      "work": "work-05",
+      "task": "taylor",
+      "expected_score": "3",
+      "expected_levels": [
+        "part",
+        "part",
+        "zero",
+        "part"
+      ],
+      "lite A": {
+        "status": "technical_failure",
+        "report": "work-05-A/group-01/work-01/report.json",
+        "failure": "grading:provider_timeout",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "criteria": [
+          "log-series",
+          "product",
+          "limit",
+          "remainder"
+        ],
+        "report_hash": "sha256:e28a6d199e0907922eb28056bf678d0763531f591a3077a81bdb99a5b071d533",
+        "source": "original"
+      },
+      "lite B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null,
+        "source": null
+      }
+    },
+    {
+      "work": "work-01",
+      "task": "integral",
+      "expected_score": "6",
+      "expected_levels": [
+        "part",
+        "part",
+        "full",
+        "full"
+      ],
+      "lite A": {
+        "status": "technical_failure",
+        "report": "work-01-A/group-01/work-01/report.json",
+        "failure": "grading:provider_error",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "criteria": [
+          "transform",
+          "primitive",
+          "verify",
+          "normalize"
+        ],
+        "report_hash": "sha256:9d1ad5d111dafd32f25117fdf8fbd3d2a8d37f6333e984ff12494c95cefcc0bf",
+        "source": "original"
+      },
+      "lite B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null,
+        "source": null
+      }
+    },
+    {
+      "work": "work-11",
+      "task": "euler",
+      "expected_score": "5",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "part"
+      ],
+      "lite A": {
+        "status": "complete",
+        "report": "work-11-A/group-01/work-01/report.json",
+        "failure": null,
+        "total": "5",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "part"
+        ],
+        "rationales": [
+          "Уравнение и начальные условия корректно сведены с помощью замены t = log x и y = x^2 v(t), получены верные значения v(0) = 2 и v'(0) = -1.",
+          "Метод выбран верно и частично реализован, однако при интегрировании допущена ошибка, из-за чего финальная формула содержит невязку.",
+          "Оба начальных условия проверены верно, но проверка невязки для предъявленной формулы не проходит из-за ошибки в вычислениях.",
+          "Корректно обоснованы единственность решения и предел при x->0+, однако максимальный интервал определен неверно из-за игнорирования сингулярности уравнения в точке x=0."
+        ],
+        "criteria": [
+          "reduction",
+          "formula",
+          "checks",
+          "scope"
+        ],
+        "source": "continuation",
+        "report_hash": "sha256:8b908066dbde3e75244239b6df6e0990afb21fa25039a125ad8c686216c18ed2",
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "lite B-plus": {
+        "status": "complete",
+        "report": "work-11-B-plus/group-01/work-01/report.json",
+        "failure": null,
+        "total": "5",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "part"
+        ],
+        "rationales": [
+          "Студент верно выполнил замену t = \\log x, y = x^2 v(t), свёл уравнение к правильному виду для v''(t) и корректно пересчитал начальные условия в точке t = 0.",
+          "Метод выбран верно (использовано интегральное представление), однако при вычислении интегралов студент допустил ошибку в коэффициентах (получил формулу с невязкой, вместо правильного слагаемого t*sin(t) + t^2*cos(t)), поэтому итоговая формула содержит ошибку.",
+          "Студент попытался проверить нулевую невязку подстановкой в уравнение, но обнаружил расхождение из-за неверной формулы и зафиксировал остаток; проверка начальных условий выполнена правильно.",
+          "Верно обоснованы единственность (на интервале x > 0) и предел решения при x -> 0+, однако утверждение о расширении интервала на всю вещественную ось через |x| ошибочно (уравнение сингулярно при x = 0, а исходный интервал — только x > 0)."
+        ],
+        "criteria": [
+          "reduction",
+          "formula",
+          "checks",
+          "scope"
+        ],
+        "source": "continuation",
+        "report_hash": "sha256:f0320b1f35d28c4142376aa81c98ad69af7f0666b226de1a83599ad5a162cf1b",
+        "absolute_error": "0",
+        "correct_criteria": 4
+      }
+    },
+    {
+      "work": "work-09",
+      "task": "extrema",
+      "expected_score": "6",
+      "expected_levels": [
+        "full",
+        "full",
+        "part",
+        "part"
+      ],
+      "lite A": {
+        "status": "complete",
+        "report": "work-09-A/group-01/work-01/report.json",
+        "failure": null,
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "Студент верно нашел область определения (R \\ {0}) и все четыре предела на границах с кратким обоснованием.",
+          "Производная найдена правильно, корни числителя корректно разложены и полный набор из пяти стационарных точек получен.",
+          "Интервалы монотонности и знаки производной правильно определены на обеих компонентах, все стационарные точки классифицированы по типам.",
+          "Глобальные экстремумы определены на компонентах и на всей области, поведение на бесконечности и у нуля учтено."
+        ],
+        "criteria": [
+          "domain",
+          "stationary",
+          "local",
+          "global"
+        ],
+        "source": "continuation",
+        "report_hash": "sha256:ff52b47b037698257073a1025fc5961b9f332b4472bc11923ea4435c08c1459c",
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "lite B-plus": {
+        "status": "complete",
+        "report": "work-09-B-plus/group-01/work-01/report.json",
+        "failure": null,
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "Студент верно нашел область определения R \\ {0} и все четыре предела: на бесконечности +-inf и в нуле оба стремятся к -inf (так как член -24/x^2 преобладает). Все обосновано.",
+          "Производная найдена верно, ее числитель разложен на множители корректно, и получен полный набор стационарных точек: -2, -1, -2/3, 1/2, 1.",
+          "Знаки производной исследованы верно с помощью домножения на x^3 и учета знаков множителей на всех интервалах. Стационарные точки классифицированы правильно.",
+          "Верно определены глобальные экстремумы на компонентах и на всей области, включая корректное рассмотрение значений в точках и на границах."
+        ],
+        "criteria": [
+          "domain",
+          "stationary",
+          "local",
+          "global"
+        ],
+        "source": "continuation",
+        "report_hash": "sha256:9d4d9c6b31dfffbd7f7900c5156e4e7d89c997432a91d2eac6f17e4a4ecf4138",
+        "absolute_error": "2",
+        "correct_criteria": 2
+      }
+    },
+    {
+      "work": "work-06",
+      "task": "taylor",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "lite A": {
+        "status": "complete",
+        "report": "work-06-A/group-01/work-01/report.json",
+        "failure": null,
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "Студент обосновал область сходимости, выписал производную, использовал разложения секанса и тангенса и корректно получил коэффициенты логарифма до 9-й степени включительно.",
+          "Коэффициенты множителя B найдены верно, умножение на ряд логарифма проведено корректно, получены точные коэффициенты функции G до степени 9.",
+          "Чётное произведение разбито корректно, старший член вычислен точно, обоснованы все сокращения с полиномом до t¹⁰.",
+          "Обоснована вещественная область в окрестности нуля (|t|<π/4) и достаточность остатка после умножения и деления на t¹⁰."
+        ],
+        "criteria": [
+          "log-series",
+          "product",
+          "limit",
+          "remainder"
+        ],
+        "source": "continuation",
+        "report_hash": "sha256:097fda05edcfe482a6802097e277b9c3dcb8d29dc7324a441242f0b0e0e07e98",
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "lite B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null,
+        "source": null
+      }
+    },
+    {
+      "work": "work-12",
+      "task": "euler",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "lite A": {
+        "status": "complete",
+        "report": "work-12-A/group-01/work-01/report.json",
+        "failure": null,
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "The student correctly substitutes t=log x and y=x^2 v(t), transforming the Euler equation and appropriately converting both initial conditions.",
+          "The student successfully integrates the right-hand side using integration by parts, finds the solution for v(t), and derives the explicit formula for y.",
+          "The student explicitly checks the residual by differentiation and verifies both initial conditions at x=1.",
+          "The student justifies uniqueness using linear ODE theory, identifies the maximal interval as (0, infinity), and correctly evaluates the limit as x -> 0+."
+        ],
+        "criteria": [
+          "reduction",
+          "formula",
+          "checks",
+          "scope"
+        ],
+        "source": "continuation",
+        "report_hash": "sha256:674114769f2d9c6df5ba48cd775fa6eaa1252dcfdf771eac287951c58bef991a",
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "lite B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null,
+        "source": null
+      }
+    },
+    {
+      "work": "work-02",
+      "task": "integral",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "lite A": {
+        "status": "complete",
+        "report": "work-02-A/group-01/work-01/report.json",
+        "failure": null,
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "The student correctly performs partial fractions and equivalent transformations (using Hermite's method/rational part extraction and undetermined coefficients) to decompose the integrand.",
+          "The student successfully integrates the terms, including the rational parts, logarithmic parts, and arctangent components, obtaining a correct antiderivative expression.",
+          "The student presents the final function and explicitly shows the differentiation leading back to the original integrand R.",
+          "The student justifies the maximal interval (1, infinity) containing 2 and normalizes F so that F(2)=0 via F = H - H(2)."
+        ],
+        "criteria": [
+          "transform",
+          "primitive",
+          "verify",
+          "normalize"
+        ],
+        "source": "continuation",
+        "report_hash": "sha256:4d2732a5abc07b22da23223577fa1dc59325c8258b87a1b488c5416a33dde30e",
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "lite B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null,
+        "source": null
+      }
+    },
+    {
+      "work": "work-08",
+      "task": "extrema",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "lite A": {
+        "status": "complete",
+        "report": "work-08-A/group-01/work-01/report.json",
+        "failure": null,
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "Область определения найдена правильно, все четыре односторонних и бесконечных предела найдены и обоснованы.",
+          "Производная найдена верно, её разложение и полный набор стационарных точек обоснованы.",
+          "Интервалы монотонности и знаки производной обоснованы на обеих компонентах, все стационарные точки правильно классифицированы.",
+          "Глобальные экстремумы определены корректно на компонентах и на всей области, проведено точное сравнение отрицательных максимумов без округлений."
+        ],
+        "criteria": [
+          "domain",
+          "stationary",
+          "local",
+          "global"
+        ],
+        "source": "continuation",
+        "report_hash": "sha256:e8382556106855abbd758a3064c23cdd4aacfd02792342e5269962bc2214e9d5",
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "lite B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null,
+        "source": null
+      }
+    }
+  ],
+  "budget": {
+    "original_lite": {
+      "sends": 6,
+      "transport_ms": 130325,
+      "http": {
+        "ok": 4,
+        "timeout_unknown": 1,
+        "http_503": 1
+      },
+      "requested": 49152,
+      "usage": {
+        "promptTokenCount": {
+          "known": 4,
+          "sum": 8733
+        },
+        "cachedContentTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "candidatesTokenCount": {
+          "known": 4,
+          "sum": 1150
+        },
+        "thoughtsTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "totalTokenCount": {
+          "known": 4,
+          "sum": 9883
+        }
+      }
+    },
+    "new_A": {
+      "sends": 6,
+      "transport_ms": 20434,
+      "http": {
+        "ok": 6
+      },
+      "requested": 49152,
+      "usage": {
+        "promptTokenCount": {
+          "known": 6,
+          "sum": 12998
+        },
+        "cachedContentTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "candidatesTokenCount": {
+          "known": 6,
+          "sum": 1758
+        },
+        "thoughtsTokenCount": {
+          "known": 2,
+          "sum": 2655
+        },
+        "totalTokenCount": {
+          "known": 6,
+          "sum": 17411
+        }
+      }
+    },
+    "new_B-plus": {
+      "sends": 17,
+      "transport_ms": 209134,
+      "http": {
+        "ok": 15,
+        "http_503": 1,
+        "timeout_unknown": 1
+      },
+      "requested": 139264,
+      "usage": {
+        "promptTokenCount": {
+          "known": 15,
+          "sum": 44649
+        },
+        "cachedContentTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "candidatesTokenCount": {
+          "known": 15,
+          "sum": 4257
+        },
+        "thoughtsTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "totalTokenCount": {
+          "known": 15,
+          "sum": 48906
+        }
+      }
+    },
+    "new_total": {
+      "sends": 23,
+      "transport_ms": 229568,
+      "http": {
+        "ok": 21,
+        "http_503": 1,
+        "timeout_unknown": 1
+      },
+      "requested": 188416,
+      "usage": {
+        "promptTokenCount": {
+          "known": 21,
+          "sum": 57647
+        },
+        "cachedContentTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "candidatesTokenCount": {
+          "known": 21,
+          "sum": 6015
+        },
+        "thoughtsTokenCount": {
+          "known": 2,
+          "sum": 2655
+        },
+        "totalTokenCount": {
+          "known": 21,
+          "sum": 66317
+        }
+      }
+    },
+    "combined_lite": {
+      "sends": 29,
+      "transport_ms": 359893,
+      "http": {
+        "ok": 25,
+        "timeout_unknown": 2,
+        "http_503": 2
+      },
+      "requested": 237568,
+      "usage": {
+        "promptTokenCount": {
+          "known": 25,
+          "sum": 66380
+        },
+        "cachedContentTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "candidatesTokenCount": {
+          "known": 25,
+          "sum": 7165
+        },
+        "thoughtsTokenCount": {
+          "known": 2,
+          "sum": 2655
+        },
+        "totalTokenCount": {
+          "known": 25,
+          "sum": 76200
+        }
+      }
+    }
+  },
+  "tool_events": [
+    {
+      "route": "work-04-B-plus",
+      "path": "work-04-B-plus/group-01/work-01/grading/tool-01.json",
+      "arguments": "{\"code\":\"import sympy as sp\\n\\nt = sp.Symbol('t')\\n# Let's check student's log expansion\\n# G(t) = e^{-t} * ln(1 + sin t) / (1 + t^2)\\n# Student says log expansion up to t^9:\\n# L = t - t^2/2 + t^3/6 - t^4/12 + t^5/24 - t^6/45 + 61t^7/5040 - 17t^8/2520 + 347t^9/72576 + O(t^10)\\nlog_expr = sp.log(1 + sp.sin(t)).series(t, 0, 10)\\nprint(\\\"True log:\\\", log_expr)\\n\\n# B = e^{-t} / (1 + t^2)\\nB_expr = (sp.exp(-t) / (1 + t**2)).series(t, 0, 10)\\nprint(\\\"True B:\\\", B_expr)\\n\\nG_expr = (sp.exp(-t) * sp.log(1 + sp.sin(t)) / (1 + t**2)).series(t, 0, 10)\\nprint(\\\"True G:\\\", G_expr)\\n\"}",
+      "call_id": "native-1-1",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 637,
+        "exit_code": 0,
+        "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+        "status": "ok",
+        "stderr": "",
+        "stdout": "True log: t - t**2/2 + t**3/6 - t**4/12 + t**5/24 - t**6/45 + 61*t**7/5040 - 17*t**8/2520 + 277*t**9/72576 + O(t**10)\nTrue B: 1 - t - t**2/2 + 5*t**3/6 + 13*t**4/24 - 101*t**5/120 - 389*t**6/720 + 4241*t**7/5040 + 4357*t**8/8064 - 305353*t**9/362880 + O(t**10)\nTrue G: t - 3*t**2/2 + t**3/6 + 5*t**4/6 + t**5/6 - 239*t**6/240 - 143*t**7/1680 + 1201*t**8/1260 + 4909*t**9/45360 + O(t**10)\n"
+      }
+    },
+    {
+      "route": "work-04-B-plus",
+      "path": "work-04-B-plus/group-01/work-01/grading/tool-02.json",
+      "arguments": "{\"code\":\"# Let's check student's coefficients of G:\\n# 1, -3/2, 1/6, 5/6, 1/6, -239/240, -143/1680, 1201/1260, 19811/181440\\n# True G coefficients from t to t^9:\\n# t: 1\\n# t^2: -3/2\\n# t^3: 1/6\\n# t^4: 5/6\\n# t^5: 1/6\\n# t^6: -239/240\\n# t^7: -143/1680\\n# t^8: 1201/1260\\n# t^9: 4909/45360 (student has 19811/181440, wait, 19811/181440 = 4952.75 / 45360? Let's check: 19811/4 = 4952.75)\\nprint(\\\"Student t^9 coeff:\\\", 19811/181440)\\nprint(\\\"True t^9 coeff:\\\", 4909/45360, 4909*4/181440)\\n\"}",
+      "call_id": "native-2-1",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 2,
+        "exit_code": 0,
+        "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+        "status": "ok",
+        "stderr": "",
+        "stdout": "Student t^9 coeff: 0.1091876102292769\nTrue t^9 coeff: 0.10822310405643738 0.10822310405643738\n"
+      }
+    },
+    {
+      "route": "work-10-B-plus",
+      "path": "work-10-B-plus/group-01/work-01/grading/tool-01.json",
+      "arguments": "{\"code\":\"import sympy as sp\\n\\n# Let's check the student's work using Python\\nx = sp.symbols('x', positive=True)\\nt = sp.log(x)\\n\\n# Student's formula for v(t):\\n# v = 3 - t + t**2 * cos(t) - cos(t) + t**3 / 6\\n# Wait, let's check v(0) and v'(0) and v''(t).\\nt_sym = sp.symbols('t')\\nv = 3 - t_sym + t_sym**2 * sp.cos(t_sym) - sp.cos(t_sym) + t_sym**3 / 6\\n\\nprint(\\\"v(0):\\\", v.subs(t_sym, 0))\\nprint(\\\"v'(0):\\\", sp.diff(v, t_sym).subs(t_sym, 0))\\nprint(\\\"v''(t):\\\", sp.simplify(sp.diff(v, t_sym, 2)))\\nprint(\\\"g(t):\\\", sp.simplify(-t_sym**2 * sp.cos(t_sym) - 5*t_sym*sp.sin(t_sym) + t_sym + 4*sp.cos(t_sym)))\\n\\n# Let's check y(x) = x^2 * v(log x)\\ny = x**2 * v.subs(t_sym, sp.log(x))\\nprint(\\\"y(1):\\\", y.subs(x, 1))\\nprint(\\\"y'(1):\\\", sp.diff(y, x).subs(x, 1))\\n\\n# Check ODE residual: x^2 y'' - 3 x y' + 4 y\\node_res = x**2 * sp.diff(y, x, 2) - 3 * x * sp.diff(y, x) + 4 * y\\nrhs = x**2 * (-(sp.log(x))**2 * sp.cos(sp.log(x)) - 5*sp.log(x)*sp.sin(sp.log(x)) + sp.log(x) + 4*sp.cos(sp.log(x)))\\nprint(\\\"ODE residual minus RHS:\\\", sp.simplify(ode_res - rhs))\\n\"}",
+      "call_id": "native-1-1",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 455,
+        "exit_code": 0,
+        "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+        "status": "ok",
+        "stderr": "",
+        "stdout": "v(0): 2\nv'(0): -1\nv''(t): -t**2*cos(t) - 4*t*sin(t) + t + 3*cos(t)\ng(t): -t**2*cos(t) - 5*t*sin(t) + t + 4*cos(t)\ny(1): 2\ny'(1): 3\nODE residual minus RHS: x**2*(log(x)*sin(log(x)) - cos(log(x)))\n"
+      }
+    },
+    {
+      "route": "work-10-B-plus",
+      "path": "work-10-B-plus/group-01/work-01/grading/tool-02.json",
+      "arguments": "{\"code\":\"# Ah, let's check student's H(t) and J(t) and v''(t).\\n# Student says: v'' = -t^2 \\\\cos t - 5t \\\\sin t + t + 4\\\\cos t = g(t).\\n# But SymPy gives v''(t) = -t^2 \\\\cos t - 4t \\\\sin t + t + 3 \\\\cos t.\\n# Let's verify student's integration.\\n# H(t) = -t^2 \\\\sin t + t^2/2 + 3t \\\\cos t + \\\\sin t.\\n# Let's check H'(t):\\nH = -t_sym**2 * sp.sin(t_sym) + t_sym**2/2 + 3*t_sym*sp.cos(t_sym) + sp.sin(t_sym)\\nprint(\\\"H'(t):\\\", sp.simplify(sp.diff(H, t_sym)))\\nprint(\\\"g(t):\\\", -t_sym**2 * sp.cos(t_sym) - 5*t_sym*sp.sin(t_sym) + t_sym + 4*sp.cos(t_sym))\\n\"}",
+      "call_id": "native-2-1",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 21,
+        "exit_code": 0,
+        "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+        "status": "ok",
+        "stderr": "",
+        "stdout": "H'(t): -t**2*cos(t) - 5*t*sin(t) + t + 4*cos(t)\ng(t): -t**2*cos(t) - 5*t*sin(t) + t + 4*cos(t)\n"
+      }
+    },
+    {
+      "route": "work-03-B-plus",
+      "path": "work-03-B-plus/group-01/work-01/grading/tool-01.json",
+      "arguments": "{\"code\":\"import sympy as sp\\n\\nx = sp.symbols('x')\\nR = (5*x**4 + 2*x**3 + 8*x**2 - 106*x - 101) / ((x - 1)**2 * (x**2 + 2*x + 5)**2)\\n\\n# Student's proposed antiderivative H(x)\\nu = x + 1\\nQ = u**2 + 4\\nH = 3/(x - 1) + (2*u + 1)/Q + 2*sp.ln(x - 1) - sp.ln(Q) + 2*sp.atan(u/2)\\n\\nprint(\\\"Derivative of H:\\\")\\ndH = sp.simplify(sp.diff(H, x))\\nprint(\\\"Is dH == R?\\\", sp.simplify(dH - R) == 0)\\n\\nprint(\\\"H(2):\\\")\\nprint(H.subs(x, 2))\\n\"}",
+      "call_id": "native-1-1",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 662,
+        "exit_code": 0,
+        "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+        "status": "ok",
+        "stderr": "",
+        "stdout": "Derivative of H:\nIs dH == R? False\nH(2):\n-log(13) + 2*atan(3/2) + 46/13\n"
+      }
+    },
+    {
+      "route": "work-03-B-plus",
+      "path": "work-03-B-plus/group-01/work-01/grading/tool-02.json",
+      "arguments": "{\"code\":\"# Let's check where the derivative fails\\nprint(\\\"dH:\\\", dH)\\nprint(\\\"R:\\\", R)\\nprint(\\\"Difference dH - R:\\\", sp.simplify(dH - R))\\n\"}",
+      "call_id": "native-2-1",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 23,
+        "exit_code": 0,
+        "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+        "status": "ok",
+        "stderr": "",
+        "stdout": "dH: (3*x**4 + 2*x**3 + 4*x**2 - 90*x - 111)/(x**6 + 2*x**5 + 7*x**4 - 4*x**3 - x**2 - 30*x + 25)\nR: (5*x**4 + 2*x**3 + 8*x**2 - 106*x - 101)/((x - 1)**2*(x**2 + 2*x + 5)**2)\nDifference dH - R: -2/(x**2 + 2*x + 5)\n"
+      }
+    },
+    {
+      "route": "work-07-B-plus",
+      "path": "work-07-B-plus/group-01/work-01/grading/tool-01.json",
+      "arguments": "{\"code\":\"import sympy as sp\\n\\nx = sp.symbols('x')\\nf = 24*x**3 + 78*x**2 - 72*x - 204*sp.ln(sp.Abs(x)) - 24/x**2\\ndf = sp.diff(f, x)\\nprint(\\\"df:\\\", sp.simplify(df))\\n\\n# Check roots\\nexpr = 6*x**5 + 13*x**4 - 6*x**3 - 17*x**2 + 4\\nprint(\\\"Factors:\\\", expr.factor())\\n\\n# Check values\\nf_m2 = 24*(-2)**3 + 78*(-2)**2 - 72*(-2) - 204*sp.ln(2) - 24/(-2)**2\\nf_m23 = 24*(-2/3)**3 + 78*(-2/3)**2 - 72*(-2/3) - 204*sp.ln(2/3) - 24/(-2/3)**2\\nprint(\\\"f(-2):\\\", f_m2)\\nprint(\\\"f(-2/3):\\\", f_m23)\\n\"}",
+      "call_id": "native-1-1",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 504,
+        "exit_code": 0,
+        "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+        "status": "ok",
+        "stderr": "",
+        "stdout": "df: Piecewise((zoo, Eq(x, 0)), (72*x**2 + 156*x - 204*re(x)*Derivative(re(x), x)/Abs(x)**2 - 204*im(x)*Derivative(im(x), x)/Abs(x)**2 - 72 + 48/x**3, True))\nFactors: (x - 1)*(x + 1)*(x + 2)*(2*x - 1)*(3*x + 2)\nf(-2): 258.0 - 204*log(2)\nf(-2/3): 104.270437609621\n"
+      }
+    },
+    {
+      "route": "work-11-B-plus",
+      "path": "work-11-B-plus/group-01/work-01/grading/tool-01.json",
+      "arguments": "{\"code\":\"import sympy as sp\\n\\n# Let's check the student's differential equation and substitution\\n# ODE: y'' - 3y'/x + 4y/x^2 = -(log x)^2 cos(log x) - 5 log x sin(log x) + log x + 4 cos(log x)\\n# Substitution: t = log x, y = x^2 v(t)\\n# Let's verify v'' = g(t) where g(t) is the right hand side in terms of t.\\nt = sp.Symbol('t', real=True)\\nx = sp.Symbol('x', positive=True)\\n\\n# Right hand side g(t)\\ng = -t**2 * sp.cos(t) - 5*t*sp.sin(t) + t + 4*sp.cos(t)\\n\\n# Student's formula for v(t): v(t) = 2 - t + 2*t^2*cos(t) + t^3/6\\n# Let's check v''(t) from student's formula and compare with g(t)\\nv = 2 - t + 2*t**2*sp.cos(t) + t**3/6\\nv_tt = sp.diff(v, t, 2)\\nprint(\\\"v_tt:\\\", sp.simplify(v_tt))\\nprint(\\\"g(t):\\\", sp.simplify(g))\\nprint(\\\"Difference v_tt - g(t):\\\", sp.simplify(v_tt - g))\\n\"}",
+      "call_id": "native-1-1",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 506,
+        "exit_code": 0,
+        "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+        "status": "ok",
+        "stderr": "",
+        "stdout": "v_tt: -2*t**2*cos(t) - 8*t*sin(t) + t + 4*cos(t)\ng(t): -t**2*cos(t) - 5*t*sin(t) + t + 4*cos(t)\nDifference v_tt - g(t): -t*(t*cos(t) + 3*sin(t))\n"
+      }
+    },
+    {
+      "route": "work-11-B-plus",
+      "path": "work-11-B-plus/group-01/work-01/grading/tool-02.json",
+      "arguments": "{\"code\":\"# Let's check the actual integration of g(s) using Cauchy formula or direct integration\\n# v(t) = 2 - t + \\\\int_0^t (t-s)g(s) ds\\n# Let's compute this integral in python\\ns = sp.Symbol('s', real=True)\\ngs = -s**2 * sp.cos(s) - 5*s*sp.sin(s) + s + 4*sp.cos(s)\\nintegrand = (t - s) * gs\\nintegral = sp.integrate(integrand, (s, 0, t))\\nv_exact = 2 - t + integral\\nprint(\\\"v_exact:\\\", sp.simplify(v_exact))\\nprint(\\\"v_exact second derivative:\\\", sp.simplify(sp.diff(v_exact, t, 2)))\\n\"}",
+      "call_id": "native-2-1",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 137,
+        "exit_code": 0,
+        "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+        "status": "ok",
+        "stderr": "",
+        "stdout": "v_exact: t**3/6 + t**2*cos(t) + t*sin(t) - t + 2\nv_exact second derivative: -t**2*cos(t) - 5*t*sin(t) + t + 4*cos(t)\n"
+      }
+    },
+    {
+      "route": "work-09-B-plus",
+      "path": "work-09-B-plus/group-01/work-01/grading/tool-01.json",
+      "arguments": "{\"code\":\"import sympy as sp\\nx = sp.symbols('x')\\nf = 24*x**3 + 78*x**2 - 72*x - 204*sp.ln(abs(x)) - 24/x**2\\ndf = sp.diff(f, x)\\nprint(\\\"df:\\\", sp.simplify(df))\\nprint(\\\"factored numerator:\\\", sp.factor(df * x**3))\\nroots = [-2, -1, -2/3, 1/2, 1]\\nfor r in roots:\\n    print(f\\\"root {r}:\\\", df.subs(x, r))\\n\"}",
+      "call_id": "native-1-1",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 523,
+        "exit_code": 0,
+        "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+        "status": "ok",
+        "stderr": "",
+        "stdout": "df: Piecewise((zoo, Eq(x, 0)), (72*x**2 + 156*x - 204*re(x)*Derivative(re(x), x)/Abs(x)**2 - 204*im(x)*Derivative(im(x), x)/Abs(x)**2 - 72 + 48/x**3, True))\nfactored numerator: 12*(6*x**5*Abs(x) + 13*x**4*Abs(x) - 6*x**3*Abs(x) - 17*x**2*re(x)*sign(x)*Derivative(re(x), x) - 17*x**2*im(x)*sign(x)*Derivative(im(x), x) + 4*Abs(x))/Abs(x)\nroot -2: 102*Subs(Derivative(re(x), x), x, -2) - 102\nroot -1: 204*Subs(Derivative(re(x), x), x, -1) - 204\nroot -0.6666666666666666: 306.0*Subs(Derivative(re(x), x), x, -0.666666666666667) - 306.0\nroot 0.5: 408.0 - 408.0*Subs(Derivative(re(x), x), x, 0.5)\nroot 1: 204 - 204*Subs(Derivative(re(x), x), x, 1)\n"
+      }
+    },
+    {
+      "route": "work-09-B-plus",
+      "path": "work-09-B-plus/group-01/work-01/grading/tool-02.json",
+      "arguments": "{\"code\":\"# Let's do real analysis for x > 0 and x < 0 separately\\n# For x > 0: f(x) = 24*x^3 + 78*x^2 - 72*x - 204*ln(x) - 24/x^2\\n# df = 72*x^2 + 156*x - 72 - 204/x + 48/x^3\\n# numerator: 12*(6*x^5 + 13*x^4 - 6*x^3 - 17*x^2 + 4)\\npoly = 6*x**5 + 13*x**4 - 6*x**3 - 17*x**2 + 4\\nprint(\\\"poly roots:\\\", sp.solve(poly, x))\\nprint(\\\"at -2:\\\", poly.subs(x, -2))\\nprint(\\\"at -1:\\\", poly.subs(x, -1))\\nprint(\\\"at -2/3:\\\", poly.subs(x, -2/3))\\nprint(\\\"at 1/2:\\\", poly.subs(x, -1/2)) # wait student says 1/2\\nprint(\\\"at 1/2 for poly:\\\", poly.subs(x, sp.Rational(1,2)))\\nprint(\\\"at 1:\\\", poly.subs(x, 1))\\n\"}",
+      "call_id": "native-2-1",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 26,
+        "exit_code": 0,
+        "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+        "status": "ok",
+        "stderr": "",
+        "stdout": "poly roots: [-2, -1, -2/3, 1/2, 1]\nat -2: 0\nat -1: 0\nat -2/3: -4.44089209850063e-16\nat 1/2: 1.12500000000000\nat 1/2 for poly: 0\nat 1: 0\n"
+      }
+    }
+  ],
+  "max_window": [
+    12,
+    30532
+  ],
+  "remaining_requests": 13,
+  "remaining_daily_requests": 13,
+  "wall_ms": 320265,
+  "wait_ms": 85997,
+  "stop_reason": null,
+  "remaining": []
+}

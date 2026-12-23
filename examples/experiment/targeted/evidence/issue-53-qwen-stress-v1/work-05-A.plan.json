@@ -1,0 +1,81 @@
+{
+  "commit": "f05baba3f79ba81cf535b2bd2d5b5a70866981b1",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:93728dcab21ee6bc66fc2e0f488d49ec6dc1a15b267be419fb64228443052a1e"
+  },
+  "manifest_hash": "sha256:d10fd96f81c29d13deac1658100526db6a782c6b49ffaec612ad2fdc6eb5ad26",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "qwen/qwen3.8-27b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-4",
+  "max_calls": 1,
+  "max_requested_output_tokens": 3000,
+  "daily": {
+    "remaining_requests": 77,
+    "remaining_tokens": 79645
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "taylor": {
+      "submission": "work-05",
+      "kind": "Перевёрнут знак старшего коэффициента тангенса и пропущен член порядка восемь обратного знаменателя. Их вклады смешиваются в девятом коэффициенте G.",
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "request_hash": "sha256:b0cf874591c86d7fec8c5b714b29d93224610937a09dbcc8d4ed4b22066d28ad",
+      "payload_hash": "sha256:1a94daf074367c8916785df3f200bbdae6f6d720885e24bf2304bf5f492cbef6",
+      "payload_bytes": 9434,
+      "max_completion_tokens": 3000,
+      "daily_reservation": 6576,
+      "wire_hash": "sha256:870ef17d3dd6ab732db18aef98eb4edbb03ccc176ec1536135bffffd41c5e962",
+      "estimated_input_tokens": 3576,
+      "prompt_hash": "sha256:aa3f7e3bdd9cddcae3e2e785e7890c3e81ece0de8c445666b5bc006d3ccec366",
+      "rubric_hash": "sha256:f25ac7db1f9199fcaa05efeb2694c2373c0759d2b815659efd5127ffa47a0691",
+      "submission_hash": "sha256:7f2d060853d12ae3be3fedb1fcaf0bc8c0ea5d2d30ca72dd066e31e6a9f26cf6",
+      "first_wire_admitted": true
+    }
+  },
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "qwen/qwen3.8-27b",
+    "effort": "low",
+    "tasks": [
+      "taylor"
+    ],
+    "cap": 3000,
+    "image": null,
+    "stress_work": "work-05",
+    "qwen_content": {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+      "effort": "low",
+      "reasoning_format": "hidden",
+      "transport": "curl",
+      "rpm": 10,
+      "rpd": 100,
+      "tpm": 8000,
+      "tpd": 200000,
+      "spacing_seconds": 61,
+      "output_per_round": 3000,
+      "max_rounds": 48,
+      "max_sends": 60,
+      "pilot_rounds": 8,
+      "pilot_sends": 10
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:b739a59141fcf9a4aa07c765d4f827f94bb6633f6419f0c5b74c7a46dc18290e"
+}

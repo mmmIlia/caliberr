@@ -1,0 +1,83 @@
+{
+  "commit": "3ebe4f21acace583e228ee069f16b7fd153d8e2a",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:93728dcab21ee6bc66fc2e0f488d49ec6dc1a15b267be419fb64228443052a1e"
+  },
+  "manifest_hash": "sha256:8c2a4381eaadbd1ea2b3b92151d3e42746f92ac09a842a23f7a3eb1e21b3b14c",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "qwen/qwen3.8-27b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-4",
+  "max_calls": 1,
+  "max_requested_output_tokens": 1000,
+  "daily": {
+    "remaining_requests": 74,
+    "remaining_tokens": 64622
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000,
+    "otpm": 1000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "extrema": {
+      "submission": "work-09",
+      "kind": "Потерян знак знаменателя слева; отдельная ошибка при численном значении правого минимума.",
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "request_hash": "sha256:2d2b7ef1b3e2ba2317ec31e0880f8c152043a7d8cb0366df8f2242c5c66ec133",
+      "payload_hash": "sha256:9f88663c47f711ec7d5f58b0162da8831a40ed4d39906bde5838d2e4b680f0a5",
+      "payload_bytes": 8965,
+      "max_completion_tokens": 1000,
+      "daily_reservation": 4420,
+      "wire_hash": "sha256:840fde07aeb2811a4311a7f630994827d3fc986828fb59abbbd9bef7675f14cc",
+      "estimated_input_tokens": 3420,
+      "prompt_hash": "sha256:aa3f7e3bdd9cddcae3e2e785e7890c3e81ece0de8c445666b5bc006d3ccec366",
+      "rubric_hash": "sha256:165ea3f72ea56a0083715e8cfa7697408c0be278a4f3a15ceba71737a9c9390f",
+      "submission_hash": "sha256:dd02fe76285baf227838e56677db0499a2f8cc888e3f909db7b560eb25572e88",
+      "first_wire_admitted": true
+    }
+  },
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "qwen/qwen3.8-27b",
+    "effort": "none",
+    "tasks": [
+      "extrema"
+    ],
+    "cap": 1000,
+    "image": null,
+    "stress_work": "work-09",
+    "qwen_content": {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+      "effort": "none",
+      "reasoning_format": "hidden",
+      "transport": "curl",
+      "rpm": 10,
+      "rpd": 100,
+      "tpm": 8000,
+      "tpd": 200000,
+      "spacing_seconds": 61,
+      "output_per_round": 1000,
+      "max_rounds": 48,
+      "max_sends": 60,
+      "pilot_rounds": 8,
+      "pilot_sends": 10,
+      "otpm": 1000
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:8ce7d3a096bf548d96de3f105697a26f04cce405a9a6f3611f3e78fe8f9846b3"
+}

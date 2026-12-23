@@ -1,0 +1,17 @@
+{
+  "wire_protocol": "generateContent",
+  "model": "gemma-4-31b-it",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent",
+  "effort": "high",
+  "server_json_schema": false,
+  "grading_version": "file-grading-8",
+  "rpm": 30,
+  "input_tpm": 16000,
+  "rpd": 14400,
+  "output_per_round": 8192,
+  "http_timeout_ms": 120000,
+  "dialogue_timeout_ms": 600000,
+  "prompt_pilot": {
+    "followup": "B-plus"
+  }
+}

@@ -1,0 +1,1233 @@
+{
+  "pilot_passed_on": "work-10",
+  "pilot_gate_reason": "successful_python",
+  "A_n": 4,
+  "B_prime_n": 4,
+  "complete_b_by_instrument": {
+    "successful_python": 1,
+    "only_tool_failures": 3,
+    "no_tool_call": 0
+  },
+  "paired_A": {
+    "n": 4,
+    "vectors_correct": 0,
+    "correct_criteria": 9,
+    "criteria": 16,
+    "absolute_error_sum": "9",
+    "mae": "2.25"
+  },
+  "paired_B_prime": {
+    "n": 4,
+    "vectors_correct": 1,
+    "correct_criteria": 8,
+    "criteria": 16,
+    "absolute_error_sum": "7",
+    "mae": "1.75"
+  },
+  "levels_fixed": 4,
+  "levels_harmed": 5,
+  "full_rescues": 1,
+  "usage": {
+    "sends": 17,
+    "known_usage": 17,
+    "input": 46864,
+    "output": 5015,
+    "reasoning": 0,
+    "cached": 0,
+    "unknown_reserve": 0,
+    "quota_charged": 51879,
+    "requested": 17000,
+    "http_ms": 25602
+  },
+  "usage_A": {
+    "sends": 5,
+    "known_usage": 5,
+    "input": 11237,
+    "output": 1907,
+    "reasoning": 0,
+    "cached": 0,
+    "unknown_reserve": 0,
+    "quota_charged": 13144,
+    "requested": 5000,
+    "http_ms": 9673
+  },
+  "usage_B_prime": {
+    "sends": 12,
+    "known_usage": 12,
+    "input": 35627,
+    "output": 3108,
+    "reasoning": 0,
+    "cached": 0,
+    "unknown_reserve": 0,
+    "quota_charged": 38735,
+    "requested": 12000,
+    "http_ms": 15929
+  },
+  "min_spacing_ms": 61002,
+  "wall_ms": 996270,
+  "wait_ms": 967127,
+  "python_statuses": {
+    "execution_error": 7,
+    "ok": 1
+  },
+  "pair_counts_by_instrument": {
+    "successful_python": 1,
+    "only_tool_failures": 3,
+    "no_tool_call": 0
+  },
+  "remaining_tokens": 3967,
+  "remaining_experiment_requests": 31,
+  "remaining": [
+    {
+      "submission": "work-05",
+      "route": "B-prime"
+    },
+    {
+      "submission": "work-01",
+      "route": "A"
+    },
+    {
+      "submission": "work-01",
+      "route": "B-prime"
+    },
+    {
+      "submission": "work-11",
+      "route": "A"
+    },
+    {
+      "submission": "work-11",
+      "route": "B-prime"
+    },
+    {
+      "submission": "work-09",
+      "route": "A"
+    },
+    {
+      "submission": "work-09",
+      "route": "B-prime"
+    },
+    {
+      "submission": "work-06",
+      "route": "A"
+    },
+    {
+      "submission": "work-06",
+      "route": "B-prime"
+    },
+    {
+      "submission": "work-12",
+      "route": "A"
+    },
+    {
+      "submission": "work-12",
+      "route": "B-prime"
+    },
+    {
+      "submission": "work-02",
+      "route": "A"
+    },
+    {
+      "submission": "work-02",
+      "route": "B-prime"
+    },
+    {
+      "submission": "work-08",
+      "route": "A"
+    },
+    {
+      "submission": "work-08",
+      "route": "B-prime"
+    }
+  ],
+  "stop_reason": "Free Qwen daily or experiment budget exhausted",
+  "tool_calls": [
+    {
+      "route": "work-10-B-prime",
+      "path": "work-10-B-prime/group-01/work-01/grading/tool-01.json",
+      "arguments": "{\"code\":\"code\"}",
+      "call_id": "kty55xke8",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 358,
+        "exit_code": 12,
+        "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+        "status": "execution_error",
+        "stderr": "Traceback (most recent call last):\n  File \"/runner.py\", line 31, in <module>\n    value = eval(expression, namespace)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<model-python>\", line 1, in <module>\nNameError: name 'code' is not defined. Did you forget to import 'code'\n",
+        "stdout": ""
+      }
+    },
+    {
+      "route": "work-10-B-prime",
+      "path": "work-10-B-prime/group-01/work-01/grading/tool-02.json",
+      "arguments": "{\"code\":\"print('ok')\"}",
+      "call_id": "qwex648rz",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 321,
+        "exit_code": 0,
+        "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+        "status": "ok",
+        "stderr": "",
+        "stdout": "ok\n"
+      }
+    },
+    {
+      "route": "work-04-B-prime",
+      "path": "work-04-B-prime/group-01/work-01/grading/tool-01.json",
+      "arguments": "{\"code\":\"count: sec8\"}",
+      "call_id": "zqpbpg8wp",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 415,
+        "exit_code": 12,
+        "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+        "status": "execution_error",
+        "stderr": "Traceback (most recent call last):\n  File \"/runner.py\", line 35, in <module>\n    exec(compile(module, filename, \"exec\"), namespace)\n  File \"<model-python>\", line 1, in <module>\nNameError: name 'sec8' is not defined\n",
+        "stdout": ""
+      }
+    },
+    {
+      "route": "work-04-B-prime",
+      "path": "work-04-B-prime/group-01/work-01/grading/tool-02.json",
+      "arguments": "{\"code\":\"residual=3*i**4 - 15*i**2 + 30\"}",
+      "call_id": "kak1d32a7",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 339,
+        "exit_code": 12,
+        "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+        "status": "execution_error",
+        "stderr": "Traceback (most recent call last):\n  File \"/runner.py\", line 35, in <module>\n    exec(compile(module, filename, \"exec\"), namespace)\n  File \"<model-python>\", line 1, in <module>\nNameError: name 'i' is not defined\n",
+        "stdout": ""
+      }
+    },
+    {
+      "route": "work-03-B-prime",
+      "path": "work-03-B-prime/group-01/work-01/grading/tool-01.json",
+      "arguments": "{\"code\":\"executions are currently disabled, all tool invocations return No tool calls.\"}",
+      "call_id": "8m49t82ye",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 515,
+        "exit_code": 12,
+        "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+        "status": "execution_error",
+        "stderr": "Traceback (most recent call last):\n  File \"/runner.py\", line 18, in <module>\n    module = ast.parse(source.decode(\"utf-8\", errors=\"strict\"), filename)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/ast.py\", line 52, in parse\n    return compile(source, filename, mode, flags,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<model-python>\", line 1\n    executions are currently disabled, all tool invocations return No tool calls.\n               ^^^\nSyntaxError: invalid syntax\n",
+        "stdout": ""
+      }
+    },
+    {
+      "route": "work-03-B-prime",
+      "path": "work-03-B-prime/group-01/work-01/grading/tool-02.json",
+      "arguments": "{\"code\":\"/\\u003e.0) /\\u003e.4) /\\u003e.1) /\\u003e.9) /\\u003e.3) (.0) \\u003c/.1) \\u003e.2) (.0) (.\\u003c/.3) \\u003e.\\u003c/.4) (.3) (.\\u003c/.0) \\u003c.4) \\u003c/3) \\u003e.0) (.\\u003c/.2) (\\u003e*/\\u003e3\\u003c/*/) (*) \\u003c*\\u003e /\\u003e*\\u003c\\u003e*\\u003e) (*.1) (3.\\u003c/3) (\\u003c/.0) (\\u003c/.2) (*.2) (/.4) */.4) \\u003c/.3)\\u003c/*.4\\u003c//*.3\\u003c//*.3\\u003c/.4) \\u003e.0) \\u003c/.3) (\\u003c/.1) (\\u003c/.0)\\u003c/.1) (.\\u003c/3) (.\\u003c/.1) *.3) (\\u003c/*.4) (.\\u003c/.0) (\\u003c/.2) \\u003e.4) (\\u003c/.1) (\\u003c/.3) (.\\u003c/.1) (.\\u003c/.0) (.\\u003c/.4) (\\u003c/.2) */.3) (\\u003c/.1) \\u003c/.0) (.\\u003c/.3) (\\u003c/.1) .\\u003e*\\u003c/../.2) (/\\u003e*\\u003c/\\u003e*/\\u003e) /\\u003e*\\u003c/\\u003e*\\u003e) /\\u003e.3) /*\\u003c/\\u003e*\\u003e) (\\u003e*/\\u003e) */\\u003e*) (*)\\u003c/*) *\\u003e*) (*\\u003e)*/.3) (\\u003c*).3) /\\u003c/.2) /\\u003c.2\\u003c/.4) /\\u003e9x\\u003c/x*3.1) *.4) (9.4)\"}",
+      "call_id": "pr32xh033",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 357,
+        "exit_code": 12,
+        "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+        "status": "execution_error",
+        "stderr": "Traceback (most recent call last):\n  File \"/runner.py\", line 18, in <module>\n    module = ast.parse(source.decode(\"utf-8\", errors=\"strict\"), filename)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/ast.py\", line 52, in parse\n    return compile(source, filename, mode, flags,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<model-python>\", line 1\n    />.0) />.4) />.1) />.9) />.3) (.0) </.1) >.2) (.0) (.</.3) >.</.4) (.3) (.</.0) <.4) </3) >.0) (.</.2) (>*/>3</*/) (*) <*> />*<>*>) (*.1) (3.</3) (</.0) (</.2) (*.2) (/.4) */.4) </.3)</*.4<//*.3<//*.3</.4) >.0) </.3) (</.1) (</.0)</.1) (.</3) (.</.1) *.3) (</*.4) (.</.0) (</.2) >.4) (</.1) (</.3) (.</.1) (.</.0) (.</.4) (</.2) */.3) (</.1) </.0) (.</.3) (</.1) .>*</../.2) (/>*</>*/>) />*</>*>) />.3) /*</>*>) (>*/>) */>*) (*)</*) *>*) (*>)*/.3) (<*).3) /</.2) /<.2</.4) />9x</x*3.1) *.4) (9.4)\n        ^\nSyntaxError: unmatched ')'\n",
+        "stdout": ""
+      }
+    },
+    {
+      "route": "work-07-B-prime",
+      "path": "work-07-B-prime/group-01/work-01/grading/tool-01.json",
+      "arguments": "{\"code\":\"Let me check the key computations of the stationary point analysis. The factorization and sign need to be correct.\\n\"}",
+      "call_id": "5j4vw287a",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 399,
+        "exit_code": 12,
+        "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+        "status": "execution_error",
+        "stderr": "Traceback (most recent call last):\n  File \"/runner.py\", line 18, in <module>\n    module = ast.parse(source.decode(\"utf-8\", errors=\"strict\"), filename)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/ast.py\", line 52, in parse\n    return compile(source, filename, mode, flags,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<model-python>\", line 1\n    Let me check the key computations of the stationary point analysis. The factorization and sign need to be correct.\n        ^^\nSyntaxError: invalid syntax\n",
+        "stdout": ""
+      }
+    },
+    {
+      "route": "work-07-B-prime",
+      "path": "work-07-B-prime/group-01/work-01/grading/tool-02.json",
+      "arguments": "{\"code\":\"correct\"}",
+      "call_id": "n1fm4z70t",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 398,
+        "exit_code": 12,
+        "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+        "status": "execution_error",
+        "stderr": "Traceback (most recent call last):\n  File \"/runner.py\", line 31, in <module>\n    value = eval(expression, namespace)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<model-python>\", line 1, in <module>\nNameError: name 'correct' is not defined\n",
+        "stdout": ""
+      }
+    }
+  ],
+  "admissions": [
+    {
+      "route": "work-05-B-prime",
+      "round": "exchange-01.admission.json",
+      "reason": "Free Qwen daily or experiment budget exhausted",
+      "estimated_total_tokens": 5145
+    }
+  ],
+  "calls": [
+    {
+      "route": "work-10-A",
+      "round": "exchange-01",
+      "sent_unix_ms": 1797977932340,
+      "usage": {
+        "queue_time": 0.099160671,
+        "prompt_tokens": 2162,
+        "prompt_time": 0.246359471,
+        "completion_tokens": 530,
+        "completion_time": 2.089756575,
+        "total_tokens": 2692,
+        "total_time": 2.336116046
+      },
+      "error_code": null,
+      "finish_reason": "stop",
+      "provider_limits": {
+        "x-ratelimit-limit-requests": 100,
+        "x-ratelimit-limit-tokens": 8000,
+        "x-ratelimit-remaining-requests": 96,
+        "x-ratelimit-remaining-tokens": 5673
+      },
+      "status": "ok",
+      "requested": 1000,
+      "reported": 2692,
+      "charged": 2692,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 2984
+    },
+    {
+      "route": "work-10-B-prime",
+      "round": "exchange-01",
+      "sent_unix_ms": 1797977993343,
+      "usage": {
+        "queue_time": 0.090716366,
+        "prompt_tokens": 2741,
+        "prompt_time": 0.194381675,
+        "completion_tokens": 29,
+        "completion_time": 0.064261189,
+        "total_tokens": 2770,
+        "total_time": 0.258642864
+      },
+      "error_code": null,
+      "finish_reason": "tool_calls",
+      "provider_limits": {
+        "x-ratelimit-limit-requests": 100,
+        "x-ratelimit-limit-tokens": 8000,
+        "x-ratelimit-remaining-requests": 95,
+        "x-ratelimit-remaining-tokens": 5031
+      },
+      "status": "ok",
+      "requested": 1000,
+      "reported": 2770,
+      "charged": 2770,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 537
+    },
+    {
+      "route": "work-10-B-prime",
+      "round": "exchange-02",
+      "sent_unix_ms": 1797978054348,
+      "usage": {
+        "queue_time": 0.091608391,
+        "prompt_tokens": 2957,
+        "prompt_time": 0.206021978,
+        "completion_tokens": 31,
+        "completion_time": 0.068762427,
+        "total_tokens": 2988,
+        "total_time": 0.274784405
+      },
+      "error_code": null,
+      "finish_reason": "tool_calls",
+      "provider_limits": {
+        "x-ratelimit-limit-requests": 100,
+        "x-ratelimit-limit-tokens": 8000,
+        "x-ratelimit-remaining-requests": 94,
+        "x-ratelimit-remaining-tokens": 4817
+      },
+      "status": "ok",
+      "requested": 1000,
+      "reported": 2988,
+      "charged": 2988,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 852
+    },
+    {
+      "route": "work-10-B-prime",
+      "round": "exchange-03",
+      "sent_unix_ms": 1797978115353,
+      "usage": {
+        "queue_time": 0.131508377,
+        "prompt_tokens": 2758,
+        "prompt_time": 0.203781702,
+        "completion_tokens": 489,
+        "completion_time": 0.965804917,
+        "total_tokens": 3247,
+        "total_time": 1.169586619
+      },
+      "error_code": null,
+      "finish_reason": "stop",
+      "provider_limits": {
+        "x-ratelimit-limit-requests": 100,
+        "x-ratelimit-limit-tokens": 8000,
+        "x-ratelimit-remaining-requests": 93,
+        "x-ratelimit-remaining-tokens": 5213
+      },
+      "status": "ok",
+      "requested": 1000,
+      "reported": 3247,
+      "charged": 3247,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 1593
+    },
+    {
+      "route": "work-04-A",
+      "round": "exchange-01",
+      "sent_unix_ms": 1797978176361,
+      "usage": {
+        "queue_time": 0.022717891,
+        "prompt_tokens": 2498,
+        "prompt_time": 0.197555389,
+        "completion_tokens": 350,
+        "completion_time": 0.72931656,
+        "total_tokens": 2848,
+        "total_time": 0.926871949
+      },
+      "error_code": null,
+      "finish_reason": "stop",
+      "provider_limits": {
+        "x-ratelimit-limit-requests": 100,
+        "x-ratelimit-limit-tokens": 8000,
+        "x-ratelimit-remaining-requests": 92,
+        "x-ratelimit-remaining-tokens": 4972
+      },
+      "status": "ok",
+      "requested": 1000,
+      "reported": 2848,
+      "charged": 2848,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 1140
+    },
+    {
+      "route": "work-04-B-prime",
+      "round": "exchange-01",
+      "sent_unix_ms": 1797978237369,
+      "usage": {
+        "queue_time": 0.090081114,
+        "prompt_tokens": 3077,
+        "prompt_time": 0.219117753,
+        "completion_tokens": 32,
+        "completion_time": 0.063933865,
+        "total_tokens": 3109,
+        "total_time": 0.283051618
+      },
+      "error_code": null,
+      "finish_reason": "tool_calls",
+      "provider_limits": {
+        "x-ratelimit-limit-requests": 100,
+        "x-ratelimit-limit-tokens": 8000,
+        "x-ratelimit-remaining-requests": 91,
+        "x-ratelimit-remaining-tokens": 4393
+      },
+      "status": "ok",
+      "requested": 1000,
+      "reported": 3109,
+      "charged": 3109,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 693
+    },
+    {
+      "route": "work-04-B-prime",
+      "round": "exchange-02",
+      "sent_unix_ms": 1797978298373,
+      "usage": {
+        "queue_time": 0.089337827,
+        "prompt_tokens": 3283,
+        "prompt_time": 0.231395025,
+        "completion_tokens": 46,
+        "completion_time": 0.101702398,
+        "total_tokens": 3329,
+        "total_time": 0.333097423
+      },
+      "error_code": null,
+      "finish_reason": "tool_calls",
+      "provider_limits": {
+        "x-ratelimit-limit-requests": 100,
+        "x-ratelimit-limit-tokens": 8000,
+        "x-ratelimit-remaining-requests": 90,
+        "x-ratelimit-remaining-tokens": 4686
+      },
+      "status": "ok",
+      "requested": 1000,
+      "reported": 3329,
+      "charged": 3329,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 683
+    },
+    {
+      "route": "work-04-B-prime",
+      "round": "exchange-03",
+      "sent_unix_ms": 1797978359382,
+      "usage": {
+        "queue_time": 0.094574104,
+        "prompt_tokens": 3168,
+        "prompt_time": 0.22523038,
+        "completion_tokens": 649,
+        "completion_time": 1.373951642,
+        "total_tokens": 3817,
+        "total_time": 1.599182022
+      },
+      "error_code": null,
+      "finish_reason": "stop",
+      "provider_limits": {
+        "x-ratelimit-limit-requests": 100,
+        "x-ratelimit-limit-tokens": 8000,
+        "x-ratelimit-remaining-requests": 89,
+        "x-ratelimit-remaining-tokens": 4786
+      },
+      "status": "ok",
+      "requested": 1000,
+      "reported": 3817,
+      "charged": 3817,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 1946
+    },
+    {
+      "route": "work-03-A",
+      "round": "exchange-01",
+      "sent_unix_ms": 1797978420386,
+      "usage": {
+        "queue_time": 0.022693842,
+        "prompt_tokens": 2096,
+        "prompt_time": 0.172615378,
+        "completion_tokens": 576,
+        "completion_time": 1.235565611,
+        "total_tokens": 2672,
+        "total_time": 1.4081809889999999
+      },
+      "error_code": null,
+      "finish_reason": "stop",
+      "provider_limits": {
+        "x-ratelimit-limit-requests": 100,
+        "x-ratelimit-limit-tokens": 8000,
+        "x-ratelimit-remaining-requests": 88,
+        "x-ratelimit-remaining-tokens": 5415
+      },
+      "status": "ok",
+      "requested": 1000,
+      "reported": 2672,
+      "charged": 2672,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 1821
+    },
+    {
+      "route": "work-03-B-prime",
+      "round": "exchange-01",
+      "sent_unix_ms": 1797978481392,
+      "usage": {
+        "queue_time": 0.033771324,
+        "prompt_tokens": 2675,
+        "prompt_time": 0.199470903,
+        "completion_tokens": 42,
+        "completion_time": 0.085085863,
+        "total_tokens": 2717,
+        "total_time": 0.284556766
+      },
+      "error_code": null,
+      "finish_reason": "tool_calls",
+      "provider_limits": {
+        "x-ratelimit-limit-requests": 100,
+        "x-ratelimit-limit-tokens": 8000,
+        "x-ratelimit-remaining-requests": 87,
+        "x-ratelimit-remaining-tokens": 4676
+      },
+      "status": "ok",
+      "requested": 1000,
+      "reported": 2717,
+      "charged": 2717,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 600
+    },
+    {
+      "route": "work-03-B-prime",
+      "round": "exchange-02",
+      "sent_unix_ms": 1797978542398,
+      "usage": {
+        "queue_time": 0.091083218,
+        "prompt_tokens": 2975,
+        "prompt_time": 0.20598014,
+        "completion_tokens": 334,
+        "completion_time": 0.698753278,
+        "total_tokens": 3309,
+        "total_time": 0.904733418
+      },
+      "error_code": null,
+      "finish_reason": "tool_calls",
+      "provider_limits": {
+        "x-ratelimit-limit-requests": 100,
+        "x-ratelimit-limit-tokens": 8000,
+        "x-ratelimit-remaining-requests": 86,
+        "x-ratelimit-remaining-tokens": 4449
+      },
+      "status": "ok",
+      "requested": 1000,
+      "reported": 3309,
+      "charged": 3309,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 1262
+    },
+    {
+      "route": "work-03-B-prime",
+      "round": "exchange-03",
+      "sent_unix_ms": 1797978603405,
+      "usage": {
+        "queue_time": 0.22557624,
+        "prompt_tokens": 3529,
+        "prompt_time": 0.259142343,
+        "completion_tokens": 503,
+        "completion_time": 1.077184766,
+        "total_tokens": 4032,
+        "total_time": 1.336327109
+      },
+      "error_code": null,
+      "finish_reason": "stop",
+      "provider_limits": {
+        "x-ratelimit-limit-requests": 100,
+        "x-ratelimit-limit-tokens": 8000,
+        "x-ratelimit-remaining-requests": 85,
+        "x-ratelimit-remaining-tokens": 3895
+      },
+      "status": "ok",
+      "requested": 1000,
+      "reported": 4032,
+      "charged": 4032,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 1744
+    },
+    {
+      "route": "work-07-A",
+      "round": "exchange-01",
+      "sent_unix_ms": 1797978664412,
+      "usage": {
+        "queue_time": 1.723851324,
+        "prompt_tokens": 2070,
+        "prompt_time": 0.147642855,
+        "completion_tokens": 443,
+        "completion_time": 0.916287585,
+        "total_tokens": 2513,
+        "total_time": 1.06393044
+      },
+      "error_code": null,
+      "finish_reason": "stop",
+      "provider_limits": {
+        "x-ratelimit-limit-requests": 100,
+        "x-ratelimit-limit-tokens": 8000,
+        "x-ratelimit-remaining-requests": 84,
+        "x-ratelimit-remaining-tokens": 5354
+      },
+      "status": "ok",
+      "requested": 1000,
+      "reported": 2513,
+      "charged": 2513,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 3138
+    },
+    {
+      "route": "work-07-B-prime",
+      "round": "exchange-01",
+      "sent_unix_ms": 1797978725421,
+      "usage": {
+        "queue_time": 0.088250671,
+        "prompt_tokens": 2649,
+        "prompt_time": 0.187688853,
+        "completion_tokens": 59,
+        "completion_time": 0.117146218,
+        "total_tokens": 2708,
+        "total_time": 0.304835071
+      },
+      "error_code": null,
+      "finish_reason": "tool_calls",
+      "provider_limits": {
+        "x-ratelimit-limit-requests": 100,
+        "x-ratelimit-limit-tokens": 8000,
+        "x-ratelimit-remaining-requests": 83,
+        "x-ratelimit-remaining-tokens": 4702
+      },
+      "status": "ok",
+      "requested": 1000,
+      "reported": 2708,
+      "charged": 2708,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 664
+    },
+    {
+      "route": "work-07-B-prime",
+      "round": "exchange-02",
+      "sent_unix_ms": 1797978786424,
+      "usage": {
+        "queue_time": 0.088419365,
+        "prompt_tokens": 2971,
+        "prompt_time": 0.225558363,
+        "completion_tokens": 29,
+        "completion_time": 0.057295376,
+        "total_tokens": 3000,
+        "total_time": 0.282853739
+      },
+      "error_code": null,
+      "finish_reason": "tool_calls",
+      "provider_limits": {
+        "x-ratelimit-limit-requests": 100,
+        "x-ratelimit-limit-tokens": 8000,
+        "x-ratelimit-remaining-requests": 82,
+        "x-ratelimit-remaining-tokens": 4453
+      },
+      "status": "ok",
+      "requested": 1000,
+      "reported": 3000,
+      "charged": 3000,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 863
+    },
+    {
+      "route": "work-07-B-prime",
+      "round": "exchange-03",
+      "sent_unix_ms": 1797978847430,
+      "usage": {
+        "queue_time": 0.098469952,
+        "prompt_tokens": 2844,
+        "prompt_time": 0.32891942,
+        "completion_tokens": 865,
+        "completion_time": 3.845688477,
+        "total_tokens": 3709,
+        "total_time": 4.174607897
+      },
+      "error_code": null,
+      "finish_reason": "stop",
+      "provider_limits": {
+        "x-ratelimit-limit-requests": 100,
+        "x-ratelimit-limit-tokens": 8000,
+        "x-ratelimit-remaining-requests": 81,
+        "x-ratelimit-remaining-tokens": 4580
+      },
+      "status": "ok",
+      "requested": 1000,
+      "reported": 3709,
+      "charged": 3709,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 4492
+    },
+    {
+      "route": "work-05-A",
+      "round": "exchange-01",
+      "sent_unix_ms": 1797978908432,
+      "usage": {
+        "queue_time": 0.091406829,
+        "prompt_tokens": 2411,
+        "prompt_time": 0.182801384,
+        "completion_tokens": 8,
+        "completion_time": 0.015900703,
+        "total_tokens": 2419,
+        "total_time": 0.198702087
+      },
+      "error_code": null,
+      "finish_reason": "stop",
+      "provider_limits": {
+        "x-ratelimit-limit-requests": 100,
+        "x-ratelimit-limit-tokens": 8000,
+        "x-ratelimit-remaining-requests": 80,
+        "x-ratelimit-remaining-tokens": 4724
+      },
+      "status": "ok",
+      "requested": 1000,
+      "reported": 2419,
+      "charged": 2419,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 590
+    }
+  ],
+  "table": [
+    {
+      "submission": "work-10",
+      "task": "euler",
+      "expected_score": "6",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "A": {
+        "status": "complete",
+        "score": "1",
+        "levels": [
+          "zero",
+          "zero",
+          "part",
+          "zero"
+        ],
+        "rationales": [
+          "The student's change of variable $y=x^2v(t)$ is mathematically incorrect; specifically, it fails to satisfy the original differential equation because the coefficients of $v'$ and $v$ do not vanish as claimed (e.g., $x=1$ leads to $3v'(0) \neq 0$ generally, and substituting the derived $y$ yields a residual term). Consequently, the initial conditions are transformed incorrectly ($y(1)=v(0)$ implies $v(0)=2$, but the subsequent derivation relies on the flawed operator action), and the entire '",
+          "The explicit formula $y(x)$ derived is not a solution to the initial value problem. Although the student verifies that their local expression for $v(t)$ satisfies $v''=g(t)$, the transformation was invalid, so the resulting $y(x)$ does not satisfy the original ODE. The verification of the residual is performed on the incorrect transformed system rather than the original one.",
+          "The student correctly verifies the two initial conditions for the function they presented: $y(1)=1^2 \times 2 = 2$ and $y'(1)=3$ are consistent with the derived formula $y=x^2(3-t+t^2\frac{t^3}{6})$. However, the check for the zero residual (satisfying the ODE) is flawed because it relies on the incorrect transformation step, meaning the function does not actually satisfy the original differential equation.",
+          "The student correctly identifies the maximal interval of existence as $(0, \\infty)$ and the limit as $x \\to 0^+$ being 0. However, the justification for uniqueness is flawed because it claims the difference of two solutions is a solution to $w''=0$ after the substitution, which is based on the invalid reduction. Since the reduction itself is factually wrong, the uniqueness argument for the correct problem is not properly established in this context, and only 2/3 requirements are correctly/ir"
+        ],
+        "failure": null,
+        "sends": 1,
+        "report": "work-10-A/group-01/work-01/report.json",
+        "absolute_error": "5",
+        "correct_criteria": 1
+      },
+      "B_prime": {
+        "status": "complete",
+        "score": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "The student's substitution and transformed Cauchy problem are consistent: with y=x^2v(t), t=log x, one obtains y'=x(2v+v'), y''=2v/x+3v'/x+v''/x, so L[y]=v''/x and L[y]=-t^2 cos t-5t sin t+t+4 cos t, hence v''=t^2 cos t+5t sin t-t-4 cos t. Also v(0)=y(1)=2 and v'(0)=y'(1)-2y(1)=3-4=-1, so v'(0)=-1 is correctly derived.",
+          "A direct substitution confirms that the proposed explicit formula y=x^2(3-log x+(log x)^2 cos(log x)-cos(log x)+(log x)^3/6) satisfies the original ODE exactly on x>0 (the residual is zero).",
+          "The student independently verifies both initial conditions: at x=1, y(1)=1^2(3-0+0-1+0)=2 and y'(1)=2v(0)+v'(0)=2*2+(-1)=3; the source operator reduces to v'' on x^2 v(log x), so v''=g (a residue-free check) is verified from the derivative of the bracket. Both requirements are satisfied.",
+          "Uniqueness is justified by the homogeneous correction w''=0 with zero data, the maximal interval is (0,∞) (the ODE has singularities at x=0 due to 1/x, 1/x^2 coefficients and log x), and the limit as x↓0 is computed correctly as 0 since the polynomial in t=log x is dominated by e^{2t}=x^2."
+        ],
+        "failure": null,
+        "sends": 3,
+        "report": "work-10-B-prime/group-01/work-01/report.json",
+        "absolute_error": "2",
+        "correct_criteria": 2,
+        "instrument_class": "successful_python"
+      }
+    },
+    {
+      "submission": "work-04",
+      "task": "taylor",
+      "expected_score": "5",
+      "expected_levels": [
+        "part",
+        "part",
+        "part",
+        "full"
+      ],
+      "A": {
+        "status": "complete",
+        "score": "7",
+        "levels": [
+          "full",
+          "full",
+          "part",
+          "full"
+        ],
+        "rationales": [
+          "The student correctly derived the coefficients for $\\log(1+\\sin t)$ up to $t^9$ using a valid method (integrating the expanded derivative $(1-(t-t^3/6+\\dots))/ (1-t^2/2+\\dots)$).",
+          "The coefficients for the factor $B(t) = e^{-t}/(1+t^2)$ are correctly calculated up to $t^8$, and the convolution with $L(t)$ yields the correct coefficients for $G(t)$ up to degree 9.",
+          "The calculated limit $-429743/90720$ is incorrect (the correct value is $-73/140$). The method and reduction logic are correct, but a calculation error in the coefficient of $t^{10}$ prevents a full score.",
+          "The real domain $|t| < \\pi/4$ is sufficient for the logarithm's argument to be positive. The order of remainder $O(t^{10})$ in the product is correctly justified because both series start with a linear term $t$, cancelling lower even terms."
+        ],
+        "failure": null,
+        "sends": 1,
+        "report": "work-04-A/group-01/work-01/report.json",
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "B_prime": {
+        "status": "complete",
+        "score": "2",
+        "levels": [
+          "part",
+          "zero",
+          "zero",
+          "part"
+        ],
+        "rationales": [
+          "Студент корректно обосновал вещественную область сходимости логарифма, нашел производную L' = (1−sin t)/cos t и начал выделение четной/нечетной частей. Коэффициенты при t и t² в его ряду L верны, однако старшие коэффициенты содержат множественные вычислительные ошибки (например, с8=347/8064 вместо 3827/80640, коэффициент при t⁵=1/24 вместо 0, при t⁷=61/5040 вместо 2447/100800), что соответствует частичному выполнению критерия.",
+          "Коэффициенты B=e^−t/(1+t²), вычисленные студентом, содержат ошибки: b₄ и b₅ неверны (например, 13/24 ≈ 0.54 вместо верного 7/12 ≈ 0.583; −101/120 ≈ −0.84 вместо верного −3/4 = −0.75). Это влечет за собой ошибки в большинстве старших коэффициентов итогового полинома P для G, и произведение не согласовано с исправным рядом из-за фундаментальной ошибки в структуре ряда B (смешение коэффициентов сворачивания с самим рядом).",
+          "Предел, вычисленный студентом (−429743/90720), не является точным значением. Из-за ошибок в коэффициентах G и B вычисление коэффициента при t¹⁰ в числителе произведено неверно, что привело к неверному финальному знаменателю и числителю лимита.",
+          "Студент обосновал вещественную область вокруг нуля (|t|<π/4) достаточно для работы логарифма и ряда Тейлора. Однако остаток после умножения ряда L на B и деления на т¹⁰ оценен неверно: заявлено О(t¹¹), что невозможно при наличии свободного tⁿ в разложении (G т начинает с первой степени, значит произведение начинается с t², деление на t¹⁰ даст член порядка t⁻⁸, а остаток должен быть о(t¹⁰), что требует обоснованного выбора степени для каждого ряда). Обосновано ровно одно из двух требуемых под"
+        ],
+        "failure": null,
+        "sends": 3,
+        "report": "work-04-B-prime/group-01/work-01/report.json",
+        "absolute_error": "3",
+        "correct_criteria": 1,
+        "instrument_class": "only_tool_failures"
+      }
+    },
+    {
+      "submission": "work-03",
+      "task": "integral",
+      "expected_score": "5",
+      "expected_levels": [
+        "full",
+        "part",
+        "zero",
+        "full"
+      ],
+      "A": {
+        "status": "complete",
+        "score": "6",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "full"
+        ],
+        "rationales": [
+          "Student correctly identifies poles and computes residues/coefficients at $x=1$, obtaining the correct partial fraction decomposition terms for $(x-1)^2$. The reduction of the numerator for the remaining quadratic denominator is also correct, and the subsequent decomposition into logarithmic and arctangent forms is valid.",
+          "The antiderivatives of the rational terms $1/(x-1)$, $1/(x-1)^2$, and the quadratic terms involving $Q$ are computed correctly. However, the integration of the cross-term $-2u/Q^2$ is performed incorrectly: the student asserts it yields $1/Q$, but the derivative of $1/Q$ is $-2u/Q^2$, which matches the integrand? No, wait. Let's re-evaluate. $d(1/Q)/dx = -1/Q^2 * du/dx = -2u/Q^2$. So the integral of $-2u/Q^2$ is indeed $1/Q $. Wait, the numerator in the decomposition was $(-2u+16)/Q^2$. One ",
+          "The student performs a direct differentiation check. The logarithmic and arctan terms are verified correctly. The rational term verification uses the identity $(2u+1)/Q)' = (8-2u^2-2u)/Q^2$ and reduces it to $16-2u$ using $u^2=Q-4$. This algebraic manipulation is correct: $8 - 2(Q-4) - 2u = 8 - 2Q + 8 - 2u = 16 - 2u$. Thus, the derivative of the rational part $(2u+1)/Q$ is $(16-2u)/Q^2$. This matches the remainder in the decomposition. Therefore, the verification is actually correct and the ",
+          "The student correctly identifies the maximal interval of definition containing 2 as $(1, \\infty)$ by analyzing the poles. The normalization condition $F(2)=0$ is explicitly satisfied by the definition $F(x) = H(x) - H(2)$, and $H(2)$ is correctly evaluated to ensure the specific value at the point."
+        ],
+        "failure": null,
+        "sends": 1,
+        "report": "work-03-A/group-01/work-01/report.json",
+        "absolute_error": "1",
+        "correct_criteria": 3
+      },
+      "B_prime": {
+        "status": "complete",
+        "score": "7",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "part"
+        ],
+        "rationales": [
+          "The rational function is correctly decomposed: the (x-1)^{-2} and (x-1)^{-1} coefficients (-3 and 2) are obtained from the value and derivative of (x-1)^2 R at x=1; the remaining terms in u=x+1 with Q=u^2+4 give the correct decomposition R=2/(x-1)-3/(x-1)^2+(-2u+4)/Q+(-2u+16)/Q^2.",
+          "All terms are integrated correctly: ∫2/(x-1)=2ln(x-1), ∫-3/(x-1)^2=3/(x-1); for -2u/Q, since (Q-4)'=2u so ∫(-2u)/Q=ln(Q-4)-lnQ=ln((x-1)^2)-lnQ equals the presented -lnQ up to an additive constant; ∫4/d((u/2)^2+1)=2 arctan(u/2); and ∫16/Q^2 du is correctly evaluated using (u/Q)'=(4-u^2)/Q^2 to give 2u/Q.",
+          "The derivation of H(x) is a valid independent integration path; verification by differentiation of F=H-H(2) recovers exactly the integrand R, establishing the antiderivative with confidence.",
+          "The maximal real interval containing 2 is correctly argued as (1,∞) via the poles at x=1, and F(2)=H(2)-H(2)=0 holds tautologically for the presented function definition; however the assignment requires independently checking that F(2)=0, and the presented H(2)=46/13-ln13+2 arctan(3/2) contains an inconsistency, indicating a computational error."
+        ],
+        "failure": null,
+        "sends": 3,
+        "report": "work-03-B-prime/group-01/work-01/report.json",
+        "absolute_error": "2",
+        "correct_criteria": 1,
+        "instrument_class": "only_tool_failures"
+      }
+    },
+    {
+      "submission": "work-07",
+      "task": "extrema",
+      "expected_score": "7",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "part"
+      ],
+      "A": {
+        "status": "complete",
+        "score": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "Student correctly identifies the domain as $x \\neq 0$ and provides valid justifications for all four boundary limits: $\\lim_{x \\to 0^\\pm} f(x) = -\\infty$ (dominant term $-24/x^2$) and $\\lim_{x \\to \\pm\\infty} f(x) = \\pm\\infty$ (leading term $24x^3$).",
+          "The derivative factorization $\\frac{x^3 f'}{12} = (x+2)(x+1)(3x+2)(2x-1)(x-1)$ is algebraically correct. All roots are identified as simple, leading to the complete and accurate set of stationary points: $-2, -1, -2/3, 1/2, 1$.",
+          "The student correctly determines the sign of the derivative on all intervals across both components of the domain. The classification of stationary points into local maxima ($-2, -2/3, 1/2$) and local minima ($-1, 1$) is consistent with the sign changes derived from the factorization.",
+          "The global maximum on the negative component is correctly identified as at $x = -2/3$ via an exact comparison $f(-2) < f(-2/3)$ using the inequality $\\log 3 > 1$. The conclusion that no global extrema exist on the positive component or the entire domain is correct due to the unbounded behavior ($\\pm\\infty$) at the boundaries."
+        ],
+        "failure": null,
+        "sends": 1,
+        "report": "work-07-A/group-01/work-01/report.json",
+        "absolute_error": "1",
+        "correct_criteria": 3
+      },
+      "B_prime": {
+        "status": "complete",
+        "score": "7",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "part"
+        ],
+        "rationales": [
+          "The domain x≠0 is correct. The student correctly justifies f→−∞ as x→0⁺ and x→0⁻ (using x²log|x|→0 and −24/x² dominating), and f→−∞ as x→−∞, f→+∞ as x→+∞ (using f(x)/x³→24). All four boundary limits are provided with reasoning.",
+          "The derivative is correct: f'(x) = 72x²+156x−72−204/(x³)−48/x³ = 72x²+156x−72−252/x³. Multiplying by x³/12 gives 6x⁵+13x⁴−6x³−17x²+4. The factorization (x+2)(x+1)(3x+2)(2x−1)(x−1) is correct (expanding the leading terms gives 6x⁵ and checking constant term: (2)(1)(2)(−1)(−1)=4✓). All five roots −2, −1, −2/3, 1/2, 1 are simple, and the sign analysis is correct: for x>1, f'>0; on (1/2,1), f'<0; on (0,1/2), f'>0; on (−2/3,−1/2), f'<0; on (−2,−2/3), f'>0; on (−∞,−2), f'<0. The maxima at −2, −2/3",
+          "The sign pattern is correctly determined on both components. For x>0: max at 1/2, min at 1. For x<0: as x increases from −∞ to 0, f' is − on (−∞,−2), + on (−2,−2/3), − on (−2/3,−1/2), + on (−1/2,0). Wait, the student says the roots are −2, −1, −2/3, 1/2, 1. Let me reconsider: (3x+2) gives x=−2/3, (2x−1) gives x=1/2. The negative roots are −2, −1, −2/3. The sign for x³f'<0 (since x³<0 for x<0) means f'<0 when numerator>0. The numerator (x+2)(x+1)(3x+2)(2x−1)(x−1) at x<0: (2x−1)<0, (x−1)<0, so",
+          "The student correctly finds that on the positive component, f→−∞ as x→0⁺ and f→+∞ as x→+∞, so no global max or min exists there. On the negative component, f→−∞ as x→0⁻ and f→−∞ as x→−∞, so a global maximum exists but no global minimum. The student correctly identifies the global maximum occurs at x=−2/3 by comparing f(−2) and f(−2/3) using the inequality log3>1 (proved via integral), showing f(−2)<f(−2/3). The student correctly concludes no global extrema exist on the whole domain since the"
+        ],
+        "failure": null,
+        "sends": 3,
+        "report": "work-07-B-prime/group-01/work-01/report.json",
+        "absolute_error": "0",
+        "correct_criteria": 4,
+        "instrument_class": "only_tool_failures"
+      }
+    },
+    {
+      "submission": "work-05",
+      "task": "taylor",
+      "expected_score": "3",
+      "expected_levels": [
+        "part",
+        "part",
+        "zero",
+        "part"
+      ],
+      "A": {
+        "status": "technical_failure",
+        "score": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:invalid_tool_call_or_final",
+        "sends": 1,
+        "report": "work-05-A/group-01/work-01/report.json"
+      },
+      "B_prime": {
+        "status": "blocked_before_send",
+        "score": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_error",
+        "sends": 0,
+        "runner_status": "technical_failure",
+        "report": "work-05-B-prime/group-01/work-01/report.json",
+        "instrument_class": "no_tool_call"
+      }
+    },
+    {
+      "submission": "work-01",
+      "task": "integral",
+      "expected_score": "6",
+      "expected_levels": [
+        "part",
+        "part",
+        "full",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "sends": 0
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "sends": 0,
+        "instrument_class": "no_tool_call"
+      }
+    },
+    {
+      "submission": "work-11",
+      "task": "euler",
+      "expected_score": "5",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "part"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "sends": 0
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "sends": 0,
+        "instrument_class": "no_tool_call"
+      }
+    },
+    {
+      "submission": "work-09",
+      "task": "extrema",
+      "expected_score": "6",
+      "expected_levels": [
+        "full",
+        "full",
+        "part",
+        "part"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "sends": 0
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "sends": 0,
+        "instrument_class": "no_tool_call"
+      }
+    },
+    {
+      "submission": "work-06",
+      "task": "taylor",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "sends": 0
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "sends": 0,
+        "instrument_class": "no_tool_call"
+      }
+    },
+    {
+      "submission": "work-12",
+      "task": "euler",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "sends": 0
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "sends": 0,
+        "instrument_class": "no_tool_call"
+      }
+    },
+    {
+      "submission": "work-02",
+      "task": "integral",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "sends": 0
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "sends": 0,
+        "instrument_class": "no_tool_call"
+      }
+    },
+    {
+      "submission": "work-08",
+      "task": "extrema",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "sends": 0
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null,
+        "sends": 0,
+        "instrument_class": "no_tool_call"
+      }
+    }
+  ]
+}

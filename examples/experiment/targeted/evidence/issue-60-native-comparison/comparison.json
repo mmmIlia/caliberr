@@ -1,0 +1,1311 @@
+{
+  "profiles": {
+    "lite": {
+      "experiment": "5daa998d1fc74a35acc986c8f29f01ee",
+      "id": "sha256:5db6672515da1e8b51e93fbd3251b2a86a8599e0dd151c7c51092dacfdea1807",
+      "commit": "8b164b65e375c52cf04537ece4585f8e00ef9608",
+      "remaining_requests": 42,
+      "remaining_daily_requests": 42,
+      "wall_ms": 136844,
+      "wait_ms": 6357,
+      "stop_reason": "Two consecutive native Gemini transport failures",
+      "remaining": [
+        "work-11-A",
+        "work-09-A",
+        "work-06-A",
+        "work-12-A",
+        "work-02-A",
+        "work-08-A"
+      ],
+      "followup": null
+    },
+    "gemma": {
+      "experiment": "1591511e8155416e91687fd098a79ea3",
+      "id": "sha256:1da00f8544e6e2bfeb1798b27292b445febb6e15faca1a16cd9b4230224a4fe1",
+      "commit": "8b164b65e375c52cf04537ece4585f8e00ef9608",
+      "remaining_requests": 46,
+      "remaining_daily_requests": 46,
+      "wall_ms": 225806,
+      "wait_ms": 0,
+      "stop_reason": "Two consecutive native Gemini transport failures",
+      "remaining": [
+        "work-03-A",
+        "work-07-A",
+        "work-05-A",
+        "work-01-A",
+        "work-11-A",
+        "work-09-A",
+        "work-06-A",
+        "work-12-A",
+        "work-02-A",
+        "work-08-A"
+      ],
+      "followup": null
+    }
+  },
+  "coverage": {
+    "Lite v5": {
+      "technical_failure": 1,
+      "complete": 11
+    },
+    "lite A": {
+      "complete": 4,
+      "technical_failure": 2,
+      "not_sent": 6
+    },
+    "gemma A": {
+      "technical_failure": 2,
+      "not_sent": 10
+    },
+    "lite B-plus": {
+      "not_selected": 12
+    },
+    "gemma B-plus": {
+      "not_selected": 12
+    }
+  },
+  "baseline": {
+    "lite": {
+      "n": 4,
+      "works": [
+        "work-04",
+        "work-10",
+        "work-03",
+        "work-07"
+      ],
+      "lite A": {
+        "mae": "2.25",
+        "vectors": 0,
+        "levels": 8,
+        "criteria": 16,
+        "score_direction": {
+          "over": 4
+        }
+      }
+    },
+    "gemma": {
+      "n": 0,
+      "works": [],
+      "gemma A": {
+        "mae": null,
+        "vectors": 0,
+        "levels": 0,
+        "criteria": 0,
+        "score_direction": {}
+      }
+    }
+  },
+  "paired": {
+    "lite A_vs_gemma A": {
+      "n": 0,
+      "works": [],
+      "lite A": {
+        "mae": null,
+        "vectors": 0,
+        "levels": 0,
+        "criteria": 0,
+        "score_direction": {}
+      },
+      "gemma A": {
+        "mae": null,
+        "vectors": 0,
+        "levels": 0,
+        "criteria": 0,
+        "score_direction": {}
+      },
+      "fixed": [],
+      "harmed": []
+    },
+    "Lite v5_vs_lite A": {
+      "n": 3,
+      "works": [
+        "work-10",
+        "work-03",
+        "work-07"
+      ],
+      "Lite v5": {
+        "mae": "2",
+        "vectors": 0,
+        "levels": 7,
+        "criteria": 12,
+        "score_direction": {
+          "over": 3
+        }
+      },
+      "lite A": {
+        "mae": "2",
+        "vectors": 0,
+        "levels": 7,
+        "criteria": 12,
+        "score_direction": {
+          "over": 3
+        }
+      },
+      "fixed": [],
+      "harmed": []
+    },
+    "lite A_vs_lite B-plus": {
+      "n": 0,
+      "works": [],
+      "lite A": {
+        "mae": null,
+        "vectors": 0,
+        "levels": 0,
+        "criteria": 0,
+        "score_direction": {}
+      },
+      "lite B-plus": {
+        "mae": null,
+        "vectors": 0,
+        "levels": 0,
+        "criteria": 0,
+        "score_direction": {}
+      },
+      "fixed": [],
+      "harmed": []
+    },
+    "gemma A_vs_gemma B-plus": {
+      "n": 0,
+      "works": [],
+      "gemma A": {
+        "mae": null,
+        "vectors": 0,
+        "levels": 0,
+        "criteria": 0,
+        "score_direction": {}
+      },
+      "gemma B-plus": {
+        "mae": null,
+        "vectors": 0,
+        "levels": 0,
+        "criteria": 0,
+        "score_direction": {}
+      },
+      "fixed": [],
+      "harmed": []
+    }
+  },
+  "comparison": [
+    {
+      "work": "work-04",
+      "task": "taylor",
+      "expected_score": "5",
+      "expected_levels": [
+        "part",
+        "part",
+        "part",
+        "full"
+      ],
+      "Lite v5": {
+        "source": "supplement",
+        "status": "technical_failure",
+        "report": "work-04-A/group-01/work-01/report.json",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_timeout"
+      },
+      "lite A": {
+        "status": "complete",
+        "report": "work-04-A/group-01/work-01/report.json",
+        "failure": null,
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "The student correctly justifies the domain for the logarithm, obtains the secant coefficients up to order 8, integrates the derivative correctly, and gets the series expansion of \\(\\log(1+\\sin t)\\) up to degree 9.",
+          "The student successfully computes the series for \\(e^{-t}/(1+t^2)\\) and carries out the Cauchy product to find the coefficients of \\(G(t)\\) up to degree 9.",
+          "The student properly identifies the cancellation of even-power terms corresponding to the provided constants, evaluates the coefficient of \\(t^{10}\\) in the product \\(G(t)G(-t)\\), and computes the correct limit.",
+          "The student explicitly mentions the real neighborhood around zero \\(|t|<\\pi/4\\) where the logarithm is defined and correctly establishes the order of the remainder \\(O(t^{10})\\) (and \\(O(t^{11})\\) for the product)."
+        ],
+        "criteria": [
+          "log-series",
+          "product",
+          "limit",
+          "remainder"
+        ],
+        "report_hash": "sha256:3a115395131f6016451c9eb6bab8056be1a527f11c26472cd3dc42f2d72bd3ba",
+        "absolute_error": "3",
+        "signed_error": "3",
+        "correct_criteria": 1
+      },
+      "lite B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "gemma A": {
+        "status": "technical_failure",
+        "report": "work-04-A/group-01/work-01/report.json",
+        "failure": "grading:provider_error",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "criteria": [
+          "log-series",
+          "product",
+          "limit",
+          "remainder"
+        ],
+        "report_hash": "sha256:6ed88fd874b4e87e9916dfc135f32c7c52855697d53d74b14848d395187ab09d"
+      },
+      "gemma B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      }
+    },
+    {
+      "work": "work-10",
+      "task": "euler",
+      "expected_score": "6",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "Lite v5": {
+        "source": "first_pass",
+        "report": "work-10-A/group-01/work-01/report.json",
+        "report_hash": "sha256:526ec938e6658535f3f3fd28e9522d5b1dc198e372d84fd93e39286af79b5995",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly performs the substitution t = \\log x and y = x^2 v(t), transforming the Euler equation and properly determining the transformed initial conditions for v(0) and v'(0).",
+          "The explicit formula for the solution is correctly computed by double integration, and the steps/integrals are properly justified and evaluated.",
+          "The student independently verifies the zero residual of the differential equation via v''(t) and checks both initial conditions for y(1) and y'(1).",
+          "Uniqueness, the maximal interval (0, \\infty), and the limit as x \\rightarrow 0+ are all correctly justified."
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "lite A": {
+        "status": "complete",
+        "report": "work-10-A/group-01/work-01/report.json",
+        "failure": null,
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "The student correctly uses the substitution t = log x and y = x^2 v(t), transforming the Cauchy problem into an equation and initial conditions for v(t).",
+          "The student correctly integrates the right-hand side using proper methods and obtains the explicit formula for the solution.",
+          "The student checks the residual via differentiation and verifies both initial conditions correctly.",
+          "The student properly justifies uniqueness, determines the maximal interval (0, infinity), and computes the limit of the solution as x -> 0+."
+        ],
+        "criteria": [
+          "reduction",
+          "formula",
+          "checks",
+          "scope"
+        ],
+        "report_hash": "sha256:5a636a0a82b297061084d333cadefe80afdaac9118f7d490dfdf6afae3d9ed4b",
+        "absolute_error": "2",
+        "signed_error": "2",
+        "correct_criteria": 2
+      },
+      "lite B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "gemma A": {
+        "status": "technical_failure",
+        "report": "work-10-A/group-01/work-01/report.json",
+        "failure": "grading:provider_timeout",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "criteria": [
+          "reduction",
+          "formula",
+          "checks",
+          "scope"
+        ],
+        "report_hash": "sha256:10af15210515a67722f04e105f3c4145eb82a94ce46a718896292808b48a258d"
+      },
+      "gemma B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      }
+    },
+    {
+      "work": "work-03",
+      "task": "integral",
+      "expected_score": "5",
+      "expected_levels": [
+        "full",
+        "part",
+        "zero",
+        "full"
+      ],
+      "Lite v5": {
+        "source": "first_pass",
+        "report": "work-03-A/group-01/work-01/report.json",
+        "report_hash": "sha256:fd654b8c70a44a4a7c2db00698516c541c260580fabec284f3f19b5c57e630eb",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student performs partial fraction expansion using substitution and correctly finds all coefficients, achieving the correct partial fraction decomposition of the integrand.",
+          "The student integrates all terms of the partial fraction expansion correctly, including the terms with linear and quadratic factors.",
+          "The student presents the final function and verifies explicitly that its derivative equals the integrand R(x).",
+          "The student justifies the maximum interval containing 2 and correctly constructs F(x) such that F(2)=0 using H(x)-H(2)."
+        ],
+        "absolute_error": "3",
+        "correct_criteria": 2
+      },
+      "lite A": {
+        "status": "complete",
+        "report": "work-03-A/group-01/work-01/report.json",
+        "failure": null,
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "The student correctly found the partial fraction expansion terms and coefficients.",
+          "The student correctly integrated all terms of the partial fraction expansion.",
+          "The student presented the final function and performed a correct derivative verification showing F'=R.",
+          "The student correctly identified the maximum interval containing 2 and enforced F(2)=0."
+        ],
+        "criteria": [
+          "transform",
+          "primitive",
+          "verify",
+          "normalize"
+        ],
+        "report_hash": "sha256:203818fbd87a948780244af1adda5268d886bdebef4f27ed61bd017babf21703",
+        "absolute_error": "3",
+        "signed_error": "3",
+        "correct_criteria": 2
+      },
+      "lite B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "gemma A": {
+        "status": "not_sent",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "gemma B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      }
+    },
+    {
+      "work": "work-07",
+      "task": "extrema",
+      "expected_score": "7",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "part"
+      ],
+      "Lite v5": {
+        "source": "supplement",
+        "report": "work-07-A/group-01/work-01/report.json",
+        "report_hash": "sha256:b7a71d148e17358cc6ead0c99cdf38cab9c440af25ed15a03409b16e1625a4f0",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly found the domain as x != 0 and evaluated all four boundary limits with appropriate justifications.",
+          "The student found the correct derivative, successfully factored it into the complete set of five stationary points (-2, -1, -2/3, 1/2, 1), and fully justified the factorization.",
+          "The student correctly analyzed the sign of the derivative across all intervals on both components and accurately classified all stationary points as local extrema.",
+          "The student correctly determined the existence and values of global extrema on the components and the whole domain, including a rigorous comparison of the two competing negative local maxima without approximations."
+        ],
+        "absolute_error": "1",
+        "correct_criteria": 3
+      },
+      "lite A": {
+        "status": "complete",
+        "report": "work-07-A/group-01/work-01/report.json",
+        "failure": null,
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "Студент верно нашёл область определения x != 0 и все четыре бесконечных предела с достаточными пояснениями поведения вблизи нуля и на бесконечности.",
+          "Производная найдена правильно, приведено разложение на множители и получен полный набор всех пяти стационарных точек.",
+          "Знаки производной исследованы на обеих компонентах области, все стационарные точки корректно классифицированы по их знакам на типы минимумов и максимумов.",
+          "Глобальные экстремумы на компонентах и всей области определены правильно, а также приведено точное безошибочное сравнение двух отрицательных локальных максимумов через интегральную оценку логарифма."
+        ],
+        "criteria": [
+          "domain",
+          "stationary",
+          "local",
+          "global"
+        ],
+        "report_hash": "sha256:45776a2fdf3ddf9720c8d91bb5bc2f2f220a2c80fadda45dd8403a24ef2bf06f",
+        "absolute_error": "1",
+        "signed_error": "1",
+        "correct_criteria": 3
+      },
+      "lite B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "gemma A": {
+        "status": "not_sent",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "gemma B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      }
+    },
+    {
+      "work": "work-05",
+      "task": "taylor",
+      "expected_score": "3",
+      "expected_levels": [
+        "part",
+        "part",
+        "zero",
+        "part"
+      ],
+      "Lite v5": {
+        "source": "first_pass",
+        "report": "work-05-A/group-01/work-01/report.json",
+        "report_hash": "sha256:2fcadc06130b93caa3d83ba1220fd4c1f0903cabb7a8ded2ee942ed9a22bec14",
+        "total": "5",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "part"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly justifies the real domain around zero and obtains the series expansion of the logarithm of 1 + sin t up to degree 9 with correct coefficients.",
+          "The student attempts the expansion of the exponential and denominator factors and their convolution, but contains errors in the higher-order coefficients of G.",
+          "The student correctly sets up the limit using even powers and the cancellation of odd terms, but due to errors in the intermediate coefficients, the final limit value is incorrect.",
+          "The student addresses the real domain around zero, but the discussion and control of the remainder and its propagation through the product and division by t^10 are incomplete."
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "lite A": {
+        "status": "technical_failure",
+        "report": "work-05-A/group-01/work-01/report.json",
+        "failure": "grading:provider_timeout",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "criteria": [
+          "log-series",
+          "product",
+          "limit",
+          "remainder"
+        ],
+        "report_hash": "sha256:e28a6d199e0907922eb28056bf678d0763531f591a3077a81bdb99a5b071d533"
+      },
+      "lite B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "gemma A": {
+        "status": "not_sent",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "gemma B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      }
+    },
+    {
+      "work": "work-01",
+      "task": "integral",
+      "expected_score": "6",
+      "expected_levels": [
+        "part",
+        "part",
+        "full",
+        "full"
+      ],
+      "Lite v5": {
+        "source": "first_pass",
+        "report": "work-01-A/group-01/work-01/report.json",
+        "report_hash": "sha256:831a2726808d5260d92d7820db098eb50a697446e3b1b319c4068b412fabd14a",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly performs the partial fraction decomposition of the rational function into terms with (x-1), (x-1)^2, and quadratic factors with correct coefficients.",
+          "The student successfully integrates all terms of the decomposition, obtaining the correct antiderivative function.",
+          "The student provides a clear derivative check showing that F'=R matches the original integrand.",
+          "The student identifies the correct maximal interval containing 2 (x > 1) and includes a constant term ensuring F(2) = 0."
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "lite A": {
+        "status": "technical_failure",
+        "report": "work-01-A/group-01/work-01/report.json",
+        "failure": "grading:provider_error",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "criteria": [
+          "transform",
+          "primitive",
+          "verify",
+          "normalize"
+        ],
+        "report_hash": "sha256:9d1ad5d111dafd32f25117fdf8fbd3d2a8d37f6333e984ff12494c95cefcc0bf"
+      },
+      "lite B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "gemma A": {
+        "status": "not_sent",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "gemma B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      }
+    },
+    {
+      "work": "work-11",
+      "task": "euler",
+      "expected_score": "5",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "part"
+      ],
+      "Lite v5": {
+        "source": "first_pass",
+        "report": "work-11-A/group-01/work-01/report.json",
+        "report_hash": "sha256:2c7c3f881289a7e02a117c5fcd8cdf40215b890d7276f62bcd569b1ebf86a603",
+        "total": "5",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "part"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The substitution t=log x and y=x^2 v(t) is correctly applied, yielding the transformed equation and correct initial conditions for v(0) and v'(0).",
+          "The integration method and steps are stated, but there is an error in the resulting formula as acknowledged by the student's own residual check.",
+          "The initial conditions are checked, but the residual check reveals a mismatch with the right-hand side.",
+          "Uniqueness and the limit as x->0+ are discussed correctly, but the maximum interval claim to the entire real line is incorrect since the equation has a singular point at x=0."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "lite A": {
+        "status": "not_sent",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "lite B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "gemma A": {
+        "status": "not_sent",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "gemma B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      }
+    },
+    {
+      "work": "work-09",
+      "task": "extrema",
+      "expected_score": "6",
+      "expected_levels": [
+        "full",
+        "full",
+        "part",
+        "part"
+      ],
+      "Lite v5": {
+        "source": "first_pass",
+        "report": "work-09-A/group-01/work-01/report.json",
+        "report_hash": "sha256:c8956dfebb58163296559c41b95c293056debfe1f69c192cf1517a15c4b0b04a",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly finds the domain as x \\neq 0 and computes all four boundary limits (at infinity and at zero from both sides) with sound reasoning.",
+          "The derivative is correctly calculated, and the complete set of five stationary points (-2, -1, -2/3, 1/2, 1) is found and justified by expanding the numerator product.",
+          "The student determines the signs of the derivative across the intervals on both components, correctly identifying all monotony intervals and classifying all stationary points by their types.",
+          "The global extrema on the components and the entire domain are correctly identified, noting that neither component nor the whole domain has a global minimum or global maximum except for local extrema that are not global due to infinite limits."
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "lite A": {
+        "status": "not_sent",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "lite B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "gemma A": {
+        "status": "not_sent",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "gemma B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      }
+    },
+    {
+      "work": "work-06",
+      "task": "taylor",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "Lite v5": {
+        "source": "first_pass",
+        "report": "work-06-A/group-01/work-01/report.json",
+        "report_hash": "sha256:1011d5608cb597a4fae2d4085e14122bd94747a5d637cc9e1dc0b40af3148063",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly justifies the domain where $1+\\sin t > 0$, uses differential methods (secant and tangent series) to find the Taylor series of $\\log(1+\\sin t)$ up to degree 9 with correct coefficients.",
+          "The student correctly finds the coefficients of $B(t) = e^{-t}/(1+t^2)$ up to degree 8 via the recurrence relation, and correctly computes the convolution coefficients for $G(t)$ up to degree 9.",
+          "The student uses the even and odd parts of $P(t)$, forms the product $E^2 - O^2$, identifies the cancellation of terms up to $t^8$ matching the given polynomial, and extracts the exact coefficient at $t^{10}$ to find the limit.",
+          "The student justifies the real neighborhood around zero ($|t| < \\pi/4$), and correctly accounts for the remainder and the order of terms after multiplication and division by $t^{10}$."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "lite A": {
+        "status": "not_sent",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "lite B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "gemma A": {
+        "status": "not_sent",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "gemma B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      }
+    },
+    {
+      "work": "work-12",
+      "task": "euler",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "Lite v5": {
+        "source": "first_pass",
+        "report": "work-12-A/group-01/work-01/report.json",
+        "report_hash": "sha256:27329f3856d64def65b0e1eccb66eeb1bea9d23432673c348c22537497275e49",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly uses the substitution t = log x and y = x^2 v(t), transforming the Euler equation into a constant-coefficient second-order equation for v(t) and correctly deriving the initial conditions for v(0).",
+          "The student correctly integrates the right-hand side and obtains the explicit formula for the solution of the Cauchy problem, properly determining the integration constants.",
+          "The student directly checks that the formula satisfies the differential equation (zero residual) and satisfies both initial conditions at x = 1.",
+          "The student adequately justifies uniqueness, determines the maximal interval (0, \\infty) due to the logarithmic transformation and coefficients, and evaluates the limit as x -> 0+."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "lite A": {
+        "status": "not_sent",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "lite B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "gemma A": {
+        "status": "not_sent",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "gemma B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      }
+    },
+    {
+      "work": "work-02",
+      "task": "integral",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "Lite v5": {
+        "source": "first_pass",
+        "report": "work-02-A/group-01/work-01/report.json",
+        "report_hash": "sha256:70af7e7b0acbe7b869b6259632292eb58ebd5a6e01213b9fb184f2b50d9bf7b2",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student performs partial fraction expansion and structural reduction correctly, finding all coefficients and verifying the identity of the integrand.",
+          "The student integrates the components correctly using decomposition and algebraic/differential matching, yielding a valid antiderivative expression.",
+          "The student presents the final function and explicitly verifies its derivative, showing that F'=R.",
+          "The student identifies the maximal interval containing 2 as (1, inf) and explicitly incorporates F(2)=0."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "lite A": {
+        "status": "not_sent",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "lite B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "gemma A": {
+        "status": "not_sent",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "gemma B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      }
+    },
+    {
+      "work": "work-08",
+      "task": "extrema",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "Lite v5": {
+        "source": "supplement",
+        "report": "work-08-A/group-01/work-01/report.json",
+        "report_hash": "sha256:7429245379e93f52f4379fa2b8a1f30deaf383c13ecb9c3355dd1dd3511419e3",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The domain (-\\infty, 0) \\cup (0, \\infty) is correctly identified, and all four boundary limits at 0 and \\pm\\infty are properly found and justified.",
+          "The derivative is correctly found, the factorization or expansion is justified, and the full set of stationary points is found without errors.",
+          "The intervals of monotonicity and the signs of the derivative are correctly determined on both components, and all stationary points are classified by their signs.",
+          "Global extrema on the components and the whole domain are correctly determined, including the rigorous comparison of the two negative local maxima without approximations."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "lite A": {
+        "status": "not_sent",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "lite B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "gemma A": {
+        "status": "not_sent",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "gemma B-plus": {
+        "status": "not_selected",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      }
+    }
+  ],
+  "budget": {
+    "lite A": {
+      "sends": 6,
+      "transport_ms": 130325,
+      "http": {
+        "ok": 4,
+        "timeout_unknown": 1,
+        "http_503": 1
+      },
+      "requested": 49152,
+      "usage": {
+        "promptTokenCount": {
+          "known": 4,
+          "sum": 8733
+        },
+        "cachedContentTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "candidatesTokenCount": {
+          "known": 4,
+          "sum": 1150
+        },
+        "thoughtsTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "totalTokenCount": {
+          "known": 4,
+          "sum": 9883
+        }
+      }
+    },
+    "lite B-plus": {
+      "sends": 0,
+      "transport_ms": 0,
+      "http": {},
+      "requested": 0,
+      "usage": {
+        "promptTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "cachedContentTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "candidatesTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "thoughtsTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "totalTokenCount": {
+          "known": 0,
+          "sum": 0
+        }
+      }
+    },
+    "gemma A": {
+      "sends": 2,
+      "transport_ms": 225757,
+      "http": {
+        "http_503": 1,
+        "timeout_unknown": 1
+      },
+      "requested": 16384,
+      "usage": {
+        "promptTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "cachedContentTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "candidatesTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "thoughtsTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "totalTokenCount": {
+          "known": 0,
+          "sum": 0
+        }
+      }
+    },
+    "gemma B-plus": {
+      "sends": 0,
+      "transport_ms": 0,
+      "http": {},
+      "requested": 0,
+      "usage": {
+        "promptTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "cachedContentTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "candidatesTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "thoughtsTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "totalTokenCount": {
+          "known": 0,
+          "sum": 0
+        }
+      }
+    },
+    "combined": {
+      "sends": 8,
+      "transport_ms": 356082,
+      "http": {
+        "ok": 4,
+        "timeout_unknown": 2,
+        "http_503": 2
+      },
+      "requested": 65536,
+      "usage": {
+        "promptTokenCount": {
+          "known": 4,
+          "sum": 8733
+        },
+        "cachedContentTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "candidatesTokenCount": {
+          "known": 4,
+          "sum": 1150
+        },
+        "thoughtsTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "totalTokenCount": {
+          "known": 4,
+          "sum": 9883
+        }
+      }
+    }
+  },
+  "tool_events": {
+    "lite": [],
+    "gemma": []
+  },
+  "max_window": {
+    "lite": [
+      5,
+      19280
+    ],
+    "gemma": [
+      1,
+      10276
+    ]
+  }
+}

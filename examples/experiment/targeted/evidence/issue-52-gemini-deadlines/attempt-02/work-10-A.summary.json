@@ -1,0 +1,63 @@
+{
+  "plan_id": "sha256:518dcc259fc413484657a20a397f753c38473f8724152085d817bd330bd08236",
+  "rows": [
+    {
+      "task": "euler",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "status": "technical_failure",
+      "expected_total": "6",
+      "submission": "work-10",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_error",
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:518dcc259fc413484657a20a397f753c38473f8724152085d817bd330bd08236",
+    "wall_ms": 138824,
+    "finished_unix": 1797968868,
+    "attempts": [
+      {
+        "route": "work-10-A",
+        "round": 1,
+        "send": 1,
+        "wire_hash": "sha256:3e17138137c591d0d096c92112ec41764afaed1b1f6e550fc08b252e1d2da98a",
+        "status": "http_None",
+        "sent_unix_ms": 1797968728714,
+        "requested": 8192,
+        "input_accounted": 9731,
+        "wait_ms": 0,
+        "transport_ms": 138815
+      }
+    ],
+    "wait_ms": 0,
+    "stop_reason": null,
+    "remaining_requests": 56,
+    "remaining_daily_requests": 496,
+    "logical_rounds": 2
+  }
+}

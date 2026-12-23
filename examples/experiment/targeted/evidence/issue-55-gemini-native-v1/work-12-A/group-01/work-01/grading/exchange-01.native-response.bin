@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"decisions\": [\n    {\n      \"criterion_id\": \"reduction\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student correctly uses the substitution t = log x and y = x^2 v(t), transforming the Euler equation into a constant-coefficient second-order equation for v(t) and correctly deriving the initial conditions for v(0).\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"formula\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student correctly integrates the right-hand side and obtains the explicit formula for the solution of the Cauchy problem, properly determining the integration constants.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"checks\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student directly checks that the formula satisfies the differential equation (zero residual) and satisfies both initial conditions at x = 1.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"scope\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student adequately justifies uniqueness, determines the maximal interval (0, \\\\infty) due to the logarithmic transformation and coefficients, and evaluates the limit as x -\u003e 0+.\",\n      \"unresolved_reason\": null\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3tn6yVL3IF3jGKQiTtPuMhalT3CktupN35VIto97ck8Dg7R4JSDIJyAt+HTqTdRFu9smcYSlkWAL2Vf/QjnbIg/j1v6M8GqrlJiilFzZ8KvNuqIC3D/GlwuR8dDx38j+jgGe4MmKJOJaQ5bCNLgip0LZnQAkPr/+bbh4xkFNH52JkmX2EY1WS1p697eQaU7rqJA7QnQIA5kyYeas0g="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 2104,
+    "candidatesTokenCount": 321,
+    "totalTokenCount": 2425,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2104
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "sgIra4GxOezU7M8PyfukyQo"
+}

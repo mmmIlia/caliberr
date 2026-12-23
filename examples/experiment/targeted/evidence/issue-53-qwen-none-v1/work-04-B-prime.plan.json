@@ -1,0 +1,84 @@
+{
+  "commit": "3ebe4f21acace583e228ee069f16b7fd153d8e2a",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:93728dcab21ee6bc66fc2e0f488d49ec6dc1a15b267be419fb64228443052a1e"
+  },
+  "manifest_hash": "sha256:5b20754ef00f357d4146cebaced378ff559b4d35165d9818e74d4adf241e300e",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "qwen/qwen3.8-27b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-4",
+  "max_calls": 3,
+  "max_requested_output_tokens": 3000,
+  "daily": {
+    "remaining_requests": 74,
+    "remaining_tokens": 64622
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000,
+    "otpm": 1000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "taylor": {
+      "submission": "work-04",
+      "kind": "В обращении косинуса потерян один смешанный член при восьмой степени. Последующие вычисления согласованы с этим коэффициентом.",
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "request_hash": "sha256:05d3cb917800038cd515087dca20c9638147ddfbf3a371ddff2cd9b29d6b8530",
+      "payload_hash": "sha256:2c233ff10468e9985c6c8a978a63cd5ff0b4d0ae9c6659102be736dba73a1b32",
+      "payload_bytes": 11286,
+      "max_completion_tokens": 1000,
+      "daily_reservation": 5036,
+      "wire_hash": "sha256:71bd7f19d2b71d5d5cd8bad9eac7ecabeda1191cf2fd83573b2d9533f912295b",
+      "estimated_input_tokens": 4036,
+      "prompt_hash": "sha256:ca426f05f56474c76472b9906fa589928af190c866b4268707decdfea212dbc8",
+      "rubric_hash": "sha256:f25ac7db1f9199fcaa05efeb2694c2373c0759d2b815659efd5127ffa47a0691",
+      "submission_hash": "sha256:5cd6e5cb16919ba644869faf8021375642702dd5d38730c68f40d027202320f5",
+      "first_wire_admitted": true,
+      "strategy": "B-prime"
+    }
+  },
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": true,
+    "model": "qwen/qwen3.8-27b",
+    "effort": "none",
+    "tasks": [
+      "taylor"
+    ],
+    "cap": 3000,
+    "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+    "stress_work": "work-04",
+    "qwen_content": {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+      "effort": "none",
+      "reasoning_format": "hidden",
+      "transport": "curl",
+      "rpm": 10,
+      "rpd": 100,
+      "tpm": 8000,
+      "tpd": 200000,
+      "spacing_seconds": 61,
+      "output_per_round": 1000,
+      "max_rounds": 48,
+      "max_sends": 60,
+      "pilot_rounds": 8,
+      "pilot_sends": 10,
+      "otpm": 1000
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:6bdac95c22ddba90642aa85b54f6cf73b8799c30bc27b0c2fda06f0f7ed21763"
+}

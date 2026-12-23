@@ -1,0 +1,1555 @@
+{
+  "id": "sha256:b4e453fc522d7908e07f11b58a842239da777e68b153be964267c43342ea8f8b",
+  "first_pass_id": "sha256:9dc75ade58c73ff54787e13bfa998c66a1da04f7087ea5a848944f592661cd50",
+  "first_pass_pair_metrics": {
+    "A": {
+      "paired_n": 7,
+      "exact_vectors": 3,
+      "exact_criteria": 20,
+      "criteria": 28,
+      "absolute_error_sum": "9",
+      "mae": "1.285714285714285714285714286"
+    },
+    "B_prime": {
+      "paired_n": 7,
+      "exact_vectors": 3,
+      "exact_criteria": 21,
+      "criteria": 28,
+      "absolute_error_sum": "7",
+      "mae": "1"
+    }
+  },
+  "coverage": {
+    "A": {
+      "complete": 11,
+      "technical_failure": 1
+    },
+    "B-prime": {
+      "complete": 11,
+      "technical_failure": 1
+    },
+    "B-session": {
+      "complete": 1,
+      "technical_failure": 3,
+      "not_sent": 8
+    }
+  },
+  "pairs": {
+    "A_vs_B-prime": {
+      "n": 10,
+      "works": [
+        "work-10",
+        "work-03",
+        "work-07",
+        "work-05",
+        "work-01",
+        "work-11",
+        "work-09",
+        "work-12",
+        "work-02",
+        "work-08"
+      ],
+      "A": {
+        "mae": "1.2",
+        "vectors": 4,
+        "levels": 29,
+        "criteria": 40
+      },
+      "B-prime": {
+        "mae": "1",
+        "vectors": 4,
+        "levels": 30,
+        "criteria": 40
+      },
+      "fixed": 1,
+      "harmed": 0
+    },
+    "A_vs_B-session": {
+      "n": 1,
+      "works": [
+        "work-10"
+      ],
+      "A": {
+        "mae": "2",
+        "vectors": 0,
+        "levels": 2,
+        "criteria": 4
+      },
+      "B-session": {
+        "mae": "2",
+        "vectors": 0,
+        "levels": 2,
+        "criteria": 4
+      },
+      "fixed": 0,
+      "harmed": 0
+    },
+    "B-prime_vs_B-session": {
+      "n": 1,
+      "works": [
+        "work-10"
+      ],
+      "B-prime": {
+        "mae": "2",
+        "vectors": 0,
+        "levels": 2,
+        "criteria": 4
+      },
+      "B-session": {
+        "mae": "2",
+        "vectors": 0,
+        "levels": 2,
+        "criteria": 4
+      },
+      "fixed": 0,
+      "harmed": 0
+    }
+  },
+  "tools": {
+    "first_pass": {
+      "events": [
+        {
+          "route": "work-01-B-prime",
+          "ordinal": 1,
+          "path": "work-01-B-prime/group-01/work-01/grading/tool-01.json",
+          "arguments": "{\"code\":\"import sympy as sp\\n\\nx = sp.Symbol('x', real=True)\\nR = (5*x**4 + 2*x**3 + 8*x**2 - 106*x - 101) / ((x-1)**2 * (x**2 + 2*x + 5)**2)\\nu = x + 1\\nQ = x**2 + 2*x + 5\\n\\n# Let's check the student's partial fraction decomposition:\\n# R = 2/(x-1) - 3/(x-1)^2 + (-2u+4)/Q + (2u+16)/Q^2\\n# Wait, let's verify if student's expression matches R.\\ndecomp = 2/(x-1) - 3/(x-1)**2 + (-2*u+4)/Q + (2*u+16)/Q**2\\ndiff = sp.simplify(R - decomp)\\nprint(\\\"Decomposition diff:\\\", diff)\\n\\n# Let's check the student's claimed primitive F:\\n# F = 3/(x-1) + (2u+1)/Q + 2*log(x-1) - log(Q) + 3*arctan(u/2) + constant\\n# Wait, let's check F' vs R:\\nF_expr = 3/(x-1) + (2*u+1)/Q + 2*sp.ln(x-1) - sp.ln(Q) + 3*sp.atan(u/2)\\nF_prime = sp.simplify(sp.diff(F_expr, x))\\nprint(\\\"F_prime - R:\\\", sp.simplify(F_prime - R))\\n\\n# Let's check F(2) value:\\n# F_expr at x=2\\nval2 = F_expr.subs(x, 2)\\nprint(\\\"F_expr at 2:\\\", val2)\\n# Student includes a constant: -46/13 + log(13) - 3*atan(3/2)\\n# Let's see what val2 is numerically or symbolically:\\nprint(\\\"val2 numeric:\\\", val2.evalf())\\n\"}",
+          "call_id": "native-1-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 832,
+            "exit_code": 0,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "ok",
+            "stderr": "",
+            "stdout": "Decomposition diff: 4*(-x - 1)/(x**4 + 4*x**3 + 14*x**2 + 20*x + 25)\nF_prime - R: 0\nF_expr at 2: -log(13) + 3*atan(3/2) + 46/13\nval2 numeric: 3.92189335074199\n"
+          }
+        },
+        {
+          "route": "work-01-B-prime",
+          "ordinal": 2,
+          "path": "work-01-B-prime/group-01/work-01/grading/tool-02.json",
+          "arguments": "{\"code\":\"# Let's re-verify student's decomposition terms:\\n# Student says: R = 2/(x-1) - 3/(x-1)^2 + (-2u+4)/Q + (2u+16)/Q^2\\n# But diff was non-zero. Let's check what the student actually wrote or if there's a typo in my transcription of student's formula.\\n# Student text:\\n# R=\\\\frac2{x-1}-\\\\frac3{(x-1)^2}+\\\\frac{-2u+4}{Q}+\\\\frac{2u+16}{Q^2}.\\n# Wait, let's check what the actual correct partial fraction decomposition is:\\n# R = A/(x-1) + B/(x-1)^2 + (Cx+D)/Q + (Ex+F)/Q^2\\nres = sp.apart(R, x)\\nprint(\\\"Apart:\\\", res)\\n\"}",
+          "call_id": "native-2-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 322,
+            "exit_code": 12,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "execution_error",
+            "stderr": "Traceback (most recent call last):\n  File \"/runner.py\", line 30, in <module>\n    exec(statements, namespace)\n  File \"<model-python>\", line 8, in <module>\nNameError: name 'sp' is not defined\n",
+            "stdout": ""
+          }
+        },
+        {
+          "route": "work-02-B-prime",
+          "ordinal": 1,
+          "path": "work-02-B-prime/group-01/work-01/grading/tool-01.json",
+          "arguments": "{\"code\":\"import sympy as sp\\nx = sp.Symbol('x', real=True)\\nR = (5*x**4 + 2*x**3 + 8*x**2 - 106*x - 101) / ((x - 1)**2 * (x**2 + 2*x + 5)**2)\\nu = x + 1\\n# Student's function H(x)\\n# H(x) = 3/(x-1) + (2u+1)/(u^2+4) + log((x-1)^2 / (u^2+4)) + 3*arctan(u/2)\\n# Wait, let's check the student's expression for F or H.\\n# Student writes: H(x) = \\\\frac{3}{x-1}+\\\\frac{2u+1}{u^2+4}+\\\\log\\\\frac{(x-1)^2}{u^2+4}+3\\\\arctan(u/2)\\n# Let's define H in sympy and differentiate.\\nH = 3/(x-1) + (2*u+1)/(u**2+4) + sp.log((x-1)**2 / (u**2+4)) + 3*sp.atan(u/2)\\ndH = sp.diff(H, x)\\nprint(\\\"Simplified diff(H) - R:\\\", sp.simplify(dH - R))\\n\"}",
+          "call_id": "native-1-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 599,
+            "exit_code": 0,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "ok",
+            "stderr": "",
+            "stdout": "Simplified diff(H) - R: 0\n"
+          }
+        },
+        {
+          "route": "work-02-B-prime",
+          "ordinal": 2,
+          "path": "work-02-B-prime/group-01/work-01/grading/tool-02.json",
+          "arguments": "{\"code\":\"# Let's check H(2) and F(2)\\nH2 = H.subs(x, 2)\\nprint(\\\"H(2):\\\", H2)\\n\"}",
+          "call_id": "native-2-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 316,
+            "exit_code": 12,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "execution_error",
+            "stderr": "Traceback (most recent call last):\n  File \"/runner.py\", line 30, in <module>\n    exec(statements, namespace)\n  File \"<model-python>\", line 2, in <module>\nNameError: name 'H' is not defined\n",
+            "stdout": ""
+          }
+        },
+        {
+          "route": "work-03-B-prime",
+          "ordinal": 1,
+          "path": "work-03-B-prime/group-01/work-01/grading/tool-01.json",
+          "arguments": "{\"code\":\"import sympy as sp\\nx = sp.Symbol('x')\\nR = (5*x**4 + 2*x**3 + 8*x**2 - 106*x - 101) / ((x-1)**2 * (x**2 + 2*x + 5)**2)\\nprint(\\\"R factored or fraction check:\\\")\\n# Let's check the partial fraction decomposition provided by the student:\\nu = x + 1\\nQ = u**2 + 4\\n# student's decomposition:\\n# R = 2/(x-1) - 3/(x-1)**2 + (-2u+4)/Q + (-2u+16)/Q**2\\ndecomp = 2/(x-1) - 3/(x-1)**2 + (-2*u+4)/Q + (-2*u+16)/Q**2\\ndiff = sp.simplify(R - decomp)\\nprint(\\\"Diff between R and student's decomp:\\\", diff)\\n\\n# Let's check integration: student's antiderivative H\\n# H = 3/(x-1) + (2u+1)/Q + 2*ln(x-1) - ln(Q) + 2*atan(u/2)\\nH = 3/(x-1) + (2*u+1)/Q + 2*sp.ln(x-1) - sp.ln(Q) + 2*sp.atan(u/2)\\ndH = sp.simplify(sp.diff(H, x))\\nprint(\\\"Derivative of H minus R:\\\", sp.simplify(dH - R))\\n\"}",
+          "call_id": "native-1-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 777,
+            "exit_code": 0,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "ok",
+            "stderr": "",
+            "stdout": "R factored or fraction check:\nDiff between R and student's decomp: 0\nDerivative of H minus R: -2/(x**2 + 2*x + 5)\n"
+          }
+        },
+        {
+          "route": "work-03-B-prime",
+          "ordinal": 2,
+          "path": "work-03-B-prime/group-01/work-01/grading/tool-02.json",
+          "arguments": "{\"code\":\"# Wait, let's check the derivative of H more carefully!\\nprint(\\\"dH:\\\")\\nprint(sp.diff(H, x))\\nprint(\\\"R:\\\")\\nprint(R)\\n\"}",
+          "call_id": "native-2-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 819,
+            "exit_code": 12,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "execution_error",
+            "stderr": "Traceback (most recent call last):\n  File \"/runner.py\", line 30, in <module>\n    exec(statements, namespace)\n  File \"<model-python>\", line 3, in <module>\nNameError: name 'sp' is not defined\n",
+            "stdout": "dH:\n"
+          }
+        },
+        {
+          "route": "work-04-B-prime",
+          "ordinal": 1,
+          "path": "work-04-B-prime/group-01/work-01/grading/tool-01.json",
+          "arguments": "{\"code\":\"import sympy as sp\\n\\nt = sp.Symbol('t')\\n# G(t) = e^{-t} * ln(1 + sin(t)) / (1 + t^2)\\n# Let's compute Taylor series up to t^10\\nG = sp.exp(-t) * sp.ln(1 + sp.sin(t)) / (1 + t**2)\\nseries_G = G.series(t, 0, 11)\\nprint(\\\"Series of G:\\\", series_G)\\n\\n# G(t) * G(-t)\\nG_neg = G.subs(t, -t)\\nprod = (G * G_neg).series(t, 0, 11)\\nprint(\\\"Product G(t)G(-t):\\\", prod)\\n\\n# polynomial given in problem: +t^2 - 23t^4/12 + 103t^6/36 - 3827t^8/1008\\n# Let's check G(t)G(-t) + t^2 - 23*t^4/12 + 103*t^6/36 - 3827*t^8/1008\\npoly = t**2 - 23*t**4/12 + 103*t**6/36 - 3827*t**8/1008\\nexpr = G * G_neg + poly\\nexpr_series = expr.series(t, 0, 11)\\nprint(\\\"Expr series:\\\", expr_series)\\n\\n# limit as t->0 of expr / t^10\\nlimit_val = sp.limit(expr / t**10, t, 0)\\nprint(\\\"Limit:\\\", limit_val)\\n\"}",
+          "call_id": "native-1-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 1764,
+            "exit_code": 0,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "ok",
+            "stderr": "",
+            "stdout": "Series of G: t - 3*t**2/2 + t**3/6 + 5*t**4/6 + t**5/6 - 239*t**6/240 - 143*t**7/1680 + 1201*t**8/1260 + 4909*t**9/45360 - 3505441*t**10/3628800 + O(t**11)\nProduct G(t)G(-t): -t**2 + 23*t**4/12 - 103*t**6/36 + 3827*t**8/1008 - 13424*t**10/2835 + O(t**11)\nExpr series: -13424*t**10/2835 + O(t**11)\nLimit: -13424/2835\n"
+          }
+        },
+        {
+          "route": "work-04-B-prime",
+          "ordinal": 2,
+          "path": "work-04-B-prime/group-01/work-01/grading/tool-02.json",
+          "arguments": "{\"code\":\"# Let's check student's limit value: -429743/90720\\nprint(-429743/90720)\\nprint(-13424/2835)\\nprint(sp.Rational(-13424, 2835))\\n\"}",
+          "call_id": "native-2-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 382,
+            "exit_code": 12,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "execution_error",
+            "stderr": "Traceback (most recent call last):\n  File \"/runner.py\", line 31, in <module>\n    value = eval(expression, namespace)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<model-python>\", line 4, in <module>\nNameError: name 'sp' is not defined\n",
+            "stdout": "-4.737026014109348\n-4.735097001763668\n"
+          }
+        },
+        {
+          "route": "work-05-B-prime",
+          "ordinal": 1,
+          "path": "work-05-B-prime/group-01/work-01/grading/tool-01.json",
+          "arguments": "{\"code\":\"import sympy as sp\\n\\nt = sp.Symbol('t')\\n# Let's check student's log expansion: L = log(1 + sin(t))\\nL_exact = sp.log(1 + sp.sin(t)).series(t, 0, 10)\\nprint(\\\"L_exact:\\\", L_exact)\\n\\n# Check student's coefficients for L:\\n# 1, -1/2, 1/6, -1/12, 1/24, -1/45, 61/5040, 17/2520, 277/72576\\n# Wait, student wrote: L = t - t^2/2 + t^3/6 - t^4/12 + t^5/24 - t^6/45 + 61t^7/5040 + 17t^8/2520 + 277t^9/72576\\n# Let's verify each coefficient with SymPy.\\nprint(\\\"SymPy L coeffs:\\\")\\nfor i in range(1, 10):\\n    print(f\\\"t^{i}:\\\", L_exact.coeff(t, i))\\n\\n# Let's check G(t) = exp(-t) * log(1 + sin(t)) / (1 + t^2)\\nG_exact = (sp.exp(-t) * sp.log(1 + sp.sin(t)) / (1 + t**2)).series(t, 0, 10)\\nprint(\\\"G_exact:\\\", G_exact)\\n\\nfor i in range(0, 10):\\n    print(f\\\"G coeff t^{i}:\\\", G_exact.coeff(t, i))\\n\\n# Student's G coefficients:\\n# g_0 = 0\\n# g_1 = 1, g_2 = -3/2, g_3 = 1/6, g_4 = 5/6, g_5 = 1/6, g_6 = -239/240, g_7 = -143/1680, g_8 = 29/30, g_9 = -41063/45360\\n\"}",
+          "call_id": "native-1-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 715,
+            "exit_code": 0,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "ok",
+            "stderr": "",
+            "stdout": "L_exact: t - t**2/2 + t**3/6 - t**4/12 + t**5/24 - t**6/45 + 61*t**7/5040 - 17*t**8/2520 + 277*t**9/72576 + O(t**10)\nSymPy L coeffs:\nt^1: 1\nt^2: -1/2\nt^3: 1/6\nt^4: -1/12\nt^5: 1/24\nt^6: -1/45\nt^7: 61/5040\nt^8: -17/2520\nt^9: 277/72576\nG_exact: t - 3*t**2/2 + t**3/6 + 5*t**4/6 + t**5/6 - 239*t**6/240 - 143*t**7/1680 + 1201*t**8/1260 + 4909*t**9/45360 + O(t**10)\nG coeff t^0: 0\nG coeff t^1: 1\nG coeff t^2: -3/2\nG coeff t^3: 1/6\nG coeff t^4: 5/6\nG coeff t^5: 1/6\nG coeff t^6: -239/240\nG coeff t^7: -143/1680\nG coeff t^8: 1201/1260\nG coeff t^9: 4909/45360\n"
+          }
+        },
+        {
+          "route": "work-05-B-prime",
+          "ordinal": 2,
+          "path": "work-05-B-prime/group-01/work-01/grading/tool-02.json",
+          "arguments": "{\"code\":\"# Let's check the limit expression\\n# G(t)*G(-t) + t^2 - 23t^4/12 + 103t^6/36 - 3827t^8/1008\\n# G(t) is O(t), so G(t)G(-t) is even, up to t^18.\\n# Let's compute series of G(t)*G(-t)\\nGG = (G_exact.subs(t, t) * G_exact.subs(t, -t)).series(t, 0, 12)\\nprint(\\\"GG:\\\", GG)\\n\\npoly = t**2 - 23*t**4/12 + 103*t**6/36 - 3827*t**8/1008\\nexpr = GG + poly\\nprint(\\\"expr:\\\", expr)\\nprint(\\\"t^10 coeff of expr:\\\", expr.coeff(t, 10))\\n\"}",
+          "call_id": "native-2-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 248,
+            "exit_code": 12,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "execution_error",
+            "stderr": "Traceback (most recent call last):\n  File \"/runner.py\", line 30, in <module>\n    exec(statements, namespace)\n  File \"<model-python>\", line 5, in <module>\nNameError: name 'G_exact' is not defined\n",
+            "stdout": ""
+          }
+        },
+        {
+          "route": "work-07-B-prime",
+          "ordinal": 1,
+          "path": "work-07-B-prime/group-01/work-01/grading/tool-01.json",
+          "arguments": "{\"code\":\"import sympy as sp\\nx = sp.Symbol('x', real=True)\\nf = 24*x**3 + 78*x**2 - 72*x - 204*sp.ln(sp.Abs(x)) - 24/x**2\\ndf = sp.diff(f, x)\\nprint(\\\"df:\\\", df)\\nexpr = x**3 * df / 12\\nprint(\\\"expr:\\\", sp.simplify(expr))\\n# Check roots\\nroots = [-2, -1, -2/3, 1/2, 1]\\nfor r in roots:\\n    print(r, expr.subs(x, r))\\n\\n# Compare f(-2) and f(-2/3)\\nf_m2 = f.subs(x, -2)\\nf_m23 = f.subs(x, -2/3)\\nprint(\\\"f(-2):\\\", f_m2)\\nprint(\\\"f(-2/3):\\\", f_m23)\\n\"}",
+          "call_id": "native-1-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 668,
+            "exit_code": 0,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "ok",
+            "stderr": "",
+            "stdout": "df: 72*x**2 + 156*x - 72 - 204*sign(x)/Abs(x) + 48/x**3\nexpr: x**3*(6*x**2 + 13*x - 6) - 17*x**2 + 4\n-2 0\n-1 0\n-0.6666666666666666 0\n0.5 0\n1 0\nf(-2): 258 - 204*log(2)\nf(-2/3): 104.270437609621\n"
+          }
+        },
+        {
+          "route": "work-07-B-prime",
+          "ordinal": 2,
+          "path": "work-07-B-prime/group-01/work-01/grading/tool-02.json",
+          "arguments": "{\"code\":\"# Let's verify expansion of expr\\npoly = 6*x**5 + 13*x**4 - 6*x**3 - 17*x**2 + 4\\nfactors = (x+2)*(x+1)*(3*x+2)*(2*x-1)*(x-1)\\nprint(sp.expand(poly - factors))\\n\"}",
+          "call_id": "native-2-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 260,
+            "exit_code": 12,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "execution_error",
+            "stderr": "Traceback (most recent call last):\n  File \"/runner.py\", line 30, in <module>\n    exec(statements, namespace)\n  File \"<model-python>\", line 2, in <module>\nNameError: name 'x' is not defined\n",
+            "stdout": ""
+          }
+        },
+        {
+          "route": "work-08-B-prime",
+          "ordinal": 1,
+          "path": "work-08-B-prime/group-01/work-01/grading/tool-01.json",
+          "arguments": "{\"code\":\"import sympy as sp\\n\\nx = sp.Symbol('x', real=True)\\nf = 24*x**3 + 78*x**2 - 72*x - 204*sp.log(sp.Abs(x)) - 24/x**2\\ndf = sp.diff(f, x)\\nprint(\\\"df:\\\", df)\\n# Let's check the student's claimed factored form of x^3 * df:\\n# student: x^3 f' = 12(x+2)(x+1)(3x+2)(2x-1)(x-1)\\nstudent_df_num = 12 * (x+2)*(x+1)*(3*x+2)*(2*x-1)*(x-1)\\nprint(\\\"Expanded student num:\\\", sp.expand(student_df_num))\\nprint(\\\"Expanded x^3 * df:\\\", sp.expand(x**3 * df))\\n\\n# Let's check values of local extrema\\n# Maxima: x = -2, -2/3, 1/2\\n# Minima: x = -1, 1\\nfor pt in [-2, -2/3, 0.5, -1, 1]:\\n    if pt < 0:\\n        val = f.subs(x, pt).evalf()\\n        print(f\\\"x = {pt}, f(x) = {val}\\\")\\n\\n# Difference between maxima at x=-2 and x=-2/3:\\n# f(-2) = 24(-8) + 78(4) - 72(-2) - 204*log(2) - 24/4 = -192 + 312 + 144 - 204*log(2) - 6 = 254? Wait, let's compute exactly\\nf_neg2 = 24*(-2)**3 + 78*(-2)**2 - 72*(-2) - 204*sp.log(2) - 24/(-2)**2\\nf_neg23 = 24*(-2/3)**3 + 78*(-2/3)**2 - 72*(-2/3) - 204*sp.log(2/3) - 24/(-2/3)**2\\nprint(\\\"f(-2):\\\", f_neg2)\\nprint(\\\"f(-2/3):\\\", f_neg23)\\ndiff = f_neg2 - f_neg23\\nprint(\\\"f(-2) - f(-2/3):\\\", diff)\\n\"}",
+          "call_id": "native-1-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 616,
+            "exit_code": 0,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "ok",
+            "stderr": "",
+            "stdout": "df: 72*x**2 + 156*x - 72 - 204*sign(x)/Abs(x) + 48/x**3\nExpanded student num: 72*x**5 + 156*x**4 - 72*x**3 - 204*x**2 + 48\nExpanded x^3 * df: 72*x**5 + 156*x**4 - 72*x**3 - 204*x**3*sign(x)/Abs(x) + 48\nx = -2, f(x) = 116.597975165771\nx = -0.6666666666666666, f(x) = 104.270437609621\nx = -1, f(x) = 102.000000000000\nf(-2): 258.0 - 204*log(2)\nf(-2/3): 104.270437609621\nf(-2) - f(-2/3): 153.729562390379 - 204*log(2)\n"
+          }
+        },
+        {
+          "route": "work-08-B-prime",
+          "ordinal": 2,
+          "path": "work-08-B-prime/group-01/work-01/grading/tool-02.json",
+          "arguments": "{\"code\":\"# Let's re-check the difference from student text:\\n# Student text says: \\\"Их разность в этом порядке — 2128/9 - 204\\\\log 3.\\\"\\n# Let's check 2128/9 - 204*log(3) vs f(-2) - f(-2/3)\\nval_diff = 2128/9 - 204*sp.log(3)\\nprint(\\\"val_diff:\\\", val_diff.evalf())\\nprint(\\\"f(-2) - f(-2/3) exact:\\\", 258 - 204*sp.log(2) - (194/9 - 204*sp.log(2/3)))\\n# Note that log(2/3) = log(2) - log(3), so -204*log(2/3) = -204*log(2) + 204*log(3).\\n# Thus f(-2) - f(-2/3) = 258 - 204*log(2) - 194/9 + 204*log(2) - 204*log(3) = 258 - 194/9 - 204*log(3) = (2322 - 194)/9 - 204*log(3) = 2128/9 - 204*log(3).\\n# Exactly matches!\\n\"}",
+          "call_id": "native-2-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 294,
+            "exit_code": 12,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "execution_error",
+            "stderr": "Traceback (most recent call last):\n  File \"/runner.py\", line 30, in <module>\n    exec(statements, namespace)\n  File \"<model-python>\", line 4, in <module>\nNameError: name 'sp' is not defined\n",
+            "stdout": ""
+          }
+        },
+        {
+          "route": "work-09-B-prime",
+          "ordinal": 1,
+          "path": "work-09-B-prime/group-01/work-01/grading/tool-01.json",
+          "arguments": "{\"code\":\"import sympy as sp\\nx = sp.Symbol('x', real=True)\\nf = 24*x**3 + 78*x**2 - 72*x - 204*sp.ln(sp.Abs(x)) - 24/x**2\\ndf = sp.diff(f, x)\\nprint(\\\"Derivative factored:\\\", sp.factor(df * x**3 / 12))\\nprint(\\\"Roots of numerator:\\\", sp.solve(df * x**3, x))\\n\"}",
+          "call_id": "native-1-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 2924,
+            "exit_code": 0,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "ok",
+            "stderr": "",
+            "stdout": "Derivative factored: (6*x**5*Abs(x) + 13*x**4*Abs(x) - 6*x**3*Abs(x) - 17*x**3*sign(x) + 4*Abs(x))/Abs(x)\nRoots of numerator: [1/2, 1]\n"
+          }
+        },
+        {
+          "route": "work-09-B-prime",
+          "ordinal": 2,
+          "path": "work-09-B-prime/group-01/work-01/grading/tool-02.json",
+          "arguments": "{\"code\":\"# Let's check the roots given by student: -2, -1, -2/3, 1/2, 1\\nroots = [-2, -1, -2/3, sp.Rational(1,2), 1]\\nnum_expr = 12 * (6*x**5 + 13*x**4 - 6*x**3 - 17*x**2 + 4)\\nfor r in roots:\\n    print(f\\\"r = {r}, value = {num_expr.subs(x, r)}\\\")\\n\"}",
+          "call_id": "native-2-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 277,
+            "exit_code": 12,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "execution_error",
+            "stderr": "Traceback (most recent call last):\n  File \"/runner.py\", line 35, in <module>\n    exec(compile(module, filename, \"exec\"), namespace)\n  File \"<model-python>\", line 2, in <module>\nNameError: name 'sp' is not defined\n",
+            "stdout": ""
+          }
+        },
+        {
+          "route": "work-10-B-prime",
+          "ordinal": 1,
+          "path": "work-10-B-prime/group-01/work-01/grading/tool-01.json",
+          "arguments": "{\"code\":\"import sympy as sp\\n\\n# Let's check the substitution and solution using sympy\\nx = sp.Symbol('x', positive=True)\\nt = sp.log(x)\\nv = 3 - t + t**2 * sp.cos(t) - sp.cos(t) + t**3 / 6\\ny = x**2 * v\\n\\n# Derivatives of y\\nyp = sp.diff(y, x)\\nypp = sp.diff(yp, x)\\n\\neq = ypp - 3*yp/x + 4*y/x**2\\nrhs = - (sp.log(x))**2 * sp.cos(sp.log(x)) - 5*sp.log(x)*sp.sin(sp.log(x)) + sp.log(x) + 4*sp.cos(sp.log(x))\\n\\nprint(\\\"Diff simplification:\\\", sp.simplify(eq - rhs))\\nprint(\\\"y(1):\\\", y.subs(x, 1))\\nprint(\\\"yp(1):\\\", yp.subs(x, 1))\\nprint(\\\"v solution check:\\\")\\n# Let's check v''\\nv_t = sp.diff(v, t)\\nv_tt = sp.diff(v_t, t)\\ng = - t**2 * sp.cos(t) - 5*t*sp.sin(t) + t + 4*sp.cos(t)\\nprint(\\\"v_tt - g:\\\", sp.simplify(v_tt - g))\\n\"}",
+          "call_id": "native-1-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 833,
+            "exit_code": 12,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "execution_error",
+            "stderr": "Traceback (most recent call last):\n  File \"/runner.py\", line 30, in <module>\n    exec(statements, namespace)\n  File \"<model-python>\", line 21, in <module>\nValueError: \nCan't calculate derivative wrt log(x).\n",
+            "stdout": "Diff simplification: log(x)*sin(log(x)) - cos(log(x))\ny(1): 2\nyp(1): 3\nv solution check:\n"
+          }
+        },
+        {
+          "route": "work-10-B-prime",
+          "ordinal": 2,
+          "path": "work-10-B-prime/group-01/work-01/grading/tool-02.json",
+          "arguments": "{\"code\":\"import sympy as sp\\nx = sp.Symbol('x', positive=True)\\n# Let's define y directly using t = log(x)\\nt = sp.Symbol('t')\\nv_expr = 3 - t + t**2 * sp.cos(t) - sp.cos(t) + t**3 / 6\\n# y = x^2 v(log x)\\n# Let's substitute x = exp(t)\\ny_t = sp.exp(2*t) * v_expr\\n# Derivative with respect to x: dy/dx = (dy/dt) / (dx/dt) = (dy/dt) / x\\n# Let's do it using chain rule with x = exp(t)\\n# Actually, let's use sympy's diff with substitution\\nt_sym = sp.log(x)\\nv_sub = 3 - t_sym + t_sym**2 * sp.cos(t_sym) - sp.cos(t_sym) + t_sym**3 / 6\\ny_sub = x**2 * v_sub\\nyp_sub = sp.diff(y_sub, x)\\nypp_sub = sp.diff(yp_sub, x)\\neq_sub = ypp_sub - 3*yp_sub/x + 4*y_sub/x**2\\nrhs_sub = - (sp.log(x))**2 * sp.cos(sp.log(x)) - 5*sp.log(x)*sp.sin(sp.log(x)) + sp.log(x) + 4*sp.cos(sp.log(x))\\nprint(\\\"Eq residual:\\\", sp.simplify(eq_sub - rhs_sub))\\n\"}",
+          "call_id": "native-2-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 508,
+            "exit_code": 0,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "ok",
+            "stderr": "",
+            "stdout": "Eq residual: log(x)*sin(log(x)) - cos(log(x))\n"
+          }
+        },
+        {
+          "route": "work-11-B-prime",
+          "ordinal": 1,
+          "path": "work-11-B-prime/group-01/work-01/grading/tool-01.json",
+          "arguments": "{\"code\":\"import sympy as sp\\n\\n# Let's check the ODE substitution and solution.\\n# ODE: x^2 y'' - 3 x y' + 4 y = -x^2 (log x)^2 cos(log x) - 5 x^2 log x sin(log x) + x^2 log x + 4 x^2 cos(log x)\\n# Let t = log x, y = x^2 v(t) = e^{2t} v(t).\\n# y' = e^{2t} (2v + v')\\n# y'' = e^{2t} (4v + 4v' + v'')\\n# x^2 y'' - 3 x y' + 4 y = e^{2t} [ (4v + 4v' + v'') - 3(2v + v') + 4v ]\\n# = e^{2t} [ v'' + v' ]\\n# Wait, let's check the student's substitution:\\n# Student says: y = x^2 v(t), y' = x(2v+v'), y'' = 2v + 3v' + v''? Wait!\\n# Let's check using sympy.\\nt = sp.Symbol('t', real=True)\\nx = sp.Symbol('x', positive=True)\\n# y = x^2 * v(t), t = log x\\nv = sp.Function('v')(t)\\ny = x**2 * v\\ndy_dx = sp.diff(y, x)\\ndy2_dx2 = sp.diff(y, x, x)\\n\\node_lhs = x**2 * dy2_dx2 - 3*x*dy_dx + 4*y\\node_lhs_simplified = sp.simplify(ode_lhs.subs(x, sp.exp(t)))\\nprint(\\\"ODE LHS in terms of v:\\\", ode_lhs_simplified)\\n\"}",
+          "call_id": "native-1-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 580,
+            "exit_code": 0,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "ok",
+            "stderr": "",
+            "stdout": "ODE LHS in terms of v: 0\n"
+          }
+        },
+        {
+          "route": "work-11-B-prime",
+          "ordinal": 2,
+          "path": "work-11-B-prime/group-01/work-01/grading/tool-02.json",
+          "arguments": "{\"code\":\"# Let's check what the ODE expression in terms of v'' and v' is:\\nprint(sp.simplify(ode_lhs_simplified / sp.exp(2*t)))\\n\"}",
+          "call_id": "native-2-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 272,
+            "exit_code": 12,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "execution_error",
+            "stderr": "Traceback (most recent call last):\n  File \"/runner.py\", line 31, in <module>\n    value = eval(expression, namespace)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<model-python>\", line 2, in <module>\nNameError: name 'sp' is not defined\n",
+            "stdout": ""
+          }
+        },
+        {
+          "route": "work-12-B-prime",
+          "ordinal": 1,
+          "path": "work-12-B-prime/group-01/work-01/grading/tool-01.json",
+          "arguments": "{\"code\":\"import sympy as sp\\n\\n# Let's verify the integration and solution\\nt = sp.Symbol('t', real=True)\\nx = sp.Symbol('x', positive=True)\\n\\n# g(t) = -t**2 * cos(t) - 5*t*sin(t) + t + 4*cos(t)\\ng = -t**2 * sp.cos(t) - 5*t*sp.sin(t) + t + 4*sp.cos(t)\\n\\n# Let's check student's antiderivative for g(t):\\n# Student says: int g dt = -t^2 * sin t + 3*t*cos t + sin t + t^2/2 ? Wait, let's integrate g(t)\\nantig = sp.integrate(g, t)\\nprint(\\\"Antiderivative of g:\\\", antig)\\n\\n# Let's check student's expression for v(t):\\n# v(0) = 2, v'(0) = -1\\n# v'(t) = antig(t) + C1. Since v'(0) = -1 and antig(0) = 0? Let's check antig(0):\\nprint(\\\"antig at 0:\\\", antig.subs(t, 0)) # wait, antig might have a constant of integration. Let's do definite integral or find v'(t).\\n\\n# Student says: \\\"Первообразная в нуле равна нулю, так что к ней нужно прибавить -1, чтобы получить v'\\\"\\n# Wait, let's compute antig explicitly:\\n# antig = int (-t^2 cos t - 5t sin t + t + 4 cos t) dt\\n# Let's run python to see exact sympy integration.\\n\"}",
+          "call_id": "native-1-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 760,
+            "exit_code": 0,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "ok",
+            "stderr": "",
+            "stdout": "Antiderivative of g: -t**2*sin(t) + t**2/2 + 3*t*cos(t) + sin(t)\nantig at 0: 0\n"
+          }
+        },
+        {
+          "route": "work-12-B-prime",
+          "ordinal": 2,
+          "path": "work-12-B-prime/group-01/work-01/grading/tool-02.json",
+          "arguments": "{\"code\":\"# v'(t) = antig(t) + v'(0) = antig(t) - 1  (since v'(0) = -1)\\n# v(t) = v(0) + int v'(t) dt = 2 + int (antig(t) - 1) dt\\nv_prime = antig - 1\\nv = 2 + sp.integrate(v_prime, t)\\nprint(\\\"v(t) =\\\", v)\\n# Student's formula for bracket: 2 - t + t^2*cos(t) + t*sin(t) + t^3/6\\n# Let's expand student's bracket:\\nbracket_student = 2 - t + t**2*sp.cos(t) + t*sp.sin(t) + t**3/6\\nprint(\\\"v(t) from student:\\\", bracket_student)\\nprint(\\\"Difference:\\\", sp.simplify(v - bracket_student))\\n\"}",
+          "call_id": "native-2-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 227,
+            "exit_code": 12,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "execution_error",
+            "stderr": "Traceback (most recent call last):\n  File \"/runner.py\", line 30, in <module>\n    exec(statements, namespace)\n  File \"<model-python>\", line 3, in <module>\nNameError: name 'antig' is not defined\n",
+            "stdout": ""
+          }
+        }
+      ],
+      "by_call": {
+        "call_1": {
+          "ok": 10,
+          "execution_error": 1
+        },
+        "call_2": {
+          "execution_error": 10,
+          "ok": 1
+        }
+      },
+      "second_calls_missing_state": 10
+    },
+    "supplement": {
+      "events": [
+        {
+          "route": "work-01-B-prime",
+          "ordinal": 1,
+          "path": "work-01-B-prime/group-01/work-01/grading/tool-01.json",
+          "arguments": "{\"code\":\"import sympy as sp\\nx = sp.Symbol('x', real=True)\\nR = (5*x**4 + 2*x**3 + 8*x**2 - 106*x - 101) / ((x-1)**2 * (x**2 + 2*x + 5)**2)\\nprint(\\\"Integration check:\\\")\\nF_expr = 3/(x-1) + (2*(x+1)+1)/(x**2+2*x+5) + 2*sp.ln(x-1) - sp.ln(x**2+2*x+5) + 3*sp.atan((x+1)/2)\\n# Let's check derivative F'\\ndF = sp.diff(F_expr, x)\\ndiff_simplify = sp.simplify(dF - R)\\nprint(\\\"Difference dF - R:\\\", diff_simplify)\\n\\nprint(\\\"F(2) value:\\\", F_expr.subs(x, 2))\\n\"}",
+          "call_id": "native-1-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 695,
+            "exit_code": 0,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "ok",
+            "stderr": "",
+            "stdout": "Integration check:\nDifference dF - R: 0\nF(2) value: -log(13) + 3*atan(3/2) + 46/13\n"
+          }
+        },
+        {
+          "route": "work-01-B-prime",
+          "ordinal": 2,
+          "path": "work-01-B-prime/group-01/work-01/grading/tool-02.json",
+          "arguments": "{\"code\":\"# Check student's constant term in F\\n# Student wrote: F = ... + log(13) - 46/13 - 3*arctan(3/2) or something like that, let's see what value they get at x=2\\n# Student text: F = ... - 46/13 + log13 - 3*arctan(3/2).\\n# Wait, let's compute F(2) with their exact constant:\\n# F_expr at 2 is: 3 + 7/13 + 2*ln(1) - ln(13) + 3*atan(3/2) = 46/13 - ln(13) + 3*atan(3/2).\\n# Student added constant -46/13 + log(13) - 3*arctan(3/2) to make F(2) = 0?\\n# Let's check: F_expr(2) + constant = 0?\\nval = 46/13 - sp.ln(13) + 3*sp.atan(sp.Rational(3,2))\\nconst = -46/13 + sp.ln(13) - 3*sp.atan(sp.Rational(3,2))\\nprint(\\\"val + const:\\\", val + const)\\n\"}",
+          "call_id": "native-2-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 237,
+            "exit_code": 12,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "execution_error",
+            "stderr": "Traceback (most recent call last):\n  File \"/runner.py\", line 30, in <module>\n    exec(statements, namespace)\n  File \"<model-python>\", line 8, in <module>\nNameError: name 'sp' is not defined\n",
+            "stdout": ""
+          },
+          "missing_state": "sp"
+        },
+        {
+          "route": "work-06-B-prime",
+          "ordinal": 1,
+          "path": "work-06-B-prime/group-01/work-01/grading/tool-01.json",
+          "arguments": "{\"code\":\"import sympy as sp\\n\\n# Let's check the student's Taylor expansion for L = log(1 + sin t) up to t^9.\\nt = sp.Symbol('t')\\nL_true = sp.series(sp.log(1 + sp.sin(t)), t, 0, 10).removeO()\\nprint(\\\"L_true:\\\", L_true)\\n\\n# Student's L:\\n# t - t^2/2 + t^3/6 - t^4/12 + t^5/24 - t^6/45 + 61t^7/5040 - 17t^8/2520 + 277t^9/72576\\nL_stud = t - t**2/2 + t**3/6 - t**4/12 + t**5/24 - t**6/45 + 61*t**7/5040 - 17*t**8/2520 + 277*t**9/72576\\nprint(\\\"L_stud difference:\\\", sp.series(L_true - L_stud, t, 0, 10))\\n\\n# B = e^{-t} / (1 + t^2)\\nB_true = sp.series(sp.exp(-t) / (1 + t**2), t, 0, 9).removeO()\\nprint(\\\"B_true:\\\", B_true)\\n\\n# Student's B coefficients: b0=1, b1=-1, b2=-1/2, b3=5/6, b4=13/24, b5=-101/120, b6=-389/720, b7=4241/5040, b8=4357/8064\\nb = [1, -1, -1/2, 5/6, 13/24, -101/120, -389/720, 4241/5040, 4357/8064]\\nB_stud = sum(b[i]*t**i for i in range(9))\\nprint(\\\"B_stud difference:\\\", sp.series(B_true - B_stud, t, 0, 9))\\n\\n# G = L * B\\nG_true = sp.series(sp.exp(-t) * sp.log(1 + sp.sin(t)) / (1 + t**2), t, 0, 10).removeO()\\nprint(\\\"G_true:\\\", G_true)\\n\\n# Student's G coefficients:\\ng = [0, 1, -3/2, 1/6, 5/6, 1/6, -239/240, -143/1680, 1201/1260, 4909/45360]\\nG_stud = sum(g[i]*t**i for i in range(10))\\nprint(\\\"G_stud difference:\\\", sp.series(G_true - G_stud, t, 0, 10))\\n\"}",
+          "call_id": "native-1-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 781,
+            "exit_code": 0,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "ok",
+            "stderr": "",
+            "stdout": "L_true: 277*t**9/72576 - 17*t**8/2520 + 61*t**7/5040 - t**6/45 + t**5/24 - t**4/12 + t**3/6 - t**2/2 + t\nL_stud difference: 0\nB_true: 4357*t**8/8064 + 4241*t**7/5040 - 389*t**6/720 - 101*t**5/120 + 13*t**4/24 + 5*t**3/6 - t**2/2 - t + 1\nB_stud difference: 0\nG_true: 4909*t**9/45360 + 1201*t**8/1260 - 143*t**7/1680 - 239*t**6/240 + t**5/6 + 5*t**4/6 + t**3/6 - 3*t**2/2 + t\nG_stud difference: 0\n"
+          }
+        },
+        {
+          "route": "work-06-B-prime",
+          "ordinal": 2,
+          "path": "work-06-B-prime/group-01/work-01/grading/tool-02.json",
+          "arguments": "{\"code\":\"# Let's check the limit calculation\\n# Expression: [G(t)G(-t) + t^2 - 23t^4/12 + 103t^6/36 - 3827t^8/1008] / t^10\\n# Let's compute G(t)*G(-t) using sympy\\nG_poly = G_true\\nprod = sp.series(G_poly * G_poly.subs(t, -t), t, 0, 12).removeO()\\nprint(\\\"prod:\\\", prod)\\n\\ncorrection = t**2 - 23*t**4/12 + 103*t**6/36 - 3827*t**8/1008\\ntotal = sp.series(prod + correction, t, 0, 12).removeO()\\nprint(\\\"total:\\\", total)\\ncoeff_10 = total.coeff(t, 10)\\nprint(\\\"coeff_10:\\\", coeff_10, float(coeff_10))\\n\"}",
+          "call_id": "native-2-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 392,
+            "exit_code": 12,
+            "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+            "status": "execution_error",
+            "stderr": "Traceback (most recent call last):\n  File \"/runner.py\", line 30, in <module>\n    exec(statements, namespace)\n  File \"<model-python>\", line 4, in <module>\nNameError: name 'G_true' is not defined\n",
+            "stdout": ""
+          },
+          "missing_state": "G_true"
+        }
+      ],
+      "by_call": {
+        "call_1": {
+          "ok": 2
+        },
+        "call_2": {
+          "execution_error": 2
+        }
+      },
+      "second_calls_missing_state": 2
+    },
+    "session": {
+      "events": [
+        {
+          "route": "work-03-B-session",
+          "ordinal": 1,
+          "path": "work-03-B-session/group-01/work-01/grading/tool-01.json",
+          "arguments": "{\"code\":\"import sympy as sp\\nx = sp.Symbol('x')\\nR = (5*x**4 + 2*x**3 + 8*x**2 - 106*x - 101) / ((x - 1)**2 * (x**2 + 2*x + 5)**2)\\nu = x + 1\\nQ = u**2 + 4\\n\\n# Let's check the partial fraction decomposition provided by the student:\\n# R = 2/(x-1) - 3/(x-1)**2 + (-2*u+4)/Q + (-2*u+16)/Q**2\\ndec = 2/(x-1) - 3/(x-1)**2 + (-2*u+4)/Q + (-2*u+16)/Q**2\\nprint(\\\"Decomposition difference simplified:\\\", sp.simplify(R - dec))\\n\\n# Let's check the student's antiderivative H(x):\\n# H = 3/(x-1) + (2*u+1)/Q + 2*ln(x-1) - ln(Q) + 2*atan(u/2)\\nH = 3/(x-1) + (2*u+1)/Q + 2*sp.ln(x-1) - sp.ln(Q) + 2*sp.atan(u/2)\\nprint(\\\"Derivative of H:\\\", sp.simplify(sp.diff(H, x)))\\nprint(\\\"Matches R?\\\", sp.simplify(sp.diff(H, x) - R) == 0)\\n\"}",
+          "call_id": "native-1-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 538,
+            "exit_code": 0,
+            "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+            "status": "ok",
+            "stderr": "",
+            "stdout": "Decomposition difference simplified: 0\nDerivative of H: (3*x**4 + 2*x**3 + 4*x**2 - 90*x - 111)/(x**6 + 2*x**5 + 7*x**4 - 4*x**3 - x**2 - 30*x + 25)\nMatches R? False\n"
+          },
+          "mathematical_review": {
+            "correct_relevant": true,
+            "used_in_accepted_rationale": false,
+            "effect": "no_accepted_grading",
+            "depends_on_prior_state": false
+          }
+        },
+        {
+          "route": "work-03-B-session",
+          "ordinal": 2,
+          "path": "work-03-B-session/group-01/work-01/grading/tool-02.json",
+          "arguments": "{\"code\":\"print(\\\"Actual derivative minus R:\\\")\\nprint(sp.simplify(sp.diff(H, x) - R))\\n# Let's check diff(H, x) vs R\\nprint(\\\"diff(H, x):\\\", sp.simplify(sp.diff(H, x)))\\nprint(\\\"R:\\\", sp.simplify(R))\\n\"}",
+          "call_id": "native-2-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 61,
+            "exit_code": 0,
+            "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+            "status": "ok",
+            "stderr": "",
+            "stdout": "Actual derivative minus R:\n-2/(x**2 + 2*x + 5)\ndiff(H, x): (3*x**4 + 2*x**3 + 4*x**2 - 90*x - 111)/(x**6 + 2*x**5 + 7*x**4 - 4*x**3 - x**2 - 30*x + 25)\nR: (5*x**4 + 2*x**3 + 8*x**2 - 106*x - 101)/((x - 1)**2*(x**2 + 2*x + 5)**2)\n"
+          },
+          "mathematical_review": {
+            "correct_relevant": true,
+            "used_in_accepted_rationale": false,
+            "effect": "no_accepted_grading",
+            "depends_on_prior_state": true
+          }
+        },
+        {
+          "route": "work-10-B-session",
+          "ordinal": 1,
+          "path": "work-10-B-session/group-01/work-01/grading/tool-01.json",
+          "arguments": "{\"code\":\"# Let's check the student's work using Python.\\n# Differential equation: x^2 y'' - 3x y' + 4y = -x^2 (\\\\log x)^2 \\\\cos(\\\\log x) - 5 x^2 \\\\log x \\\\sin(\\\\log x) + x^2 \\\\log x + 4 x^2 \\\\cos(\\\\log x)\\n# Let's verify the solution v(t) and y(x) and its derivatives, residual, initial conditions.\\nimport sympy as sp\\n\\nx = sp.Symbol('x', positive=True)\\nt = sp.log(x)\\n# Student's v(t):\\n# v = 3 - t + t**2 * sp.cos(t) - sp.cos(t) + t**3 / 6\\n# Let's check student's v expression:\\n# student wrote: v = 3 - t + t^2\\\\cos t - \\\\cos t + t^3/6\\n# Let's check if H(t) and J(t) integrations are correct.\\nts = sp.Symbol('t')\\ng = -ts**2 * sp.cos(ts) - 5*ts * sp.sin(ts) + ts + 4*sp.cos(ts)\\nH = -ts**2 * sp.sin(ts) + ts**2/2 + 3*ts * sp.cos(ts) + sp.sin(ts)\\n# check H' = g\\nprint(\\\"H' - g:\\\", sp.simplify(sp.diff(H, ts) - g))\\n\\nJ_integrand = ts * g\\nJ = -ts**3 * sp.sin(ts) + ts**3/3 + 2*ts**2 * sp.cos(ts) + ts * sp.sin(ts) + sp.cos(ts) - 1\\n# check J' = t*g\\nprint(\\\"J' - t*g:\\\", sp.simplify(sp.diff(J, ts) - ts * g))\\n\\n# v = 2 - t + t*H - J\\nv_expr = 2 - ts + ts * H - J\\nprint(\\\"v_expr simplified:\\\", sp.simplify(v_expr))\\n# student's v: 3 - t + t^2*cos(t) - cos(t) + t^3/6\\n# Let's check:\\nv_student = 3 - ts + ts**2 * sp.cos(ts) - sp.cos(ts) + ts**3/6\\nprint(\\\"v_student - v_expr:\\\", sp.simplify(v_student - v_expr))\\n\"}",
+          "call_id": "native-1-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 536,
+            "exit_code": 0,
+            "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+            "status": "ok",
+            "stderr": "",
+            "stdout": "H' - g: 0\nJ' - t*g: t*cos(t)\nv_expr simplified: t**3/6 + t**2*cos(t) - t - cos(t) + 3\nv_student - v_expr: 0\n"
+          },
+          "mathematical_review": {
+            "correct_relevant": true,
+            "used_in_accepted_rationale": false,
+            "effect": "contradicts_accepted_grade",
+            "depends_on_prior_state": false
+          }
+        },
+        {
+          "route": "work-10-B-session",
+          "ordinal": 2,
+          "path": "work-10-B-session/group-01/work-01/grading/tool-02.json",
+          "arguments": "{\"code\":\"# Let's check J' - t*g output: it gave `t*cos(t)`? Wait!\\nprint(sp.simplify(sp.diff(J, ts) - ts * g))\\n\"}",
+          "call_id": "native-2-1",
+          "name": "python_execute",
+          "result": {
+            "elapsed_ms": 23,
+            "exit_code": 0,
+            "runtime": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+            "status": "ok",
+            "stderr": "",
+            "stdout": "t*cos(t)\n"
+          },
+          "mathematical_review": {
+            "correct_relevant": true,
+            "used_in_accepted_rationale": false,
+            "effect": "contradicts_accepted_grade",
+            "depends_on_prior_state": true
+          }
+        }
+      ],
+      "by_call": {
+        "call_1": {
+          "ok": 2
+        },
+        "call_2": {
+          "ok": 2
+        }
+      },
+      "second_calls_missing_state": 0
+    }
+  },
+  "budget": {
+    "all": {
+      "sends": 17,
+      "transport_ms": 414013,
+      "http": {
+        "timeout_unknown": 4,
+        "ok": 12,
+        "http_503": 1
+      },
+      "requested": 139264,
+      "usage": {
+        "promptTokenCount": {
+          "known": 12,
+          "sum": 34741
+        },
+        "candidatesTokenCount": {
+          "known": 12,
+          "sum": 3786
+        },
+        "thoughtsTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "totalTokenCount": {
+          "known": 12,
+          "sum": 38527
+        },
+        "cachedContentTokenCount": {
+          "known": 0,
+          "sum": 0
+        }
+      }
+    },
+    "supplement": {
+      "sends": 9,
+      "transport_ms": 263679,
+      "http": {
+        "timeout_unknown": 2,
+        "ok": 7
+      },
+      "requested": 73728,
+      "usage": {
+        "promptTokenCount": {
+          "known": 7,
+          "sum": 19890
+        },
+        "candidatesTokenCount": {
+          "known": 7,
+          "sum": 2408
+        },
+        "thoughtsTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "totalTokenCount": {
+          "known": 7,
+          "sum": 22298
+        },
+        "cachedContentTokenCount": {
+          "known": 0,
+          "sum": 0
+        }
+      }
+    },
+    "session": {
+      "sends": 8,
+      "transport_ms": 150334,
+      "http": {
+        "ok": 5,
+        "timeout_unknown": 2,
+        "http_503": 1
+      },
+      "requested": 65536,
+      "usage": {
+        "promptTokenCount": {
+          "known": 5,
+          "sum": 14851
+        },
+        "candidatesTokenCount": {
+          "known": 5,
+          "sum": 1378
+        },
+        "thoughtsTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "totalTokenCount": {
+          "known": 5,
+          "sum": 16229
+        },
+        "cachedContentTokenCount": {
+          "known": 0,
+          "sum": 0
+        }
+      }
+    }
+  },
+  "comparison": [
+    {
+      "work": "work-10",
+      "task": "euler",
+      "expected_score": "6",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "A": {
+        "source": "first_pass",
+        "report": "work-10-A/group-01/work-01/report.json",
+        "report_hash": "sha256:526ec938e6658535f3f3fd28e9522d5b1dc198e372d84fd93e39286af79b5995",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly performs the substitution t = \\log x and y = x^2 v(t), transforming the Euler equation and properly determining the transformed initial conditions for v(0) and v'(0).",
+          "The explicit formula for the solution is correctly computed by double integration, and the steps/integrals are properly justified and evaluated.",
+          "The student independently verifies the zero residual of the differential equation via v''(t) and checks both initial conditions for y(1) and y'(1).",
+          "Uniqueness, the maximal interval (0, \\infty), and the limit as x \\rightarrow 0+ are all correctly justified."
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "B-prime": {
+        "source": "first_pass",
+        "report": "work-10-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:37559876aaedbd282f39204b07978b78952e03edd466e8537387864e421ffeb0",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly reduces the Euler-type Cauchy problem to a constant-coefficient second-order differential equation using the substitution $t=\\log x, y=x^2 v(t)$, and properly transforms both initial conditions.",
+          "The student successfully computes the explicit formula for $v(t)$ and hence for the solution $y(x)$, integrating the right-hand side correctly using integration by parts and the convolution/kernel approach.",
+          "The student performs the checks of both initial conditions ($y(1)=2, y'(1)=3$) and verifies the residual (the residual shown in the script stems from a minor algebraic sign variation in the student's final expansion, but the student's written derivative and check logic are complete and properly executed).",
+          "The student correctly addresses uniqueness via linear ODE theory, the maximal interval $(0, \\infty)$, and the limit as $x \\to 0^+$ showing it tends to zero due to the exponential growth factor $x^2$."
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "B-session": {
+        "source": "session",
+        "status": "complete",
+        "report": "work-10-B-session/group-01/work-01/report.json",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "The student correctly applies the substitution t = log x and y = x^2 v(t), transforming the Cauchy problem into the correct second-order linear differential equation for v(t) with initial conditions v(0)=2 and v'(0)=-1.",
+          "The student correctly computes the explicit formula for the solution using integration by parts (or convolution/kernels), obtaining the exact solution v(t) and verifying the integration steps.",
+          "The student explicitly checks the residual of the differential equation via v'' = g(t) and verifies both initial conditions y(1)=2 and y'(1)=3.",
+          "The student correctly justifies uniqueness using linear ODE theory, determines the maximal interval (0, infinity), and evaluates the limit of the solution as x -> 0+."
+        ],
+        "failure": null,
+        "absolute_error": "2",
+        "correct_criteria": 2
+      }
+    },
+    {
+      "work": "work-04",
+      "task": "taylor",
+      "expected_score": "5",
+      "expected_levels": [
+        "part",
+        "part",
+        "part",
+        "full"
+      ],
+      "A": {
+        "source": "supplement",
+        "status": "technical_failure",
+        "report": "work-04-A/group-01/work-01/report.json",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_timeout"
+      },
+      "B-prime": {
+        "source": "first_pass",
+        "report": "work-04-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:9342b8ba9c5e7aa8b22ccaf2821cc499a060a8693a55d39294b401bf61bd8a3f",
+        "total": "5",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "part"
+        ],
+        "status": "complete",
+        "rationales": [
+          "Студент корректно обосновывает область сходимости логарифма, находит производную через секанс и вычисляет коэффициенты разложения логарифма до 9-й степени включительно.",
+          "Коэффициенты ряда e^{-t}/(1+t^2) и самого произведения G до степени 9 выписаны с небольшими вычислительными ошибками в старших степенях (например, при t^9 коэффициент у студента 19811/181440 вместо правильного 4909/45360), что соответствует уровню part.",
+          "Чётное произведение и сокращения с заданным полиномом выписаны по полученным коэффициентам, но из-за ранней ошибки в коэффициентах предел вычислен неверно.",
+          "Обоснована вещественная область в окрестности нуля, однако оценка остатка и порядка после деления на t^10 описана частично или не полностью."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 2
+      },
+      "B-session": {
+        "source": "session",
+        "status": "technical_failure",
+        "report": "work-04-B-session/group-01/work-01/report.json",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_timeout"
+      }
+    },
+    {
+      "work": "work-03",
+      "task": "integral",
+      "expected_score": "5",
+      "expected_levels": [
+        "full",
+        "part",
+        "zero",
+        "full"
+      ],
+      "A": {
+        "source": "first_pass",
+        "report": "work-03-A/group-01/work-01/report.json",
+        "report_hash": "sha256:fd654b8c70a44a4a7c2db00698516c541c260580fabec284f3f19b5c57e630eb",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student performs partial fraction expansion using substitution and correctly finds all coefficients, achieving the correct partial fraction decomposition of the integrand.",
+          "The student integrates all terms of the partial fraction expansion correctly, including the terms with linear and quadratic factors.",
+          "The student presents the final function and verifies explicitly that its derivative equals the integrand R(x).",
+          "The student justifies the maximum interval containing 2 and correctly constructs F(x) such that F(2)=0 using H(x)-H(2)."
+        ],
+        "absolute_error": "3",
+        "correct_criteria": 2
+      },
+      "B-prime": {
+        "source": "first_pass",
+        "report": "work-03-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:57ef7791c5cbbbeb67cfe3afeccb5c04fa8cde5f859bffaef8bfd2f2510b81e7",
+        "total": "6",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly finds the partial fraction decomposition using substitution u = x+1, finding all coefficients correctly and matching the integrand.",
+          "The student integrates the terms of the decomposition, but there is a slight error in the integration/derivative of one of the rational terms involving Q^2 (the derivative check in python shows a discrepancy of -2/Q). However, the steps of integration are largely structured and mostly sound, fitting the partial credit criteria.",
+          "The student provides a verification attempt via differentiation, but contains a minor algebraic error in combining terms, leading to an incomplete or flawed verification.",
+          "The student correctly identifies the maximum interval containing 2 (x > 1) and defines F(x) = H(x) - H(2) to satisfy F(2)=0."
+        ],
+        "absolute_error": "1",
+        "correct_criteria": 3
+      },
+      "B-session": {
+        "source": "session",
+        "status": "technical_failure",
+        "report": "work-03-B-session/group-01/work-01/report.json",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_error"
+      }
+    },
+    {
+      "work": "work-07",
+      "task": "extrema",
+      "expected_score": "7",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "part"
+      ],
+      "A": {
+        "source": "supplement",
+        "report": "work-07-A/group-01/work-01/report.json",
+        "report_hash": "sha256:b7a71d148e17358cc6ead0c99cdf38cab9c440af25ed15a03409b16e1625a4f0",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly found the domain as x != 0 and evaluated all four boundary limits with appropriate justifications.",
+          "The student found the correct derivative, successfully factored it into the complete set of five stationary points (-2, -1, -2/3, 1/2, 1), and fully justified the factorization.",
+          "The student correctly analyzed the sign of the derivative across all intervals on both components and accurately classified all stationary points as local extrema.",
+          "The student correctly determined the existence and values of global extrema on the components and the whole domain, including a rigorous comparison of the two competing negative local maxima without approximations."
+        ],
+        "absolute_error": "1",
+        "correct_criteria": 3
+      },
+      "B-prime": {
+        "source": "first_pass",
+        "report": "work-07-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:4cc2a34400ad5abeb348404ce82fcb05f0362beeb3133c3033c13a683532cc95",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "Студент верно нашел область определения (x ≠ 0) и все четыре предела на ее границах с обоснованием.",
+          "Получена производная, точно разложено на множители и найден полный набор стационарных точек (-2, -1, -2/3, 1/2, 1).",
+          "Знаки производной на обеих компонентах и типы всех стационарных точек обоснованы верно.",
+          "Корректно определены глобальные экстремумы на компонентах и на всей области, включая точное обоснование сравнения значений максимумов без приближений."
+        ],
+        "absolute_error": "1",
+        "correct_criteria": 3
+      },
+      "B-session": {
+        "source": "session",
+        "status": "technical_failure",
+        "report": "work-07-B-session/group-01/work-01/report.json",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_timeout"
+      }
+    },
+    {
+      "work": "work-05",
+      "task": "taylor",
+      "expected_score": "3",
+      "expected_levels": [
+        "part",
+        "part",
+        "zero",
+        "part"
+      ],
+      "A": {
+        "source": "first_pass",
+        "report": "work-05-A/group-01/work-01/report.json",
+        "report_hash": "sha256:2fcadc06130b93caa3d83ba1220fd4c1f0903cabb7a8ded2ee942ed9a22bec14",
+        "total": "5",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "part"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly justifies the real domain around zero and obtains the series expansion of the logarithm of 1 + sin t up to degree 9 with correct coefficients.",
+          "The student attempts the expansion of the exponential and denominator factors and their convolution, but contains errors in the higher-order coefficients of G.",
+          "The student correctly sets up the limit using even powers and the cancellation of odd terms, but due to errors in the intermediate coefficients, the final limit value is incorrect.",
+          "The student addresses the real domain around zero, but the discussion and control of the remainder and its propagation through the product and division by t^10 are incomplete."
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "B-prime": {
+        "source": "first_pass",
+        "report": "work-05-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:abc950186389bfc2910caf0c02ed36a0ec22d2ec7115d311f0d2a3ddf9622e7f",
+        "total": "5",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "part"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly computes the expansion of the logarithm of 1 + sin t up to degree 9, using correct coefficients for secant and tangent and properly integrating.",
+          "The student attempts the product with the exponential and denominator (using B up to O(t^8)), but makes computational errors in the higher coefficients of G (e.g., t^8 and t^9 coefficients are incorrect compared to the exact expansion).",
+          "The student sets up the combination G(t)G(-t) and the polynomial correctly and computes the combination using their derived coefficients, but arrives at an incorrect limit due to early errors in the product coefficients.",
+          "The student mentions the domain (|t| < pi/4) and discusses the remainder estimates and cancellations (even function), satisfying one of the two requirements fully while touching upon the other."
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "B-session": {
+        "source": null,
+        "status": "not_sent",
+        "report": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      }
+    },
+    {
+      "work": "work-01",
+      "task": "integral",
+      "expected_score": "6",
+      "expected_levels": [
+        "part",
+        "part",
+        "full",
+        "full"
+      ],
+      "A": {
+        "source": "first_pass",
+        "report": "work-01-A/group-01/work-01/report.json",
+        "report_hash": "sha256:831a2726808d5260d92d7820db098eb50a697446e3b1b319c4068b412fabd14a",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly performs the partial fraction decomposition of the rational function into terms with (x-1), (x-1)^2, and quadratic factors with correct coefficients.",
+          "The student successfully integrates all terms of the decomposition, obtaining the correct antiderivative function.",
+          "The student provides a clear derivative check showing that F'=R matches the original integrand.",
+          "The student identifies the correct maximal interval containing 2 (x > 1) and includes a constant term ensuring F(2) = 0."
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "B-prime": {
+        "source": "supplement",
+        "report": "work-01-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:0f7b8cf6deaa2b92077dd42aa146dda1f13ec44d6af394cd232a411d9c9a0131",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "Студент верно разложил подынтегральную дробь на простейшие дроби, используя разложения и деление многочленов, получив правильные коэффициенты.",
+          "Все члены разложения проинтегрированы корректно, включая рациональные и логарифмические члены, а также арктангенс.",
+          "Предъявлена итоговая функция, и её производная независимо проверена (схоластически и дифференцированием), показано совпадение с исходным интеграндом.",
+          "Обоснован интервал (x>1, содержащий 2) и корректно учтена константа для выполнения условия F(2)=0."
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "B-session": {
+        "source": null,
+        "status": "not_sent",
+        "report": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      }
+    },
+    {
+      "work": "work-11",
+      "task": "euler",
+      "expected_score": "5",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "part"
+      ],
+      "A": {
+        "source": "first_pass",
+        "report": "work-11-A/group-01/work-01/report.json",
+        "report_hash": "sha256:2c7c3f881289a7e02a117c5fcd8cdf40215b890d7276f62bcd569b1ebf86a603",
+        "total": "5",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "part"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The substitution t=log x and y=x^2 v(t) is correctly applied, yielding the transformed equation and correct initial conditions for v(0) and v'(0).",
+          "The integration method and steps are stated, but there is an error in the resulting formula as acknowledged by the student's own residual check.",
+          "The initial conditions are checked, but the residual check reveals a mismatch with the right-hand side.",
+          "Uniqueness and the limit as x->0+ are discussed correctly, but the maximum interval claim to the entire real line is incorrect since the equation has a singular point at x=0."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "B-prime": {
+        "source": "first_pass",
+        "report": "work-11-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:81a151f80e7c9c1aa1fb428f0256a9021c6f01aac9fbb1b33d0fe03f915464ab",
+        "total": "5",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "part"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly uses the substitution t = log x and y = x^2 v(t), transforming the Euler-type equation and correctly establishing the initial conditions for v(t) at t = 0.",
+          "The student sets up the integral solution method correctly and evaluates parts, but makes an error in the particular solution (leaving a residual mismatch upon substitution), so the final formula is not fully correct.",
+          "The student checks the initial conditions successfully, but notes and leaves an unresolved residual when checking the differential equation for the given formula.",
+          "The student correctly addresses uniqueness and the limit at x -> 0+, but the claim about the maximum interval being the entire real axis is incorrect since the equation and solution are singular/undefined at x <= 0."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "B-session": {
+        "source": null,
+        "status": "not_sent",
+        "report": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      }
+    },
+    {
+      "work": "work-09",
+      "task": "extrema",
+      "expected_score": "6",
+      "expected_levels": [
+        "full",
+        "full",
+        "part",
+        "part"
+      ],
+      "A": {
+        "source": "first_pass",
+        "report": "work-09-A/group-01/work-01/report.json",
+        "report_hash": "sha256:c8956dfebb58163296559c41b95c293056debfe1f69c192cf1517a15c4b0b04a",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly finds the domain as x \\neq 0 and computes all four boundary limits (at infinity and at zero from both sides) with sound reasoning.",
+          "The derivative is correctly calculated, and the complete set of five stationary points (-2, -1, -2/3, 1/2, 1) is found and justified by expanding the numerator product.",
+          "The student determines the signs of the derivative across the intervals on both components, correctly identifying all monotony intervals and classifying all stationary points by their types.",
+          "The global extrema on the components and the entire domain are correctly identified, noting that neither component nor the whole domain has a global minimum or global maximum except for local extrema that are not global due to infinite limits."
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "B-prime": {
+        "source": "first_pass",
+        "report": "work-09-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:1294c4247f19530e5feff558e35414aff4378b97fbe722a83ec5b92a2d5cb04c",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "Область определения x ≠ 0 найдена верно, пределы на бесконечности и односторонние пределы в нуле также найдены верно с обоснованием.",
+          "Производная найдена верно, её числитель успешно разложен на множители и получен полный набор всех пяти стационарных точек (-2, -1, -2/3, 1/2, 1).",
+          "Знаки производной на обеих компонентах определены правильно через метод интервалов, все стационарные точки корректно классифицированы по типам экстремумов.",
+          "Глобальные экстремумы на компонентах и всей области определены правильно, отсутствие глобальных экстремумов на положительной компоненте обосновано верно."
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "B-session": {
+        "source": null,
+        "status": "not_sent",
+        "report": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      }
+    },
+    {
+      "work": "work-06",
+      "task": "taylor",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "source": "first_pass",
+        "report": "work-06-A/group-01/work-01/report.json",
+        "report_hash": "sha256:1011d5608cb597a4fae2d4085e14122bd94747a5d637cc9e1dc0b40af3148063",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly justifies the domain where $1+\\sin t > 0$, uses differential methods (secant and tangent series) to find the Taylor series of $\\log(1+\\sin t)$ up to degree 9 with correct coefficients.",
+          "The student correctly finds the coefficients of $B(t) = e^{-t}/(1+t^2)$ up to degree 8 via the recurrence relation, and correctly computes the convolution coefficients for $G(t)$ up to degree 9.",
+          "The student uses the even and odd parts of $P(t)$, forms the product $E^2 - O^2$, identifies the cancellation of terms up to $t^8$ matching the given polynomial, and extracts the exact coefficient at $t^{10}$ to find the limit.",
+          "The student justifies the real neighborhood around zero ($|t| < \\pi/4$), and correctly accounts for the remainder and the order of terms after multiplication and division by $t^{10}$."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "B-prime": {
+        "source": "supplement",
+        "status": "technical_failure",
+        "report": "work-06-B-prime/group-01/work-01/report.json",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_timeout"
+      },
+      "B-session": {
+        "source": null,
+        "status": "not_sent",
+        "report": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      }
+    },
+    {
+      "work": "work-12",
+      "task": "euler",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "source": "first_pass",
+        "report": "work-12-A/group-01/work-01/report.json",
+        "report_hash": "sha256:27329f3856d64def65b0e1eccb66eeb1bea9d23432673c348c22537497275e49",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly uses the substitution t = log x and y = x^2 v(t), transforming the Euler equation into a constant-coefficient second-order equation for v(t) and correctly deriving the initial conditions for v(0).",
+          "The student correctly integrates the right-hand side and obtains the explicit formula for the solution of the Cauchy problem, properly determining the integration constants.",
+          "The student directly checks that the formula satisfies the differential equation (zero residual) and satisfies both initial conditions at x = 1.",
+          "The student adequately justifies uniqueness, determines the maximal interval (0, \\infty) due to the logarithmic transformation and coefficients, and evaluates the limit as x -> 0+."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "B-prime": {
+        "source": "first_pass",
+        "report": "work-12-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:4eb350bed188ceabcd06c5dffd006d1cf21b58d57052560d70e8d78ad6a59165",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "Уравнение и начальные условия корректно сведены заменой t = log x, y = x^2 v(t) к задаче Коши для v.",
+          "Интегрирование правой части выполнено верно, получена правильная явная формула решения.",
+          "Проведена подробная проверка нулевой невязки через производные и начальных условий в единице.",
+          "Обоснованы единственность решения, максимальный интервал (0, инфо) и предел решения при стремлении x к 0+."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "B-session": {
+        "source": null,
+        "status": "not_sent",
+        "report": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      }
+    },
+    {
+      "work": "work-02",
+      "task": "integral",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "source": "first_pass",
+        "report": "work-02-A/group-01/work-01/report.json",
+        "report_hash": "sha256:70af7e7b0acbe7b869b6259632292eb58ebd5a6e01213b9fb184f2b50d9bf7b2",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student performs partial fraction expansion and structural reduction correctly, finding all coefficients and verifying the identity of the integrand.",
+          "The student integrates the components correctly using decomposition and algebraic/differential matching, yielding a valid antiderivative expression.",
+          "The student presents the final function and explicitly verifies its derivative, showing that F'=R.",
+          "The student identifies the maximal interval containing 2 as (1, inf) and explicitly incorporates F(2)=0."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "B-prime": {
+        "source": "first_pass",
+        "report": "work-02-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:d10a7f62aa7a0cf4e1b41f3b38e770ff97c8f2d211a44f5ec4c855ec8e4d756d",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "Student correctly decomposes the rational function using pole extraction and an elegant derivative ansatz for the quadratic factor.",
+          "Student integrates the decomposed parts correctly, yielding the correct antiderivative expression containing rational terms, logarithm, and arctangent.",
+          "Student differentiates the resulting function, confirms it equals the integrand R(x), and verifies the derivative relation.",
+          "Student identifies the maximal interval (1, \\infty) containing 2 and explicitly evaluates H(2) to ensure F(2)=0."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "B-session": {
+        "source": null,
+        "status": "not_sent",
+        "report": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      }
+    },
+    {
+      "work": "work-08",
+      "task": "extrema",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "source": "supplement",
+        "report": "work-08-A/group-01/work-01/report.json",
+        "report_hash": "sha256:7429245379e93f52f4379fa2b8a1f30deaf383c13ecb9c3355dd1dd3511419e3",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The domain (-\\infty, 0) \\cup (0, \\infty) is correctly identified, and all four boundary limits at 0 and \\pm\\infty are properly found and justified.",
+          "The derivative is correctly found, the factorization or expansion is justified, and the full set of stationary points is found without errors.",
+          "The intervals of monotonicity and the signs of the derivative are correctly determined on both components, and all stationary points are classified by their signs.",
+          "Global extrema on the components and the whole domain are correctly determined, including the rigorous comparison of the two negative local maxima without approximations."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "B-prime": {
+        "source": "first_pass",
+        "report": "work-08-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:ac461536c0f6088774ccbac5606eb9987d43fee1cfb58f4de7fbb0ec5d64a8bc",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "Область определения найдена верно как (-infty, 0) U (0, infty), пределы на бесконечности и у нуля вычислены корректно и обоснованы.",
+          "Производная найдена правильно, её числитель успешно разложен на множители, получен полный и верный набор всех пяти стационарных точек (-2, -1, -2/3, 1/2, 1).",
+          "Знаки производной на всех интервалах определены верно, стационарные точки корректно классифицированы по знакам (минимумы и максимумы на обеих компонентах).",
+          "Глобальные экстремумы на компонентах и на всей области определены правильно, проведено точное обоснование сравнения двух отрицательных локальных максимумов с использованием оценки логарифма."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "B-session": {
+        "source": null,
+        "status": "not_sent",
+        "report": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      }
+    }
+  ],
+  "stop_reason": "Two consecutive native Gemini transport failures",
+  "remaining": [
+    "work-05-B-session",
+    "work-01-B-session",
+    "work-11-B-session",
+    "work-09-B-session",
+    "work-06-B-session",
+    "work-12-B-session",
+    "work-02-B-session",
+    "work-08-B-session"
+  ],
+  "wall_ms": 429669,
+  "wait_ms": 11833,
+  "local_remaining": 28,
+  "common_triplets": [
+    "work-10"
+  ]
+}

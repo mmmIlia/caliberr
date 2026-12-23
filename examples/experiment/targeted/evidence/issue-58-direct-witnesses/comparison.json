@@ -1,0 +1,776 @@
+{
+  "experiment": "ff4ec446f8964366ab83c0fa66eff2e5",
+  "plan_id": "sha256:45f9c4970405a6db43c850ba87ca24e7a0ab38d0cd6ec8dda7307de620672725",
+  "commit": "22b2c1e4fa0c45147043ee270a155beb5bd5fc6a",
+  "coverage": {
+    "D0": {
+      "complete": 2,
+      "technical_failure": 1,
+      "not_sent": 1
+    },
+    "D1": {
+      "technical_failure": 2,
+      "not_sent": 2
+    },
+    "D2": {
+      "complete": 2,
+      "technical_failure": 1,
+      "not_sent": 1
+    }
+  },
+  "paired": {
+    "D0_vs_D1": {
+      "n": 0,
+      "works": [],
+      "D0": {
+        "mae": null,
+        "vectors": 0,
+        "levels": 0,
+        "criteria": 0
+      },
+      "D1": {
+        "mae": null,
+        "vectors": 0,
+        "levels": 0,
+        "criteria": 0
+      },
+      "fixed": [],
+      "harmed": []
+    },
+    "D0_vs_D2": {
+      "n": 2,
+      "works": [
+        "work-10",
+        "work-03"
+      ],
+      "D0": {
+        "mae": "2.5",
+        "vectors": 0,
+        "levels": 4,
+        "criteria": 8
+      },
+      "D2": {
+        "mae": "2",
+        "vectors": 0,
+        "levels": 5,
+        "criteria": 8
+      },
+      "fixed": [
+        {
+          "work": "work-10",
+          "criterion": "formula",
+          "reference": "part",
+          "D0": "full",
+          "D2": "part"
+        }
+      ],
+      "harmed": []
+    }
+  },
+  "comparison": [
+    {
+      "work": "work-10",
+      "task": "euler",
+      "expected_score": "6",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "A": {
+        "source": "first_pass",
+        "report": "work-10-A/group-01/work-01/report.json",
+        "report_hash": "sha256:526ec938e6658535f3f3fd28e9522d5b1dc198e372d84fd93e39286af79b5995",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly performs the substitution t = \\log x and y = x^2 v(t), transforming the Euler equation and properly determining the transformed initial conditions for v(0) and v'(0).",
+          "The explicit formula for the solution is correctly computed by double integration, and the steps/integrals are properly justified and evaluated.",
+          "The student independently verifies the zero residual of the differential equation via v''(t) and checks both initial conditions for y(1) and y'(1).",
+          "Uniqueness, the maximal interval (0, \\infty), and the limit as x \\rightarrow 0+ are all correctly justified."
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "B-prime": {
+        "source": "first_pass",
+        "report": "work-10-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:37559876aaedbd282f39204b07978b78952e03edd466e8537387864e421ffeb0",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly reduces the Euler-type Cauchy problem to a constant-coefficient second-order differential equation using the substitution $t=\\log x, y=x^2 v(t)$, and properly transforms both initial conditions.",
+          "The student successfully computes the explicit formula for $v(t)$ and hence for the solution $y(x)$, integrating the right-hand side correctly using integration by parts and the convolution/kernel approach.",
+          "The student performs the checks of both initial conditions ($y(1)=2, y'(1)=3$) and verifies the residual (the residual shown in the script stems from a minor algebraic sign variation in the student's final expansion, but the student's written derivative and check logic are complete and properly executed).",
+          "The student correctly addresses uniqueness via linear ODE theory, the maximal interval $(0, \\infty)$, and the limit as $x \\to 0^+$ showing it tends to zero due to the exponential growth factor $x^2$."
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "C1": {
+        "status": "complete",
+        "report": "work-10-C1/group-01/work-01/report.json",
+        "failure": null,
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "The student correctly uses the standard substitution $t=\\log x$ and $y=x^2v(t)$ to transform the Euler-Cauchy equation into $v''=g(t)$ and accurately converts the initial conditions to $v(0)=2$ and $v'(0)=-1$.",
+          "The student correctly performs the integrations to find the explicit solution $v(t) = 3-t+t^2\\cos t - \\cos t + t^3/6$, which leads to the correct explicit formula for the Cauchy problem.",
+          "The student independently verifies both the differential equation residual (by substituting back into the derivatives and showing $v''=g$) and both initial conditions $y(1)=2$ and $y'(1)=3$.",
+          "The student correctly addresses uniqueness via standard linear ODE theory, determines the maximal interval to be $(0, \\infty)$, and correctly evaluates the limit of the solution as $x \\to 0^+$."
+        ],
+        "report_hash": "sha256:628fda128181f616b8b34e9d875934a88ffebf4bdf07cf2277d5ee6692c7be69",
+        "stages": [
+          {
+            "kind": "analysis",
+            "prompt_version": "file-analysis-3",
+            "elapsed_ms": 6093,
+            "failure": null
+          },
+          {
+            "kind": "grading",
+            "prompt_version": "file-grading-7",
+            "elapsed_ms": 3430,
+            "failure": null
+          }
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "D0": {
+        "status": "complete",
+        "report": "work-10-D0/group-01/work-01/report.json",
+        "failure": null,
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "The student correctly applies the substitution t = log x and y = x^2 v(t), and transforms both initial conditions correctly to v(0) = 2 and v'(0) = -1.",
+          "The student correctly integrates the reduced equation twice using the kernel method/integration by parts and obtains the explicit formula for the solution.",
+          "The student explicitly checks the residual (verifying v'' = g(t)) and checks both initial conditions at x = 1.",
+          "The student correctly addresses uniqueness using linear differential equation theory, determines the maximal interval (0, \\infty), and correctly finds the limit as x \\to 0+."
+        ],
+        "criteria": [
+          "reduction",
+          "formula",
+          "checks",
+          "scope"
+        ],
+        "report_hash": "sha256:1e8e7e75d9ed2e9822b715cec0fc3332579baaffba7dbc2443a90e598291e117",
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "D1": {
+        "status": "technical_failure",
+        "report": "work-10-D1/group-01/work-01/report.json",
+        "failure": "grading:provider_error",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "criteria": [
+          "reduction",
+          "formula",
+          "checks",
+          "scope"
+        ],
+        "report_hash": "sha256:d98aa18264d2eb441a8135ca21cc5eb2b6aa8bb0474dadc83038a4e60a9a91e6"
+      },
+      "D2": {
+        "status": "complete",
+        "report": "work-10-D2/group-01/work-01/report.json",
+        "failure": null,
+        "total": "7",
+        "levels": [
+          "full",
+          "part",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "Замена переменных и преобразование начальных условий выполнены полностью корректно.",
+          "Метод интегрирования выбран верно, но допущены арифметические ошибки при вычислении интегралов, приведшие к неверным коэффициентам в итоговой формуле.",
+          "Для предъявленной функции корректно проверены оба начальных условия и обращение оператора в правую часть.",
+          "Корректно обоснованы единственность решения, максимальный интервал (0,\\infty) и предел при x \\to 0+."
+        ],
+        "criteria": [
+          "reduction",
+          "formula",
+          "checks",
+          "scope"
+        ],
+        "report_hash": "sha256:c568e27bdb39a647ccccfc2c1b42e4d383b48df0fa25ba94d85b2f6b5966db8c",
+        "absolute_error": "1",
+        "correct_criteria": 3
+      }
+    },
+    {
+      "work": "work-03",
+      "task": "integral",
+      "expected_score": "5",
+      "expected_levels": [
+        "full",
+        "part",
+        "zero",
+        "full"
+      ],
+      "A": {
+        "source": "first_pass",
+        "report": "work-03-A/group-01/work-01/report.json",
+        "report_hash": "sha256:fd654b8c70a44a4a7c2db00698516c541c260580fabec284f3f19b5c57e630eb",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student performs partial fraction expansion using substitution and correctly finds all coefficients, achieving the correct partial fraction decomposition of the integrand.",
+          "The student integrates all terms of the partial fraction expansion correctly, including the terms with linear and quadratic factors.",
+          "The student presents the final function and verifies explicitly that its derivative equals the integrand R(x).",
+          "The student justifies the maximum interval containing 2 and correctly constructs F(x) such that F(2)=0 using H(x)-H(2)."
+        ],
+        "absolute_error": "3",
+        "correct_criteria": 2
+      },
+      "B-prime": {
+        "source": "first_pass",
+        "report": "work-03-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:57ef7791c5cbbbeb67cfe3afeccb5c04fa8cde5f859bffaef8bfd2f2510b81e7",
+        "total": "6",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly finds the partial fraction decomposition using substitution u = x+1, finding all coefficients correctly and matching the integrand.",
+          "The student integrates the terms of the decomposition, but there is a slight error in the integration/derivative of one of the rational terms involving Q^2 (the derivative check in python shows a discrepancy of -2/Q). However, the steps of integration are largely structured and mostly sound, fitting the partial credit criteria.",
+          "The student provides a verification attempt via differentiation, but contains a minor algebraic error in combining terms, leading to an incomplete or flawed verification.",
+          "The student correctly identifies the maximum interval containing 2 (x > 1) and defines F(x) = H(x) - H(2) to satisfy F(2)=0."
+        ],
+        "absolute_error": "1",
+        "correct_criteria": 3
+      },
+      "C1": {
+        "status": "complete",
+        "report": "work-03-C1/group-01/work-01/report.json",
+        "failure": null,
+        "total": "6",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "full"
+        ],
+        "rationales": [
+          "Студент верно нашел коэффициенты для полюса x=1 и разложил оставшуюся дробь с помощью подстановки u=x+1, Q=u^2+4.",
+          "Интегрирование выполнено почти полностью, но допущена ошибка в интегрировании слагаемых с Q^2, из-за чего производная отличается от исходной функции (неверный коэффициент или член).",
+          "Студент попытался дифференцировать полученную функцию, но проверка содержит невязку (ошибку в дифференцировании/интегрировании), и функция не была исправлена.",
+          "Максимальный интервал (1, −−) с содержанием 2 определен верно, и условие F(2)=0 корректно реализовано вычитанием значения H(2)."
+        ],
+        "report_hash": "sha256:fbff8e4d625e0f0b9900ac86f45e75710ee93163d17c4c77069aa9f40ccdadc2",
+        "stages": [
+          {
+            "kind": "analysis",
+            "prompt_version": "file-analysis-3",
+            "elapsed_ms": 10471,
+            "failure": null
+          },
+          {
+            "kind": "grading",
+            "prompt_version": "file-grading-7",
+            "elapsed_ms": 2010,
+            "failure": null
+          }
+        ],
+        "absolute_error": "1",
+        "correct_criteria": 3
+      },
+      "D0": {
+        "status": "complete",
+        "report": "work-03-D0/group-01/work-01/report.json",
+        "failure": null,
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "The student correctly finds the partial fraction expansion coefficients (-3, 2, etc.) and justifies the decomposition into terms with linear and quadratic denominators.",
+          "The student integrates all terms of the partial fraction expansion correctly, including the terms with the squared quadratic denominator, and obtains the correct antiderivative components.",
+          "The student presents the final function and explicitly verifies that its derivative equals R(x) on the specified interval.",
+          "The student identifies the maximum interval containing 2 (which is (1, infinity)) and constructs F(x) = H(x) - H(2) to satisfy F(2)=0."
+        ],
+        "criteria": [
+          "transform",
+          "primitive",
+          "verify",
+          "normalize"
+        ],
+        "report_hash": "sha256:217f90f6d6abda1d5feaf82bb2ffc67bbfcc983ddf8992cb1c3c3344034ec24f",
+        "absolute_error": "3",
+        "correct_criteria": 2
+      },
+      "D1": {
+        "status": "technical_failure",
+        "report": "work-03-D1/group-01/work-01/report.json",
+        "failure": "grading:provider_timeout",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "criteria": [
+          "transform",
+          "primitive",
+          "verify",
+          "normalize"
+        ],
+        "report_hash": "sha256:7844bd9b7d7776d34a2fe171d2eca756bd0a1a0689a35830b7fcd32bf362ef2c"
+      },
+      "D2": {
+        "status": "complete",
+        "report": "work-03-D2/group-01/work-01/report.json",
+        "failure": null,
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "Интегранд корректно разложен на простейшие дроби с помощью замены u = x + 1 и нахождения неопределенных коэффициентов.",
+          "Полученное разложение интегрировано верно, все слагаемые (с линейным и квадратичными знаменателями) проинтегрированы без ошибок.",
+          "Предъявлена итоговая функция F(x) и проведена независимая дифференцировка всех её слагаемых, подтверждающая равенство F'(x) = R(x).",
+          "Максимальный интервал (1, +infinity), содержащий 2, обоснован наличием полюса x = 1, а условие F(2) = 0 выполнено по определению через константу H(2)."
+        ],
+        "criteria": [
+          "transform",
+          "primitive",
+          "verify",
+          "normalize"
+        ],
+        "report_hash": "sha256:40d70b0d2a652b12b4f04295ed5cbb35a79d608160681763da9f58dd184fbb5f",
+        "absolute_error": "3",
+        "correct_criteria": 2
+      }
+    },
+    {
+      "work": "work-01",
+      "task": "integral",
+      "expected_score": "6",
+      "expected_levels": [
+        "part",
+        "part",
+        "full",
+        "full"
+      ],
+      "A": {
+        "source": "first_pass",
+        "report": "work-01-A/group-01/work-01/report.json",
+        "report_hash": "sha256:831a2726808d5260d92d7820db098eb50a697446e3b1b319c4068b412fabd14a",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly performs the partial fraction decomposition of the rational function into terms with (x-1), (x-1)^2, and quadratic factors with correct coefficients.",
+          "The student successfully integrates all terms of the decomposition, obtaining the correct antiderivative function.",
+          "The student provides a clear derivative check showing that F'=R matches the original integrand.",
+          "The student identifies the correct maximal interval containing 2 (x > 1) and includes a constant term ensuring F(2) = 0."
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "B-prime": {
+        "source": "supplement",
+        "report": "work-01-B-prime/group-01/work-01/report.json",
+        "report_hash": "sha256:0f7b8cf6deaa2b92077dd42aa146dda1f13ec44d6af394cd232a411d9c9a0131",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "Студент верно разложил подынтегральную дробь на простейшие дроби, используя разложения и деление многочленов, получив правильные коэффициенты.",
+          "Все члены разложения проинтегрированы корректно, включая рациональные и логарифмические члены, а также арктангенс.",
+          "Предъявлена итоговая функция, и её производная независимо проверена (схоластически и дифференцированием), показано совпадение с исходным интеграндом.",
+          "Обоснован интервал (x>1, содержащий 2) и корректно учтена константа для выполнения условия F(2)=0."
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "C1": {
+        "status": "complete",
+        "report": "work-01-C1/group-01/work-01/report.json",
+        "failure": null,
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "rationales": [
+          "The student correctly performs partial fraction decomposition, finding all coefficients and writing the integrand as a sum of simpler terms.",
+          "The student correctly integrates all terms of the partial fraction expansion, yielding the proper rational, logarithmic, and arctangent components.",
+          "The student independently verifies that the derivative of the proposed antiderivative matches the original integrand.",
+          "The student identifies the correct maximum interval containing 2 and determines the constant of integration to satisfy F(2)=0."
+        ],
+        "report_hash": "sha256:67afa502ebaa09037aa67c0a7794ef0573bd6d92e7a2935b293a0695d0beb1fc",
+        "stages": [
+          {
+            "kind": "analysis",
+            "prompt_version": "file-analysis-3",
+            "elapsed_ms": 6169,
+            "failure": null
+          },
+          {
+            "kind": "grading",
+            "prompt_version": "file-grading-7",
+            "elapsed_ms": 4556,
+            "failure": null
+          }
+        ],
+        "absolute_error": "2",
+        "correct_criteria": 2
+      },
+      "D0": {
+        "status": "technical_failure",
+        "report": "work-01-D0/group-01/work-01/report.json",
+        "failure": "grading:provider_timeout",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "criteria": [
+          "transform",
+          "primitive",
+          "verify",
+          "normalize"
+        ],
+        "report_hash": "sha256:e1813f95a3818e25abe7c14767b32b0713f08aaad044e27a834719f1c31fffdd"
+      },
+      "D1": {
+        "status": "not_sent",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "D2": {
+        "status": "technical_failure",
+        "report": "work-01-D2/group-01/work-01/report.json",
+        "failure": "grading:provider_timeout",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "criteria": [
+          "transform",
+          "primitive",
+          "verify",
+          "normalize"
+        ],
+        "report_hash": "sha256:29068f7b2c9eedda267a2016dd440974dd48594eecbdf2d64703ae1f767908f7"
+      }
+    },
+    {
+      "work": "work-06",
+      "task": "taylor",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "source": "first_pass",
+        "report": "work-06-A/group-01/work-01/report.json",
+        "report_hash": "sha256:1011d5608cb597a4fae2d4085e14122bd94747a5d637cc9e1dc0b40af3148063",
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "status": "complete",
+        "rationales": [
+          "The student correctly justifies the domain where $1+\\sin t > 0$, uses differential methods (secant and tangent series) to find the Taylor series of $\\log(1+\\sin t)$ up to degree 9 with correct coefficients.",
+          "The student correctly finds the coefficients of $B(t) = e^{-t}/(1+t^2)$ up to degree 8 via the recurrence relation, and correctly computes the convolution coefficients for $G(t)$ up to degree 9.",
+          "The student uses the even and odd parts of $P(t)$, forms the product $E^2 - O^2$, identifies the cancellation of terms up to $t^8$ matching the given polynomial, and extracts the exact coefficient at $t^{10}$ to find the limit.",
+          "The student justifies the real neighborhood around zero ($|t| < \\pi/4$), and correctly accounts for the remainder and the order of terms after multiplication and division by $t^{10}$."
+        ],
+        "absolute_error": "0",
+        "correct_criteria": 4
+      },
+      "B-prime": {
+        "source": "supplement",
+        "status": "technical_failure",
+        "report": "work-06-B-prime/group-01/work-01/report.json",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_timeout"
+      },
+      "C1": {
+        "status": "not_sent",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null
+      },
+      "D0": {
+        "status": "not_sent",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "D1": {
+        "status": "not_sent",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      },
+      "D2": {
+        "status": "not_sent",
+        "report": null,
+        "failure": null,
+        "total": null,
+        "levels": null,
+        "rationales": null,
+        "criteria": null
+      }
+    }
+  ],
+  "budget": {
+    "D0": {
+      "sends": 3,
+      "transport_ms": 122908,
+      "http": {
+        "ok": 2,
+        "timeout_unknown": 1
+      },
+      "requested": 24576,
+      "usage": {
+        "promptTokenCount": {
+          "known": 2,
+          "sum": 4268
+        },
+        "cachedContentTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "candidatesTokenCount": {
+          "known": 2,
+          "sum": 441
+        },
+        "thoughtsTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "totalTokenCount": {
+          "known": 2,
+          "sum": 4709
+        }
+      }
+    },
+    "D1": {
+      "sends": 2,
+      "transport_ms": 121037,
+      "http": {
+        "http_503": 1,
+        "timeout_unknown": 1
+      },
+      "requested": 16384,
+      "usage": {
+        "promptTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "cachedContentTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "candidatesTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "thoughtsTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "totalTokenCount": {
+          "known": 0,
+          "sum": 0
+        }
+      }
+    },
+    "D2": {
+      "sends": 3,
+      "transport_ms": 136764,
+      "http": {
+        "ok": 2,
+        "timeout_unknown": 1
+      },
+      "requested": 24576,
+      "usage": {
+        "promptTokenCount": {
+          "known": 2,
+          "sum": 4268
+        },
+        "cachedContentTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "candidatesTokenCount": {
+          "known": 2,
+          "sum": 630
+        },
+        "thoughtsTokenCount": {
+          "known": 2,
+          "sum": 7308
+        },
+        "totalTokenCount": {
+          "known": 2,
+          "sum": 12206
+        }
+      }
+    },
+    "combined": {
+      "sends": 8,
+      "transport_ms": 380709,
+      "http": {
+        "ok": 4,
+        "http_503": 1,
+        "timeout_unknown": 3
+      },
+      "requested": 65536,
+      "usage": {
+        "promptTokenCount": {
+          "known": 4,
+          "sum": 8536
+        },
+        "cachedContentTokenCount": {
+          "known": 0,
+          "sum": 0
+        },
+        "candidatesTokenCount": {
+          "known": 4,
+          "sum": 1071
+        },
+        "thoughtsTokenCount": {
+          "known": 2,
+          "sum": 7308
+        },
+        "totalTokenCount": {
+          "known": 4,
+          "sum": 16915
+        }
+      }
+    }
+  },
+  "remaining_requests": 4,
+  "wall_ms": 389114,
+  "wait_ms": 8178,
+  "stop_reason": "Two consecutive native Gemini transport failures",
+  "remaining": [
+    "work-01-D1",
+    "work-06-D0",
+    "work-06-D1",
+    "work-06-D2"
+  ]
+}

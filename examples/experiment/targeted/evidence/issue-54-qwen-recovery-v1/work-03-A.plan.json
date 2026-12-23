@@ -1,0 +1,84 @@
+{
+  "commit": "efbe00454ff784132a4608378ae570ce0401818f",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:bc646be6d63d2a877430b36ce895ae0aedc0ae67571e2131dc2073ab4ac13df8"
+  },
+  "manifest_hash": "sha256:3a737abaeb0bea53ba0e88d30238f740cdbe29e564e07e923b1702bd8e02d8ef",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "qwen/qwen3.8-27b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-5",
+  "max_calls": 1,
+  "max_requested_output_tokens": 1000,
+  "daily": {
+    "remaining_requests": 71,
+    "remaining_tokens": 55846
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000,
+    "otpm": 1000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "integral": {
+      "submission": "work-03",
+      "kind": "Пропущен арктангенс; формальная проверка снова теряет тот же член при сокращении.",
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "request_hash": "sha256:0c789d49787e183dd997d58686261f8e99b2ab2196fc3687eae01bccce45a092",
+      "payload_hash": "sha256:43f11e8fa3fa40df092dec77039460c04482f0e52158c2fb2477837c4a83405d",
+      "payload_bytes": 8896,
+      "max_completion_tokens": 1000,
+      "daily_reservation": 4397,
+      "wire_hash": "sha256:39b1c66cbedb1310d92b1a0064ad9eb2679a1e1c12e4a3117c0772d792aefe95",
+      "estimated_input_tokens": 3397,
+      "prompt_hash": "sha256:48d5fd4b8aef6bc462c70d403df0377f1fd04bc748c63eedb34d9015b947e82a",
+      "rubric_hash": "sha256:f523d8ec5c547caace4fbf0e87d9a5cb6106a590b3c262383518afbe23055996",
+      "submission_hash": "sha256:bad439deb9340b7a23d9c0db90dc6239f50f460eba10508de88e9424c02871b3",
+      "first_wire_admitted": true
+    }
+  },
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "qwen/qwen3.8-27b",
+    "effort": "none",
+    "tasks": [
+      "integral"
+    ],
+    "cap": 1000,
+    "image": null,
+    "stress_work": "work-03",
+    "qwen_content": {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+      "effort": "none",
+      "reasoning_format": "hidden",
+      "transport": "curl",
+      "rpm": 10,
+      "rpd": 100,
+      "tpm": 8000,
+      "tpd": 200000,
+      "spacing_seconds": 61,
+      "output_per_round": 1000,
+      "max_rounds": 48,
+      "max_sends": 60,
+      "pilot_rounds": 8,
+      "pilot_sends": 10,
+      "otpm": 1000,
+      "grading_version": "file-grading-5"
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:11a62d1cf823abb64a2fab879df70a8d322e511695217f6805ee4ac64470d69f"
+}

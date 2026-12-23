@@ -1,0 +1,59 @@
+{
+  "commit": "a18dcf22c12f1f706977698be560f20dfe542fd6",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:adfb9d0dd18d768a791c3dd5c9918196d2a1edf4822cbef3842c689b9a92185d"
+  },
+  "manifest_hash": "sha256:a25e7ebe13eae9d1b842c20472e677a55546db94d87401aa79267de26429530e",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-3",
+  "max_calls": 1,
+  "max_requested_output_tokens": 4591,
+  "daily": {
+    "remaining_requests": 50,
+    "remaining_tokens": 31481
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "integral": {
+      "submission": "work-02",
+      "kind": "Правильное решение в форме производной рациональной функции плюс простые дроби.",
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "request_hash": "sha256:ae6e32478bffe67fd100bc5856015704beeae9ea1e6ac0230c91f56db5614313",
+      "payload_hash": "sha256:8502eb6064234c64eb823daca01243f113347a6267508c3094dbe3d72d4f1a89",
+      "payload_bytes": 9431,
+      "max_completion_tokens": 4591,
+      "daily_reservation": 8000,
+      "wire_hash": "sha256:c6aacbce7b6fded08cdf5cda96e3df59d85d58267a93a88899069456ca1f0298",
+      "estimated_input_tokens": 3409
+    }
+  },
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "openai/gpt-oss-120b",
+    "effort": "medium",
+    "tasks": [
+      "integral"
+    ],
+    "cap": 4591,
+    "image": null,
+    "stress_work": "work-02"
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:2f83b3273cdf6b791df6f9e5698183dacb6fc98987b236ccc61740fbae5200ec"
+}

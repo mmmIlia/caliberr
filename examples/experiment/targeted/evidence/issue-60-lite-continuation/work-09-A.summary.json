@@ -1,0 +1,83 @@
+{
+  "plan_id": "sha256:e55bc32eecad67812e57d93503a8b0c5fdeb420d3db44c0b2c2e67a8622378e9",
+  "rows": [
+    {
+      "task": "extrema",
+      "kind": "Потерян знак знаменателя слева; отдельная ошибка при численном значении правого минимума.",
+      "status": "complete",
+      "expected_total": "6",
+      "submission": "work-09",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "part",
+        "part"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "rationales": [
+        "Студент верно нашел область определения (R \\ {0}) и все четыре предела на границах с кратким обоснованием.",
+        "Производная найдена правильно, корни числителя корректно разложены и полный набор из пяти стационарных точек получен.",
+        "Интервалы монотонности и знаки производной правильно определены на обеих компонентах, все стационарные точки классифицированы по типам.",
+        "Глобальные экстремумы определены на компонентах и на всей области, поведение на бесконечности и у нуля учтено."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:e55bc32eecad67812e57d93503a8b0c5fdeb420d3db44c0b2c2e67a8622378e9",
+    "wall_ms": 3994,
+    "finished_unix": 1797995486,
+    "attempts": [
+      {
+        "route": "work-09-A",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797995483870,
+        "wire_hash": "sha256:686016b3f7830492926bbef9ff9f91893c276de70614cea96d08e8320f7e0a15",
+        "input_accounted": 1975,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 4048,
+          "connect_us": 4500,
+          "tls_us": 137266,
+          "first_byte_us": 1935290,
+          "total_us": 1935760
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:580c91e1b93deefd991d2d7ee2b7ae617ba5de6661fb4839be48ba67b0d035d4",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 1975,
+          "candidatesTokenCount": 298,
+          "totalTokenCount": 2273
+        },
+        "normalized_response_hash": "sha256:e023c7a1b7971548794dbcabcd51ed8009a0a326986c5207ab0449eb4214efbc",
+        "transport_ms": 1954
+      }
+    ],
+    "wait_ms": 2028,
+    "stop_reason": null,
+    "remaining_requests": 20,
+    "remaining_daily_requests": 20,
+    "logical_rounds": 22
+  }
+}

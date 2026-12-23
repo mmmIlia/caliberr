@@ -1,0 +1,80 @@
+{
+  "commit": "f92c4d2bde3850d35ebe82844d4bbc171b0ab062",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:c9ac387f94882d103a998a6206815f8c6a06ca6a42ace7a2f6f7ee192fa95151"
+  },
+  "manifest_hash": "sha256:c468237cc356beed119183922bbf2675777adab4d9d99afa64689fdab9ab61c2",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  "prompt_version": "file-grading-8",
+  "max_calls": 1,
+  "max_requested_output_tokens": 8192,
+  "limits_per_minute": {
+    "requests": 15,
+    "input_tokens": 250000
+  },
+  "cases": {
+    "taylor": {
+      "submission": "work-06",
+      "kind": "Правильная композиция через производную логарифма, коэффициентное деление и точное чётное произведение.",
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "request_hash": "sha256:494ae2aa629a33b62157c824a2be834c5f86910ad5402ab8e25a88b723368479",
+      "payload_hash": "sha256:86b5c10dc87ba4a384510a3c58e69415f79f7f20c49611a79b71883fb01a41ff",
+      "payload_bytes": 10224,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:3f5677d955602109aff0417c62daf5081faec15913c4103487a6aba0654f098e",
+      "estimated_input_tokens": 10933,
+      "prompt_hash": "sha256:05dbd5b544bfe6c1ff6aaa3f00cc601f25e541046de7fd962cc91f25b24454a1",
+      "rubric_hash": "sha256:f25ac7db1f9199fcaa05efeb2694c2373c0759d2b815659efd5127ffa47a0691",
+      "submission_hash": "sha256:7f3770a6c6356a0245222dfe955e0787786268fb6ca17d7888ead396f306d950"
+    }
+  },
+  "min_request_spacing_ms": 4050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "taylor"
+    ],
+    "cap": 8192,
+    "image": null,
+    "stress_work": "work-06",
+    "gemini": {
+      "wire_protocol": "generateContent",
+      "model": "gemini-3.5-flash-lite",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "effort": "medium",
+      "server_json_schema": true,
+      "grading_version": "file-grading-8",
+      "rpm": 15,
+      "input_tpm": 250000,
+      "rpd": 500,
+      "output_per_round": 8192,
+      "http_timeout_ms": 120000,
+      "dialogue_timeout_ms": 600000,
+      "prompt_pilot": {
+        "followup": "B-plus"
+      },
+      "native_retry": {
+        "max_retries": 1,
+        "delay_seconds": 60
+      },
+      "max_rounds": 48,
+      "max_sends": 48
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:104963d98fcdfa8e6ad43f8cd7a43628797c5b82bfbfeea15b33562e7e54ad8e"
+}

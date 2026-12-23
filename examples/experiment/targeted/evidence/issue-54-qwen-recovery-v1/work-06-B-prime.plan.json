@@ -1,0 +1,85 @@
+{
+  "commit": "efbe00454ff784132a4608378ae570ce0401818f",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:bc646be6d63d2a877430b36ce895ae0aedc0ae67571e2131dc2073ab4ac13df8"
+  },
+  "manifest_hash": "sha256:61f7206137d0f5f0e7132a338daddeda57f33de4488812580df661c3eb766306",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "qwen/qwen3.8-27b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-5",
+  "max_calls": 3,
+  "max_requested_output_tokens": 3000,
+  "daily": {
+    "remaining_requests": 71,
+    "remaining_tokens": 55846
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000,
+    "otpm": 1000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "taylor": {
+      "submission": "work-06",
+      "kind": "Правильная композиция через производную логарифма, коэффициентное деление и точное чётное произведение.",
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "request_hash": "sha256:d9bea212b7103fea53ec6cccea05e0122ecf906dee53e9566b80c0280b8a283f",
+      "payload_hash": "sha256:67e2bbeaa82acf807eaa960646e22eca8f96a494ca3b011828274e6bb1ee68d6",
+      "payload_bytes": 11997,
+      "max_completion_tokens": 1000,
+      "daily_reservation": 5273,
+      "wire_hash": "sha256:819de48f02d391749bb9b04955c775914f6bbaea92ef48a813067018259fb5b8",
+      "estimated_input_tokens": 4273,
+      "prompt_hash": "sha256:980a0a0ba73db0e6d50ea2c83afaaeaa0b4637c9258ae45d1af25176add062e1",
+      "rubric_hash": "sha256:f25ac7db1f9199fcaa05efeb2694c2373c0759d2b815659efd5127ffa47a0691",
+      "submission_hash": "sha256:7f3770a6c6356a0245222dfe955e0787786268fb6ca17d7888ead396f306d950",
+      "first_wire_admitted": true,
+      "strategy": "B-prime"
+    }
+  },
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": true,
+    "model": "qwen/qwen3.8-27b",
+    "effort": "none",
+    "tasks": [
+      "taylor"
+    ],
+    "cap": 3000,
+    "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+    "stress_work": "work-06",
+    "qwen_content": {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+      "effort": "none",
+      "reasoning_format": "hidden",
+      "transport": "curl",
+      "rpm": 10,
+      "rpd": 100,
+      "tpm": 8000,
+      "tpd": 200000,
+      "spacing_seconds": 61,
+      "output_per_round": 1000,
+      "max_rounds": 48,
+      "max_sends": 60,
+      "pilot_rounds": 8,
+      "pilot_sends": 10,
+      "otpm": 1000,
+      "grading_version": "file-grading-5"
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:86312af105e9201e879b68f6b35b01cdcd82b0dfdb38ec69e672a2ed598e50bc"
+}

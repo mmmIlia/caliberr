@@ -1,0 +1,73 @@
+{
+  "id": "sha256:dc2114643c8a16d90653f9ae446da700532933ae0f17f06c18149ed804a2074c",
+  "wall_ms": 11602,
+  "finished_unix": 1797980805,
+  "attempts": [
+    {
+      "route": "work-01-B-prime",
+      "round": 1,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797980795775,
+      "wire_hash": "sha256:8a319cb0dab2393c23c4a8d93dcb9c2be9deb00111ae43fad2b8b3e3c73d7975",
+      "input_accounted": 2403,
+      "requested": 8192,
+      "timeout_ms": 117450,
+      "http_status": 200,
+      "native_response_hash": "sha256:9cc05234d6e7e130c531ab2a5d46f3dd96d5139c7bb0c2abe03935f19ff70023",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 2403,
+        "candidatesTokenCount": 510,
+        "totalTokenCount": 2913
+      },
+      "normalized_response_hash": "sha256:415d82ec77cf7cbd6e4d5511a8a7077cdec7fa99a706f5605a6f5ffebaed0132",
+      "transport_ms": 1791
+    },
+    {
+      "route": "work-01-B-prime",
+      "round": 2,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797980799832,
+      "wire_hash": "sha256:5084e8dfa231d0895a23bde65212f15acd7d7acf5d35611ef0a1e74c262eb98f",
+      "input_accounted": 3122,
+      "requested": 8192,
+      "timeout_ms": 118573,
+      "http_status": 200,
+      "native_response_hash": "sha256:8d977e235973e1505815af286ee2c2cf7eccce5a39d9279b9e7005b2d90d0d28",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 3122,
+        "candidatesTokenCount": 220,
+        "totalTokenCount": 3342
+      },
+      "normalized_response_hash": "sha256:2cb07ea3be0250a4fa685e8c04978500a5e11635fafa6447de7ea34fcfb23a6a",
+      "transport_ms": 1405
+    },
+    {
+      "route": "work-01-B-prime",
+      "round": 3,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "http_503",
+      "sent_unix_ms": 1797980803885,
+      "wire_hash": "sha256:9590a6ed86e9ef0deedf6aa414c44bb5f3058b93781699a97c74d7a751a2e8ad",
+      "input_accounted": 13917,
+      "requested": 8192,
+      "timeout_ms": 117683,
+      "http_status": 503,
+      "native_response_hash": "sha256:01f5c7d4e4d8ec06c8098777e731b3d552ba518feb02b681f6c569edcd9c6f6d",
+      "transport_ms": 928
+    }
+  ],
+  "wait_ms": 6281,
+  "stop_reason": null,
+  "remaining_requests": 36,
+  "remaining_daily_requests": 453,
+  "logical_rounds": 24
+}

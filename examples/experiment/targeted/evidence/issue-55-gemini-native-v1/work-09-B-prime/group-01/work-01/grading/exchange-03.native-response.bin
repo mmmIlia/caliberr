@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"decisions\": [\n    {\n      \"criterion_id\": \"domain\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Область определения x \\u2260 0 найдена верно, пределы на бесконечности и односторонние пределы в нуле также найдены верно с обоснованием.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"stationary\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Производная найдена верно, её числитель успешно разложен на множители и получен полный набор всех пяти стационарных точек (-2, -1, -2/3, 1/2, 1).\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"local\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Знаки производной на обеих компонентах определены правильно через метод интервалов, все стационарные точки корректно классифицированы по типам экстремумов.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"global\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Глобальные экстремумы на компонентах и всей области определены правильно, отсутствие глобальных экстремумов на положительной компоненте обосновано верно.\",\n      \"unresolved_reason\": null\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3s09+LhTGf8Q2fxk1lD5cEf74ED7+gEutehvVZWmf76DuhSmrb2gjyIl7w1tsFqN1RQB20aAITkv0gpimYp62MW8MUmTAMnscg2PUgV7JbU0yVimGs0HBdUrzfFwZ2SoFv64ot+VzIEqVuFD1kWW/jIWi2smWS+EN0udy2RqIpKEr8yxZYqW5zxEWc2xEaIlsVVeyWVQZnpgLjmKAU="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 2878,
+    "candidatesTokenCount": 335,
+    "totalTokenCount": 3213,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2878
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "pgIra7XLLI_EkdUPkYqs-As"
+}

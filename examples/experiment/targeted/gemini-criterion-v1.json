@@ -1,0 +1,27 @@
+{
+  "wire_protocol": "generateContent",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  "effort": "medium",
+  "grading_version": "file-grading-5",
+  "rpm": 15,
+  "input_tpm": 250000,
+  "rpd": 500,
+  "max_rounds": 36,
+  "max_sends": 36,
+  "output_per_round": 8192,
+  "http_timeout_ms": 120000,
+  "dialogue_timeout_ms": 480000,
+  "criterion_pilot": {
+    "works": ["work-10", "work-03", "work-01", "work-09", "work-11", "work-06"],
+    "C0": [
+      {"kind": "decompose", "tools": false},
+      {"kind": "analysis", "tools": false},
+      {"kind": "grading", "tools": false}
+    ],
+    "C1": [
+      {"kind": "analysis", "tools": true},
+      {"kind": "grading", "tools": false}
+    ]
+  }
+}

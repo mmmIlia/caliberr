@@ -1,0 +1,6 @@
+{
+  "reason": "Free daily budget has insufficient headroom for the next request",
+  "estimated_total_tokens": 8000,
+  "daily_tokens_before_call": 1337,
+  "wire_hash": "sha256:d4cf0e9d71fd524cca0c189b782a0c7d9c53350f6debfd77da7c110128530ac7"
+}

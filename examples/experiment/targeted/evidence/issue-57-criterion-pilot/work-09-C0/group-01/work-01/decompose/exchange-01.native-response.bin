@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"assumptions\": [],\n  \"claims\": [\n    \"Исключаю ноль, других ограничений нет.\",\n    \"При |x|to\\\\infty главный член 24x^3; пределы слева -\\\\infty, справа +\\\\infty.\",\n    \"При x\\\\to0^\\\\pm член -24/x^2 преобладает над \\\\log|x|, так что с обеих сторон -\\\\infty.\",\n    \"Производная равна 72x^2+156x-72-\\\\frac{204}{x}+\\\\frac{48}{x^3} =\\\\frac{12(x+2)(x+1)(3x+2)(2x-1)(x-1)}{x^3}.\",\n    \"Стационарные точки только -2,-1,-2/3,1/2,1.\",\n    \"Знаки на интервалах слева направо: -,+,-,+,+,-,+.\",\n    \"Минимумы при -2,-2/3,1 и максимумы при -1,1/2.\",\n    \"f(1/2)=-219/2+204\\\\log2, f(1)=30.\",\n    \"Слева локальный максимум один, в -1, где f(-1)=102.\",\n    \"Глобальный максимум отрицательной компоненты равен f(-1)=102, минимума нет.\",\n    \"На положительной компоненте нет ни глобального максимума, ни глобального минимума.\",\n    \"На всей области также нет ни глобального максимума, ни глобального минимума.\"\n  ],\n  \"conclusions\": [\n    \"Область определения исключает нуль.\",\n    \"Стационарные точки найдены точно.\",\n    \"Интервалы монотонности и локальные экстремумы определены.\"\n  ],\n  \"limitations\": null,\n  \"transitions\": []\n}",
+            "thoughtSignature": "EqMBCqABAVjVB3thnXxIhzMoKLbqNBPhI0H1+6CWXrg74bjR38BzO6h08Yy+Ju5wvc3oUFxYMgpgSDv/rfZaPHWeVi5nbE7H0GoCeNtM0L56kLn67BMtEy+51a0NFFRwkSfAndw0rVZ9NoDqzOgQ4gXClHSiBdn3Wb1HdM0m0hnnT3EBDM8VlSqAwIa37jBzjNssp1WpBeTWXNg9SSc3E2ITJ1tNaQ=="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 1782,
+    "candidatesTokenCount": 440,
+    "totalTokenCount": 2222,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1782
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "zBwra72AB56KkdUPrP290AY"
+}

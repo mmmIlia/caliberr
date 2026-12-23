@@ -1,0 +1,403 @@
+{
+  "A": {
+    "n": 1,
+    "exact": 1,
+    "levels_correct": 4,
+    "levels_total": 4,
+    "absolute_error_sum": "0",
+    "mae": "0"
+  },
+  "paired_A": {
+    "n": 0,
+    "exact": 0,
+    "levels_correct": 0,
+    "levels_total": 0,
+    "absolute_error_sum": "0",
+    "mae": null
+  },
+  "paired_B_prime": {
+    "n": 0,
+    "exact": 0,
+    "levels_correct": 0,
+    "levels_total": 0,
+    "absolute_error_sum": "0",
+    "mae": null
+  },
+  "rescued": 0,
+  "criterion_fixed": 0,
+  "criterion_harmed": 0,
+  "per_arm": {
+    "A": {
+      "requests": 4,
+      "requested": 17915,
+      "input": 2164,
+      "output": 3980,
+      "reasoning": 3508,
+      "cached": 0,
+      "unknown": 3,
+      "unknown_reserve": 24000,
+      "http_ms": 22261,
+      "wall_ms": 261128,
+      "wait_ms": 238780,
+      "tool_ms": 0
+    }
+  },
+  "statuses": {
+    "A": {
+      "technical_failure": 3,
+      "complete": 1,
+      "not_sent": 1
+    }
+  },
+  "minimum_spacing_ms": 61111,
+  "remaining_daily_requests": 46,
+  "remaining_daily_tokens": 1337,
+  "tools": [],
+  "calls": [
+    {
+      "task": "work-04",
+      "route": "A",
+      "stage": "grading",
+      "round": "exchange-01",
+      "sent_utc": "2026-12-22T15:40:19.473000+00:00",
+      "status": "http_400",
+      "requested": 4266,
+      "input": null,
+      "output": null,
+      "reasoning": null,
+      "cached": 0,
+      "charged": 8000,
+      "http_ms": 6555,
+      "finish": null,
+      "error": "tool_use_failed"
+    },
+    {
+      "task": "work-10",
+      "route": "A",
+      "stage": "grading",
+      "round": "exchange-01",
+      "sent_utc": "2026-12-22T15:41:26.163000+00:00",
+      "status": "ok",
+      "requested": 4487,
+      "input": 2164,
+      "output": 3980,
+      "reasoning": 3508,
+      "cached": 0,
+      "charged": 6144,
+      "http_ms": 6599,
+      "finish": "tool_calls",
+      "error": null
+    },
+    {
+      "task": "work-03",
+      "route": "A",
+      "stage": "grading",
+      "round": "exchange-01",
+      "sent_utc": "2026-12-22T15:42:27.274000+00:00",
+      "status": "http_400",
+      "requested": 4655,
+      "input": null,
+      "output": null,
+      "reasoning": null,
+      "cached": 0,
+      "charged": 8000,
+      "http_ms": 7490,
+      "finish": null,
+      "error": "tool_use_failed"
+    },
+    {
+      "task": "work-07",
+      "route": "A",
+      "stage": "grading",
+      "round": "exchange-01",
+      "sent_utc": "2026-12-22T15:43:33.964000+00:00",
+      "status": "http_400",
+      "requested": 4507,
+      "input": null,
+      "output": null,
+      "reasoning": null,
+      "cached": 0,
+      "charged": 8000,
+      "http_ms": 1617,
+      "finish": null,
+      "error": "tool_use_failed"
+    }
+  ],
+  "stop_reason": "Free daily budget has insufficient headroom for the next request",
+  "wall_ms": 261179,
+  "wait_ms": 238780,
+  "table": [
+    {
+      "submission": "work-04",
+      "task": "taylor",
+      "gold": {
+        "total": "5",
+        "levels": [
+          "part",
+          "part",
+          "part",
+          "full"
+        ]
+      },
+      "A": {
+        "status": "technical_failure",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "failure": "grading:provider_error"
+      },
+      "B_prime": "A_not_complete"
+    },
+    {
+      "submission": "work-10",
+      "task": "euler",
+      "gold": {
+        "total": "6",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "full"
+        ]
+      },
+      "A": {
+        "status": "complete",
+        "total": "6",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "full"
+        ],
+        "failure": null
+      },
+      "B_prime": "A_matches_gold"
+    },
+    {
+      "submission": "work-03",
+      "task": "integral",
+      "gold": {
+        "total": "5",
+        "levels": [
+          "full",
+          "part",
+          "zero",
+          "full"
+        ]
+      },
+      "A": {
+        "status": "technical_failure",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "failure": "grading:provider_error"
+      },
+      "B_prime": "A_not_complete"
+    },
+    {
+      "submission": "work-07",
+      "task": "extrema",
+      "gold": {
+        "total": "7",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "part"
+        ]
+      },
+      "A": {
+        "status": "technical_failure",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "failure": "grading:provider_error"
+      },
+      "B_prime": "A_not_complete"
+    },
+    {
+      "submission": "work-05",
+      "task": "taylor",
+      "gold": {
+        "total": "3",
+        "levels": [
+          "part",
+          "part",
+          "zero",
+          "part"
+        ]
+      },
+      "A": {
+        "status": "technical_failure",
+        "total": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "failure": "grading:provider_error"
+      },
+      "B_prime": "A_not_complete"
+    },
+    {
+      "submission": "work-01",
+      "task": "integral",
+      "gold": {
+        "total": "6",
+        "levels": [
+          "part",
+          "part",
+          "full",
+          "full"
+        ]
+      },
+      "A": "not_sent",
+      "B_prime": "not_reached"
+    },
+    {
+      "submission": "work-11",
+      "task": "euler",
+      "gold": {
+        "total": "5",
+        "levels": [
+          "full",
+          "part",
+          "part",
+          "part"
+        ]
+      },
+      "A": "not_sent",
+      "B_prime": "not_reached"
+    },
+    {
+      "submission": "work-09",
+      "task": "extrema",
+      "gold": {
+        "total": "6",
+        "levels": [
+          "full",
+          "full",
+          "part",
+          "part"
+        ]
+      },
+      "A": "not_sent",
+      "B_prime": "not_reached"
+    },
+    {
+      "submission": "work-06",
+      "task": "taylor",
+      "gold": {
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ]
+      },
+      "A": "not_sent",
+      "B_prime": "not_reached"
+    },
+    {
+      "submission": "work-12",
+      "task": "euler",
+      "gold": {
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ]
+      },
+      "A": "not_sent",
+      "B_prime": "not_reached"
+    },
+    {
+      "submission": "work-02",
+      "task": "integral",
+      "gold": {
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ]
+      },
+      "A": "not_sent",
+      "B_prime": "not_reached"
+    },
+    {
+      "submission": "work-08",
+      "task": "extrema",
+      "gold": {
+        "total": "8",
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ]
+      },
+      "A": "not_sent",
+      "B_prime": "not_reached"
+    }
+  ],
+  "remaining": [
+    {
+      "submission": "work-05",
+      "route": "A",
+      "reason": "not_admitted"
+    },
+    {
+      "submission": "work-01",
+      "route": "A",
+      "reason": "stopped_before_case"
+    },
+    {
+      "submission": "work-11",
+      "route": "A",
+      "reason": "stopped_before_case"
+    },
+    {
+      "submission": "work-09",
+      "route": "A",
+      "reason": "stopped_before_case"
+    },
+    {
+      "submission": "work-06",
+      "route": "A",
+      "reason": "stopped_before_case"
+    },
+    {
+      "submission": "work-12",
+      "route": "A",
+      "reason": "stopped_before_case"
+    },
+    {
+      "submission": "work-02",
+      "route": "A",
+      "reason": "stopped_before_case"
+    },
+    {
+      "submission": "work-08",
+      "route": "A",
+      "reason": "stopped_before_case"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "plan_id": "sha256:c01a156ac07b5be5b8d9f2f911e1664e1e255aad9bd062983c3e5f82372d8faf",
+  "rows": [
+    {
+      "task": "rational",
+      "kind": "computational",
+      "status": "complete",
+      "expected_total": "6",
+      "total": "6",
+      "expected_levels": [
+        "part",
+        "part",
+        "full",
+        "full"
+      ],
+      "levels": [
+        "part",
+        "part",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "fraction",
+        "integration",
+        "verify",
+        "initial"
+      ],
+      "rationales": [
+        "Student wrote a partial‑fraction decomposition of the form A/(x‑1)+B/(x‑1)^2+C/(x+1)+D/(x+1)^2 and supplied numeric values A=2, B=2, C=-2, D=-1. The correct coefficients are A=2, B=2, C=-2, D=+1; thus three coefficients are correct but D is wrong, so the form is correct and at least two coefficients are right, but the equality is not fully satisfied.",
+        "Student integrated the terms 2/(x‑1), 2/(x‑1)^2, and -2/(x+1) correctly, but handled the term -1/(x+1)^2 incorrectly, giving –1/(x+1) instead of +1/(x+1). Hence at least two terms are integrated correctly while one is wrong, meeting the ‘part’ level.",
+        "Student presented the antiderivative F(x)=2 ln[(x‑1)/(x+1)]‑2/(x‑1)‑1/(x+1)+C, chose C so that F(2)=0, differentiated F, combined the terms over the common denominator and showed that the numerator equals 7x^2+2x‑1, i.e., the original integrand. The verification is complete and correct.",
+        "Student identified the maximal interval containing 2 as (1, ∞) because the denominator vanishes at x=±1, and explicitly computed the constant C using the condition F(2)=0, providing both required justifications."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:c01a156ac07b5be5b8d9f2f911e1664e1e255aad9bd062983c3e5f82372d8faf",
+    "wall_ms": 5865,
+    "finished_unix": 1797948785,
+    "attempts": [
+      {
+        "status": "ok",
+        "requested": 4800,
+        "reported": 5675,
+        "charged": 5675,
+        "cached_prompt_tokens": 0,
+        "wait_ms": 0,
+        "transport_ms": 5857
+      }
+    ],
+    "wait_ms": 0,
+    "stop_reason": null,
+    "remaining_requests": 27,
+    "remaining_tokens": 72825,
+    "remaining_requested_output_tokens": 98400
+  }
+}

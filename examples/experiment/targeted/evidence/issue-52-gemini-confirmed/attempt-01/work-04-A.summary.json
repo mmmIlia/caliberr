@@ -1,0 +1,63 @@
+{
+  "plan_id": "sha256:98ea8a79184a172ed62678615880f3207ba2d55b21176ce45bb662db188574b7",
+  "rows": [
+    {
+      "task": "taylor",
+      "kind": "В обращении косинуса потерян один смешанный член при восьмой степени. Последующие вычисления согласованы с этим коэффициентом.",
+      "status": "technical_failure",
+      "expected_total": "5",
+      "submission": "work-04",
+      "total": null,
+      "expected_levels": [
+        "part",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_timeout",
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:98ea8a79184a172ed62678615880f3207ba2d55b21176ce45bb662db188574b7",
+    "wall_ms": 120020,
+    "finished_unix": 1797967724,
+    "attempts": [
+      {
+        "route": "work-04-A",
+        "round": 1,
+        "send": 2,
+        "wire_hash": "sha256:66cb5044e4aead537ca5a5621ebf2c55c8fd0fc133400f5e92018078e1575a84",
+        "status": "unknown",
+        "sent_unix_ms": 1797967603290,
+        "requested": 8192,
+        "input_accounted": 10394,
+        "wait_ms": 0,
+        "transport_ms": 120008
+      }
+    ],
+    "wait_ms": 0,
+    "stop_reason": "Gemini transport unavailable",
+    "remaining_requests": 58,
+    "remaining_daily_requests": 498,
+    "logical_rounds": 1
+  }
+}

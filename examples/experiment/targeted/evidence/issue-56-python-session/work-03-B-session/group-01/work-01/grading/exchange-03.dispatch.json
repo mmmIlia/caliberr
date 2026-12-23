@@ -1,0 +1,12 @@
+{
+  "route": "work-03-B-session",
+  "round": 3,
+  "send": 1,
+  "transport": "curl_http1_1_generateContent",
+  "status": "unknown",
+  "sent_unix_ms": 1797984334751,
+  "wire_hash": "sha256:3b3819c819e79129d789d4a5ad0b87c551ab9cb35eb050a9915dca5db369c16b",
+  "input_accounted": 13594,
+  "requested": 8192,
+  "timeout_ms": 120000
+}

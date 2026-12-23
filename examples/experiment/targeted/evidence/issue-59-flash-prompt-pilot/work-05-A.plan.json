@@ -1,0 +1,78 @@
+{
+  "commit": "84bfe7024533afec5aeb071d9c7e9ab0cd7cc5d5",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:5c920185bcccd56783430e7352d8bcb350db8e4a7995c1d4d42d666b5f18af12"
+  },
+  "manifest_hash": "sha256:1e6da6debe57ebbdebddb1038b43b64999f84de9a65ce741fbfd4a579bdb8cb8",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.8-flash",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+  "prompt_version": "file-grading-5",
+  "max_calls": 1,
+  "max_requested_output_tokens": 8192,
+  "limits_per_minute": {
+    "requests": 5,
+    "input_tokens": 250000
+  },
+  "cases": {
+    "taylor": {
+      "submission": "work-05",
+      "kind": "Перевёрнут знак старшего коэффициента тангенса и пропущен член порядка восемь обратного знаменателя. Их вклады смешиваются в девятом коэффициенте G.",
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "request_hash": "sha256:00afe61b1885e907cb56f00ec8df48e707f41cfdb814ed3335c1007b29fa9b43",
+      "payload_hash": "sha256:a822b264cbf834c5bf51a6312c0f0110e7112819430504d975e4b599def080f6",
+      "payload_bytes": 9863,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:27ed4f6387a80c508cc46122813a8fee548ce321d80afc95e33a0283a23ce59f",
+      "estimated_input_tokens": 10577,
+      "prompt_hash": "sha256:48d5fd4b8aef6bc462c70d403df0377f1fd04bc748c63eedb34d9015b947e82a",
+      "rubric_hash": "sha256:f25ac7db1f9199fcaa05efeb2694c2373c0759d2b815659efd5127ffa47a0691",
+      "submission_hash": "sha256:7f2d060853d12ae3be3fedb1fcaf0bc8c0ea5d2d30ca72dd066e31e6a9f26cf6"
+    }
+  },
+  "min_request_spacing_ms": 12050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "gemini-3.8-flash",
+    "effort": "medium",
+    "tasks": [
+      "taylor"
+    ],
+    "cap": 8192,
+    "image": null,
+    "stress_work": "work-05",
+    "gemini": {
+      "wire_protocol": "generateContent",
+      "model": "gemini-3.8-flash",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+      "effort": "medium",
+      "grading_version": "file-grading-5",
+      "rpm": 5,
+      "input_tpm": 250000,
+      "rpd": 20,
+      "max_rounds": 28,
+      "max_sends": 28,
+      "output_per_round": 8192,
+      "http_timeout_ms": 120000,
+      "dialogue_timeout_ms": 480000,
+      "prompt_pilot": {
+        "baseline": "issue-55-gemini-native-v1",
+        "historical_model": "gemini-3.5-flash-lite",
+        "grading_version": "file-grading-8",
+        "max_errors": 3
+      }
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:8f64aba87fbdc9212eef178a7279717951bfae07205f870d0b1d202db2bf2f5b"
+}

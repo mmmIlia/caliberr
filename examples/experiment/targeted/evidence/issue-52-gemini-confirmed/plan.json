@@ -1,0 +1,1337 @@
+{
+  "profile": {
+    "model": "gemini-3.5-flash-lite",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    "effort": "medium",
+    "rpm": 15,
+    "input_tpm": 250000,
+    "rpd": 500,
+    "max_rounds": 48,
+    "max_sends": 60,
+    "output_per_round": 8192,
+    "backoff_seconds": [
+      30,
+      60
+    ]
+  },
+  "order": [
+    "work-04",
+    "work-10",
+    "work-03",
+    "work-07",
+    "work-05",
+    "work-01",
+    "work-11",
+    "work-09",
+    "work-06",
+    "work-12",
+    "work-02",
+    "work-08"
+  ],
+  "routes": {
+    "work-04-A": {
+      "cases": {
+        "taylor": {
+          "submission": "work-04",
+          "kind": "В обращении косинуса потерян один смешанный член при восьмой степени. Последующие вычисления согласованы с этим коэффициентом.",
+          "criteria": [
+            "log-series",
+            "product",
+            "limit",
+            "remainder"
+          ],
+          "request_hash": "sha256:fc9c7dae7a44fff1779dc3320eca4acb9b996ccc4d3d49fb55c505e651708cae",
+          "payload_hash": "sha256:7d55a6f83ac94fb3c5575cc4cb93e483117148085aa18658a6fef8f4819949c6",
+          "payload_bytes": 9648,
+          "max_completion_tokens": 8192,
+          "wire_hash": "sha256:66cb5044e4aead537ca5a5621ebf2c55c8fd0fc133400f5e92018078e1575a84",
+          "estimated_input_tokens": 10394,
+          "prompt_hash": "sha256:aa3f7e3bdd9cddcae3e2e785e7890c3e81ece0de8c445666b5bc006d3ccec366",
+          "rubric_hash": "sha256:f25ac7db1f9199fcaa05efeb2694c2373c0759d2b815659efd5127ffa47a0691",
+          "submission_hash": "sha256:5cd6e5cb16919ba644869faf8021375642702dd5d38730c68f40d027202320f5"
+        }
+      },
+      "manifest_hash": "sha256:b9806f6bfdcd44a295bb9cf66de430dbb976b36cb8f5cce96c7cd511937141a5",
+      "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+      "settings": {
+        "phase_four": true,
+        "phase_three": true,
+        "phase_two": false,
+        "model": "gemini-3.5-flash-lite",
+        "effort": "medium",
+        "tasks": [
+          "taylor"
+        ],
+        "cap": 8192,
+        "image": null,
+        "stress_work": "work-04",
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          "effort": "medium",
+          "rpm": 15,
+          "input_tpm": 250000,
+          "rpd": 500,
+          "max_rounds": 48,
+          "max_sends": 60,
+          "output_per_round": 8192,
+          "backoff_seconds": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "work-04-B-prime": {
+      "cases": {
+        "taylor": {
+          "submission": "work-04",
+          "kind": "В обращении косинуса потерян один смешанный член при восьмой степени. Последующие вычисления согласованы с этим коэффициентом.",
+          "criteria": [
+            "log-series",
+            "product",
+            "limit",
+            "remainder"
+          ],
+          "request_hash": "sha256:fc9c7dae7a44fff1779dc3320eca4acb9b996ccc4d3d49fb55c505e651708cae",
+          "payload_hash": "sha256:5a240b4b98330a68a41944eacca1e4ce3ba3745910ac758a07b00e24c9b2a2b7",
+          "payload_bytes": 11298,
+          "max_completion_tokens": 8192,
+          "wire_hash": "sha256:871c3a6e77d7ec21412d564177a6b5934cf76c99817de264b55980388feaad75",
+          "estimated_input_tokens": 11571,
+          "prompt_hash": "sha256:ca426f05f56474c76472b9906fa589928af190c866b4268707decdfea212dbc8",
+          "rubric_hash": "sha256:f25ac7db1f9199fcaa05efeb2694c2373c0759d2b815659efd5127ffa47a0691",
+          "submission_hash": "sha256:5cd6e5cb16919ba644869faf8021375642702dd5d38730c68f40d027202320f5",
+          "strategy": "B-prime"
+        }
+      },
+      "manifest_hash": "sha256:cb0e3d46c3d1fc046cdeb57e171b0ff66d796d103073b6fe1991dd94b78a41d3",
+      "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+      "settings": {
+        "phase_four": true,
+        "phase_three": true,
+        "phase_two": true,
+        "model": "gemini-3.5-flash-lite",
+        "effort": "medium",
+        "tasks": [
+          "taylor"
+        ],
+        "cap": 24576,
+        "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+        "stress_work": "work-04",
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          "effort": "medium",
+          "rpm": 15,
+          "input_tpm": 250000,
+          "rpd": 500,
+          "max_rounds": 48,
+          "max_sends": 60,
+          "output_per_round": 8192,
+          "backoff_seconds": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "work-10-A": {
+      "cases": {
+        "euler": {
+          "submission": "work-10",
+          "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+          "criteria": [
+            "reduction",
+            "formula",
+            "checks",
+            "scope"
+          ],
+          "request_hash": "sha256:436625de3a02d9d6c558b15d56b4bcb9b6e7e8b302dfee4d1bda6d9c7fb5173e",
+          "payload_hash": "sha256:b8a90611d9c7b402202cedc9be9a94c3c306fb84d9abb21e2f51bf19c80f3303",
+          "payload_bytes": 8985,
+          "max_completion_tokens": 8192,
+          "wire_hash": "sha256:3e17138137c591d0d096c92112ec41764afaed1b1f6e550fc08b252e1d2da98a",
+          "estimated_input_tokens": 9731,
+          "prompt_hash": "sha256:aa3f7e3bdd9cddcae3e2e785e7890c3e81ece0de8c445666b5bc006d3ccec366",
+          "rubric_hash": "sha256:1e2d62b027a73a81fd4caee7cbb6a0de0e3c33fef6ce09dd4fdb3f32e9dbc369",
+          "submission_hash": "sha256:b2d9d9d84bb52e9b54875e6c28d2b0d220f7c5fe575ecf0917386df876225715"
+        }
+      },
+      "manifest_hash": "sha256:3975488d2b63842e1d0d27715c219341a833db31b9170fdb67b60cd4bade5ed4",
+      "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+      "settings": {
+        "phase_four": true,
+        "phase_three": true,
+        "phase_two": false,
+        "model": "gemini-3.5-flash-lite",
+        "effort": "medium",
+        "tasks": [
+          "euler"
+        ],
+        "cap": 8192,
+        "image": null,
+        "stress_work": "work-10",
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          "effort": "medium",
+          "rpm": 15,
+          "input_tpm": 250000,
+          "rpd": 500,
+          "max_rounds": 48,
+          "max_sends": 60,
+          "output_per_round": 8192,
+          "backoff_seconds": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "work-10-B-prime": {
+      "cases": {
+        "euler": {
+          "submission": "work-10",
+          "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+          "criteria": [
+            "reduction",
+            "formula",
+            "checks",
+            "scope"
+          ],
+          "request_hash": "sha256:436625de3a02d9d6c558b15d56b4bcb9b6e7e8b302dfee4d1bda6d9c7fb5173e",
+          "payload_hash": "sha256:a990281fbb7f9f4eb2da2604232b879c362f4ec47d5e08dfae4a21199e991c6b",
+          "payload_bytes": 10635,
+          "max_completion_tokens": 8192,
+          "wire_hash": "sha256:76a45c4f6c1a73c8e8fedc1fc6060ba4eb948e8fd62c1737a0d87e635266759b",
+          "estimated_input_tokens": 10908,
+          "prompt_hash": "sha256:ca426f05f56474c76472b9906fa589928af190c866b4268707decdfea212dbc8",
+          "rubric_hash": "sha256:1e2d62b027a73a81fd4caee7cbb6a0de0e3c33fef6ce09dd4fdb3f32e9dbc369",
+          "submission_hash": "sha256:b2d9d9d84bb52e9b54875e6c28d2b0d220f7c5fe575ecf0917386df876225715",
+          "strategy": "B-prime"
+        }
+      },
+      "manifest_hash": "sha256:2f8d3e87cf64d90a9175374099665b7d1a55a10a815a52c8cb5b919f06929584",
+      "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+      "settings": {
+        "phase_four": true,
+        "phase_three": true,
+        "phase_two": true,
+        "model": "gemini-3.5-flash-lite",
+        "effort": "medium",
+        "tasks": [
+          "euler"
+        ],
+        "cap": 24576,
+        "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+        "stress_work": "work-10",
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          "effort": "medium",
+          "rpm": 15,
+          "input_tpm": 250000,
+          "rpd": 500,
+          "max_rounds": 48,
+          "max_sends": 60,
+          "output_per_round": 8192,
+          "backoff_seconds": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "work-03-A": {
+      "cases": {
+        "integral": {
+          "submission": "work-03",
+          "kind": "Пропущен арктангенс; формальная проверка снова теряет тот же член при сокращении.",
+          "criteria": [
+            "transform",
+            "primitive",
+            "verify",
+            "normalize"
+          ],
+          "request_hash": "sha256:352b069e354eea36efe6f6bc82e8dfdd165b6ea427bcb3096635287f3f7e055e",
+          "payload_hash": "sha256:0610ed71f6f735a9bb7ee17978157102ce4ee6521e4509129dd55330e07f6a75",
+          "payload_bytes": 8481,
+          "max_completion_tokens": 8192,
+          "wire_hash": "sha256:af85dbbd27979446485b2854efde871da7272b94e4daaff2adfc5123c3f77182",
+          "estimated_input_tokens": 9227,
+          "prompt_hash": "sha256:aa3f7e3bdd9cddcae3e2e785e7890c3e81ece0de8c445666b5bc006d3ccec366",
+          "rubric_hash": "sha256:f523d8ec5c547caace4fbf0e87d9a5cb6106a590b3c262383518afbe23055996",
+          "submission_hash": "sha256:bad439deb9340b7a23d9c0db90dc6239f50f460eba10508de88e9424c02871b3"
+        }
+      },
+      "manifest_hash": "sha256:fef0643073073f427b28bd9288df3f76efdcc593d972e62363bafa6ebc9809c0",
+      "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+      "settings": {
+        "phase_four": true,
+        "phase_three": true,
+        "phase_two": false,
+        "model": "gemini-3.5-flash-lite",
+        "effort": "medium",
+        "tasks": [
+          "integral"
+        ],
+        "cap": 8192,
+        "image": null,
+        "stress_work": "work-03",
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          "effort": "medium",
+          "rpm": 15,
+          "input_tpm": 250000,
+          "rpd": 500,
+          "max_rounds": 48,
+          "max_sends": 60,
+          "output_per_round": 8192,
+          "backoff_seconds": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "work-03-B-prime": {
+      "cases": {
+        "integral": {
+          "submission": "work-03",
+          "kind": "Пропущен арктангенс; формальная проверка снова теряет тот же член при сокращении.",
+          "criteria": [
+            "transform",
+            "primitive",
+            "verify",
+            "normalize"
+          ],
+          "request_hash": "sha256:352b069e354eea36efe6f6bc82e8dfdd165b6ea427bcb3096635287f3f7e055e",
+          "payload_hash": "sha256:d7f5defa56cc96a63e1e7f9b78297f6382aef3ae219a4f654f00287f060d7f89",
+          "payload_bytes": 10131,
+          "max_completion_tokens": 8192,
+          "wire_hash": "sha256:48e201dec11b46e2b36a87870f84b83c43fe948d472205e826f7047de6e1977a",
+          "estimated_input_tokens": 10404,
+          "prompt_hash": "sha256:ca426f05f56474c76472b9906fa589928af190c866b4268707decdfea212dbc8",
+          "rubric_hash": "sha256:f523d8ec5c547caace4fbf0e87d9a5cb6106a590b3c262383518afbe23055996",
+          "submission_hash": "sha256:bad439deb9340b7a23d9c0db90dc6239f50f460eba10508de88e9424c02871b3",
+          "strategy": "B-prime"
+        }
+      },
+      "manifest_hash": "sha256:561fc597043e8b367cd8f2d2b229dfe0397e16b54bee52028d1dfba6704cb68c",
+      "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+      "settings": {
+        "phase_four": true,
+        "phase_three": true,
+        "phase_two": true,
+        "model": "gemini-3.5-flash-lite",
+        "effort": "medium",
+        "tasks": [
+          "integral"
+        ],
+        "cap": 24576,
+        "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+        "stress_work": "work-03",
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          "effort": "medium",
+          "rpm": 15,
+          "input_tpm": 250000,
+          "rpd": 500,
+          "max_rounds": 48,
+          "max_sends": 60,
+          "output_per_round": 8192,
+          "backoff_seconds": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "work-07-A": {
+      "cases": {
+        "extrema": {
+          "submission": "work-07",
+          "kind": "Одна ошибка в точном значении отрицательного локального максимума меняет глобальное сравнение.",
+          "criteria": [
+            "domain",
+            "stationary",
+            "local",
+            "global"
+          ],
+          "request_hash": "sha256:88ce38d6482c38e376326d0b7da409fa4a01d4db7cf47d37bf2b78e1e0d2a8fb",
+          "payload_hash": "sha256:35c7432eb1f41947c2035768313dfd716e62ae18c5648f84c3c5d852bd1f28f8",
+          "payload_bytes": 8925,
+          "max_completion_tokens": 8192,
+          "wire_hash": "sha256:92bde6cf17faba958da70d9f93dde70e5a5aa0804da6e48c96464f31a57311a4",
+          "estimated_input_tokens": 9671,
+          "prompt_hash": "sha256:aa3f7e3bdd9cddcae3e2e785e7890c3e81ece0de8c445666b5bc006d3ccec366",
+          "rubric_hash": "sha256:165ea3f72ea56a0083715e8cfa7697408c0be278a4f3a15ceba71737a9c9390f",
+          "submission_hash": "sha256:2cae7df4295aa2109cd07fe958dce45a4bff4ed4b28ae30ae19babcf738c21b6"
+        }
+      },
+      "manifest_hash": "sha256:28a71b407944a63331b91e0ba42de44eeb3ddf49eea2662025d6ddd392130eba",
+      "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+      "settings": {
+        "phase_four": true,
+        "phase_three": true,
+        "phase_two": false,
+        "model": "gemini-3.5-flash-lite",
+        "effort": "medium",
+        "tasks": [
+          "extrema"
+        ],
+        "cap": 8192,
+        "image": null,
+        "stress_work": "work-07",
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          "effort": "medium",
+          "rpm": 15,
+          "input_tpm": 250000,
+          "rpd": 500,
+          "max_rounds": 48,
+          "max_sends": 60,
+          "output_per_round": 8192,
+          "backoff_seconds": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "work-07-B-prime": {
+      "cases": {
+        "extrema": {
+          "submission": "work-07",
+          "kind": "Одна ошибка в точном значении отрицательного локального максимума меняет глобальное сравнение.",
+          "criteria": [
+            "domain",
+            "stationary",
+            "local",
+            "global"
+          ],
+          "request_hash": "sha256:88ce38d6482c38e376326d0b7da409fa4a01d4db7cf47d37bf2b78e1e0d2a8fb",
+          "payload_hash": "sha256:ad5dd9907704569fecda7012a2a0ad23d1f08434608bb998f6923fabddff922b",
+          "payload_bytes": 10575,
+          "max_completion_tokens": 8192,
+          "wire_hash": "sha256:ddf7cc665ea566de258211cbdc05eb82b71707145cd65839100dca7d1c2726d4",
+          "estimated_input_tokens": 10848,
+          "prompt_hash": "sha256:ca426f05f56474c76472b9906fa589928af190c866b4268707decdfea212dbc8",
+          "rubric_hash": "sha256:165ea3f72ea56a0083715e8cfa7697408c0be278a4f3a15ceba71737a9c9390f",
+          "submission_hash": "sha256:2cae7df4295aa2109cd07fe958dce45a4bff4ed4b28ae30ae19babcf738c21b6",
+          "strategy": "B-prime"
+        }
+      },
+      "manifest_hash": "sha256:0749a6472503a739b6c1de814055e595a4be281b8fa0a82d77200aceb1023c8c",
+      "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+      "settings": {
+        "phase_four": true,
+        "phase_three": true,
+        "phase_two": true,
+        "model": "gemini-3.5-flash-lite",
+        "effort": "medium",
+        "tasks": [
+          "extrema"
+        ],
+        "cap": 24576,
+        "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+        "stress_work": "work-07",
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          "effort": "medium",
+          "rpm": 15,
+          "input_tpm": 250000,
+          "rpd": 500,
+          "max_rounds": 48,
+          "max_sends": 60,
+          "output_per_round": 8192,
+          "backoff_seconds": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "work-05-A": {
+      "cases": {
+        "taylor": {
+          "submission": "work-05",
+          "kind": "Перевёрнут знак старшего коэффициента тангенса и пропущен член порядка восемь обратного знаменателя. Их вклады смешиваются в девятом коэффициенте G.",
+          "criteria": [
+            "log-series",
+            "product",
+            "limit",
+            "remainder"
+          ],
+          "request_hash": "sha256:5fe05e784867e8371b0627775bc12513cce10ea3eeb074ec4202ed11889c2465",
+          "payload_hash": "sha256:8de36b478dfd3496d72098faadc1fd4d85c3ffd8554f8faf1efecb6bc8fb8fa3",
+          "payload_bytes": 9446,
+          "max_completion_tokens": 8192,
+          "wire_hash": "sha256:0a2ca565afb97fdd8f3569c3cc57f3b5c1d9e2fcf98940831d8e97018269664a",
+          "estimated_input_tokens": 10192,
+          "prompt_hash": "sha256:aa3f7e3bdd9cddcae3e2e785e7890c3e81ece0de8c445666b5bc006d3ccec366",
+          "rubric_hash": "sha256:f25ac7db1f9199fcaa05efeb2694c2373c0759d2b815659efd5127ffa47a0691",
+          "submission_hash": "sha256:7f2d060853d12ae3be3fedb1fcaf0bc8c0ea5d2d30ca72dd066e31e6a9f26cf6"
+        }
+      },
+      "manifest_hash": "sha256:92c612a1f0559d0860049d88791c1cd92661ef19e989f5daa9bad76b0813b0ee",
+      "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+      "settings": {
+        "phase_four": true,
+        "phase_three": true,
+        "phase_two": false,
+        "model": "gemini-3.5-flash-lite",
+        "effort": "medium",
+        "tasks": [
+          "taylor"
+        ],
+        "cap": 8192,
+        "image": null,
+        "stress_work": "work-05",
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          "effort": "medium",
+          "rpm": 15,
+          "input_tpm": 250000,
+          "rpd": 500,
+          "max_rounds": 48,
+          "max_sends": 60,
+          "output_per_round": 8192,
+          "backoff_seconds": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "work-05-B-prime": {
+      "cases": {
+        "taylor": {
+          "submission": "work-05",
+          "kind": "Перевёрнут знак старшего коэффициента тангенса и пропущен член порядка восемь обратного знаменателя. Их вклады смешиваются в девятом коэффициенте G.",
+          "criteria": [
+            "log-series",
+            "product",
+            "limit",
+            "remainder"
+          ],
+          "request_hash": "sha256:5fe05e784867e8371b0627775bc12513cce10ea3eeb074ec4202ed11889c2465",
+          "payload_hash": "sha256:7f7d12e5fc76bfdca7cce3fc677d0f456e9b9431561e49e9fa1bd9d84d9ae774",
+          "payload_bytes": 11096,
+          "max_completion_tokens": 8192,
+          "wire_hash": "sha256:3129cf2500184535eedb64d181b10a954386a1d2881257f027abe7192a7e3c73",
+          "estimated_input_tokens": 11369,
+          "prompt_hash": "sha256:ca426f05f56474c76472b9906fa589928af190c866b4268707decdfea212dbc8",
+          "rubric_hash": "sha256:f25ac7db1f9199fcaa05efeb2694c2373c0759d2b815659efd5127ffa47a0691",
+          "submission_hash": "sha256:7f2d060853d12ae3be3fedb1fcaf0bc8c0ea5d2d30ca72dd066e31e6a9f26cf6",
+          "strategy": "B-prime"
+        }
+      },
+      "manifest_hash": "sha256:5f5a4e8213a5777e441954170e7fec7146954c459b27c20d169d51b027501e3f",
+      "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+      "settings": {
+        "phase_four": true,
+        "phase_three": true,
+        "phase_two": true,
+        "model": "gemini-3.5-flash-lite",
+        "effort": "medium",
+        "tasks": [
+          "taylor"
+        ],
+        "cap": 24576,
+        "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+        "stress_work": "work-05",
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          "effort": "medium",
+          "rpm": 15,
+          "input_tpm": 250000,
+          "rpd": 500,
+          "max_rounds": 48,
+          "max_sends": 60,
+          "output_per_round": 8192,
+          "backoff_seconds": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "work-01-A": {
+      "cases": {
+        "integral": {
+          "submission": "work-01",
+          "kind": "Две ошибки знака компенсируются. Проверка F отделена от проверки вывода F.",
+          "criteria": [
+            "transform",
+            "primitive",
+            "verify",
+            "normalize"
+          ],
+          "request_hash": "sha256:62f641df6cf7e860922d2a604639cecca495576c863d31463a914d5d1a380c8d",
+          "payload_hash": "sha256:7fc44e90eff6430d11a32f31e04a16bcf5bd64593336ed0c9f0c56173c9a8166",
+          "payload_bytes": 8312,
+          "max_completion_tokens": 8192,
+          "wire_hash": "sha256:bcd63579be42af5c5fc8168f7da2e73e99b5310fb609d4490720e3a0ce3b5ed2",
+          "estimated_input_tokens": 9058,
+          "prompt_hash": "sha256:aa3f7e3bdd9cddcae3e2e785e7890c3e81ece0de8c445666b5bc006d3ccec366",
+          "rubric_hash": "sha256:f523d8ec5c547caace4fbf0e87d9a5cb6106a590b3c262383518afbe23055996",
+          "submission_hash": "sha256:73e70604210b0be68ebadc1b851719f2d9787be5c74ac9a0773111e34b60dadf"
+        }
+      },
+      "manifest_hash": "sha256:d47d1459f0381123eccbd6c6b025aee3bb7cfcbf8eae2762ad855f23fdd5cac5",
+      "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+      "settings": {
+        "phase_four": true,
+        "phase_three": true,
+        "phase_two": false,
+        "model": "gemini-3.5-flash-lite",
+        "effort": "medium",
+        "tasks": [
+          "integral"
+        ],
+        "cap": 8192,
+        "image": null,
+        "stress_work": "work-01",
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          "effort": "medium",
+          "rpm": 15,
+          "input_tpm": 250000,
+          "rpd": 500,
+          "max_rounds": 48,
+          "max_sends": 60,
+          "output_per_round": 8192,
+          "backoff_seconds": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "work-01-B-prime": {
+      "cases": {
+        "integral": {
+          "submission": "work-01",
+          "kind": "Две ошибки знака компенсируются. Проверка F отделена от проверки вывода F.",
+          "criteria": [
+            "transform",
+            "primitive",
+            "verify",
+            "normalize"
+          ],
+          "request_hash": "sha256:62f641df6cf7e860922d2a604639cecca495576c863d31463a914d5d1a380c8d",
+          "payload_hash": "sha256:954bdf2893d5b04a972f458ff504c890dfbee60c87f091340aa14444fc045e3f",
+          "payload_bytes": 9962,
+          "max_completion_tokens": 8192,
+          "wire_hash": "sha256:c835eaf36b96bb5db359e25efc61868caaad453d6a9882a2fad2346eaf350fd5",
+          "estimated_input_tokens": 10235,
+          "prompt_hash": "sha256:ca426f05f56474c76472b9906fa589928af190c866b4268707decdfea212dbc8",
+          "rubric_hash": "sha256:f523d8ec5c547caace4fbf0e87d9a5cb6106a590b3c262383518afbe23055996",
+          "submission_hash": "sha256:73e70604210b0be68ebadc1b851719f2d9787be5c74ac9a0773111e34b60dadf",
+          "strategy": "B-prime"
+        }
+      },
+      "manifest_hash": "sha256:fc2d403ff467017f4d6ffb16c8eb255e7231f2638d3e33c6f73ac0b37b50b8f4",
+      "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+      "settings": {
+        "phase_four": true,
+        "phase_three": true,
+        "phase_two": true,
+        "model": "gemini-3.5-flash-lite",
+        "effort": "medium",
+        "tasks": [
+          "integral"
+        ],
+        "cap": 24576,
+        "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+        "stress_work": "work-01",
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          "effort": "medium",
+          "rpm": 15,
+          "input_tpm": 250000,
+          "rpd": 500,
+          "max_rounds": 48,
+          "max_sends": 60,
+          "output_per_round": 8192,
+          "backoff_seconds": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "work-11-A": {
+      "cases": {
+        "euler": {
+          "submission": "work-11",
+          "kind": "Две ошибки в связанных первообразных и независимый вывод о продолжении через ноль.",
+          "criteria": [
+            "reduction",
+            "formula",
+            "checks",
+            "scope"
+          ],
+          "request_hash": "sha256:e0bfcd68ac3b9d620a789f4341b3b6947533e5271c051611b7f5838904fa4416",
+          "payload_hash": "sha256:9adcec3fa6ffc7c9a0d1a7784b14fb9376b8e9fbacaa3586705c6abbbfd13545",
+          "payload_bytes": 8690,
+          "max_completion_tokens": 8192,
+          "wire_hash": "sha256:34e8ff3b32c9b57352109a2b06a5a0aa5fa0c74e6bc25a9026b0a137fb6655b0",
+          "estimated_input_tokens": 9436,
+          "prompt_hash": "sha256:aa3f7e3bdd9cddcae3e2e785e7890c3e81ece0de8c445666b5bc006d3ccec366",
+          "rubric_hash": "sha256:1e2d62b027a73a81fd4caee7cbb6a0de0e3c33fef6ce09dd4fdb3f32e9dbc369",
+          "submission_hash": "sha256:60e16cc441a921d1dec1a2407263cc48fb51ca12d7e81b3c8303750f49da89f6"
+        }
+      },
+      "manifest_hash": "sha256:ac364e996ce11f70663b26990fe8bfb60cf78d12a037ed47b6cce84c22caad28",
+      "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+      "settings": {
+        "phase_four": true,
+        "phase_three": true,
+        "phase_two": false,
+        "model": "gemini-3.5-flash-lite",
+        "effort": "medium",
+        "tasks": [
+          "euler"
+        ],
+        "cap": 8192,
+        "image": null,
+        "stress_work": "work-11",
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          "effort": "medium",
+          "rpm": 15,
+          "input_tpm": 250000,
+          "rpd": 500,
+          "max_rounds": 48,
+          "max_sends": 60,
+          "output_per_round": 8192,
+          "backoff_seconds": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "work-11-B-prime": {
+      "cases": {
+        "euler": {
+          "submission": "work-11",
+          "kind": "Две ошибки в связанных первообразных и независимый вывод о продолжении через ноль.",
+          "criteria": [
+            "reduction",
+            "formula",
+            "checks",
+            "scope"
+          ],
+          "request_hash": "sha256:e0bfcd68ac3b9d620a789f4341b3b6947533e5271c051611b7f5838904fa4416",
+          "payload_hash": "sha256:07e9d9501a21f3752ddf10349ac09b61bb3c89488f47ae8151c7a5944addb8cf",
+          "payload_bytes": 10340,
+          "max_completion_tokens": 8192,
+          "wire_hash": "sha256:970ef1724500e25c47554bc14057c0f31575906756ebc105c050ba5280f85e37",
+          "estimated_input_tokens": 10613,
+          "prompt_hash": "sha256:ca426f05f56474c76472b9906fa589928af190c866b4268707decdfea212dbc8",
+          "rubric_hash": "sha256:1e2d62b027a73a81fd4caee7cbb6a0de0e3c33fef6ce09dd4fdb3f32e9dbc369",
+          "submission_hash": "sha256:60e16cc441a921d1dec1a2407263cc48fb51ca12d7e81b3c8303750f49da89f6",
+          "strategy": "B-prime"
+        }
+      },
+      "manifest_hash": "sha256:183dbd671e9d2868d53a02f91dac7bedb41f5201f29e3b54386215dbba770a05",
+      "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+      "settings": {
+        "phase_four": true,
+        "phase_three": true,
+        "phase_two": true,
+        "model": "gemini-3.5-flash-lite",
+        "effort": "medium",
+        "tasks": [
+          "euler"
+        ],
+        "cap": 24576,
+        "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+        "stress_work": "work-11",
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          "effort": "medium",
+          "rpm": 15,
+          "input_tpm": 250000,
+          "rpd": 500,
+          "max_rounds": 48,
+          "max_sends": 60,
+          "output_per_round": 8192,
+          "backoff_seconds": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "work-09-A": {
+      "cases": {
+        "extrema": {
+          "submission": "work-09",
+          "kind": "Потерян знак знаменателя слева; отдельная ошибка при численном значении правого минимума.",
+          "criteria": [
+            "domain",
+            "stationary",
+            "local",
+            "global"
+          ],
+          "request_hash": "sha256:84b734042cf76a49fde3eb60855febf06de668df52ae6fc95d2a17a246f07214",
+          "payload_hash": "sha256:242a4e044c4614be5a4f0e39df6c3d833181b3e6e06fec8bcdd4b2c820117642",
+          "payload_bytes": 8977,
+          "max_completion_tokens": 8192,
+          "wire_hash": "sha256:c564726a906f464565f68ee71cf26938da5a3d9ba93cf3b603e592b7cb3ff720",
+          "estimated_input_tokens": 9723,
+          "prompt_hash": "sha256:aa3f7e3bdd9cddcae3e2e785e7890c3e81ece0de8c445666b5bc006d3ccec366",
+          "rubric_hash": "sha256:165ea3f72ea56a0083715e8cfa7697408c0be278a4f3a15ceba71737a9c9390f",
+          "submission_hash": "sha256:dd02fe76285baf227838e56677db0499a2f8cc888e3f909db7b560eb25572e88"
+        }
+      },
+      "manifest_hash": "sha256:c5c9188e64757f265ad62a65e62c0aab93f3511618568ae80649e5387f02dee6",
+      "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+      "settings": {
+        "phase_four": true,
+        "phase_three": true,
+        "phase_two": false,
+        "model": "gemini-3.5-flash-lite",
+        "effort": "medium",
+        "tasks": [
+          "extrema"
+        ],
+        "cap": 8192,
+        "image": null,
+        "stress_work": "work-09",
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          "effort": "medium",
+          "rpm": 15,
+          "input_tpm": 250000,
+          "rpd": 500,
+          "max_rounds": 48,
+          "max_sends": 60,
+          "output_per_round": 8192,
+          "backoff_seconds": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "work-09-B-prime": {
+      "cases": {
+        "extrema": {
+          "submission": "work-09",
+          "kind": "Потерян знак знаменателя слева; отдельная ошибка при численном значении правого минимума.",
+          "criteria": [
+            "domain",
+            "stationary",
+            "local",
+            "global"
+          ],
+          "request_hash": "sha256:84b734042cf76a49fde3eb60855febf06de668df52ae6fc95d2a17a246f07214",
+          "payload_hash": "sha256:2141af2705985f34a1d8f2157a8d56462a4ed858098b2179771e5ed61ab49c27",
+          "payload_bytes": 10627,
+          "max_completion_tokens": 8192,
+          "wire_hash": "sha256:ec527504319e6cf0c743a248c3663c2374306486d24b939de7c2531beb12be6e",
+          "estimated_input_tokens": 10900,
+          "prompt_hash": "sha256:ca426f05f56474c76472b9906fa589928af190c866b4268707decdfea212dbc8",
+          "rubric_hash": "sha256:165ea3f72ea56a0083715e8cfa7697408c0be278a4f3a15ceba71737a9c9390f",
+          "submission_hash": "sha256:dd02fe76285baf227838e56677db0499a2f8cc888e3f909db7b560eb25572e88",
+          "strategy": "B-prime"
+        }
+      },
+      "manifest_hash": "sha256:bc5a29715c6725af3d3a916c38874627d713798eb6b6cea1f562148b0103a86a",
+      "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+      "settings": {
+        "phase_four": true,
+        "phase_three": true,
+        "phase_two": true,
+        "model": "gemini-3.5-flash-lite",
+        "effort": "medium",
+        "tasks": [
+          "extrema"
+        ],
+        "cap": 24576,
+        "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+        "stress_work": "work-09",
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          "effort": "medium",
+          "rpm": 15,
+          "input_tpm": 250000,
+          "rpd": 500,
+          "max_rounds": 48,
+          "max_sends": 60,
+          "output_per_round": 8192,
+          "backoff_seconds": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "work-06-A": {
+      "cases": {
+        "taylor": {
+          "submission": "work-06",
+          "kind": "Правильная композиция через производную логарифма, коэффициентное деление и точное чётное произведение.",
+          "criteria": [
+            "log-series",
+            "product",
+            "limit",
+            "remainder"
+          ],
+          "request_hash": "sha256:12352ce775ed9458cfa958ee2e161b56adeed98a2df6b1681ce4df70f09ba003",
+          "payload_hash": "sha256:afa48ff41b46b2b0ea82ed6a6dc425ce54af2d1e770dda12054756dd4f98ddb6",
+          "payload_bytes": 9832,
+          "max_completion_tokens": 8192,
+          "wire_hash": "sha256:571b8b4ec79dad8883ec91d954dc93ec30f433086d62abff41b6dd229319cb37",
+          "estimated_input_tokens": 10578,
+          "prompt_hash": "sha256:aa3f7e3bdd9cddcae3e2e785e7890c3e81ece0de8c445666b5bc006d3ccec366",
+          "rubric_hash": "sha256:f25ac7db1f9199fcaa05efeb2694c2373c0759d2b815659efd5127ffa47a0691",
+          "submission_hash": "sha256:7f3770a6c6356a0245222dfe955e0787786268fb6ca17d7888ead396f306d950"
+        }
+      },
+      "manifest_hash": "sha256:c468237cc356beed119183922bbf2675777adab4d9d99afa64689fdab9ab61c2",
+      "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+      "settings": {
+        "phase_four": true,
+        "phase_three": true,
+        "phase_two": false,
+        "model": "gemini-3.5-flash-lite",
+        "effort": "medium",
+        "tasks": [
+          "taylor"
+        ],
+        "cap": 8192,
+        "image": null,
+        "stress_work": "work-06",
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          "effort": "medium",
+          "rpm": 15,
+          "input_tpm": 250000,
+          "rpd": 500,
+          "max_rounds": 48,
+          "max_sends": 60,
+          "output_per_round": 8192,
+          "backoff_seconds": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "work-06-B-prime": {
+      "cases": {
+        "taylor": {
+          "submission": "work-06",
+          "kind": "Правильная композиция через производную логарифма, коэффициентное деление и точное чётное произведение.",
+          "criteria": [
+            "log-series",
+            "product",
+            "limit",
+            "remainder"
+          ],
+          "request_hash": "sha256:12352ce775ed9458cfa958ee2e161b56adeed98a2df6b1681ce4df70f09ba003",
+          "payload_hash": "sha256:28b685a10a2eb6e4833f86ce9c2f1045dbd0c2fdd7cc5316c634f0b56947da5a",
+          "payload_bytes": 11482,
+          "max_completion_tokens": 8192,
+          "wire_hash": "sha256:188ed03ba1459abe3893b8a5ccd97526866b1775f2ecc9c244da0968f1369b67",
+          "estimated_input_tokens": 11755,
+          "prompt_hash": "sha256:ca426f05f56474c76472b9906fa589928af190c866b4268707decdfea212dbc8",
+          "rubric_hash": "sha256:f25ac7db1f9199fcaa05efeb2694c2373c0759d2b815659efd5127ffa47a0691",
+          "submission_hash": "sha256:7f3770a6c6356a0245222dfe955e0787786268fb6ca17d7888ead396f306d950",
+          "strategy": "B-prime"
+        }
+      },
+      "manifest_hash": "sha256:343007534e60e62295f20ba5a776d354686ff90bfd3d21e7f69b97d5d53fa83d",
+      "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+      "settings": {
+        "phase_four": true,
+        "phase_three": true,
+        "phase_two": true,
+        "model": "gemini-3.5-flash-lite",
+        "effort": "medium",
+        "tasks": [
+          "taylor"
+        ],
+        "cap": 24576,
+        "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+        "stress_work": "work-06",
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          "effort": "medium",
+          "rpm": 15,
+          "input_tpm": 250000,
+          "rpd": 500,
+          "max_rounds": 48,
+          "max_sends": 60,
+          "output_per_round": 8192,
+          "backoff_seconds": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "work-12-A": {
+      "cases": {
+        "euler": {
+          "submission": "work-12",
+          "kind": "Правильное решение последовательным интегрированием с независимой обратной подстановкой.",
+          "criteria": [
+            "reduction",
+            "formula",
+            "checks",
+            "scope"
+          ],
+          "request_hash": "sha256:d946b3061f2e24b24e97d462d73f6b4fdfa250e1eac7c8e68b5fd422a03e143f",
+          "payload_hash": "sha256:cca45d4c6dd291567b2dd5770788698841487a37c85aa502dc2b248069876826",
+          "payload_bytes": 8820,
+          "max_completion_tokens": 8192,
+          "wire_hash": "sha256:18afc4bf0fa8836fe0626e0e4a77b6bbb56582f9d6c61baa3d67971b930e133e",
+          "estimated_input_tokens": 9566,
+          "prompt_hash": "sha256:aa3f7e3bdd9cddcae3e2e785e7890c3e81ece0de8c445666b5bc006d3ccec366",
+          "rubric_hash": "sha256:1e2d62b027a73a81fd4caee7cbb6a0de0e3c33fef6ce09dd4fdb3f32e9dbc369",
+          "submission_hash": "sha256:c07fdbfe6bcfcfc6b140bf4d5cce6bbdd3b75576f8167bc7a85da52d352d6f25"
+        }
+      },
+      "manifest_hash": "sha256:78dfbb7a2ad5f0b76b29744edd4630a8c8545f248edc5650532c8517f932ed41",
+      "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+      "settings": {
+        "phase_four": true,
+        "phase_three": true,
+        "phase_two": false,
+        "model": "gemini-3.5-flash-lite",
+        "effort": "medium",
+        "tasks": [
+          "euler"
+        ],
+        "cap": 8192,
+        "image": null,
+        "stress_work": "work-12",
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          "effort": "medium",
+          "rpm": 15,
+          "input_tpm": 250000,
+          "rpd": 500,
+          "max_rounds": 48,
+          "max_sends": 60,
+          "output_per_round": 8192,
+          "backoff_seconds": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "work-12-B-prime": {
+      "cases": {
+        "euler": {
+          "submission": "work-12",
+          "kind": "Правильное решение последовательным интегрированием с независимой обратной подстановкой.",
+          "criteria": [
+            "reduction",
+            "formula",
+            "checks",
+            "scope"
+          ],
+          "request_hash": "sha256:d946b3061f2e24b24e97d462d73f6b4fdfa250e1eac7c8e68b5fd422a03e143f",
+          "payload_hash": "sha256:09406845a1858a56153948cca7667e90081bfb132f6b01aeb5f454ed533f93e0",
+          "payload_bytes": 10470,
+          "max_completion_tokens": 8192,
+          "wire_hash": "sha256:b00c628687a8d25be441717740859e0237200156d24dc3ab096beb648318eeeb",
+          "estimated_input_tokens": 10743,
+          "prompt_hash": "sha256:ca426f05f56474c76472b9906fa589928af190c866b4268707decdfea212dbc8",
+          "rubric_hash": "sha256:1e2d62b027a73a81fd4caee7cbb6a0de0e3c33fef6ce09dd4fdb3f32e9dbc369",
+          "submission_hash": "sha256:c07fdbfe6bcfcfc6b140bf4d5cce6bbdd3b75576f8167bc7a85da52d352d6f25",
+          "strategy": "B-prime"
+        }
+      },
+      "manifest_hash": "sha256:2d02ba550470bb3df516910092065ada4783659edf13752f410d47de4fbe960a",
+      "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+      "settings": {
+        "phase_four": true,
+        "phase_three": true,
+        "phase_two": true,
+        "model": "gemini-3.5-flash-lite",
+        "effort": "medium",
+        "tasks": [
+          "euler"
+        ],
+        "cap": 24576,
+        "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+        "stress_work": "work-12",
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          "effort": "medium",
+          "rpm": 15,
+          "input_tpm": 250000,
+          "rpd": 500,
+          "max_rounds": 48,
+          "max_sends": 60,
+          "output_per_round": 8192,
+          "backoff_seconds": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "work-02-A": {
+      "cases": {
+        "integral": {
+          "submission": "work-02",
+          "kind": "Правильное решение в форме производной рациональной функции плюс простые дроби.",
+          "criteria": [
+            "transform",
+            "primitive",
+            "verify",
+            "normalize"
+          ],
+          "request_hash": "sha256:5c71b10396282a418ec898766dc946ddec69e5f87c6d4cf99b54b0002486e7de",
+          "payload_hash": "sha256:b8d058afff9c1c4dea85d436f8bd3a5888c0f237f32a01df2d0a250c10e86bd6",
+          "payload_bytes": 8674,
+          "max_completion_tokens": 8192,
+          "wire_hash": "sha256:c4c8545b9ba50654cfa3675c3a7fac975f68ec6d60957f1303570f45b85a3a10",
+          "estimated_input_tokens": 9420,
+          "prompt_hash": "sha256:aa3f7e3bdd9cddcae3e2e785e7890c3e81ece0de8c445666b5bc006d3ccec366",
+          "rubric_hash": "sha256:f523d8ec5c547caace4fbf0e87d9a5cb6106a590b3c262383518afbe23055996",
+          "submission_hash": "sha256:4daae2b20a9fbfb7a33fdc23a0299f41963ba22c0ac0b7014965ebb1d56a0dd7"
+        }
+      },
+      "manifest_hash": "sha256:cf6ec3c2d1292b410c17de4c3963f49d921a22d4e4287c9e44eff7c7f7b5d070",
+      "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+      "settings": {
+        "phase_four": true,
+        "phase_three": true,
+        "phase_two": false,
+        "model": "gemini-3.5-flash-lite",
+        "effort": "medium",
+        "tasks": [
+          "integral"
+        ],
+        "cap": 8192,
+        "image": null,
+        "stress_work": "work-02",
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          "effort": "medium",
+          "rpm": 15,
+          "input_tpm": 250000,
+          "rpd": 500,
+          "max_rounds": 48,
+          "max_sends": 60,
+          "output_per_round": 8192,
+          "backoff_seconds": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "work-02-B-prime": {
+      "cases": {
+        "integral": {
+          "submission": "work-02",
+          "kind": "Правильное решение в форме производной рациональной функции плюс простые дроби.",
+          "criteria": [
+            "transform",
+            "primitive",
+            "verify",
+            "normalize"
+          ],
+          "request_hash": "sha256:5c71b10396282a418ec898766dc946ddec69e5f87c6d4cf99b54b0002486e7de",
+          "payload_hash": "sha256:b8ddaac7406b7097864681e420f2de4cd7350a7be901f66ce682e7837e3bf9cb",
+          "payload_bytes": 10324,
+          "max_completion_tokens": 8192,
+          "wire_hash": "sha256:6c5aa08c25b022d54a6f2b44dd783654dcb8f185c2bd0bef7f50cd6c7a63d639",
+          "estimated_input_tokens": 10597,
+          "prompt_hash": "sha256:ca426f05f56474c76472b9906fa589928af190c866b4268707decdfea212dbc8",
+          "rubric_hash": "sha256:f523d8ec5c547caace4fbf0e87d9a5cb6106a590b3c262383518afbe23055996",
+          "submission_hash": "sha256:4daae2b20a9fbfb7a33fdc23a0299f41963ba22c0ac0b7014965ebb1d56a0dd7",
+          "strategy": "B-prime"
+        }
+      },
+      "manifest_hash": "sha256:aef715899aaee2e5d256678fa3fdba25e4f1bbb072198740c2c75a4193c92d06",
+      "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+      "settings": {
+        "phase_four": true,
+        "phase_three": true,
+        "phase_two": true,
+        "model": "gemini-3.5-flash-lite",
+        "effort": "medium",
+        "tasks": [
+          "integral"
+        ],
+        "cap": 24576,
+        "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+        "stress_work": "work-02",
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          "effort": "medium",
+          "rpm": 15,
+          "input_tpm": 250000,
+          "rpd": 500,
+          "max_rounds": 48,
+          "max_sends": 60,
+          "output_per_round": 8192,
+          "backoff_seconds": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "work-08-A": {
+      "cases": {
+        "extrema": {
+          "submission": "work-08",
+          "kind": "Правильное точное сравнение с рациональной оценкой логарифма.",
+          "criteria": [
+            "domain",
+            "stationary",
+            "local",
+            "global"
+          ],
+          "request_hash": "sha256:eb9328a9ede6de88a63361cb747874b4bf47dca29635b40434d1b68185d56631",
+          "payload_hash": "sha256:c6f99ced2f3b0ecf5e4bf9d10e2184845db6e048db39e5c1a71d0f9eaf6b470a",
+          "payload_bytes": 9478,
+          "max_completion_tokens": 8192,
+          "wire_hash": "sha256:2cf9de3a8a9dcf55118be4ec96f18c891c83f9baf793d03511d82427a63ea8a8",
+          "estimated_input_tokens": 10224,
+          "prompt_hash": "sha256:aa3f7e3bdd9cddcae3e2e785e7890c3e81ece0de8c445666b5bc006d3ccec366",
+          "rubric_hash": "sha256:165ea3f72ea56a0083715e8cfa7697408c0be278a4f3a15ceba71737a9c9390f",
+          "submission_hash": "sha256:bcdfc6d04c361e44743a0a4adf6d2969bab890aa12dd44848489c77d01b4b582"
+        }
+      },
+      "manifest_hash": "sha256:f6be16779613a5618c377765c56010378d2000965f94f2ce95fe79f145fc3d4c",
+      "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+      "settings": {
+        "phase_four": true,
+        "phase_three": true,
+        "phase_two": false,
+        "model": "gemini-3.5-flash-lite",
+        "effort": "medium",
+        "tasks": [
+          "extrema"
+        ],
+        "cap": 8192,
+        "image": null,
+        "stress_work": "work-08",
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          "effort": "medium",
+          "rpm": 15,
+          "input_tpm": 250000,
+          "rpd": 500,
+          "max_rounds": 48,
+          "max_sends": 60,
+          "output_per_round": 8192,
+          "backoff_seconds": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "work-08-B-prime": {
+      "cases": {
+        "extrema": {
+          "submission": "work-08",
+          "kind": "Правильное точное сравнение с рациональной оценкой логарифма.",
+          "criteria": [
+            "domain",
+            "stationary",
+            "local",
+            "global"
+          ],
+          "request_hash": "sha256:eb9328a9ede6de88a63361cb747874b4bf47dca29635b40434d1b68185d56631",
+          "payload_hash": "sha256:3ec39c747c9ed13652d41a1420974867e2c50594ecefbe52774747ccf270b01d",
+          "payload_bytes": 11128,
+          "max_completion_tokens": 8192,
+          "wire_hash": "sha256:a1c69ac0b44226f31f81a4ca1a36a7215ae5bb357274b251851302050d673740",
+          "estimated_input_tokens": 11401,
+          "prompt_hash": "sha256:ca426f05f56474c76472b9906fa589928af190c866b4268707decdfea212dbc8",
+          "rubric_hash": "sha256:165ea3f72ea56a0083715e8cfa7697408c0be278a4f3a15ceba71737a9c9390f",
+          "submission_hash": "sha256:bcdfc6d04c361e44743a0a4adf6d2969bab890aa12dd44848489c77d01b4b582",
+          "strategy": "B-prime"
+        }
+      },
+      "manifest_hash": "sha256:97f6de4fea9602652a94a4d27a7d61bbfd15b5cffef06d3210a095f51adb5b1a",
+      "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+      "settings": {
+        "phase_four": true,
+        "phase_three": true,
+        "phase_two": true,
+        "model": "gemini-3.5-flash-lite",
+        "effort": "medium",
+        "tasks": [
+          "extrema"
+        ],
+        "cap": 24576,
+        "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+        "stress_work": "work-08",
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          "effort": "medium",
+          "rpm": 15,
+          "input_tpm": 250000,
+          "rpd": 500,
+          "max_rounds": 48,
+          "max_sends": 60,
+          "output_per_round": 8192,
+          "backoff_seconds": [
+            30,
+            60
+          ]
+        }
+      }
+    }
+  },
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:aa319426ceb51ee8a7a4d2dcede8c02c2f1a5f618f09d8b883dd3e9ad51d1a94"
+  },
+  "imported": [
+    {
+      "status": "http_503",
+      "sent_unix_ms": 1797965696237,
+      "requested": 8192,
+      "input_accounted": 10394,
+      "wait_ms": 0,
+      "transport_ms": 2051,
+      "route": "work-04-A",
+      "round": 1,
+      "send": 1,
+      "wire_hash": "sha256:66cb5044e4aead537ca5a5621ebf2c55c8fd0fc133400f5e92018078e1575a84",
+      "source_plan": "sha256:5cef9c51543840fe97af637ec1b211b4396f45450ca92e383701f9f484ad7d2d"
+    }
+  ],
+  "id": "sha256:19a695874ab7120d28f1f02247283b513fd1002a6e3297df2ecf01422bcb9f04"
+}

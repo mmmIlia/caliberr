@@ -1,0 +1,219 @@
+{
+  "id": "sha256:19a695874ab7120d28f1f02247283b513fd1002a6e3297df2ecf01422bcb9f04",
+  "commit": "2b9439ba2348ac596e522b8068e410ea1b22ca6e",
+  "order": [
+    "work-04",
+    "work-10",
+    "work-03",
+    "work-07",
+    "work-05",
+    "work-01",
+    "work-11",
+    "work-09",
+    "work-06",
+    "work-12",
+    "work-02",
+    "work-08"
+  ],
+  "cases": {
+    "work-04-A": {
+      "task": "taylor",
+      "kind": "В обращении косинуса потерян один смешанный член при восьмой степени. Последующие вычисления согласованы с этим коэффициентом.",
+      "status": "technical_failure",
+      "expected_total": "5",
+      "submission": "work-04",
+      "total": null,
+      "expected_levels": [
+        "part",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_timeout",
+      "report": "group-01/work-01/report.json"
+    },
+    "work-10-A": {
+      "task": "euler",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "status": "technical_failure",
+      "expected_total": "6",
+      "submission": "work-10",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_error",
+      "report": "group-01/work-01/report.json"
+    },
+    "work-03-A": {
+      "task": "integral",
+      "kind": "Пропущен арктангенс; формальная проверка снова теряет тот же член при сокращении.",
+      "status": "technical_failure",
+      "expected_total": "5",
+      "submission": "work-03",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "part",
+        "zero",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_error",
+      "report": "group-01/work-01/report.json"
+    }
+  },
+  "statuses": {
+    "work-10-A": "technical_failure",
+    "work-10-B-prime": "no_complete_A",
+    "work-03-A": "technical_failure",
+    "work-03-B-prime": "no_complete_A",
+    "work-07-A": "not_sent",
+    "work-07-B-prime": "no_complete_A",
+    "work-05-A": "not_sent",
+    "work-05-B-prime": "no_complete_A",
+    "work-01-A": "not_sent",
+    "work-01-B-prime": "no_complete_A",
+    "work-11-A": "not_sent",
+    "work-11-B-prime": "no_complete_A",
+    "work-09-A": "not_sent",
+    "work-09-B-prime": "no_complete_A",
+    "work-06-A": "not_sent",
+    "work-06-B-prime": "no_complete_A",
+    "work-12-A": "not_sent",
+    "work-12-B-prime": "no_complete_A",
+    "work-02-A": "not_sent",
+    "work-02-B-prime": "no_complete_A",
+    "work-08-A": "not_sent",
+    "work-08-B-prime": "no_complete_A",
+    "work-04-A": "technical_failure",
+    "work-04-B-prime": "no_complete_A"
+  },
+  "prior_attempts": [
+    {
+      "status": "http_503",
+      "sent_unix_ms": 1797965696237,
+      "requested": 8192,
+      "input_accounted": 10394,
+      "wait_ms": 0,
+      "transport_ms": 2051,
+      "route": "work-04-A",
+      "round": 1,
+      "send": 1,
+      "wire_hash": "sha256:66cb5044e4aead537ca5a5621ebf2c55c8fd0fc133400f5e92018078e1575a84",
+      "source_plan": "sha256:5cef9c51543840fe97af637ec1b211b4396f45450ca92e383701f9f484ad7d2d"
+    },
+    {
+      "route": "work-04-A",
+      "round": 1,
+      "send": 2,
+      "wire_hash": "sha256:66cb5044e4aead537ca5a5621ebf2c55c8fd0fc133400f5e92018078e1575a84",
+      "status": "unknown",
+      "sent_unix_ms": 1797967603290,
+      "requested": 8192,
+      "input_accounted": 10394,
+      "wait_ms": 0,
+      "transport_ms": 120008
+    },
+    {
+      "route": "diagnostic-openai",
+      "round": 0,
+      "send": 1,
+      "sent_unix_ms": 1797968590000,
+      "status": "http_200",
+      "wire_hash": "sha256:0b72ab156cd61d2a9a9e32b3cbe40927684941404fec03b311349a45fb1cb0e0",
+      "requested": 256,
+      "input_accounted": 17,
+      "prompt_tokens": 17,
+      "completion_tokens": 7
+    }
+  ],
+  "wall_ms": 278169,
+  "attempts": [
+    {
+      "route": "work-10-A",
+      "round": 1,
+      "send": 1,
+      "wire_hash": "sha256:3e17138137c591d0d096c92112ec41764afaed1b1f6e550fc08b252e1d2da98a",
+      "status": "http_None",
+      "sent_unix_ms": 1797968728714,
+      "requested": 8192,
+      "input_accounted": 9731,
+      "wait_ms": 0,
+      "transport_ms": 138815
+    },
+    {
+      "route": "work-03-A",
+      "round": 1,
+      "send": 1,
+      "wire_hash": "sha256:af85dbbd27979446485b2854efde871da7272b94e4daaff2adfc5123c3f77182",
+      "status": "http_None",
+      "sent_unix_ms": 1797968867563,
+      "requested": 8192,
+      "input_accounted": 9227,
+      "wait_ms": 0,
+      "transport_ms": 139311
+    }
+  ],
+  "wait_ms": 0,
+  "stop_reason": "Two consecutive grading routes unavailable",
+  "remaining_requests": 55,
+  "remaining_daily_requests": 495,
+  "logical_rounds": 3
+}

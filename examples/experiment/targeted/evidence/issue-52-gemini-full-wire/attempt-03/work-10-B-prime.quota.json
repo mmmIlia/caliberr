@@ -1,0 +1,41 @@
+{
+  "id": "sha256:eedf0f64a9fa7b57853ae35c0b9b9b4027a5d8d1682e2a98aab746e9bd0aa55d",
+  "wall_ms": 304028,
+  "finished_unix": 1797970268,
+  "attempts": [
+    {
+      "route": "work-10-B-prime",
+      "transport": "curl",
+      "round": 1,
+      "send": 1,
+      "wire_hash": "sha256:76a45c4f6c1a73c8e8fedc1fc6060ba4eb948e8fd62c1737a0d87e635266759b",
+      "status": "ok",
+      "sent_unix_ms": 1797969965691,
+      "requested": 8192,
+      "input_accounted": 2442,
+      "wait_ms": 0,
+      "reported_model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 2442,
+      "completion_tokens": 720,
+      "transport_ms": 3255
+    },
+    {
+      "route": "work-10-B-prime",
+      "transport": "curl",
+      "round": 2,
+      "send": 1,
+      "wire_hash": "sha256:c3da6253e18a599816ce278abb8c67311ea66916380d858ce3e0b29789b86fc0",
+      "status": "timeout_unknown",
+      "sent_unix_ms": 1797969969746,
+      "requested": 8192,
+      "input_accounted": 13316,
+      "wait_ms": 72,
+      "transport_ms": 299963
+    }
+  ],
+  "wait_ms": 67,
+  "stop_reason": null,
+  "remaining_requests": 52,
+  "remaining_daily_requests": 492,
+  "logical_rounds": 5
+}

@@ -1,0 +1,76 @@
+{
+  "commit": "8b164b65e375c52cf04537ece4585f8e00ef9608",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:c9ac387f94882d103a998a6206815f8c6a06ca6a42ace7a2f6f7ee192fa95151"
+  },
+  "manifest_hash": "sha256:69abe519fac374f7aa4fa4f6202e0ea7aa2c27b06564621b8609d43904cf61e2",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemma-4-31b-it",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent",
+  "prompt_version": "file-grading-8",
+  "max_calls": 1,
+  "max_requested_output_tokens": 8192,
+  "limits_per_minute": {
+    "requests": 30,
+    "input_tokens": 16000
+  },
+  "cases": {
+    "integral": {
+      "submission": "work-02",
+      "kind": "Правильное решение в форме производной рациональной функции плюс простые дроби.",
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "request_hash": "sha256:6c7df0de1287edb1eb56e094057bd188f11d50eb5f41ebb0727b19416cdeda70",
+      "payload_hash": "sha256:435e028584bd565670d67d053db700ecf8c903f0b63d911c06dfd77bf388a1ac",
+      "payload_bytes": 9052,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:011e2ce4bd358a4ce15cc5986098d15f81a3a468ab52ce7db1550497aac0c33b",
+      "estimated_input_tokens": 9302,
+      "prompt_hash": "sha256:05dbd5b544bfe6c1ff6aaa3f00cc601f25e541046de7fd962cc91f25b24454a1",
+      "rubric_hash": "sha256:f523d8ec5c547caace4fbf0e87d9a5cb6106a590b3c262383518afbe23055996",
+      "submission_hash": "sha256:4daae2b20a9fbfb7a33fdc23a0299f41963ba22c0ac0b7014965ebb1d56a0dd7"
+    }
+  },
+  "min_request_spacing_ms": 2050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "gemma-4-31b-it",
+    "effort": "high",
+    "tasks": [
+      "integral"
+    ],
+    "cap": 8192,
+    "image": null,
+    "stress_work": "work-02",
+    "gemini": {
+      "wire_protocol": "generateContent",
+      "model": "gemma-4-31b-it",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent",
+      "effort": "high",
+      "server_json_schema": false,
+      "grading_version": "file-grading-8",
+      "rpm": 30,
+      "input_tpm": 16000,
+      "rpd": 14400,
+      "output_per_round": 8192,
+      "http_timeout_ms": 120000,
+      "dialogue_timeout_ms": 600000,
+      "prompt_pilot": {
+        "followup": "B-plus"
+      },
+      "max_rounds": 48,
+      "max_sends": 48
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:187a530818f220922502dbe03332cf342e4f05f5cac984b9df83147104c36bd7"
+}

@@ -1,0 +1,63 @@
+{
+  "commit": "1131d2e11a47968e507927dea7048bc0fef2c622",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:aa319426ceb51ee8a7a4d2dcede8c02c2f1a5f618f09d8b883dd3e9ad51d1a94"
+  },
+  "manifest_hash": "sha256:3975488d2b63842e1d0d27715c219341a833db31b9170fdb67b60cd4bade5ed4",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+  "prompt_version": "file-grading-4",
+  "max_calls": 1,
+  "max_requested_output_tokens": 8192,
+  "daily": {
+    "remaining_requests": 48,
+    "requests_per_minute": 5,
+    "input_tokens_per_minute": 65000
+  },
+  "limits_per_minute": {
+    "requests": 5,
+    "input_tokens": 65000
+  },
+  "cases": {
+    "euler": {
+      "submission": "work-10",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "request_hash": "sha256:436625de3a02d9d6c558b15d56b4bcb9b6e7e8b302dfee4d1bda6d9c7fb5173e",
+      "payload_hash": "sha256:b8a90611d9c7b402202cedc9be9a94c3c306fb84d9abb21e2f51bf19c80f3303",
+      "payload_bytes": 8985,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:3e17138137c591d0d096c92112ec41764afaed1b1f6e550fc08b252e1d2da98a",
+      "estimated_input_tokens": 9731,
+      "prompt_hash": "sha256:aa3f7e3bdd9cddcae3e2e785e7890c3e81ece0de8c445666b5bc006d3ccec366",
+      "rubric_hash": "sha256:1e2d62b027a73a81fd4caee7cbb6a0de0e3c33fef6ce09dd4fdb3f32e9dbc369",
+      "submission_hash": "sha256:b2d9d9d84bb52e9b54875e6c28d2b0d220f7c5fe575ecf0917386df876225715"
+    }
+  },
+  "min_request_spacing_ms": 12050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "euler"
+    ],
+    "cap": 8192,
+    "image": null,
+    "stress_work": "work-10",
+    "gemini": true
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:f45902db7fb10aec8abfdc53c29c1043bcb3962c8f6b8b72fdfecb527f18a957"
+}

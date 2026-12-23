@@ -1,0 +1,61 @@
+{
+  "commit": "a18dcf22c12f1f706977698be560f20dfe542fd6",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:adfb9d0dd18d768a791c3dd5c9918196d2a1edf4822cbef3842c689b9a92185d"
+  },
+  "manifest_hash": "sha256:d90d8691c825aee86bc266ca8f485ad4e93aa4b30e1860955419cc9d6b9889a8",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-3",
+  "max_calls": 3,
+  "max_requested_output_tokens": 9000,
+  "daily": {
+    "remaining_requests": 50,
+    "remaining_tokens": 31481
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "integral": {
+      "submission": "work-01",
+      "kind": "Две ошибки знака компенсируются. Проверка F отделена от проверки вывода F.",
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "request_hash": "sha256:5f3f2670af72178a23ff59c58c46918ce02e0eaf90ee135474999ad6113c7f53",
+      "payload_hash": "sha256:07d2c8f7c63d75da053c2c931899f1bdb10b1902aff38652e83b58783956ac78",
+      "payload_bytes": 9757,
+      "max_completion_tokens": 3000,
+      "daily_reservation": 6755,
+      "wire_hash": "sha256:005aa1e6ecf73b6fd81a62b669384bc98195b9a92772420b350e1eefdc60cb42",
+      "estimated_input_tokens": 3755,
+      "strategy": "B-prime"
+    }
+  },
+  "delegation_hash": "sha256:4700eb0922fe018ab036f0eab8cfeffa53ad65a3f889b82ef74723b4e0f96e98",
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": true,
+    "model": "openai/gpt-oss-120b",
+    "effort": "medium",
+    "tasks": [
+      "integral"
+    ],
+    "cap": 9000,
+    "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+    "stress_work": "work-01"
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:70d31ad03d2aed8ddbee4bb535b82497306e767c9028470a1878f485b0e3089c"
+}

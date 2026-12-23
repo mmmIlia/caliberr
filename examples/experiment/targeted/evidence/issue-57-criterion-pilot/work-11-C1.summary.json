@@ -1,0 +1,75 @@
+{
+  "plan_id": "sha256:409ec2939bf1e98d85a32dc412f27fa1d6969b0669f964b75cc83eb65d8f168f",
+  "rows": [
+    {
+      "task": "euler",
+      "kind": "Две ошибки в связанных первообразных и независимый вывод о продолжении через ноль.",
+      "status": "technical_failure",
+      "expected_total": "5",
+      "submission": "work-11",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "part"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "analysis:provider_timeout",
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:409ec2939bf1e98d85a32dc412f27fa1d6969b0669f964b75cc83eb65d8f168f",
+    "wall_ms": 120037,
+    "finished_unix": 1797987781,
+    "attempts": [
+      {
+        "route": "work-11-C1",
+        "round": 1,
+        "stage": "analysis",
+        "stage_round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "timeout_unknown",
+        "sent_unix_ms": 1797987663534,
+        "wire_hash": "sha256:7c1e45b31e2ce77a3aa5d2c3a8ea0783da56374cd66fda3cf5866c022bb85878",
+        "input_accounted": 10369,
+        "requested": 8192,
+        "timeout_ms": 117008,
+        "curl": {
+          "exit_code": 28,
+          "http_status": null,
+          "dns_us": 3809,
+          "connect_us": 4258,
+          "tls_us": 137639,
+          "first_byte_us": 0,
+          "total_us": 117010751
+        },
+        "transport_ms": 117032
+      }
+    ],
+    "wait_ms": 2984,
+    "stop_reason": null,
+    "remaining_requests": 16,
+    "remaining_daily_requests": 16,
+    "logical_rounds": 20
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "sha256:07f67234f9f9ee31f311715775d1648407d4fa0757654115d73cab17b9081a15",
+  "wall_ms": 61616,
+  "finished_unix": 1797944203,
+  "phase_three_initial_daily": {
+    "remaining_requests": 59,
+    "remaining_tokens": 41741
+  },
+  "phase_three_prior_ids": [],
+  "phase_three_cap": 4800,
+  "close_phase_three": true,
+  "closing_step": 0,
+  "attempts": [
+    {
+      "status": "ok",
+      "requested": 1600,
+      "reported": 2252,
+      "charged": 2252,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 1578
+    },
+    {
+      "status": "http_400",
+      "requested": 1600,
+      "reported": null,
+      "charged": 5383,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 506
+    }
+  ],
+  "wait_ms": 58863,
+  "stop_reason": null,
+  "remaining_requests": 1,
+  "remaining_tokens": 34106,
+  "remaining_requested_output_tokens": 1600
+}

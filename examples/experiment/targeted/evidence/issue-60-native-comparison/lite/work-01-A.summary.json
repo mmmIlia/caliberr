@@ -1,0 +1,75 @@
+{
+  "plan_id": "sha256:e7248f915ad1e3210e3f82fce46f88a74f0b67db28f6a6c06ae155b6d081ae14",
+  "rows": [
+    {
+      "task": "integral",
+      "kind": "Две ошибки знака компенсируются. Проверка F отделена от проверки вывода F.",
+      "status": "technical_failure",
+      "expected_total": "6",
+      "submission": "work-01",
+      "total": null,
+      "expected_levels": [
+        "part",
+        "part",
+        "full",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_error",
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:e7248f915ad1e3210e3f82fce46f88a74f0b67db28f6a6c06ae155b6d081ae14",
+    "wall_ms": 555,
+    "finished_unix": 1797993713,
+    "attempts": [
+      {
+        "route": "work-01-A",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "http_503",
+        "sent_unix_ms": 1797993712286,
+        "wire_hash": "sha256:0368dbc5673445a5eba72405921aff7d15223282c2668aa715b106c516a9a8cf",
+        "input_accounted": 9413,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 503,
+          "dns_us": 3046,
+          "connect_us": 3448,
+          "tls_us": 174424,
+          "first_byte_us": 532091,
+          "total_us": 532434
+        },
+        "http_status": 503,
+        "native_response_hash": "sha256:01f5c7d4e4d8ec06c8098777e731b3d552ba518feb02b681f6c569edcd9c6f6d",
+        "transport_ms": 545
+      }
+    ],
+    "wait_ms": 0,
+    "stop_reason": null,
+    "remaining_requests": 42,
+    "remaining_daily_requests": 42,
+    "logical_rounds": 6
+  }
+}

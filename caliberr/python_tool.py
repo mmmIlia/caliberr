@@ -33,6 +33,42 @@ def _remove_container(name: str) -> bool:
     return False
 
 
+def _container_command(
+    image: str, name: str, entrypoint: str, *arguments: str, process_limit: int = 32
+) -> list[str]:
+    return [
+        "docker",
+        "run",
+        "--name",
+        name,
+        "--pull=never",
+        "--rm",
+        "-i",
+        "--network=none",
+        "--ipc=none",
+        "--read-only",
+        "--user=65534:65534",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        f"--pids-limit={process_limit}",
+        "--memory=256m",
+        "--memory-swap=256m",
+        "--cpus=1",
+        "--ulimit=cpu=4:4",
+        "--ulimit=nofile=64:64",
+        "--ulimit=core=0:0",
+        "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
+        "--log-driver=none",
+        "--workdir=/tmp",
+        "--entrypoint=python",
+        image,
+        "-I",
+        "-B",
+        entrypoint,
+        *arguments,
+    ]
+
+
 @dataclass(frozen=True)
 class PythonTool:
     image: str
@@ -66,6 +102,22 @@ class PythonTool:
         if type(self.output_bytes) is not int or not 256 <= self.output_bytes <= 65536:
             raise ValueError("Invalid output budget")
 
+    @staticmethod
+    def source(arguments: JSONValue, timeout_ms: int) -> bytes | None:
+        if (
+            type(arguments) is not dict
+            or set(arguments) != {"code"}
+            or type(arguments["code"]) is not str
+            or type(timeout_ms) is not int
+            or not 1 <= timeout_ms <= 30000
+        ):
+            return None
+        try:
+            source = arguments["code"].encode("utf-8", errors="strict")
+        except UnicodeError:
+            return None
+        return source if 0 < len(source) <= 32768 else None
+
     def execute(self, arguments: JSONValue, *, timeout_ms: int) -> ToolResult:
         started = time.monotonic()
         status: ToolStatus = "ok"
@@ -87,57 +139,12 @@ class PythonTool:
                 int((time.monotonic() - started) * 1000),
             )
 
-        if (
-            type(arguments) is not dict
-            or set(arguments) != {"code"}
-            or type(arguments["code"]) is not str
-        ):
-            status = "invalid_arguments"
-            return result()
-        try:
-            source = arguments["code"].encode("utf-8", errors="strict")
-        except UnicodeError:
-            status = "invalid_arguments"
-            return result()
-        if (
-            not source
-            or len(source) > 32768
-            or type(timeout_ms) is not int
-            or not 1 <= timeout_ms <= 30000
-        ):
+        source = self.source(arguments, timeout_ms)
+        if source is None:
             status = "invalid_arguments"
             return result()
         name = "caliberr-" + uuid.uuid4().hex
-        command = [
-            "docker",
-            "run",
-            "--name",
-            name,
-            "--pull=never",
-            "--rm",
-            "-i",
-            "--network=none",
-            "--ipc=none",
-            "--read-only",
-            "--user=65534:65534",
-            "--cap-drop=ALL",
-            "--security-opt=no-new-privileges:true",
-            "--pids-limit=32",
-            "--memory=256m",
-            "--memory-swap=256m",
-            "--cpus=1",
-            "--ulimit=cpu=4:4",
-            "--ulimit=nofile=64:64",
-            "--ulimit=core=0:0",
-            "--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777",
-            "--log-driver=none",
-            "--workdir=/tmp",
-            "--entrypoint=python",
-            self.image,
-            "-I",
-            "-B",
-            "/runner.py",
-        ]
+        command = _container_command(self.image, name, "/runner.py")
         process: subprocess.Popen[bytes] | None = None
         # Only Docker connection configuration stays on the HOST. No -e/env-file is used.
         try:

@@ -1,0 +1,105 @@
+{
+  "plan_id": "sha256:f1bd3ba69c4bee432ba3446b2c13eb1b8e88cb1dda1c7ad17b387e0feb9cf491",
+  "rows": [
+    {
+      "task": "integral",
+      "kind": "Правильное решение в форме производной рациональной функции плюс простые дроби.",
+      "status": "technical_failure",
+      "expected_total": "8",
+      "submission": "work-02",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_timeout",
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:f1bd3ba69c4bee432ba3446b2c13eb1b8e88cb1dda1c7ad17b387e0feb9cf491",
+    "wall_ms": 123460,
+    "finished_unix": 1797985709,
+    "attempts": [
+      {
+        "route": "work-02-B-session",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797985585079,
+        "wire_hash": "sha256:88bb2a0f5fe20195a5e1fb6e66f9084073a0e85da8b4808afe46eea4aaf13d72",
+        "input_accounted": 2506,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 111274,
+          "connect_us": 111680,
+          "tls_us": 299083,
+          "first_byte_us": 2904333,
+          "total_us": 2904761
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:5a80f32b4498c945ff5f5c86b9c4c5f4454a5006bffa00d88f56cbe82c12b32e",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2506,
+          "candidatesTokenCount": 425,
+          "totalTokenCount": 2931
+        },
+        "normalized_response_hash": "sha256:9482602eb345959bf089dfc24c62c0956c2a50ed6e1988eb1c790d645f268247",
+        "transport_ms": 2923
+      },
+      {
+        "route": "work-02-B-session",
+        "round": 2,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "timeout_unknown",
+        "sent_unix_ms": 1797985589134,
+        "wire_hash": "sha256:d4bb6545adff621ac114b85679966d729e8a86c412900398c765b06c727cca8e",
+        "input_accounted": 12815,
+        "requested": 8192,
+        "timeout_ms": 119264,
+        "curl": {
+          "exit_code": 28,
+          "http_status": null,
+          "dns_us": 5266,
+          "connect_us": 5928,
+          "tls_us": 156473,
+          "first_byte_us": 0,
+          "total_us": 119266085
+        },
+        "transport_ms": 119289
+      }
+    ],
+    "wait_ms": 732,
+    "stop_reason": null,
+    "remaining_requests": 6,
+    "remaining_daily_requests": 6,
+    "logical_rounds": 35
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "plan_id": "sha256:94abefdca045cd8dc5acfc5bb1681de804573ce6dc13ba5ae12a8cb5cddb84f9",
+  "rows": [
+    {
+      "task": "euler",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "status": "technical_failure",
+      "expected_total": "6",
+      "submission": "work-10",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:tool_failure_during_dialogue",
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:94abefdca045cd8dc5acfc5bb1681de804573ce6dc13ba5ae12a8cb5cddb84f9",
+    "wall_ms": 60828,
+    "finished_unix": 1797976331,
+    "attempts": [
+      {
+        "status": "ok",
+        "requested": 1000,
+        "reported": 2872,
+        "charged": 2872,
+        "cached_prompt_tokens": 0,
+        "wait_ms": 0,
+        "transport_ms": 1012
+      }
+    ],
+    "wait_ms": 58953,
+    "stop_reason": null,
+    "remaining_requests": 46,
+    "remaining_tokens": 59006,
+    "remaining_requested_output_tokens": 46000
+  }
+}

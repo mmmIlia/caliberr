@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"decisions\": [\n    {\n      \"criterion_id\": \"transform\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student correctly performs partial fraction decomposition, finding all coefficients and writing the integrand as a sum of simpler terms.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"primitive\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student correctly integrates all terms of the partial fraction expansion, yielding the proper rational, logarithmic, and arctangent components.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"verify\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student independently verifies that the derivative of the proposed antiderivative matches the original integrand.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"normalize\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student identifies the correct maximum interval containing 2 and determines the constant of integration to satisfy F(2)=0.\",\n      \"unresolved_reason\": null\n    }\n  ]\n}",
+            "thoughtSignature": "EqMBCqABAVjVB3s8aUAYwjzNS40aHPz/L7Ke9qP+BFzfhNYSDlxzITxtkooE0ihCAs1+KuISveq4yq4bgDaj6QqM+YKO4gcUZ2vJjRoYHLrp9lHaFr34fbK+kRnafexCAHb58+CWw9/+Dg3GaClUp3Rnol0NpWnu5HoXHc8zjkBsIFCrx8JdvqXZ5RLyHN3YQs9nDSNtPfl+st2b+Vrve5tzPIqjLw=="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3375,
+    "candidatesTokenCount": 268,
+    "totalTokenCount": 3643,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3375
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "wxwra8fLPNWFvdIPvIPeqQ8"
+}

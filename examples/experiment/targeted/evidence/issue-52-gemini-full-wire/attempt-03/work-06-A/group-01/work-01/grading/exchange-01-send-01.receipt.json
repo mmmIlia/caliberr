@@ -1,0 +1,14 @@
+{
+  "route": "work-06-A",
+  "transport": "curl",
+  "round": 1,
+  "send": 1,
+  "wire_hash": "sha256:571b8b4ec79dad8883ec91d954dc93ec30f433086d62abff41b6dd229319cb37",
+  "status": "http_503",
+  "sent_unix_ms": 1797971377983,
+  "requested": 8192,
+  "input_accounted": 10578,
+  "wait_ms": 0,
+  "response_hash": "sha256:302485908d0a3f54dbc236f62975283dc60500340c931075a82ed075770f1ffc",
+  "transport_ms": 1815
+}

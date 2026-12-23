@@ -1,0 +1,170 @@
+{
+  "plan_id": "sha256:a0456d512de313044f68c6cf5a6b1305f6e75179f4619c7d07ed6827be701fec",
+  "rows": [
+    {
+      "task": "euler",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "status": "complete",
+      "expected_total": "6",
+      "submission": "work-10",
+      "total": "6",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "rationales": [
+        "Уравнение и начальные условия сведены корректно с помощью стандартной замены.",
+        "Метод выбран верно и интегралы частично вычислены, но в интегрировании допущена ошибка (производная J(t) расходится с t*g(t) на t*cos(t)), поэтому формула получена неверно.",
+        "Проведена частичная проверка для предъявленной функции, но полная нулевая невязка и начальные условия выполнены некорректно из-за ошибок в формуле решения.",
+        "Корректно обоснованы единственность задачи, максимальный интервал (0,inf) и предел решения при x->0+."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:a0456d512de313044f68c6cf5a6b1305f6e75179f4619c7d07ed6827be701fec",
+    "wall_ms": 191636,
+    "finished_unix": 1797996561,
+    "attempts": [
+      {
+        "route": "work-10-B-plus",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797996368516,
+        "wire_hash": "sha256:08f52466c58c4546095aceb4d5d10bf0b305184402e0acaada1cee0882b5fe95",
+        "input_accounted": 2557,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 110841,
+          "connect_us": 111216,
+          "tls_us": 355690,
+          "first_byte_us": 1748276,
+          "total_us": 1748603
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:7fe96a96e18a731294ba75af3d2d9cd1c669023e917f5833ef19ebf26ae7ab36",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2557,
+          "candidatesTokenCount": 459,
+          "totalTokenCount": 3016
+        },
+        "normalized_response_hash": "sha256:4818ea1af6dc6b98dba5f735a81ee965db4a040dfc46aac95a8266b40a0631f3",
+        "transport_ms": 1761
+      },
+      {
+        "route": "work-10-B-plus",
+        "round": 2,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "timeout_unknown",
+        "sent_unix_ms": 1797996372572,
+        "wire_hash": "sha256:46a85bdb39fcad44e285f0bf29aab38bb33bc1be85d7f502f7217d75506f9b31",
+        "input_accounted": 13253,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "curl": {
+          "exit_code": 28,
+          "http_status": null,
+          "dns_us": 3433,
+          "connect_us": 3896,
+          "tls_us": 143712,
+          "first_byte_us": 0,
+          "total_us": 120004769
+        },
+        "usage_unknown": true,
+        "transport_ms": 120032
+      },
+      {
+        "route": "work-10-B-plus",
+        "round": 2,
+        "send": 2,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797996552611,
+        "wire_hash": "sha256:46a85bdb39fcad44e285f0bf29aab38bb33bc1be85d7f502f7217d75506f9b31",
+        "input_accounted": 3196,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 64772,
+          "connect_us": 65565,
+          "tls_us": 206329,
+          "first_byte_us": 2970701,
+          "total_us": 2971134
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:9b53806bc7f81cfb412f1c7bade08f7a8790423b3d8303798f790f02bedf3da3",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 3196,
+          "candidatesTokenCount": 68,
+          "totalTokenCount": 3264
+        },
+        "normalized_response_hash": "sha256:e974ad547f0b1d070905606e9bb184ace81d3b1c8e6edc372f472f4aa689ca4d",
+        "transport_ms": 2998
+      },
+      {
+        "route": "work-10-B-plus",
+        "round": 3,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797996556668,
+        "wire_hash": "sha256:f9a655ac6c9b6e9cbb79d0fcc8d1e8b782afaefd7b8890e3031e58c77999dcc2",
+        "input_accounted": 3250,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 5355,
+          "connect_us": 6014,
+          "tls_us": 143190,
+          "first_byte_us": 3320183,
+          "total_us": 3320830
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:1e5b8e578e110809525adca04e4b437888590d0acc882b973505b68126eea97a",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 3250,
+          "candidatesTokenCount": 236,
+          "totalTokenCount": 3486
+        },
+        "normalized_response_hash": "sha256:9ee9a075cd26f6d2ad2b85a08836c85efa3cf59e10de5d7dbf1ad2638444418d",
+        "transport_ms": 3345
+      }
+    ],
+    "wait_ms": 62804,
+    "stop_reason": null,
+    "remaining_requests": 15,
+    "remaining_daily_requests": 15,
+    "logical_rounds": 3
+  }
+}

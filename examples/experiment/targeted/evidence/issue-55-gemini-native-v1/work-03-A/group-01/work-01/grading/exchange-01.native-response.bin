@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"decisions\": [\n    {\n      \"criterion_id\": \"transform\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student performs partial fraction expansion using substitution and correctly finds all coefficients, achieving the correct partial fraction decomposition of the integrand.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"primitive\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student integrates all terms of the partial fraction expansion correctly, including the terms with linear and quadratic factors.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"verify\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student presents the final function and verifies explicitly that its derivative equals the integrand R(x).\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"normalize\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student justifies the maximum interval containing 2 and correctly constructs F(x) such that F(2)=0 using H(x)-H(2).\",\n      \"unresolved_reason\": null\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3sP8TguJixEP5MZVGoKmQhidXD+ve3TdgfjdJkeiar8JnLjYLEOxH+v2lwelGxLV/MSNofJTDZjEcYxWmDLj1lBaVb7N/e7rRzaoXhXcgiZbT2kiTjIXabhSqoOj6MjGZDcL6O1Tx7hiHRfm72MiKu0NZ4xfG/JrBTcaiwRVfElKLX3BNx8RAwoF+JhZVIggs42dmjuFKWril6M2PM="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 2088,
+    "candidatesTokenCount": 279,
+    "totalTokenCount": 2367,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2088
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "1wEra7jOHra_vdIP_9TM2Ao"
+}

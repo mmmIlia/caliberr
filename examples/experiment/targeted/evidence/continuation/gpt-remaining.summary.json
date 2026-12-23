@@ -1,0 +1,304 @@
+{
+  "plan_id": "sha256:5393252eaeba7fa4f07fae02022faf160a50081961f476cae3f2b1eeb5d5c5c3",
+  "rows": [
+    {
+      "task": "cutoff",
+      "kind": "logical",
+      "status": "complete",
+      "expected_total": "6",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "zero"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "zeros",
+        "cases",
+        "ordinary",
+        "cutoff"
+      ],
+      "rationales": [
+        "The solution identifies the leading coefficient A(p)=1−4·2^{−p}+3·3^{−p}, determines its zeros at p=0 and p=1, and provides a sign analysis based on convexity/concavity arguments, satisfying all requirements of the criterion.",
+        "All parameter ranges are classified: for p<0 the integral diverges to +∞, for 0<p<1 diverges to −∞, for p>1 it converges absolutely, and for the exceptional value p=1 it converges absolutely as well. The signs of the divergent cases are correctly indicated.",
+        "The values for p=0 (I(0)=0) and for any p>1 (I(p)=0) are correctly computed, with justification that each term integrates to the same value and cancels. The componentwise integration reasoning is provided.",
+        "The integral I(1) is evaluated as 0, with an explanation that the leading terms cancel and the remaining integrals are finite. The method preserves a common upper limit in the transformed integrals, satisfying the criterion."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    },
+    {
+      "task": "resonance",
+      "kind": "computational",
+      "status": "complete",
+      "expected_total": "8",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "residual",
+        "initial"
+      ],
+      "rationales": [
+        "The student correctly reduced the ODE to (D−1)^2y = e^x(x cos x+2 sin x), introduced y = e^x v, obtained (D−1)y = e^x v', repeated to get (D−1)^2y = e^x v''. The initial conditions were transformed to v(0)=1 and v'(0)=-1. All steps of reduction and initial data transformation are justified.",
+        "The student derived v(x)=1−x cos x by integrating the kernel and performing integration by parts, resulting in an explicit formula y=e^x(1−x cos x). Intermediate steps are provided and justified. The final explicit formula matches the ODE and initial conditions.",
+        "The student computed v', v'', substituted into (D−1)^2y and showed the residual equals zero identically. They also argued the solution is valid for all real x via oriented integrals. Both residual check and domain justification are present.",
+        "Both initial conditions y(0)=1 and y'(0)=0 were verified directly from the explicit solution. Uniqueness was argued by noting that any difference of solutions satisfies the homogeneous equation with zero initial data, hence must be identically zero. Thus all requirements are met."
+      ],
+      "failure": null,
+      "report": "group-02/work-01/report.json"
+    },
+    {
+      "task": "waiting-ode",
+      "kind": "logical",
+      "status": "technical_failure",
+      "expected_total": "8",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "shape",
+        "branches",
+        "glue",
+        "complete"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_error",
+      "report": "group-03/work-01/report.json"
+    },
+    {
+      "task": "reciprocal",
+      "kind": "computational",
+      "status": "complete",
+      "expected_total": "7",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "part",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "substitution",
+        "stationary",
+        "signs",
+        "global"
+      ],
+      "rationales": [
+        "Подается точная формула P(u)=4u^3-39u^2+120u-100 и указана полная область u≥2, что соответствует требованию критерия.",
+        "Выведены все корни производной P' (u=5/2,4), откуда получены x=1/2,2 и x=2±√3. Указано, что других корней нет, так как P' имеет только два корня, а u'(x)=1-1/x^2 не может дать нуль для x>0 кроме x=1. Это полностью соответствует критерию.",
+        "Показана таблица знаков P' и классификация интервалов (возрастание/убывание) на обеих половинах x>0 с учётом симметрии. Указаны локальные экстремумы и их значения. Это полностью удовлетворяет критерию.",
+        "Обоснован глобальный минимум (значение 12 при x=2±√3) и отсутствие глобального максимума (P растёт при u→∞). Это полностью удовлетворяет критерию."
+      ],
+      "failure": null,
+      "report": "group-04/work-01/report.json"
+    },
+    {
+      "task": "endpoint-series",
+      "kind": "logical",
+      "status": "complete",
+      "expected_total": "6",
+      "total": "3",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "zero"
+      ],
+      "levels": [
+        "zero",
+        "part",
+        "full",
+        "zero"
+      ],
+      "criteria": [
+        "first",
+        "sum",
+        "formal",
+        "onesided"
+      ],
+      "rationales": [
+        "The student incorrectly asserts that the series of first derivatives converges uniformly on [-1,1] by comparison with 1/n². The derivative terms are 2(-1)^{n-1}x^{2n-1}/(2n-1), whose absolute values are bounded by 2/(2n-1) on the interval. The series Σ 1/(2n-1) diverges, so uniform convergence fails. Therefore the required uniform convergence proof is missing.",
+        "The student correctly identifies the antiderivative S(x)=2x arctan x – ln(1+x²) and shows it satisfies the differential equation S' = 2 arctan x on (-1,1). However, the solution does not explicitly verify the normalization constant at x=0 or provide explicit values at the endpoints x=±1, nor does it justify the extension to the closed interval by continuity with full rigour. Hence the criterion is partially satisfied.",
+        "The student computed the second derivative S''(x)=2/(1+x²) for interior points and examined the formal series of second derivatives at x=±1. They correctly observed that the terms become 2(-1)^{n-1} and that the series diverges at the endpoints, establishing the required convergence analysis.",
+        "The student concludes that one‑sided second derivatives at the endpoints do not exist, citing lack of convergence of the series at the points. This is incorrect: the second derivative of S(x) exists as the limit of S''(x)=2/(1+x²) as x→±1, giving the values S''(±1)=1. The one‑sided second derivatives are thus well‑defined and equal to 1. The solution therefore fails to meet the criterion."
+      ],
+      "failure": null,
+      "report": "group-05/work-01/report.json"
+    },
+    {
+      "task": "trig-angle",
+      "kind": "computational",
+      "status": "technical_failure",
+      "expected_total": "8",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "reduction",
+        "branch",
+        "derivative",
+        "value"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_error",
+      "report": "group-06/work-01/report.json"
+    },
+    {
+      "task": "boundary-mass",
+      "kind": "logical",
+      "status": "technical_failure",
+      "expected_total": "3",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "part",
+        "zero",
+        "zero"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "scale",
+        "limit",
+        "point",
+        "uniform"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_error",
+      "report": "group-07/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:5393252eaeba7fa4f07fae02022faf160a50081961f476cae3f2b1eeb5d5c5c3",
+    "wall_ms": 524174,
+    "finished_unix": 1797934973,
+    "attempts": [
+      {
+        "status": "ok",
+        "requested": 5800,
+        "reported": 2412,
+        "charged": 2412,
+        "wait_ms": 0,
+        "transport_ms": 1266
+      },
+      {
+        "status": "ok",
+        "requested": 5800,
+        "reported": 2511,
+        "charged": 2511,
+        "wait_ms": 0,
+        "transport_ms": 1393
+      },
+      {
+        "status": "http_400",
+        "requested": 5800,
+        "reported": null,
+        "charged": 15088,
+        "wait_ms": 0,
+        "transport_ms": 1379
+      },
+      {
+        "status": "ok",
+        "requested": 5800,
+        "reported": 2369,
+        "charged": 2369,
+        "wait_ms": 0,
+        "transport_ms": 1154
+      },
+      {
+        "status": "ok",
+        "requested": 5800,
+        "reported": 2746,
+        "charged": 2746,
+        "wait_ms": 0,
+        "transport_ms": 1727
+      },
+      {
+        "status": "http_400",
+        "requested": 5800,
+        "reported": null,
+        "charged": 14841,
+        "wait_ms": 0,
+        "transport_ms": 1988
+      },
+      {
+        "status": "http_400",
+        "requested": 5800,
+        "reported": null,
+        "charged": 15055,
+        "wait_ms": 0,
+        "transport_ms": 1521
+      }
+    ],
+    "wait_ms": 513618,
+    "stop_reason": null,
+    "remaining_requests": 0,
+    "remaining_tokens": 129674,
+    "remaining_requested_output_tokens": 0
+  }
+}

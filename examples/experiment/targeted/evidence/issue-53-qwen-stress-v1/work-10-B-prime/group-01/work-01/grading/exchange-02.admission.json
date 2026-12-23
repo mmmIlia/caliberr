@@ -1,0 +1,5 @@
+{
+  "reason": "estimated_tpm_exceeded",
+  "estimated_total_tokens": 8095,
+  "wire_hash": "sha256:abbb1be0f84207c8273eb86fa16974b54849804216041b8bf616ef79c574436f"
+}

@@ -1,0 +1,15 @@
+{
+  "parent": "sha256:19a695874ab7120d28f1f02247283b513fd1002a6e3297df2ecf01422bcb9f04",
+  "commit": "786a5527e03cb4d5ac02ab4aaa5f90c2757d01bf",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:8480d90b0114ba0453b931dca15c33f69cef8a2cb20d9d73cfcf5ecd19d9f749"
+  },
+  "deadlines_ms": {
+    "http_timeout_ms": 300000,
+    "dialogue_timeout_ms": 1240000
+  },
+  "stop_after_transport_failures": 2,
+  "transport": "curl",
+  "id": "sha256:caf5a750ef3b533c81d526eb149b362b4e1f6ea8f27a21fc2132785b8a125ef0"
+}

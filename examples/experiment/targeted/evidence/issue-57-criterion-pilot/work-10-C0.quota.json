@@ -1,0 +1,36 @@
+{
+  "id": "sha256:6961ce627fc17267c0d839df029effb3f421da3e92d6e3d0e44ef1d5a1c2aeeb",
+  "wall_ms": 120047,
+  "finished_unix": 1797987364,
+  "attempts": [
+    {
+      "route": "work-10-C0",
+      "round": 1,
+      "stage": "decompose",
+      "stage_round": 1,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "timeout_unknown",
+      "sent_unix_ms": 1797987243482,
+      "wire_hash": "sha256:960a10d0c48b229b420c331868b317a0c3e454941eeec0b4739b4d1381f6598d",
+      "input_accounted": 9014,
+      "requested": 8192,
+      "timeout_ms": 120000,
+      "curl": {
+        "exit_code": 28,
+        "http_status": null,
+        "dns_us": 62316,
+        "connect_us": 62647,
+        "tls_us": 237060,
+        "first_byte_us": 0,
+        "total_us": 120011747
+      },
+      "transport_ms": 120035
+    }
+  ],
+  "wait_ms": 0,
+  "stop_reason": null,
+  "remaining_requests": 35,
+  "remaining_daily_requests": 35,
+  "logical_rounds": 1
+}

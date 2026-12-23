@@ -1,0 +1,99 @@
+{
+  "commit": "22b2c1e4fa0c45147043ee270a155beb5bd5fc6a",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:21e7aedfb33116cc65fca55f398c0b9ecbee7ea54b889e1c11d32b1482991092"
+  },
+  "manifest_hash": "sha256:f3c58ea06be38dcb6d26e4e0f0fb76d20af095c17572f691c8cda0b317e6b2b3",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  "prompt_version": "file-grading-5",
+  "max_calls": 1,
+  "max_requested_output_tokens": 8192,
+  "limits_per_minute": {
+    "requests": 15,
+    "input_tokens": 250000
+  },
+  "cases": {
+    "integral": {
+      "submission": "work-01",
+      "kind": "Две ошибки знака компенсируются. Проверка F отделена от проверки вывода F.",
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "request_hash": "sha256:e73a1de71fa7a44cf0ef9b98b36ee9629ec9661fa584fa87a685ab688699caa4",
+      "payload_hash": "sha256:e913d46b33d0dd76576cd172642ec8a55b8ae41933cc1b889e3e87ec77c8de09",
+      "payload_bytes": 9894,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:bb71d36033c1c65622e290dc98aee6ed6045bf02f4536ad036584fc347cd3d85",
+      "estimated_input_tokens": 10603,
+      "prompt_hash": "sha256:48d5fd4b8aef6bc462c70d403df0377f1fd04bc748c63eedb34d9015b947e82a",
+      "rubric_hash": "sha256:f523d8ec5c547caace4fbf0e87d9a5cb6106a590b3c262383518afbe23055996",
+      "submission_hash": "sha256:73e70604210b0be68ebadc1b851719f2d9787be5c74ac9a0773111e34b60dadf"
+    }
+  },
+  "min_request_spacing_ms": 4050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "integral"
+    ],
+    "cap": 8192,
+    "image": null,
+    "stress_work": "work-01",
+    "gemini": {
+      "wire_protocol": "generateContent",
+      "model": "gemini-3.5-flash-lite",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "effort": "medium",
+      "grading_version": "file-grading-5",
+      "rpm": 15,
+      "input_tpm": 250000,
+      "rpd": 500,
+      "max_rounds": 12,
+      "max_sends": 12,
+      "output_per_round": 8192,
+      "http_timeout_ms": 120000,
+      "dialogue_timeout_ms": 480000,
+      "direct_pilot": {
+        "works": [
+          "work-10",
+          "work-03",
+          "work-01",
+          "work-06"
+        ],
+        "baseline": "issue-55-gemini-native-v1",
+        "arms": {
+          "D0": {
+            "effort": "medium"
+          },
+          "D1": {
+            "effort": "medium",
+            "materials": {
+              "work-10": "evidence/issue-58-direct-witnesses/materials/work-10.txt",
+              "work-03": "evidence/issue-58-direct-witnesses/materials/work-03.txt",
+              "work-01": "evidence/issue-58-direct-witnesses/materials/work-01.txt",
+              "work-06": "evidence/issue-58-direct-witnesses/materials/work-06.txt"
+            }
+          },
+          "D2": {
+            "effort": "high"
+          }
+        }
+      }
+    },
+    "reference_material": "evidence/issue-58-direct-witnesses/materials/work-01.txt"
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:c1a0d6084583ff4905de7aa88895515f0222bb4955558ea9d0d5ee8b453161f0"
+}

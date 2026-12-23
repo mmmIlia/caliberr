@@ -1,0 +1,59 @@
+{
+  "commit": "a18dcf22c12f1f706977698be560f20dfe542fd6",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:adfb9d0dd18d768a791c3dd5c9918196d2a1edf4822cbef3842c689b9a92185d"
+  },
+  "manifest_hash": "sha256:61122763aa5865239aa163a6790e526d8815c5ba4fed54df3f4467d09b4ab8ea",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-3",
+  "max_calls": 1,
+  "max_requested_output_tokens": 4266,
+  "daily": {
+    "remaining_requests": 50,
+    "remaining_tokens": 31481
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "taylor": {
+      "submission": "work-04",
+      "kind": "В обращении косинуса потерян один смешанный член при восьмой степени. Последующие вычисления согласованы с этим коэффициентом.",
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "request_hash": "sha256:5ac389528a7b439e40fbc5c40f366c8668d776d1305353ad280d22ce5394725b",
+      "payload_hash": "sha256:ed2f9250b9e4be221f39fe021ae4dc62c0ac51080ee7664e7470358adb75d144",
+      "payload_bytes": 10405,
+      "max_completion_tokens": 4266,
+      "daily_reservation": 8000,
+      "wire_hash": "sha256:154c7daf5d898ec2dbbb0cd313d86af046bb37ced5e3aac791fec956baff8f8a",
+      "estimated_input_tokens": 3734
+    }
+  },
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "openai/gpt-oss-120b",
+    "effort": "medium",
+    "tasks": [
+      "taylor"
+    ],
+    "cap": 4266,
+    "image": null,
+    "stress_work": "work-04"
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:99d9e4ba22aa75bfa38fa3523be6ac1fb250517e017dbf6adec48e2406a8a49f"
+}

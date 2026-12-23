@@ -1,0 +1,60 @@
+{
+  "plan_id": "sha256:71a3cada4c60754f951328aa61779591c6aac63d4b3d37658e0594c144764acb",
+  "rows": [
+    {
+      "task": "euler",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "status": "complete",
+      "expected_total": "6",
+      "submission": "work-10",
+      "total": "6",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "rationales": [
+        "The student correctly introduced t=log x and y=x^2 v(t), derived y' and y'' and showed that the left‑hand side reduces to v''; the initial conditions were transformed to v(0)=2 and v'(0)=-1 with correct algebra.",
+        "The method of double integration via the kernel (t‑s) is appropriate and the first antiderivative H(t) is computed correctly. However the second integral J(t)=∫ t g(t) dt is miscalculated (missing a factor in the term involving t cos t), leading to an explicit formula v(t)=3‑t+t^2 cos t‑cos t+t^3/6 that does not satisfy v''=g. Hence the final formula is incorrect, giving only partial credit.",
+        "The student correctly checks the two initial conditions using the obtained v(t). The residual (zero‑error) check is only asserted by stating that the operator leaves v'' and is not explicitly verified for the final y; because the derived solution does not satisfy the differential equation, the residual check fails. Thus only a partial fulfilment.",
+        "Uniqueness is justified by linearity of the homogeneous equation and zero initial data; the maximal interval (0,∞) is correctly identified based on the coefficients involving 1/x and log x; the limit as x→0+ is argued correctly (x^2 e^{2t} suppresses polynomial growth, giving limit 0). All three required points are addressed."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:71a3cada4c60754f951328aa61779591c6aac63d4b3d37658e0594c144764acb",
+    "wall_ms": 66726,
+    "finished_unix": 1797954093,
+    "attempts": [
+      {
+        "status": "ok",
+        "requested": 4487,
+        "reported": 6144,
+        "charged": 6144,
+        "cached_prompt_tokens": 0,
+        "wait_ms": 0,
+        "transport_ms": 6599
+      }
+    ],
+    "wait_ms": 60100,
+    "stop_reason": null,
+    "remaining_requests": 48,
+    "remaining_tokens": 17337,
+    "remaining_requested_output_tokens": 174847
+  }
+}

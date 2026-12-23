@@ -1,0 +1,14 @@
+{
+  "route": "work-07-B-prime",
+  "transport": "curl",
+  "round": 2,
+  "send": 2,
+  "wire_hash": "sha256:558561b7a68def424e57041e0319b4733bd8a45ade93b7ab0b1aa79ddab3d523",
+  "status": "timeout_unknown",
+  "sent_unix_ms": 1797973598659,
+  "requested": 8192,
+  "input_accounted": 12458,
+  "wait_ms": 0,
+  "vpn_recovery": true,
+  "transport_ms": 300030
+}

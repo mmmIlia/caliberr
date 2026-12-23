@@ -1,0 +1,73 @@
+{
+  "plan_id": "sha256:27f58385be4225f3ba7318c95b1335a30b72adc79f08794434946aae2a6f27ad",
+  "rows": [
+    {
+      "task": "taylor",
+      "kind": "В обращении косинуса потерян один смешанный член при восьмой степени. Последующие вычисления согласованы с этим коэффициентом.",
+      "status": "technical_failure",
+      "expected_total": "5",
+      "submission": "work-04",
+      "total": null,
+      "expected_levels": [
+        "part",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_timeout",
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:27f58385be4225f3ba7318c95b1335a30b72adc79f08794434946aae2a6f27ad",
+    "wall_ms": 120043,
+    "finished_unix": 1797991098,
+    "attempts": [
+      {
+        "route": "work-04-A",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "timeout_unknown",
+        "sent_unix_ms": 1797990977265,
+        "wire_hash": "sha256:e45d0936da7188228ca3a8847282fa6c1077648b992b5154157889cdb78d5c59",
+        "input_accounted": 10779,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "curl": {
+          "exit_code": 28,
+          "http_status": null,
+          "dns_us": 63385,
+          "connect_us": 63710,
+          "tls_us": 252723,
+          "first_byte_us": 0,
+          "total_us": 120004296
+        },
+        "transport_ms": 120031
+      }
+    ],
+    "wait_ms": 0,
+    "stop_reason": null,
+    "remaining_requests": 27,
+    "remaining_daily_requests": 19,
+    "logical_rounds": 1
+  }
+}

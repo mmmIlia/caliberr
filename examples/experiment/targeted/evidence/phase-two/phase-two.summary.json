@@ -1,0 +1,181 @@
+{
+  "plan_id": "sha256:06910c4dc5a246f557622a69b836453098d125420d5b7f5f471da141128e4fa1",
+  "rows": [
+    {
+      "task": "rational",
+      "kind": "computational",
+      "status": "technical_failure",
+      "expected_total": "6",
+      "total": null,
+      "expected_levels": [
+        "part",
+        "part",
+        "full",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "fraction",
+        "integration",
+        "verify",
+        "initial"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_error",
+      "report": "group-01/work-01/report.json"
+    },
+    {
+      "task": "cutoff",
+      "kind": "logical",
+      "status": "technical_failure",
+      "expected_total": "6",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "zero"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "zeros",
+        "cases",
+        "ordinary",
+        "cutoff"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "analysis:invalid_tool_call_or_final",
+      "report": "group-02/work-01/report.json"
+    },
+    {
+      "task": "reciprocal",
+      "kind": "computational",
+      "status": "technical_failure",
+      "expected_total": "7",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "full",
+        "part",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "substitution",
+        "stationary",
+        "signs",
+        "global"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_error",
+      "report": "group-03/work-01/report.json"
+    },
+    {
+      "task": "endpoint-series",
+      "kind": "logical",
+      "status": "technical_failure",
+      "expected_total": "6",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "zero"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "first",
+        "sum",
+        "formal",
+        "onesided"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "analysis:invalid_tool_call_or_final",
+      "report": "group-04/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:06910c4dc5a246f557622a69b836453098d125420d5b7f5f471da141128e4fa1",
+    "wall_ms": 279754,
+    "finished_unix": 1797936085,
+    "attempts": [
+      {
+        "status": "http_400",
+        "requested": 2900,
+        "reported": null,
+        "charged": 13036,
+        "wait_ms": 0,
+        "transport_ms": 732
+      },
+      {
+        "status": "ok",
+        "requested": 2900,
+        "reported": 2525,
+        "charged": 2525,
+        "wait_ms": 0,
+        "transport_ms": 1668
+      },
+      {
+        "status": "http_400",
+        "requested": 2900,
+        "reported": null,
+        "charged": 13022,
+        "wait_ms": 0,
+        "transport_ms": 754
+      },
+      {
+        "status": "ok",
+        "requested": 2900,
+        "reported": 2632,
+        "charged": 2632,
+        "wait_ms": 0,
+        "transport_ms": 1551
+      }
+    ],
+    "wait_ms": 274990,
+    "stop_reason": null,
+    "remaining_requests": 4,
+    "remaining_tokens": 98459,
+    "remaining_requested_output_tokens": 11600
+  }
+}

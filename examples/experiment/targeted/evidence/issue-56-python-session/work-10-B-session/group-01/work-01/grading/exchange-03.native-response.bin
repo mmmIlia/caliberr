@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"decisions\":[{\"criterion_id\":\"reduction\",\"level_id\":\"full\",\"rationale\":\"The student correctly applies the substitution t = log x and y = x^2 v(t), transforming the Cauchy problem into the correct second-order linear differential equation for v(t) with initial conditions v(0)=2 and v'(0)=-1.\",\"unresolved_reason\":null},{\"criterion_id\":\"formula\",\"level_id\":\"full\",\"rationale\":\"The student correctly computes the explicit formula for the solution using integration by parts (or convolution/kernels), obtaining the exact solution v(t) and verifying the integration steps.\",\"unresolved_reason\":null},{\"criterion_id\":\"checks\",\"level_id\":\"full\",\"rationale\":\"The student explicitly checks the residual of the differential equation via v'' = g(t) and verifies both initial conditions y(1)=2 and y'(1)=3.\",\"unresolved_reason\":null},{\"criterion_id\":\"scope\",\"level_id\":\"full\",\"rationale\":\"The student correctly justifies uniqueness using linear ODE theory, determines the maximal interval (0, infinity), and evaluates the limit of the solution as x -\u003e 0+.\",\"unresolved_reason\":null}]}",
+            "thoughtSignature": "EqQBCqEBAVjVB3vbm0jh6U/NjOK6S7oUp0dttaIzgFlCxiR6aKnSV59ibYFX08sfImV92/Z4bLeeKELPAynnIL0mW8hUOjlom0FPLNrQgwj6aMHMtt4C57AjdPe/HHaPiASw/6Bp/RYikpQPlNAtQiD8aWo8cCWlwsRcgxkyPZLBSsxfCbORkskfshfK7nRnbGTB74PqdYDJl2WhJbFTXyAwESyybb4="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3394,
+    "candidatesTokenCount": 250,
+    "totalTokenCount": 3644,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3394
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "zw8ra47BDYShkdUPo6CxkAM"
+}

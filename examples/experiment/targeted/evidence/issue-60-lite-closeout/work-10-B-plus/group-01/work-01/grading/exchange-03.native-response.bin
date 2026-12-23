@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"decisions\":[{\"criterion_id\":\"reduction\",\"level_id\":\"full\",\"rationale\":\"Уравнение и начальные условия сведены корректно с помощью стандартной замены.\",\"unresolved_reason\":null},{\"criterion_id\":\"formula\",\"level_id\":\"part\",\"rationale\":\"Метод выбран верно и интегралы частично вычислены, но в интегрировании допущена ошибка (производная J(t) расходится с t*g(t) на t*cos(t)), поэтому формула получена неверно.\",\"unresolved_reason\":null},{\"criterion_id\":\"checks\",\"level_id\":\"part\",\"rationale\":\"Проведена частичная проверка для предъявленной функции, но полная нулевая невязка и начальные условия выполнены некорректно из-за ошибок в формуле решения.\",\"unresolved_reason\":null},{\"criterion_id\":\"scope\",\"level_id\":\"full\",\"rationale\":\"Корректно обоснованы единственность задачи, максимальный интервал (0,inf) и предел решения при x-\u003e0+.\",\"unresolved_reason\":null}]}",
+            "thoughtSignature": "EqMBCqABAVjVB3uH7ey+sIsVyVA/xmOC5oRgBuQP7BinBLbzETcmLARbDCznAM2hnZAHuNpw6+YtS4THov8s5fFgoAXa6mXw4CtdZ0yMLEAlqnjgZPiEUUHGRhPLreyaIO+ZFj+oxeUQFQUUsWUMJWmCWw9fe46Zc4ub84crQRqxezD4I9G1H9a/jfgmNS7+I2IO0gQzxM2MWvJy3nZYYtBKE56AFg=="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3250,
+    "candidatesTokenCount": 236,
+    "totalTokenCount": 3486,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3250
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "D0Ara7eDBIPKkdUP_LGh8Q8"
+}

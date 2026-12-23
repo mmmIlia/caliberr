@@ -1,0 +1,64 @@
+{
+  "commit": "1131d2e11a47968e507927dea7048bc0fef2c622",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:aa319426ceb51ee8a7a4d2dcede8c02c2f1a5f618f09d8b883dd3e9ad51d1a94"
+  },
+  "manifest_hash": "sha256:fc2d403ff467017f4d6ffb16c8eb255e7231f2638d3e33c6f73ac0b37b50b8f4",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+  "prompt_version": "file-grading-4",
+  "max_calls": 3,
+  "max_requested_output_tokens": 24576,
+  "daily": {
+    "remaining_requests": 48,
+    "requests_per_minute": 5,
+    "input_tokens_per_minute": 65000
+  },
+  "limits_per_minute": {
+    "requests": 5,
+    "input_tokens": 65000
+  },
+  "cases": {
+    "integral": {
+      "submission": "work-01",
+      "kind": "Две ошибки знака компенсируются. Проверка F отделена от проверки вывода F.",
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "request_hash": "sha256:62f641df6cf7e860922d2a604639cecca495576c863d31463a914d5d1a380c8d",
+      "payload_hash": "sha256:954bdf2893d5b04a972f458ff504c890dfbee60c87f091340aa14444fc045e3f",
+      "payload_bytes": 9962,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:c835eaf36b96bb5db359e25efc61868caaad453d6a9882a2fad2346eaf350fd5",
+      "estimated_input_tokens": 10235,
+      "prompt_hash": "sha256:ca426f05f56474c76472b9906fa589928af190c866b4268707decdfea212dbc8",
+      "rubric_hash": "sha256:f523d8ec5c547caace4fbf0e87d9a5cb6106a590b3c262383518afbe23055996",
+      "submission_hash": "sha256:73e70604210b0be68ebadc1b851719f2d9787be5c74ac9a0773111e34b60dadf",
+      "strategy": "B-prime"
+    }
+  },
+  "min_request_spacing_ms": 12050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": true,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "integral"
+    ],
+    "cap": 24576,
+    "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+    "stress_work": "work-01",
+    "gemini": true
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:fb9d1ec675b6410c07d08311cf09d6a774590268623f1d0d392b5095079769c3"
+}

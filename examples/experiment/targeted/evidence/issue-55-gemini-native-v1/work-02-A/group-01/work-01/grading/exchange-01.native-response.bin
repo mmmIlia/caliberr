@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"decisions\":[{\"criterion_id\":\"transform\",\"level_id\":\"full\",\"rationale\":\"The student performs partial fraction expansion and structural reduction correctly, finding all coefficients and verifying the identity of the integrand.\",\"unresolved_reason\":null},{\"criterion_id\":\"primitive\",\"level_id\":\"full\",\"rationale\":\"The student integrates the components correctly using decomposition and algebraic/differential matching, yielding a valid antiderivative expression.\",\"unresolved_reason\":null},{\"criterion_id\":\"verify\",\"level_id\":\"full\",\"rationale\":\"The student presents the final function and explicitly verifies its derivative, showing that F'=R.\",\"unresolved_reason\":null},{\"criterion_id\":\"normalize\",\"level_id\":\"full\",\"rationale\":\"The student identifies the maximal interval containing 2 as (1, inf) and explicitly incorporates F(2)=0.\",\"unresolved_reason\":null}]}",
+            "thoughtSignature": "EqMBCqABAVjVB3t9XSiXLSxrmIhviJhwHKBSTQUueMzG7ALQNL1dwi8Ozd7a3bS7C6hAd+i7JeMxakHB0f0noAGMiQ8KR6uqKqAJI818Uhdtt3+OWMbqrxpBKYosCddEC3X+gHZ31wJ6qJ+Clmtir7Tm4inRmvMQ1h5fK6Z1OH96B4RlxbXNMntxiKAdHiYALGxEqbPpxLtpIeA4kQeM0iB2vPWocw=="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 2108,
+    "candidatesTokenCount": 181,
+    "totalTokenCount": 2289,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2108
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "wwIra9SuDL2txN8Pv-3RiAk"
+}

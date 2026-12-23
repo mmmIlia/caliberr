@@ -1,0 +1,123 @@
+{
+  "analysis": {
+    "proposal": {
+      "id": "proposal-ce1be0a41f63a07dbefc5de525acb682c489f5a2449010182ddbc8d089fe11d8",
+      "bundle_ref": {
+        "id": "rational",
+        "version": "1",
+        "hash": "sha256:050f1ff482697343b319f315d28abce9b398bb820452c682d929dc048bb7b7f0"
+      },
+      "submission_ref": {
+        "id": "solution",
+        "hash": "sha256:37d78bfc1fd068fc6b405e99900ef5f4fd19b2b85c6e9aeb0036d881cadcdd5c"
+      },
+      "plan_ref": {
+        "id": "sha256:cebbcae00472f43dfa6d779b0c9e1a193b2f4769eacd6aff944f0afba90024a2",
+        "version": "file-batch-1",
+        "hash": "sha256:e465c6a28e191e3eb947023b1e7286a03698b06043cdc32214602e6a6c827e61"
+      },
+      "execution": "technical_failure",
+      "failures": [
+        {
+          "stage": "direct",
+          "code": "adapter_error"
+        }
+      ],
+      "completeness": "partial",
+      "review": "needs_review",
+      "review_reasons": [
+        "draft_rubric",
+        "technical_failure"
+      ],
+      "decisions": [
+        {
+          "criterion_id": "fraction",
+          "level_id": null,
+          "evidence_ids": [],
+          "rationale": "Direct evaluator failed; no student conclusion",
+          "unresolved_reason": "technical_failure"
+        },
+        {
+          "criterion_id": "integration",
+          "level_id": null,
+          "evidence_ids": [],
+          "rationale": "Direct evaluator failed; no student conclusion",
+          "unresolved_reason": "technical_failure"
+        },
+        {
+          "criterion_id": "verify",
+          "level_id": null,
+          "evidence_ids": [],
+          "rationale": "Direct evaluator failed; no student conclusion",
+          "unresolved_reason": "technical_failure"
+        },
+        {
+          "criterion_id": "initial",
+          "level_id": null,
+          "evidence_ids": [],
+          "rationale": "Direct evaluator failed; no student conclusion",
+          "unresolved_reason": "technical_failure"
+        }
+      ],
+      "score": null,
+      "findings": [],
+      "checks": [],
+      "uncertainties": [
+        {
+          "code": "policy_pending",
+          "refs": [
+            "fraction",
+            "integration",
+            "verify",
+            "initial"
+          ],
+          "detail": "O-01; математический checker не запускался"
+        },
+        {
+          "code": "technical_failure",
+          "refs": [],
+          "detail": "Direct evaluator failed; no mathematical verdict"
+        },
+        {
+          "code": "unverified_model",
+          "refs": [
+            "fraction",
+            "integration",
+            "verify",
+            "initial"
+          ],
+          "detail": "Model output is an unverified hypothesis; no mathematical checker or scoring ran; experimental no-spans: no source references"
+        }
+      ],
+      "trace": {
+        "core_version": "0.2.0",
+        "request_hash": "sha256:6f3591602ecfe29771a800341d5817efd57f82007e97d07940496b8f1920eba7",
+        "producers": [
+          {
+            "kind": "model",
+            "id": "groq",
+            "version": "openai/gpt-oss-120b",
+            "artifact_hash": null,
+            "prompt_hash": "sha256:9fbe83183086ea2d99712555f2a4b471d4de94a7cb32510251ef7a697c4f68a1",
+            "response_hash": "sha256:c8782588806893053e822be4c6dd4f3fa3ce1295e03dcded87ff6cd65ca557ba",
+            "prompt_version": "file-grading-3"
+          }
+        ]
+      }
+    },
+    "schema_version": 2,
+    "kind": "proposal"
+  },
+  "scoring": null,
+  "scoring_reason": "technical_failure",
+  "schema_version": 3,
+  "kind": "scored_result",
+  "review": "needs_review",
+  "official_release": false,
+  "analysis_origin": {
+    "kind": "live_transport",
+    "binding": "not_applicable"
+  },
+  "analysis_scope": "pre_scoring_snapshot",
+  "stage_note": "analysis is a preserved pre-scoring snapshot; scoring, when present, is a separate synthetic calculation. No mathematical checker ran."
+}

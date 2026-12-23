@@ -1,0 +1,78 @@
+{
+  "plan_id": "sha256:ba2ef936dd0061c275368e1e50aea13f7fd7ea221dae9e92b80581b0da75a592",
+  "rows": [
+    {
+      "task": "taylor",
+      "kind": "Правильная композиция через производную логарифма, коэффициентное деление и точное чётное произведение.",
+      "status": "technical_failure",
+      "expected_total": "8",
+      "submission": "work-06",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_timeout",
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:ba2ef936dd0061c275368e1e50aea13f7fd7ea221dae9e92b80581b0da75a592",
+    "wall_ms": 300046,
+    "finished_unix": 1797971679,
+    "attempts": [
+      {
+        "route": "work-06-A",
+        "transport": "curl",
+        "round": 1,
+        "send": 1,
+        "wire_hash": "sha256:571b8b4ec79dad8883ec91d954dc93ec30f433086d62abff41b6dd229319cb37",
+        "status": "http_503",
+        "sent_unix_ms": 1797971377983,
+        "requested": 8192,
+        "input_accounted": 10578,
+        "wait_ms": 0,
+        "response_hash": "sha256:302485908d0a3f54dbc236f62975283dc60500340c931075a82ed075770f1ffc",
+        "transport_ms": 1815
+      },
+      {
+        "route": "work-06-A",
+        "transport": "curl",
+        "round": 1,
+        "send": 2,
+        "wire_hash": "sha256:571b8b4ec79dad8883ec91d954dc93ec30f433086d62abff41b6dd229319cb37",
+        "status": "timeout_unknown",
+        "sent_unix_ms": 1797971409804,
+        "requested": 8192,
+        "input_accounted": 10578,
+        "wait_ms": 30005,
+        "transport_ms": 268212
+      }
+    ],
+    "wait_ms": 29999,
+    "stop_reason": null,
+    "remaining_requests": 39,
+    "remaining_daily_requests": 479,
+    "logical_rounds": 15
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"decisions\": [\n    {\n      \"criterion_id\": \"transform\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student correctly found the partial fraction expansion terms and coefficients.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"primitive\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student correctly integrated all terms of the partial fraction expansion.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"verify\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student presented the final function and performed a correct derivative verification showing F'=R.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"normalize\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student correctly identified the maximum interval containing 2 and enforced F(2)=0.\",\n      \"unresolved_reason\": null\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3up8o3mB4yNK1cBlT4YmVoPFCaPcc0gQxlmstVFN2CIXAx5RXsMf5QGPMVNueZYvJCrCsjtIa0LivDzc6z3boHXIgK/Sr+PklVvU26gqlVdS5J5TO6rrcE0fRrKgUtCngHjoT1vPfmBvmRDvSek6M1cEB91aXveq1llguswUZMuQFcMVF3gVuvN/rpEpHm3QuABLTcSVgy6PdeYSDI="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 2063,
+    "candidatesTokenCount": 240,
+    "totalTokenCount": 2303,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2063
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "cjQra93uJPTOnsEPxeLkQQ"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "sha256:f6f8c9e85edd0eac53bc11f6e688b15a0b3d94efd3ce021e6d93fa8f4a5bec67",
+  "wall_ms": 4674,
+  "attempts": [
+    {
+      "status": "http_400",
+      "requested": 4096,
+      "reported": null,
+      "charged": 12995,
+      "wait_ms": 0,
+      "transport_ms": 4661
+    }
+  ],
+  "wait_ms": 0,
+  "stop_reason": "First substantive request failed at the provider",
+  "remaining_requests": 7,
+  "remaining_tokens": 187005,
+  "remaining_requested_output_tokens": 28672
+}

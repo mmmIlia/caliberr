@@ -1,0 +1,38 @@
+{
+  "id": "sha256:4de366ba9ae16db71085d127011af928eeef32e9370c5377484ea621afeec7d0",
+  "wall_ms": 1922,
+  "finished_unix": 1797987527,
+  "attempts": [
+    {
+      "route": "work-09-C1",
+      "round": 1,
+      "stage": "analysis",
+      "stage_round": 1,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "http_503",
+      "sent_unix_ms": 1797987525665,
+      "wire_hash": "sha256:09ff4f7a1496d72afbdf12802af8133b52519f5bca358fb4634ede78d8983e84",
+      "input_accounted": 10656,
+      "requested": 8192,
+      "timeout_ms": 118724,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 503,
+        "dns_us": 9677,
+        "connect_us": 10274,
+        "tls_us": 137259,
+        "first_byte_us": 604173,
+        "total_us": 604724
+      },
+      "http_status": 503,
+      "native_response_hash": "sha256:01f5c7d4e4d8ec06c8098777e731b3d552ba518feb02b681f6c569edcd9c6f6d",
+      "transport_ms": 633
+    }
+  ],
+  "wait_ms": 1268,
+  "stop_reason": null,
+  "remaining_requests": 22,
+  "remaining_daily_requests": 22,
+  "logical_rounds": 14
+}

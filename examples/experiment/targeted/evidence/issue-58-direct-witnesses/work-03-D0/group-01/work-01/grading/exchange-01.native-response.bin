@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"decisions\":[{\"criterion_id\":\"transform\",\"level_id\":\"full\",\"rationale\":\"The student correctly finds the partial fraction expansion coefficients (-3, 2, etc.) and justifies the decomposition into terms with linear and quadratic denominators.\",\"unresolved_reason\":null},{\"criterion_id\":\"primitive\",\"level_id\":\"full\",\"rationale\":\"The student integrates all terms of the partial fraction expansion correctly, including the terms with the squared quadratic denominator, and obtains the correct antiderivative components.\",\"unresolved_reason\":null},{\"criterion_id\":\"verify\",\"level_id\":\"full\",\"rationale\":\"The student presents the final function and explicitly verifies that its derivative equals R(x) on the specified interval.\",\"unresolved_reason\":null},{\"criterion_id\":\"normalize\",\"level_id\":\"full\",\"rationale\":\"The student identifies the maximum interval containing 2 (which is (1, infinity)) and constructs F(x) = H(x) - H(2) to satisfy F(2)=0.\",\"unresolved_reason\":null}]}",
+            "thoughtSignature": "EqMBCqABAVjVB3t2oKriQmL+YG1OqYCqwX5C6t7G944FkAqRnS5L9BXY/5pevrVRTZ42n7uq0WDJMsAV6yu/0c5DMgxsP0UgcPhjaGz4aP5pgBNOQtkJ8jTCT7tS4vdPqjsVasoysWoBBjpKljy4lYXq1RaZAHSjk9EWZbXb7NfMhaJFlI160iAOzSyYKqBxBjdKTQ/VIqBS4iYAIXZr6C4pbEQ8YA=="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 2088,
+    "candidatesTokenCount": 217,
+    "totalTokenCount": 2305,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2088
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "qyIra5u-BrXMnsEPyvHUIA"
+}

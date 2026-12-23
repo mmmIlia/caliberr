@@ -1,0 +1,76 @@
+{
+  "commit": "8b164b65e375c52cf04537ece4585f8e00ef9608",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:c9ac387f94882d103a998a6206815f8c6a06ca6a42ace7a2f6f7ee192fa95151"
+  },
+  "manifest_hash": "sha256:20afa999b5d6b75184ab390bdf47f84d65d6c0ad1e5de7bab61171d11ed46e80",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemma-4-31b-it",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent",
+  "prompt_version": "file-grading-8",
+  "max_calls": 1,
+  "max_requested_output_tokens": 8192,
+  "limits_per_minute": {
+    "requests": 30,
+    "input_tokens": 16000
+  },
+  "cases": {
+    "taylor": {
+      "submission": "work-05",
+      "kind": "Перевёрнут знак старшего коэффициента тангенса и пропущен член порядка восемь обратного знаменателя. Их вклады смешиваются в девятом коэффициенте G.",
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "request_hash": "sha256:6b120dc101eb204eb9455135223b47012a8f0f3a24f2cc4ce81d7244fb7a2d8c",
+      "payload_hash": "sha256:62c5e5bb4f4f206f23e49c4f76f24dd9460d1d259ddc7a5628c877a2cd519a5d",
+      "payload_bytes": 9824,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:82a78d47264cca5cd0b1df76a0be6a4f044129b5bc390dad8b6cdbdefafeff45",
+      "estimated_input_tokens": 10074,
+      "prompt_hash": "sha256:05dbd5b544bfe6c1ff6aaa3f00cc601f25e541046de7fd962cc91f25b24454a1",
+      "rubric_hash": "sha256:f25ac7db1f9199fcaa05efeb2694c2373c0759d2b815659efd5127ffa47a0691",
+      "submission_hash": "sha256:7f2d060853d12ae3be3fedb1fcaf0bc8c0ea5d2d30ca72dd066e31e6a9f26cf6"
+    }
+  },
+  "min_request_spacing_ms": 2050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "gemma-4-31b-it",
+    "effort": "high",
+    "tasks": [
+      "taylor"
+    ],
+    "cap": 8192,
+    "image": null,
+    "stress_work": "work-05",
+    "gemini": {
+      "wire_protocol": "generateContent",
+      "model": "gemma-4-31b-it",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent",
+      "effort": "high",
+      "server_json_schema": false,
+      "grading_version": "file-grading-8",
+      "rpm": 30,
+      "input_tpm": 16000,
+      "rpd": 14400,
+      "output_per_round": 8192,
+      "http_timeout_ms": 120000,
+      "dialogue_timeout_ms": 600000,
+      "prompt_pilot": {
+        "followup": "B-plus"
+      },
+      "max_rounds": 48,
+      "max_sends": 48
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:e30cc7d04e1995742454a2e31345b96415c2a9d4241fa1dc061429fba6cca0ca"
+}

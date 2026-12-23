@@ -1,0 +1,76 @@
+{
+  "commit": "8b164b65e375c52cf04537ece4585f8e00ef9608",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:c9ac387f94882d103a998a6206815f8c6a06ca6a42ace7a2f6f7ee192fa95151"
+  },
+  "manifest_hash": "sha256:5c395549f0725e10e4b909b45fdbafb95fbe12ce17fc962ed1e077e7a9b583e4",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemma-4-31b-it",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent",
+  "prompt_version": "file-grading-8",
+  "max_calls": 1,
+  "max_requested_output_tokens": 8192,
+  "limits_per_minute": {
+    "requests": 30,
+    "input_tokens": 16000
+  },
+  "cases": {
+    "taylor": {
+      "submission": "work-04",
+      "kind": "В обращении косинуса потерян один смешанный член при восьмой степени. Последующие вычисления согласованы с этим коэффициентом.",
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "request_hash": "sha256:ab40310f67b3cd6320cde07fa77df5d9b47c9f143c2650248c1cc4f2492aea0b",
+      "payload_hash": "sha256:4a1fe29a2f940b97beab61915ff59e6e7f0eba4bb0f3dcf78d371b36fb0c0a01",
+      "payload_bytes": 10026,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:816c5348bc4c1dd38f9d1cb76c7ddfe1c0eb27d94818ebfe3c9b2f6adbebdee7",
+      "estimated_input_tokens": 10276,
+      "prompt_hash": "sha256:05dbd5b544bfe6c1ff6aaa3f00cc601f25e541046de7fd962cc91f25b24454a1",
+      "rubric_hash": "sha256:f25ac7db1f9199fcaa05efeb2694c2373c0759d2b815659efd5127ffa47a0691",
+      "submission_hash": "sha256:5cd6e5cb16919ba644869faf8021375642702dd5d38730c68f40d027202320f5"
+    }
+  },
+  "min_request_spacing_ms": 2050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "gemma-4-31b-it",
+    "effort": "high",
+    "tasks": [
+      "taylor"
+    ],
+    "cap": 8192,
+    "image": null,
+    "stress_work": "work-04",
+    "gemini": {
+      "wire_protocol": "generateContent",
+      "model": "gemma-4-31b-it",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent",
+      "effort": "high",
+      "server_json_schema": false,
+      "grading_version": "file-grading-8",
+      "rpm": 30,
+      "input_tpm": 16000,
+      "rpd": 14400,
+      "output_per_round": 8192,
+      "http_timeout_ms": 120000,
+      "dialogue_timeout_ms": 600000,
+      "prompt_pilot": {
+        "followup": "B-plus"
+      },
+      "max_rounds": 48,
+      "max_sends": 48
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:68aec5321ce99b74809d75847f8f88ce7b56dcdd2a416e62fab17d0661012af9"
+}

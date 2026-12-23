@@ -1,0 +1,59 @@
+{
+  "commit": "a18dcf22c12f1f706977698be560f20dfe542fd6",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:adfb9d0dd18d768a791c3dd5c9918196d2a1edf4822cbef3842c689b9a92185d"
+  },
+  "manifest_hash": "sha256:c41cb33a46f3ab1af832d405ee539093af29db6ecac216e5971b19f5f12c36d1",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-3",
+  "max_calls": 1,
+  "max_requested_output_tokens": 4507,
+  "daily": {
+    "remaining_requests": 50,
+    "remaining_tokens": 31481
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "extrema": {
+      "submission": "work-07",
+      "kind": "Одна ошибка в точном значении отрицательного локального максимума меняет глобальное сравнение.",
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "request_hash": "sha256:847a126547794352cc25a1ded316267ad899c4b2c619feacdc1e1ce787797172",
+      "payload_hash": "sha256:aeb030c3a8fa63c41fec8d625de35554415a59ba0053287993d35382429cb8f5",
+      "payload_bytes": 9682,
+      "max_completion_tokens": 4507,
+      "daily_reservation": 8000,
+      "wire_hash": "sha256:335e43586f35c05d292b489aaec71bac0fcc7e01c2c0a13d3ca1887d2dfd55a6",
+      "estimated_input_tokens": 3493
+    }
+  },
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "openai/gpt-oss-120b",
+    "effort": "medium",
+    "tasks": [
+      "extrema"
+    ],
+    "cap": 4507,
+    "image": null,
+    "stress_work": "work-07"
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:866b7337c8d42b884875d1bf895bc8344e2437229b5d40d3d09a8964269ef5dd"
+}

@@ -1,0 +1,12 @@
+{
+  "route": "work-04-A",
+  "round": 1,
+  "send": 1,
+  "transport": "curl_http1_1_generateContent",
+  "status": "unknown",
+  "sent_unix_ms": 1797993575999,
+  "wire_hash": "sha256:816c5348bc4c1dd38f9d1cb76c7ddfe1c0eb27d94818ebfe3c9b2f6adbebdee7",
+  "input_accounted": 10276,
+  "requested": 8192,
+  "timeout_ms": 120000
+}

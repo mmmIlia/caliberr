@@ -1,0 +1,8 @@
+{
+  "transport": "curl",
+  "proxy_env_present": [],
+  "proxy_bypass": "--noproxy *",
+  "requested_http_version": "1.1",
+  "connect_timeout_s": 15,
+  "deadline_s": 300
+}

@@ -1,0 +1,60 @@
+{
+  "commit": "522efab7e8731f0fdaef3de267a55cc72619f60b",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:adfb9d0dd18d768a791c3dd5c9918196d2a1edf4822cbef3842c689b9a92185d"
+  },
+  "manifest_hash": "sha256:416376c8c9d6cc2f8cfe35f833966a839d77307e43d7d6f74859dbe02942f4c1",
+  "gold_hash": "sha256:63d42699db10c4efd69ed6b5a52e36ca9e6c1cde0ebbcf5f88c008ed679ac8b4",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-3",
+  "max_calls": 3,
+  "max_requested_output_tokens": 9000,
+  "daily": {
+    "remaining_requests": 62,
+    "remaining_tokens": 78500
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "rational": {
+      "submission": "solution",
+      "kind": "computational",
+      "criteria": [
+        "fraction",
+        "integration",
+        "verify",
+        "initial"
+      ],
+      "request_hash": "sha256:e088a21fb3a6719dbe221204110ef9c0a5574db6fe53df8f80305c18061aed7a",
+      "payload_hash": "sha256:354be851b75c20e35e6cb783054ce1c0994d9f3915d0375bbed882bca4699806",
+      "payload_bytes": 9078,
+      "max_completion_tokens": 3000,
+      "daily_reservation": 6529,
+      "wire_hash": "sha256:3d44588859c642e5b5397d0c1a152d9c208ee8db9c7f7a4b3d75dd02357b1890",
+      "estimated_input_tokens": 3529,
+      "strategy": "B-prime"
+    }
+  },
+  "delegation_hash": "sha256:4700eb0922fe018ab036f0eab8cfeffa53ad65a3f889b82ef74723b4e0f96e98",
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": true,
+    "model": "openai/gpt-oss-120b",
+    "effort": "medium",
+    "tasks": [
+      "rational"
+    ],
+    "cap": 9000,
+    "image": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4"
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:baf585e802904cf3f9441de5df1f7a70615cc8be052cca76ab568d34cfab37cf"
+}

@@ -1,0 +1,58 @@
+{
+  "commit": "522efab7e8731f0fdaef3de267a55cc72619f60b",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:adfb9d0dd18d768a791c3dd5c9918196d2a1edf4822cbef3842c689b9a92185d"
+  },
+  "manifest_hash": "sha256:ec341005e05fd9456767bd08731bbf28443a32fe064082b831271569040fd34d",
+  "gold_hash": "sha256:63d42699db10c4efd69ed6b5a52e36ca9e6c1cde0ebbcf5f88c008ed679ac8b4",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-3",
+  "max_calls": 1,
+  "max_requested_output_tokens": 4800,
+  "daily": {
+    "remaining_requests": 62,
+    "remaining_tokens": 78500
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "waiting-ode": {
+      "submission": "solution",
+      "kind": "logical",
+      "criteria": [
+        "shape",
+        "branches",
+        "glue",
+        "complete"
+      ],
+      "request_hash": "sha256:498e098f37ab60760908c52782d76a617a5d01f460b73041f35f0598a42122a7",
+      "payload_hash": "sha256:6f9953fa009b6e22a5f4f8570552f247ec88b456dd7f73eddb33830b55020b74",
+      "payload_bytes": 8754,
+      "max_completion_tokens": 4800,
+      "daily_reservation": 7984,
+      "wire_hash": "sha256:c8e4e210eea20014199b536185b08d7ea3a373942745b4837bf640c5bcb71565",
+      "estimated_input_tokens": 3184
+    }
+  },
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "openai/gpt-oss-120b",
+    "effort": "medium",
+    "tasks": [
+      "waiting-ode"
+    ],
+    "cap": 4800,
+    "image": null
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:e8fff32fa52a3638c56cf48ce5cac8294772a8a90eba00b77ff4ee40f16f6dc4"
+}

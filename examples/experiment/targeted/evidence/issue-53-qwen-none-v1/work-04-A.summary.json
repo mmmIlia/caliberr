@@ -1,0 +1,60 @@
+{
+  "plan_id": "sha256:e7a7da718e0510db060d71893998e1d1a5ca876d82e9bcef854ef6462acc7213",
+  "rows": [
+    {
+      "task": "taylor",
+      "kind": "В обращении косинуса потерян один смешанный член при восьмой степени. Последующие вычисления согласованы с этим коэффициентом.",
+      "status": "technical_failure",
+      "expected_total": "5",
+      "submission": "work-04",
+      "total": null,
+      "expected_levels": [
+        "part",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:invalid_tool_call_or_final",
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:e7a7da718e0510db060d71893998e1d1a5ca876d82e9bcef854ef6462acc7213",
+    "wall_ms": 62862,
+    "finished_unix": 1797976394,
+    "attempts": [
+      {
+        "status": "ok",
+        "requested": 1000,
+        "reported": 3160,
+        "charged": 3160,
+        "cached_prompt_tokens": 0,
+        "wait_ms": 0,
+        "transport_ms": 3722
+      }
+    ],
+    "wait_ms": 59114,
+    "stop_reason": null,
+    "remaining_requests": 45,
+    "remaining_tokens": 55846,
+    "remaining_requested_output_tokens": 45000
+  }
+}

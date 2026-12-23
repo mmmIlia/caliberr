@@ -1,0 +1,75 @@
+{
+  "commit": "cdc7ece7a2ffd4067189738a5da75edf96cb80fe",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:98c329c52d631c3273dcfb1107ee7b07443aa8ec9fe3986ed626f60e0caa890a"
+  },
+  "manifest_hash": "sha256:acd813d117ddfabbfe03000367bad64caf0bd1f6ff253a0718e137a7808b8fd5",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  "prompt_version": "file-grading-6",
+  "max_calls": 3,
+  "max_requested_output_tokens": 24576,
+  "limits_per_minute": {
+    "requests": 15,
+    "input_tokens": 250000
+  },
+  "cases": {
+    "integral": {
+      "submission": "work-03",
+      "kind": "Пропущен арктангенс; формальная проверка снова теряет тот же член при сокращении.",
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "request_hash": "sha256:12ba7b36854e1890ab6dbbcc526f7b5c9fd30e42cc590122cff5db6523fc084e",
+      "payload_hash": "sha256:9c39a9a9aa203ec099e68588f95e1a22d8a172d4e64031aec629d4ef36ab179f",
+      "payload_bytes": 10851,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:292225866cfe70ae406ed458e4825334f6350640f9fbe61e857aa9337e302297",
+      "estimated_input_tokens": 11177,
+      "tool_profile_hash": "sha256:8f2b627b67f73402ae34d69c636ff994e79d12eff4b57312bba30e0852bdd7c6",
+      "prompt_hash": "sha256:98fd3f91763576fc5b48ae56d67d860c78d3605ccbf80dce5dce292e808b6571",
+      "rubric_hash": "sha256:f523d8ec5c547caace4fbf0e87d9a5cb6106a590b3c262383518afbe23055996",
+      "submission_hash": "sha256:bad439deb9340b7a23d9c0db90dc6239f50f460eba10508de88e9424c02871b3",
+      "strategy": "B-prime"
+    }
+  },
+  "min_request_spacing_ms": 4050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": true,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "integral"
+    ],
+    "cap": 24576,
+    "image": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+    "stress_work": "work-03",
+    "gemini": {
+      "wire_protocol": "generateContent",
+      "model": "gemini-3.5-flash-lite",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "effort": "medium",
+      "grading_version": "file-grading-5",
+      "rpm": 15,
+      "input_tpm": 250000,
+      "rpd": 500,
+      "max_rounds": 48,
+      "max_sends": 60,
+      "output_per_round": 8192,
+      "http_timeout_ms": 120000,
+      "dialogue_timeout_ms": 480000
+    },
+    "python_scope": "evaluation"
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:9e7e967e7c6fb14f314f85ae6275da150397a593c7567983207e6a78eb2b11af"
+}

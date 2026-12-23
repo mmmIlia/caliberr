@@ -1,0 +1,77 @@
+{
+  "commit": "8b164b65e375c52cf04537ece4585f8e00ef9608",
+  "experiment": "1591511e8155416e91687fd098a79ea3",
+  "profile": {
+    "wire_protocol": "generateContent",
+    "model": "gemma-4-31b-it",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemma-4-31b-it:generateContent",
+    "effort": "high",
+    "server_json_schema": false,
+    "grading_version": "file-grading-8",
+    "rpm": 30,
+    "input_tpm": 16000,
+    "rpd": 14400,
+    "output_per_round": 8192,
+    "http_timeout_ms": 120000,
+    "dialogue_timeout_ms": 600000,
+    "prompt_pilot": {
+      "followup": "B-plus"
+    },
+    "max_rounds": 48,
+    "max_sends": 48
+  },
+  "remaining_daily_at_start": 48,
+  "pilot_order": [
+    "work-10",
+    "work-07"
+  ],
+  "corpus_order": [
+    "work-04",
+    "work-10",
+    "work-03",
+    "work-07",
+    "work-05",
+    "work-01",
+    "work-11",
+    "work-09",
+    "work-06",
+    "work-12",
+    "work-02",
+    "work-08"
+  ],
+  "plans": {
+    "work-04-A": "sha256:68aec5321ce99b74809d75847f8f88ce7b56dcdd2a416e62fab17d0661012af9",
+    "work-10-A": "sha256:a7398f83bd0784588d2a198e1cb5c99d263778d33ceb7e7fa0aa4ae9325c1642",
+    "work-03-A": "sha256:129a660e0003697983d502ad87d006ea57cbc25a7cae732dfbb1ebdf1844ac55",
+    "work-07-A": "sha256:5b967d19f9d894264f00411a45a526f8e731ae5f2052a150ef1ab9a909382bc2",
+    "work-05-A": "sha256:e30cc7d04e1995742454a2e31345b96415c2a9d4241fa1dc061429fba6cca0ca",
+    "work-01-A": "sha256:3ca6b4f3f045534bf5280cc343a4d3870b1e5c99c0475a2720641d7163adf5b9",
+    "work-11-A": "sha256:b9bac07af96517d623ebfc4dcb9dd8e0a0d7b592ae54d7a5645e5943a2ff9162",
+    "work-09-A": "sha256:d4f2829405300c01c5e428b30b8fdbc5566256a1b9494c000a9f1c2286350ca3",
+    "work-06-A": "sha256:f994345e93539338f1c5952855f702428393f810cd9ebe8bd83ce1384842fd6f",
+    "work-12-A": "sha256:3aa5cc6fbf30e255fa06bc4051621924cb9a819aeb29e124d83ead21390cdf8d",
+    "work-02-A": "sha256:187a530818f220922502dbe03332cf342e4f05f5cac984b9df83147104c36bd7",
+    "work-08-A": "sha256:c9119d7f824f834578e106ed8969ba879a70fa8a71e2e90e0cfc96a86343d7f3"
+  },
+  "route_order": [
+    "work-04-A",
+    "work-10-A",
+    "work-03-A",
+    "work-07-A",
+    "work-05-A",
+    "work-01-A",
+    "work-11-A",
+    "work-09-A",
+    "work-06-A",
+    "work-12-A",
+    "work-02-A",
+    "work-08-A"
+  ],
+  "selection_rule": "all_incorrect_A_in_order_then_first_exact_A",
+  "prompt_hashes": {
+    "file-grading-5": "sha256:48d5fd4b8aef6bc462c70d403df0377f1fd04bc748c63eedb34d9015b947e82a",
+    "file-grading-8": "sha256:05dbd5b544bfe6c1ff6aaa3f00cc601f25e541046de7fd962cc91f25b24454a1",
+    "file-grading-8-python": "sha256:826b7fce8185892aead457c3fba3174a7e6e3694efe43f0bd66303ba86178bf8"
+  },
+  "id": "sha256:1da00f8544e6e2bfeb1798b27292b445febb6e15faca1a16cd9b4230224a4fe1"
+}

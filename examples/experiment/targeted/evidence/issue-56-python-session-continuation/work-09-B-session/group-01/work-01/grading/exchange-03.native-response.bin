@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"decisions\":[{\"criterion_id\":\"domain\",\"level_id\":\"full\",\"rationale\":\"Область определения \\\\(x \\\\neq 0\\\\) найдена верно, все четыре предела на бесконечности и в нуле корректно обоснованы с использованием доминирующих членов.\",\"unresolved_reason\":null},{\"criterion_id\":\"stationary\",\"level_id\":\"full\",\"rationale\":\"Производная найдена верно, её числитель правильно разложен на множители, и получены все пять стационарных точек: \\\\(-2, -1, -2/3, 1/2, 1\\\\).\",\"unresolved_reason\":null},{\"criterion_id\":\"local\",\"level_id\":\"full\",\"rationale\":\"Знаки производной на всех интервалах и типы всех стационарных точек определены и обоснованы верно.\",\"unresolved_reason\":null},{\"criterion_id\":\"global\",\"level_id\":\"full\",\"rationale\":\"Существование и значения глобальных экстремумов на каждой компоненте и на всей области определены правильно, с точным указанием значений в критических точках.\",\"unresolved_reason\":null}]}",
+            "thoughtSignature": "EqMBCqABAVjVB3ukDw/GrgOUrPbBg2rUmYa9bqdg45WJ8826DGE7pgiq4jtxTwcfDK9It1PSDuJsodxxE0svEYz8qnCycPKngrKIklXz9rVPv2bYvhTNA8ihNNgJK8gXuDPq1wx6J/WA/J8FCHMmd+tYj8a7bmSeRuvhsQjk89Vdxx7CDHAE6Nf4vTLFANh7DiMB2pBV3dgMt7i56JPjyOm5fw+jog=="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3231,
+    "candidatesTokenCount": 244,
+    "totalTokenCount": 3475,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3231
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "pxQra5T7POOckdUP7qK-8AQ"
+}

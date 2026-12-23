@@ -1,0 +1,166 @@
+{
+  "commit": "165cc81775ef37500a7da55ae267a25ede0181dd",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:21e7aedfb33116cc65fca55f398c0b9ecbee7ea54b889e1c11d32b1482991092"
+  },
+  "manifest_hash": "sha256:f832af587f8b5b8b17c3130d68bb9ebe7ec9be4a9e7974405c666eada13029e7",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  "prompt_version": "file-grading-7",
+  "max_calls": 3,
+  "max_requested_output_tokens": 24576,
+  "limits_per_minute": {
+    "requests": 15,
+    "input_tokens": 250000
+  },
+  "cases": {
+    "integral": {
+      "submission": "work-03",
+      "kind": "Пропущен арктангенс; формальная проверка снова теряет тот же член при сокращении.",
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "request_hash": "sha256:dde493aaff2baefcb3b2be97dd5506c549e77d19a214e060f70caa154fee1409",
+      "payload_hash": "sha256:8e8dc71c3962277b3fbbe4973ae6901478d90666b40ba93b995cadd755b6b562",
+      "payload_bytes": 9834,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:b56cf2da1cae4ac447fbccf649dcf11c79e2f3cf2ab272753d396ee5dba7361f",
+      "estimated_input_tokens": 10160,
+      "prompt_hash": "sha256:5de9caa229eff338eb794e968075c63cb4bc98ccd231824817a2c0a1b1d3fb97",
+      "rubric_hash": "sha256:f523d8ec5c547caace4fbf0e87d9a5cb6106a590b3c262383518afbe23055996",
+      "submission_hash": "sha256:bad439deb9340b7a23d9c0db90dc6239f50f460eba10508de88e9424c02871b3",
+      "stage_plan": {
+        "schema_version": 1,
+        "stages": [
+          {
+            "kind": "analysis",
+            "tools": true,
+            "prompt_version": "file-analysis-3",
+            "budget": {
+              "max_rounds": 2,
+              "max_tool_calls": 1,
+              "max_output_tokens_total": 16384,
+              "timeout_ms": 300000,
+              "tool_timeout_ms": 8000,
+              "trace_bytes": 524288
+            }
+          },
+          {
+            "kind": "grading",
+            "tools": false,
+            "prompt_version": "file-grading-7",
+            "budget": {
+              "max_rounds": 1,
+              "max_tool_calls": 0,
+              "max_output_tokens_total": 8192,
+              "timeout_ms": 300000,
+              "tool_timeout_ms": 8000,
+              "trace_bytes": 524288
+            }
+          }
+        ],
+        "budget": {
+          "max_rounds": 3,
+          "max_tool_calls": 1,
+          "max_output_tokens_total": 24576,
+          "timeout_ms": 600000,
+          "tool_timeout_ms": 8000,
+          "trace_bytes": 524288
+        },
+        "prompt_hashes": {
+          "analysis": "sha256:5de9caa229eff338eb794e968075c63cb4bc98ccd231824817a2c0a1b1d3fb97",
+          "grading": "sha256:5ebb7f26279a76f070c64b28d1e116ca5afda2b1ab18d7550a2a0ff609862630"
+        },
+        "recover_execution_errors": true,
+        "hash": "sha256:1bd2fd6b52102c5f283372797146240ad0353e78316f0f4442897e7855a7ebc9"
+      },
+      "tool_profile_hash": "sha256:8f2b627b67f73402ae34d69c636ff994e79d12eff4b57312bba30e0852bdd7c6",
+      "schema_hashes": {
+        "analysis": "sha256:0d54702bb31349863e24f03d66d6c248e0f5774f4be0ad8182ce82345011c440",
+        "grading": "sha256:47b78764df1afb2177fa8393cab65c5c37c404a3e7fe313d2718054b6e6128db"
+      }
+    }
+  },
+  "min_request_spacing_ms": 4050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "integral"
+    ],
+    "cap": 24576,
+    "image": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+    "stress_work": "work-03",
+    "gemini": {
+      "wire_protocol": "generateContent",
+      "model": "gemini-3.5-flash-lite",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "effort": "medium",
+      "grading_version": "file-grading-5",
+      "rpm": 15,
+      "input_tpm": 250000,
+      "rpd": 500,
+      "max_rounds": 36,
+      "max_sends": 36,
+      "output_per_round": 8192,
+      "http_timeout_ms": 120000,
+      "dialogue_timeout_ms": 480000,
+      "criterion_pilot": {
+        "works": [
+          "work-10",
+          "work-03",
+          "work-01",
+          "work-09",
+          "work-11",
+          "work-06"
+        ],
+        "C0": [
+          {
+            "kind": "decompose",
+            "tools": false
+          },
+          {
+            "kind": "analysis",
+            "tools": false
+          },
+          {
+            "kind": "grading",
+            "tools": false
+          }
+        ],
+        "C1": [
+          {
+            "kind": "analysis",
+            "tools": true
+          },
+          {
+            "kind": "grading",
+            "tools": false
+          }
+        ]
+      }
+    },
+    "criterion_stages": [
+      {
+        "kind": "analysis",
+        "tools": true
+      },
+      {
+        "kind": "grading",
+        "tools": false
+      }
+    ]
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:d23720d77970a6939009b8632dec6f2d8b33ac210aec911be11830a3ff877057"
+}

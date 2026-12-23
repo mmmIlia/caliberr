@@ -1,0 +1,120 @@
+{
+  "plan_id": "sha256:7fd905b3542aaca39d71c66cb34096d377dbe383e39b19c75d8a6e3b987c961b",
+  "rows": [
+    {
+      "task": "extrema",
+      "kind": "Одна ошибка в точном значении отрицательного локального максимума меняет глобальное сравнение.",
+      "status": "complete",
+      "expected_total": "7",
+      "submission": "work-07",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "part"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "rationales": [
+        "Студент верно нашел область определения (x ≠ 0) и все четыре предела на ее границах с обоснованием.",
+        "Получена производная, точно разложено на множители и найден полный набор стационарных точек (-2, -1, -2/3, 1/2, 1).",
+        "Знаки производной на обеих компонентах и типы всех стационарных точек обоснованы верно.",
+        "Корректно определены глобальные экстремумы на компонентах и на всей области, включая точное обоснование сравнения значений максимумов без приближений."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:7fd905b3542aaca39d71c66cb34096d377dbe383e39b19c75d8a6e3b987c961b",
+    "wall_ms": 9655,
+    "finished_unix": 1797980773,
+    "attempts": [
+      {
+        "route": "work-07-B-prime",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797980763327,
+        "wire_hash": "sha256:87f4cb55725511fd6d2b3f3af456a06473274c4095153d9c9d370a767812a3dc",
+        "input_accounted": 2429,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "http_status": 200,
+        "native_response_hash": "sha256:81822b2fc6a3da67d9d5cd351da42ec5b2ce204f319c24ca374f08056bcc09cb",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2429,
+          "candidatesTokenCount": 244,
+          "totalTokenCount": 2673
+        },
+        "normalized_response_hash": "sha256:a4b67e9e86baf06248fc1ae294384e140884d44ba67ad75abf74cfc1fa71d644",
+        "transport_ms": 1458
+      },
+      {
+        "route": "work-07-B-prime",
+        "round": 2,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797980767381,
+        "wire_hash": "sha256:8bf15824e56a1ad782096804cc3d0d107b770e2227e71d9ecc57527e78b2945a",
+        "input_accounted": 2938,
+        "requested": 8192,
+        "timeout_ms": 118080,
+        "http_status": 200,
+        "native_response_hash": "sha256:f9d58c7800f7286af4ed27b989705cfa58c8567714d6e5ae6451a8103155a266",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2938,
+          "candidatesTokenCount": 98,
+          "totalTokenCount": 3036
+        },
+        "normalized_response_hash": "sha256:88107554f806ff030b1f2bdfab7c179b7982692c160164134c1b2d709ba65e4d",
+        "transport_ms": 1108
+      },
+      {
+        "route": "work-07-B-prime",
+        "round": 3,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797980771437,
+        "wire_hash": "sha256:e8bdca2e7c9ec660aa9ee7b38b94314940c402f3a5283473900b00a15fd3037e",
+        "input_accounted": 3089,
+        "requested": 8192,
+        "timeout_ms": 117320,
+        "http_status": 200,
+        "native_response_hash": "sha256:f70846f5f0a9174773de049fe6de8ea8087a82b1b84e08060d735f66117386ab",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 3089,
+          "candidatesTokenCount": 308,
+          "totalTokenCount": 3397
+        },
+        "normalized_response_hash": "sha256:c8df8c821bdcf2d2e8d96a955886406d3d37b3cce49334c9433be8a5bbfe1083",
+        "transport_ms": 1534
+      }
+    ],
+    "wait_ms": 4594,
+    "stop_reason": null,
+    "remaining_requests": 44,
+    "remaining_daily_requests": 461,
+    "logical_rounds": 16
+  }
+}

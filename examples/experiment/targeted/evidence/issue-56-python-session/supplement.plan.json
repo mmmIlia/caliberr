@@ -1,0 +1,30 @@
+{
+  "parent_plan_id": "sha256:b4e453fc522d7908e07f11b58a842239da777e68b153be964267c43342ea8f8b",
+  "phase": "supplement",
+  "profile": {
+    "wire_protocol": "generateContent",
+    "model": "gemini-3.5-flash-lite",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+    "effort": "medium",
+    "grading_version": "file-grading-5",
+    "rpm": 15,
+    "input_tpm": 250000,
+    "rpd": 500,
+    "max_rounds": 48,
+    "max_sends": 60,
+    "output_per_round": 8192,
+    "http_timeout_ms": 120000,
+    "dialogue_timeout_ms": 480000
+  },
+  "routes": {
+    "work-04-A": "sha256:7f75675a78b9381a77db75705ca06dc3fd4c81c7cb7f2047a2913d0c06f83a3f",
+    "work-07-A": "sha256:90358fe26cf97532e5091bdd89285999c2ac06777b61b6c96dd5a4b76df33e69",
+    "work-01-B-prime": "sha256:9b3cc58b025ba413a355c16267abb4634e93c6909675061cbafbf89885820cdb",
+    "work-06-B-prime": "sha256:62fcd823f4af925bc2d32b66c7bfb6d4acfe0be90a6711d77064cd87b6bef039",
+    "work-08-A": "sha256:ca12f98b78ca8e87036e21d43962512ff77e4c422400c2bc2303704a59b6283a"
+  },
+  "max_sends": 9,
+  "output_subdirectory": "supplement",
+  "baseline_plan_id": "sha256:9dc75ade58c73ff54787e13bfa998c66a1da04f7087ea5a848944f592661cd50",
+  "id": "sha256:a429e85fe351c5fe4df1fadd2a690058745216a8b4c384296fcda7cdb61973e5"
+}

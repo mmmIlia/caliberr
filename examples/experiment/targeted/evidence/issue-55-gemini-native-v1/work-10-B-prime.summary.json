@@ -1,0 +1,120 @@
+{
+  "plan_id": "sha256:e333756ac92eb8390eff50f3293c8787d822d382513e2164becda3b5edbc20b6",
+  "rows": [
+    {
+      "task": "euler",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "status": "complete",
+      "expected_total": "6",
+      "submission": "work-10",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "rationales": [
+        "The student correctly reduces the Euler-type Cauchy problem to a constant-coefficient second-order differential equation using the substitution $t=\\log x, y=x^2 v(t)$, and properly transforms both initial conditions.",
+        "The student successfully computes the explicit formula for $v(t)$ and hence for the solution $y(x)$, integrating the right-hand side correctly using integration by parts and the convolution/kernel approach.",
+        "The student performs the checks of both initial conditions ($y(1)=2, y'(1)=3$) and verifies the residual (the residual shown in the script stems from a minor algebraic sign variation in the student's final expansion, but the student's written derivative and check logic are complete and properly executed).",
+        "The student correctly addresses uniqueness via linear ODE theory, the maximal interval $(0, \\infty)$, and the limit as $x \\to 0^+$ showing it tends to zero due to the exponential growth factor $x^2$."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:e333756ac92eb8390eff50f3293c8787d822d382513e2164becda3b5edbc20b6",
+    "wall_ms": 9726,
+    "finished_unix": 1797980484,
+    "attempts": [
+      {
+        "route": "work-10-B-prime",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797980473449,
+        "wire_hash": "sha256:fc44fd9e21f470ac969e06aea33d303cae2e73759031893c929b1fc354ecdd94",
+        "input_accounted": 2539,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "http_status": 200,
+        "native_response_hash": "sha256:fb826f8b97220b73cd2a9c5933924fb6ebc6fded2d1744453159f4cca9b64846",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2539,
+          "candidatesTokenCount": 356,
+          "totalTokenCount": 2895
+        },
+        "normalized_response_hash": "sha256:2f8e20dc30102ca34f35706cd100f8796881dc521a9c794d059bcdf084b00280",
+        "transport_ms": 1799
+      },
+      {
+        "route": "work-10-B-prime",
+        "round": 2,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797980477502,
+        "wire_hash": "sha256:52c9a5b9e2dd723accd30a0594e2ee3dd58acad8d587b0bc923801b693144c2e",
+        "input_accounted": 3109,
+        "requested": 8192,
+        "timeout_ms": 118587,
+        "http_status": 200,
+        "native_response_hash": "sha256:e820eee49b78ef3283887ceb7bf7b573709e884899bcc2e5e61b534d4bf92ba7",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 3109,
+          "candidatesTokenCount": 407,
+          "totalTokenCount": 3516
+        },
+        "normalized_response_hash": "sha256:721e2a2fc6a2243561b2f3e3cc84b07971a50e3288b772f42491ff9e74e9cb05",
+        "transport_ms": 1971
+      },
+      {
+        "route": "work-10-B-prime",
+        "round": 3,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797980481559,
+        "wire_hash": "sha256:1a8db5290b445d8fad941aa63f2b369dcab4f809011224d2648c650f011ef768",
+        "input_accounted": 3525,
+        "requested": 8192,
+        "timeout_ms": 118428,
+        "http_status": 200,
+        "native_response_hash": "sha256:f295392c136cc34a3facbe9603737b55afb28dde543b5024ea7c95196818a67d",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 3525,
+          "candidatesTokenCount": 293,
+          "totalTokenCount": 3818
+        },
+        "normalized_response_hash": "sha256:a63b72fac6bd0a0947a9266b8fa2e595ba8a731cc74ce2f314a1e29b4ea061ab",
+        "transport_ms": 1605
+      }
+    ],
+    "wait_ms": 2979,
+    "stop_reason": null,
+    "remaining_requests": 57,
+    "remaining_daily_requests": 474,
+    "logical_rounds": 3
+  }
+}

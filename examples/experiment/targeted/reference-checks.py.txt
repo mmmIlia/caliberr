@@ -1,0 +1,55 @@
+import sympy as s
+import mpmath as m
+R = s.Rational
+x = s.symbols('x', positive=True)
+r = (7*x**2+2*x-1)/(x*x-1)**2
+right = 2/(x-1)+2/(x-1)**2-2/(x+1)+1/(x+1)**2
+bad = right-2/(x+1)**2
+f = 2*s.log((x-1)/(x+1))-2/(x-1)-1/(x+1)+2*s.log(3)+R(7,3)
+assert s.cancel(r-right) == 0
+assert s.cancel(r-bad) == 2/(x*x+2*x+1)
+assert s.cancel(s.diff(f,x)-r) == 0 and s.simplify(f.subs(x,2)) == 0
+print("rational: partial fractions, signed residual, final derivative and F(2)")
+
+v=1-x*s.cos(x)
+y=s.exp(x)*v
+rhs=s.exp(x)*(x*s.cos(x)+2*s.sin(x))
+assert s.simplify(s.diff(y,x,2)-2*s.diff(y,x)+y-rhs)==0
+assert y.subs(x,0)==1 and s.diff(y,x).subs(x,0)==0
+t=s.symbols('t', real=True)
+assert s.simplify(s.integrate((x-t)*(t*s.cos(t)+2*s.sin(t)),(t,0,x))-(x-x*s.cos(x)))==0
+print("resonance: convolution formula, original residual and both initial conditions")
+
+u=s.symbols('u')
+p=4*u**3-39*u**2+120*u-100
+g=4*(x**3+x**-3)-39*(x**2+x**-2)+132*(x+x**-1)-178
+assert s.cancel(g-p.subs(u,x+1/x))==0
+assert s.expand(s.diff(p,u)-6*(u-4)*(2*u-5))==0
+assert [p.subs(u,q) for q in (2,R(5,2),4)]==[16,R(75,4),12]
+assert [s.sign(s.diff(g,x).subs(x,q)) for q in (R(1,8),R(1,3),R(3,4),R(3,2),3,5)]==[-1,1,-1,1,-1,1]
+print("reciprocal: exact transform, derivative factorization, six signs and extremal values")
+
+a,b=s.sqrt(3)*s.cos(t),s.sin(t)
+assert s.trigsimp(a*s.diff(b,t)-b*s.diff(a,t))==s.sqrt(3)
+m.mp.dps=35
+assert abs(m.quad(lambda z: 1/(2+m.cos(2*z)),[0,m.pi/2,3*m.pi/4])-5*m.pi/(6*m.sqrt(3)))<m.mpf("1e-32")
+print("trig-angle: argument determinant and independent numerical integration")
+
+assert s.limit((1+t)*(1+3*t)/(1+2*t)**2,t,s.oo)==R(3,4)
+assert s.limit(t**2*(1/(1+t)-4/(1+2*t)+3/(1+3*t)),t,s.oo)==-R(1,3)
+print("cutoff: common-cutoff limit and first nonvanishing coefficient")
+
+assert s.simplify(s.diff(2*t*s.atan(t)-s.log(1+t*t),t)-2*s.atan(t))==0
+for endpoint,direction in [(-1,"+"),(1,"-")]:
+    assert s.limit(2*(s.atan(t)-s.atan(endpoint))/(t-endpoint),t,endpoint,dir=direction)==1
+print("endpoint-series: S' and both one-sided difference quotients")
+
+a=s.symbols("a",real=True)
+assert s.diff((t-a)**3,t)==3*(t-a)**2
+assert s.limit((t-a)**2,t,a)==0
+print("waiting-ode: cubic derivative and gluing quotient")
+
+mass=s.integrate(t*(1-t)/(1+t*t),(t,0,1))
+assert s.simplify(mass-(s.log(2)/2-1+s.pi/4))==0
+assert m.mpf(str(mass.evalf(30)))>0
+print("boundary-mass: positive exact scaled counterexample")

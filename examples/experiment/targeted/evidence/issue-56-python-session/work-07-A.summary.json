@@ -1,0 +1,74 @@
+{
+  "plan_id": "sha256:90358fe26cf97532e5091bdd89285999c2ac06777b61b6c96dd5a4b76df33e69",
+  "rows": [
+    {
+      "task": "extrema",
+      "kind": "Одна ошибка в точном значении отрицательного локального максимума меняет глобальное сравнение.",
+      "status": "complete",
+      "expected_total": "7",
+      "submission": "work-07",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "part"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "rationales": [
+        "The student correctly found the domain as x != 0 and evaluated all four boundary limits with appropriate justifications.",
+        "The student found the correct derivative, successfully factored it into the complete set of five stationary points (-2, -1, -2/3, 1/2, 1), and fully justified the factorization.",
+        "The student correctly analyzed the sign of the derivative across all intervals on both components and accurately classified all stationary points as local extrema.",
+        "The student correctly determined the existence and values of global extrema on the components and the whole domain, including a rigorous comparison of the two competing negative local maxima without approximations."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:90358fe26cf97532e5091bdd89285999c2ac06777b61b6c96dd5a4b76df33e69",
+    "wall_ms": 7466,
+    "finished_unix": 1797984052,
+    "attempts": [
+      {
+        "route": "work-07-A",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797984044240,
+        "wire_hash": "sha256:b7d7cfc27e2cec49f3fd4a2e15282da672cf207d7e6256bb682f2471c37a6185",
+        "input_accounted": 2070,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "http_status": 200,
+        "native_response_hash": "sha256:d3e9812f017c1272bd6635e45955e3bade3cd8b0d7a63d4430ce557f5fa985a0",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2070,
+          "candidatesTokenCount": 303,
+          "totalTokenCount": 2373
+        },
+        "normalized_response_hash": "sha256:75d7c9246be26d6ef44ee97848c612b9d75827857caecd4758100ad3a62aca03",
+        "transport_ms": 7455
+      }
+    ],
+    "wait_ms": 0,
+    "stop_reason": null,
+    "remaining_requests": 43,
+    "remaining_daily_requests": 43,
+    "logical_rounds": 2
+  }
+}

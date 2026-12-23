@@ -1,0 +1,1 @@
+{"capture_reason":"transport_timeout","completion_tokens":null,"elapsed_ms":120027,"origin":{"binding":"not_applicable","kind":"live_transport"},"payload_hash":"sha256:9f783c661160d884e627fa7f2c7b7c098fb34784a091778ad6f2894196851331","prompt_tokens":null,"response_hash":null,"response_received":false,"response_saved":false,"status":"timeout","timeout_ms":120000}

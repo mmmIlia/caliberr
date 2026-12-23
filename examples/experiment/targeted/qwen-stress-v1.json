@@ -1,0 +1,18 @@
+{
+  "provider": "groq",
+  "model": "qwen/qwen3.8-27b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "effort": "low",
+  "reasoning_format": "hidden",
+  "transport": "curl",
+  "rpm": 10,
+  "rpd": 100,
+  "tpm": 8000,
+  "tpd": 200000,
+  "spacing_seconds": 61,
+  "output_per_round": 3000,
+  "max_rounds": 48,
+  "max_sends": 60,
+  "pilot_rounds": 8,
+  "pilot_sends": 10
+}

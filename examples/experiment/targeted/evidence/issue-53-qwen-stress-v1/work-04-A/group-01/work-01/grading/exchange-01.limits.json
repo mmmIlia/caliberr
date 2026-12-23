@@ -1,0 +1,6 @@
+{
+  "x-ratelimit-limit-requests": 100,
+  "x-ratelimit-limit-tokens": 8000,
+  "x-ratelimit-remaining-requests": 98,
+  "x-ratelimit-remaining-tokens": 7934
+}

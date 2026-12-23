@@ -1,0 +1,589 @@
+{
+  "pilot_passed_on": null,
+  "A": {
+    "n": 1,
+    "vectors_correct": 0,
+    "correct_criteria": 0,
+    "criteria": 4,
+    "absolute_error_sum": "6",
+    "mae": "6"
+  },
+  "paired_A": {
+    "n": 0,
+    "vectors_correct": 0,
+    "correct_criteria": 0,
+    "criteria": 0,
+    "absolute_error_sum": null,
+    "mae": null
+  },
+  "paired_B_prime": {
+    "n": 0,
+    "vectors_correct": 0,
+    "correct_criteria": 0,
+    "criteria": 0,
+    "absolute_error_sum": null,
+    "mae": null
+  },
+  "levels_fixed": null,
+  "levels_harmed": null,
+  "full_rescues": null,
+  "usage": {
+    "sends": 3,
+    "known_usage": 2,
+    "input": 4768,
+    "output": 3611,
+    "reasoning": 2048,
+    "cached": 0,
+    "unknown_reserve": 6644,
+    "quota_charged": 15023,
+    "requested": 9000,
+    "http_ms": 9602
+  },
+  "usage_A": {
+    "sends": 2,
+    "known_usage": 1,
+    "input": 2101,
+    "output": 1745,
+    "reasoning": 1024,
+    "cached": 0,
+    "unknown_reserve": 6644,
+    "quota_charged": 10490,
+    "requested": 6000,
+    "http_ms": 4467
+  },
+  "usage_B_prime": {
+    "sends": 1,
+    "known_usage": 1,
+    "input": 2667,
+    "output": 1866,
+    "reasoning": 1024,
+    "cached": 0,
+    "unknown_reserve": 0,
+    "quota_charged": 4533,
+    "requested": 3000,
+    "http_ms": 5135
+  },
+  "min_spacing_ms": 61003,
+  "wall_ms": 122241,
+  "wait_ms": 111381,
+  "remaining_tokens": 64622,
+  "remaining_experiment_requests": 45,
+  "stop_reason": "Stopped after Groq returned http_429",
+  "tool_calls": [
+    {
+      "route": "work-10-B-prime",
+      "path": "work-10-B-prime/group-01/work-01/grading/tool-01.json",
+      "arguments": "{\"code\":\"from sympy import symbols, Function, sin, cos, log, diff, simplify, expand, exp, limit, Rational, Integral, integrate\\n\\nt, s, x = symbols('t s x', real=True)\\nv = Function('v')\\n\\ng = -t**2*cos(t) - 5*t*sin(t) + t + 4*cos(t)\\nprint('g(t) =', g)\\n\\n# Antiderivative H of g\\nH = integrate(g, t)\\nprint('antiderivative of g:', simplify(H))\\n# Make H(0)=0\\nH0 = simplify(H.subs(t,0))\\nH = H - H0\\nprint('H adjusted so H(0)=0:', simplify(H))\\nprint('check H(0)=', H.subs(t,0), ' H(1)=', simplify(H.subs(t,1)))\\nprint('dH/dt - g =', simplify(diff(H,t) - g))\\nprint()\\n\\n# Antiderivative J of s*g(s); with H our antiderivative, J(t)= t*H(t) - H(t)?? no: J = Int s g ds\\nJs = integrate(s*g.subs(t,s), s)\\nJ0 = simplify(Js.subs(t if False else s,0))\\nprint('raw J:', simplify(Js))\\nJ = Js - Js.subs(s,0)\\nprint('J adjusted J(0)=0:', simplify(J))\\nprint('dJ/ds - s g(s) =', simplify(diff(J,s) - s*g.subs(t,s)))\\nprint()\\n\\n# Convolution C(t) = Int_0^t (t-s) g(s) ds = t*H(t) - J(t)\\nC = simplify(t*H - J)\\nprint('C(t)=t H - J =', C)\\nprint('d2C/dt2 - g =', simplify(diff(C,t,2) - g))\\nprint('C(0)=', C.subs(t,0), ' C(1)=', simplify(C - t*H.subs(t,1)))\\n\\n# Actual v\\nvSol = 2 - t + C\\nprint()\\nprint('v(t) =', expand(vSol))\\nprint('v(0)=', vSol.subs(t,0), ' v(1)=', simplify(vSol.subs(t,1)))\\nprint('v pr(0)=', simplify(diff(vSol,t).subs(t,0)), ' v pr(1)=', simplify(diff(vSol,t).subs(t,1)))\\n\\n# Compare to student's claimed v = 3 - t + t**2*cos(t) - cos(t) + t**3/6\\nvStud = 3 - t + t**2*cos(t) - cos(t) + t**3/6\\nprint()\\nprint('vStud =', expand(vStud))\\nprint('vStud(0)=', vStud.subs(t,0), ' vStudent(1)=', simplify(vStud.subs(t,1)))\\nprint('d vStud /dt =', expand(diff(vStud,t)))\\nprint('d vStud /dt at 0 =', diff(vStud,t).subs(t,0))\\nprint('d2 vStud /dt2 =', expand(diff(vStud,t,2)))\\nprint('d2 vStud - g =', simplify(diff(vStud,t,2) - g))\\nprint('diff (vSol - vStud) simplified:', simplify(vSol - vStud))\\n\"}",
+      "call_id": "p1n2mdk76",
+      "name": "python_execute",
+      "result": {
+        "elapsed_ms": 1170,
+        "exit_code": 0,
+        "runtime": "sha256:ae4d6bbb0978b19235b3763c11562ee50b5395650414dec5f45323dca4dd87b4",
+        "status": "ok",
+        "stderr": "",
+        "stdout": "g(t) = -t**2*cos(t) - 5*t*sin(t) + t + 4*cos(t)\nantiderivative of g: -t**2*sin(t) + t**2/2 + 3*t*cos(t) + sin(t)\nH adjusted so H(0)=0: -t**2*sin(t) + t**2/2 + 3*t*cos(t) + sin(t)\ncheck H(0)= 0  H(1)= 1/2 + 3*cos(1)\ndH/dt - g = 0\n\nraw J: s**2*(-s*sin(s) + s/3 + 2*cos(s))\nJ adjusted J(0)=0: s**2*(-s*sin(s) + s/3 + 2*cos(s))\ndJ/ds - s g(s) = 0\n\nC(t)=t H - J = s**3*sin(s) - s**3/3 - 2*s**2*cos(s) - t**3*sin(t) + t**3/2 + 3*t**2*cos(t) + t*sin(t)\nd2C/dt2 - g = t**3*sin(t) - 8*t**2*cos(t) - 14*t*sin(t) + 2*t + 4*cos(t)\nC(0)= s**3*sin(s) - s**3/3 - 2*s**2*cos(s)  C(1)= s**3*sin(s) - s**3/3 - 2*s**2*cos(s) - t**3*sin(t) + t**3/2 + 3*t**2*cos(t) + t*sin(t) - 3*t*cos(1) - t/2\n\nv(t) = s**3*sin(s) - s**3/3 - 2*s**2*cos(s) - t**3*sin(t) + t**3/2 + 3*t**2*cos(t) + t*sin(t) - t + 2\nv(0)= s**3*sin(s) - s**3/3 - 2*s**2*cos(s) + 2  v(1)= s**3*sin(s) - s**3/3 - 2*s**2*cos(s) + 3/2 + 3*cos(1)\nv pr(0)= -1  v pr(1)= -5*sin(1) + 1/2 + 6*cos(1)\n\nvStud = t**3/6 + t**2*cos(t) - t - cos(t) + 3\nvStud(0)= 2  vStudent(1)= 13/6\nd vStud /dt = -t**2*sin(t) + t**2/2 + 2*t*cos(t) + sin(t) - 1\nd vStud /dt at 0 = -1\nd2 vStud /dt2 = -t**2*cos(t) - 4*t*sin(t) + t + 3*cos(t)\nd2 vStud - g = t*sin(t) - cos(t)\ndiff (vSol - vStud) simplified: s**3*sin(s) - s**3/3 - 2*s**2*cos(s) - t**3*sin(t) + t**3/3 + 2*t**2*cos(t) + t*sin(t) + cos(t) - 1\n"
+      }
+    }
+  ],
+  "admissions": [
+    {
+      "route": "work-10-B-prime",
+      "round": "exchange-02.admission.json",
+      "reason": "estimated_tpm_exceeded",
+      "estimated_total_tokens": 8095,
+      "wire_hash": "sha256:abbb1be0f84207c8273eb86fa16974b54849804216041b8bf616ef79c574436f"
+    }
+  ],
+  "calls": [
+    {
+      "route": "work-10-A",
+      "round": "exchange-01",
+      "sent_unix_ms": 1797975078738,
+      "usage": {
+        "queue_time": 0.038872897,
+        "prompt_tokens": 2101,
+        "prompt_time": 0.164903009,
+        "completion_tokens": 1745,
+        "completion_time": 3.752580812,
+        "total_tokens": 3846,
+        "total_time": 3.9174838210000003,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1024
+        }
+      },
+      "error_code": null,
+      "provider_limits": {
+        "x-ratelimit-limit-requests": 100,
+        "x-ratelimit-limit-tokens": 8000,
+        "x-ratelimit-remaining-requests": 99,
+        "x-ratelimit-remaining-tokens": 5781
+      },
+      "status": "ok",
+      "requested": 3000,
+      "reported": 3846,
+      "charged": 3846,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 4247
+    },
+    {
+      "route": "work-10-B-prime",
+      "round": "exchange-01",
+      "sent_unix_ms": 1797975139741,
+      "usage": {
+        "queue_time": 0.712351968,
+        "prompt_tokens": 2667,
+        "prompt_time": 0.201320084,
+        "completion_tokens": 1866,
+        "completion_time": 4.024872303,
+        "total_tokens": 4533,
+        "total_time": 4.226192387,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1024
+        }
+      },
+      "error_code": null,
+      "provider_limits": {
+        "x-ratelimit-limit-requests": 100,
+        "x-ratelimit-limit-tokens": 8000,
+        "x-ratelimit-remaining-requests": 98,
+        "x-ratelimit-remaining-tokens": 5102
+      },
+      "status": "ok",
+      "requested": 3000,
+      "reported": 4533,
+      "charged": 4533,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 5135
+    },
+    {
+      "route": "work-04-A",
+      "round": "exchange-01",
+      "sent_unix_ms": 1797975200748,
+      "usage": {},
+      "error_code": "rate_limit_exceeded",
+      "provider_limits": {
+        "x-ratelimit-limit-requests": 100,
+        "x-ratelimit-limit-tokens": 8000,
+        "x-ratelimit-remaining-requests": 98,
+        "x-ratelimit-remaining-tokens": 7934
+      },
+      "status": "http_429",
+      "requested": 3000,
+      "reported": null,
+      "charged": 6644,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 220
+    }
+  ],
+  "table": [
+    {
+      "submission": "work-10",
+      "task": "euler",
+      "expected_score": "6",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "A": {
+        "status": "complete",
+        "score": "0",
+        "levels": [
+          "zero",
+          "zero",
+          "zero",
+          "zero"
+        ],
+        "rationales": [
+          "Сведение неверно. При замене t=log x, y=x^2 v(t) вычисляем: y'=x(2v+v'), y''=2v+v'+v''. Левая часть: (2v+v'+v'')−3(2v+v')+4v = v''−2v', а не v''. Верное сводящее уравнение имеет вид v''−2v'=g(t); это существенно другое уравнение (решение содержит не e^{2t}-предлог, а скорее e^{2t}-рост). Кроме того, начальные условия трансформированы верно (v(0)=2, v'(0)=−1), но поскольку само уравнение сведено неверно (получен v''=g вместо v''−2v'=g), ни одно из условий не является корректно обоснованным для задачи Коши: подстановка отображает исходную задачу в v''=g только при v'=0, что не выполняется. Таким образом, требование к корректному сведению обоих условий нарушено.",
+          "Поскольку сводящее уравнение получено неверно (v'' вместо v''−2v'), вся последующая вычислительная цепочка, хоть и арифметически согласована с ошибочным v''=g, приводит к формуле y=x^2(3−t+t^2 cos t−cos t+t^3/6), которая не является решением исходной задачи Коши. Проверка у самой студентки подтверждает лишь, что эта функция удовлетворяет v''=g, а не исходную дифференциальную уравнение; нет ошибки, исправляющейся в рамках верного метода — сама модель уравнения неверна.",
+          "Проверка невязки выполнена для искажённого уравнения (подставлено в v''=g, а не в исходную LHS). Начальные условия y(1)=2 и y'(1)=3 формально выполнены для предъявленной функции, но поскольку функция не является решением исходной задачи (не satisfies LHS при подстановке), независимая проверка невязки отсутствует; фактически предъявленная функция не удовлетворяет исходному дифференциальному уравнению, поэтому проверка нулевой невязки не проведена.",
+          "Единственность обоснована верно для сводящей задачи, но не для исходной: из-за ошибки сведения единственность исходной задачи не установлена корректно. Конечные границы (0,∞) и предел 0 при x→0+ указаны, однако они относятся к неверной формуле, а не к реальному решению исходного Коши. Требование к пределу предъявленной формулы формально выполнено, но два из трёх требований (единственность исходной задачи и корректный интервал именно для решения исходной задачи) обоснованы на недопустимой основе."
+        ],
+        "failure": null,
+        "report": "work-10-A/group-01/work-01/report.json",
+        "absolute_error": "6",
+        "correct_criteria": 0
+      },
+      "B_prime": {
+        "status": "technical_failure",
+        "score": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_error",
+        "report": "work-10-B-prime/group-01/work-01/report.json"
+      }
+    },
+    {
+      "submission": "work-04",
+      "task": "taylor",
+      "expected_score": "5",
+      "expected_levels": [
+        "part",
+        "part",
+        "part",
+        "full"
+      ],
+      "A": {
+        "status": "technical_failure",
+        "score": null,
+        "levels": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "rationales": [
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion",
+          "Direct evaluator failed; no student conclusion"
+        ],
+        "failure": "grading:provider_error",
+        "report": "work-04-A/group-01/work-01/report.json"
+      },
+      "B_prime": {
+        "status": "no_complete_A",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      }
+    },
+    {
+      "submission": "work-03",
+      "task": "integral",
+      "expected_score": "5",
+      "expected_levels": [
+        "full",
+        "part",
+        "zero",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      }
+    },
+    {
+      "submission": "work-07",
+      "task": "extrema",
+      "expected_score": "7",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "part"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      }
+    },
+    {
+      "submission": "work-05",
+      "task": "taylor",
+      "expected_score": "3",
+      "expected_levels": [
+        "part",
+        "part",
+        "zero",
+        "part"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      }
+    },
+    {
+      "submission": "work-01",
+      "task": "integral",
+      "expected_score": "6",
+      "expected_levels": [
+        "part",
+        "part",
+        "full",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      }
+    },
+    {
+      "submission": "work-11",
+      "task": "euler",
+      "expected_score": "5",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "part"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      }
+    },
+    {
+      "submission": "work-09",
+      "task": "extrema",
+      "expected_score": "6",
+      "expected_levels": [
+        "full",
+        "full",
+        "part",
+        "part"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      }
+    },
+    {
+      "submission": "work-06",
+      "task": "taylor",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      }
+    },
+    {
+      "submission": "work-12",
+      "task": "euler",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      }
+    },
+    {
+      "submission": "work-02",
+      "task": "integral",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      }
+    },
+    {
+      "submission": "work-08",
+      "task": "extrema",
+      "expected_score": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "A": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      },
+      "B_prime": {
+        "status": "not_sent",
+        "score": null,
+        "levels": null,
+        "rationales": null,
+        "failure": null
+      }
+    }
+  ],
+  "gate_blockers": [
+    {
+      "route": "work-10-B-prime",
+      "round": 2,
+      "reason": "estimated_tpm_exceeded",
+      "estimated_total_tokens": 8095,
+      "limit": 8000,
+      "sent": false
+    },
+    {
+      "route": "work-04-A",
+      "round": 1,
+      "reason": "http_429_provider_otpm",
+      "provider_output_tpm": 1000,
+      "expected_output_in_error": 1745,
+      "sent": true
+    }
+  ],
+  "remaining": [
+    {
+      "submission": "work-03",
+      "route": "A",
+      "reason": "pilot_stopped_http_429"
+    },
+    {
+      "submission": "work-07",
+      "route": "A",
+      "reason": "pilot_stopped_http_429"
+    },
+    {
+      "submission": "work-05",
+      "route": "A",
+      "reason": "pilot_stopped_http_429"
+    },
+    {
+      "submission": "work-01",
+      "route": "A",
+      "reason": "pilot_stopped_http_429"
+    },
+    {
+      "submission": "work-11",
+      "route": "A",
+      "reason": "pilot_stopped_http_429"
+    },
+    {
+      "submission": "work-09",
+      "route": "A",
+      "reason": "pilot_stopped_http_429"
+    },
+    {
+      "submission": "work-06",
+      "route": "A",
+      "reason": "pilot_stopped_http_429"
+    },
+    {
+      "submission": "work-12",
+      "route": "A",
+      "reason": "pilot_stopped_http_429"
+    },
+    {
+      "submission": "work-02",
+      "route": "A",
+      "reason": "pilot_stopped_http_429"
+    },
+    {
+      "submission": "work-08",
+      "route": "A",
+      "reason": "pilot_stopped_http_429"
+    }
+  ]
+}

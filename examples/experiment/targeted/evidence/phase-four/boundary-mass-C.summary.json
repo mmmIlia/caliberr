@@ -1,0 +1,68 @@
+{
+  "plan_id": "sha256:f18b4ad5712a7e8e2d54460e6dbaec701572a84781f3c802a80d3788390d48d2",
+  "rows": [
+    {
+      "task": "boundary-mass",
+      "kind": "logical",
+      "status": "complete",
+      "expected_total": "3",
+      "total": "6",
+      "expected_levels": [
+        "full",
+        "part",
+        "zero",
+        "zero"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "zero"
+      ],
+      "criteria": [
+        "scale",
+        "limit",
+        "point",
+        "uniform"
+      ],
+      "rationales": [
+        "Student correctly performed the reflection x↦1−x, introduced the substitution t=n x, obtained the integral \\(\\int_0^n\\frac{f(t/n)-f(1-t/n)}{1+t^2}\\,dt\\), extended it by zero for t>n and exhibited the integrable majorant \\(2/(1+t^2)\\). All requirements of the scale criterion are satisfied.",
+        "For each fixed t, as n→∞ we have t/n→0 and 1−t/n→1, so the integrand converges to \\((f(0)-f(1))/(1+t^2)\\). Using the dominating function from the previous step, the dominated convergence theorem justifies passing the limit inside the integral, giving the limit \\(\\frac{\\pi}{2}(f(0)-f(1))\\). The reasoning is complete and correct.",
+        "Student explicitly states that the limit depends on the one‑sided values f(0) and f(1) and explains why the kernel concentrates mass at the endpoints, satisfying the point‑value criterion.",
+        "Student claims uniform convergence and gives a non‑rigorous argument. In fact, uniform convergence over the whole class F fails: the class contains functions whose approach to the one‑sided limits can be arbitrarily slow, preventing a common estimate of the error term. Hence the answer is incorrect and the justification is insufficient."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:f18b4ad5712a7e8e2d54460e6dbaec701572a84781f3c802a80d3788390d48d2",
+    "wall_ms": 123290,
+    "finished_unix": 1797949455,
+    "attempts": [
+      {
+        "status": "ok",
+        "requested": 3600,
+        "reported": 3382,
+        "charged": 3126,
+        "cached_prompt_tokens": 256,
+        "wait_ms": 0,
+        "transport_ms": 4046
+      },
+      {
+        "status": "ok",
+        "requested": 3600,
+        "reported": 5075,
+        "charged": 4051,
+        "cached_prompt_tokens": 1024,
+        "wait_ms": 0,
+        "transport_ms": 4414
+      }
+    ],
+    "wait_ms": 114803,
+    "stop_reason": null,
+    "remaining_requests": 16,
+    "remaining_tokens": 31481,
+    "remaining_requested_output_tokens": 50400
+  }
+}

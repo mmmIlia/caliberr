@@ -1,0 +1,170 @@
+{
+  "plan_id": "sha256:34125c50b4b79d4e64909bfa8355674fdf92173a87991e1296302deef0d5e4cb",
+  "rows": [
+    {
+      "task": "extrema",
+      "kind": "Одна ошибка в точном значении отрицательного локального максимума меняет глобальное сравнение.",
+      "status": "complete",
+      "expected_total": "7",
+      "submission": "work-07",
+      "total": "7",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "part"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "part"
+      ],
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "rationales": [
+        "All requirements of the criterion (domain and all four limits with justifications) are met.",
+        "The derivative, its factorization, and the full set of stationary points are correct.",
+        "Sign of derivative on components and classification of all stationary points are correctly justified.",
+        "The student correctly determines that there are no global extrema on the right component and on the entire domain, and addresses the negative local maxima, but makes an error in comparing f(-2) and f(-2/3) (claiming f(-2) < f(-2/3) when actually f(-2) > f(-2/3))."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:34125c50b4b79d4e64909bfa8355674fdf92173a87991e1296302deef0d5e4cb",
+    "wall_ms": 66592,
+    "finished_unix": 1797999241,
+    "attempts": [
+      {
+        "route": "work-07-B-check",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797999173971,
+        "wire_hash": "sha256:bb70e09c88c6f5c4e5833fb46480facf1da7fd53272d01d950cfe32c83993fc8",
+        "input_accounted": 2642,
+        "requested": 8192,
+        "timeout_ms": 45000,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 3214,
+          "connect_us": 3578,
+          "tls_us": 234543,
+          "first_byte_us": 1225781,
+          "total_us": 1226376
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:5e61723de4b698b6f86010cc302c21698fc2a36f131321de92d25a793a9f733c",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2642,
+          "candidatesTokenCount": 233,
+          "totalTokenCount": 2875
+        },
+        "normalized_response_hash": "sha256:930d71606c44372e7129b5b0da339a7f57e757437b6f3eff1e02ae164d3bd11c",
+        "transport_ms": 1242
+      },
+      {
+        "route": "work-07-B-check",
+        "round": 2,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "timeout_unknown",
+        "sent_unix_ms": 1797999178027,
+        "wire_hash": "sha256:c4c679ff87e0f9ab38cf7d5bb22432164bd4d564c3970aabc10ac97c6fa136b3",
+        "input_accounted": 13728,
+        "requested": 8192,
+        "timeout_ms": 45000,
+        "curl": {
+          "exit_code": 28,
+          "http_status": null,
+          "dns_us": 7745,
+          "connect_us": 8547,
+          "tls_us": 250255,
+          "first_byte_us": 0,
+          "total_us": 45002371
+        },
+        "usage_unknown": true,
+        "transport_ms": 45051
+      },
+      {
+        "route": "work-07-B-check",
+        "round": 2,
+        "send": 2,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797999233083,
+        "wire_hash": "sha256:c4c679ff87e0f9ab38cf7d5bb22432164bd4d564c3970aabc10ac97c6fa136b3",
+        "input_accounted": 3108,
+        "requested": 8192,
+        "timeout_ms": 45000,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 5433,
+          "connect_us": 6087,
+          "tls_us": 210693,
+          "first_byte_us": 1092590,
+          "total_us": 1093210
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:6b686d2d903d6adb5bbee29cd07df77c3dc87d768f725f8df9c7d2aaabc300f6",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 3108,
+          "candidatesTokenCount": 174,
+          "totalTokenCount": 3282
+        },
+        "normalized_response_hash": "sha256:480040dc5e4dd2d65f72782220e9de131fcb69a561ba62564a162a43a7a891c4",
+        "transport_ms": 1122
+      },
+      {
+        "route": "work-07-B-check",
+        "round": 3,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797999237137,
+        "wire_hash": "sha256:958541c754decf076c9c3472a1d18e65d5b04d2e84b89bd55f558bbc553b5fc3",
+        "input_accounted": 3286,
+        "requested": 8192,
+        "timeout_ms": 45000,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 3538,
+          "connect_us": 3898,
+          "tls_us": 137604,
+          "first_byte_us": 3241759,
+          "total_us": 3246262
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:519422e56ac9df4968dd1aff2bd2c2fb84174ee4a359945b2e45ff96a3643880",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 3286,
+          "candidatesTokenCount": 1245,
+          "totalTokenCount": 4531
+        },
+        "normalized_response_hash": "sha256:3275b7a6a3df6f2f74fc29f6424bc76ad6232664c687daee3f3281fdc311ea57",
+        "transport_ms": 3262
+      }
+    ],
+    "wait_ms": 15214,
+    "stop_reason": null,
+    "remaining_requests": 12,
+    "remaining_daily_requests": 12,
+    "logical_rounds": 9
+  }
+}

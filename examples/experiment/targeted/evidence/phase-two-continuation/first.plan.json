@@ -1,0 +1,78 @@
+{
+  "commit": "7cad2943ebfe2aded64bf20ebbe9722ad2be285b",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:70f833d78eec461f2730b147fceaa37f07f4a1cb4ae5762c7fdaa5c9962ab2fc"
+  },
+  "manifest_hash": "sha256:36eeb092578c532f2eef1f765c9e534197aa02afbfd8da89117c75c69b5efb75",
+  "gold_hash": "sha256:63d42699db10c4efd69ed6b5a52e36ca9e6c1cde0ebbcf5f88c008ed679ac8b4",
+  "model": "openai/gpt-oss-20b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-3",
+  "max_calls": 4,
+  "max_requested_output_tokens": 11600,
+  "daily": {
+    "remaining_requests": 87,
+    "remaining_tokens": 98459
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "rational": {
+      "submission": "solution",
+      "kind": "computational",
+      "criteria": [
+        "fraction",
+        "integration",
+        "verify",
+        "initial"
+      ],
+      "request_hash": "sha256:92199f1925fead90f4892ca96542dcca1a9e5ac6ed0ecb6dbc4968e4d6632b2f",
+      "payload_hash": "sha256:a956c1fee02d961be743b2fa1489d0a026c16b6cbec97054d96b2cc3be6f9092",
+      "payload_bytes": 9076,
+      "max_completion_tokens": 2900,
+      "daily_reservation": 13297,
+      "wire_hash": "sha256:884aa1429c141ce68610a2b8d7e35932292212b53c225140e9a5f6a539ee969b",
+      "estimated_input_tokens": 3551,
+      "strategy": "B-prime"
+    },
+    "cutoff": {
+      "submission": "solution",
+      "kind": "logical",
+      "criteria": [
+        "zeros",
+        "cases",
+        "ordinary",
+        "cutoff"
+      ],
+      "request_hash": "sha256:cdc2d97dc46ae8f02a83483e7afc74ec09f3ec71141d3a92ca1992a29ff75382",
+      "payload_hash": "sha256:482089527ef236ae85cf32ca83f4d69c9462a7d540bfdd37aa5d2b46473970eb",
+      "payload_bytes": 7744,
+      "max_completion_tokens": 2900,
+      "daily_reservation": 11876,
+      "wire_hash": "sha256:0599319f6b7641f1f40ab0993269e5478d8bd0472ae863d997e64543b08f70da",
+      "estimated_input_tokens": 3078,
+      "strategy": "C"
+    }
+  },
+  "delegation_hash": "sha256:4700eb0922fe018ab036f0eab8cfeffa53ad65a3f889b82ef74723b4e0f96e98",
+  "settings": {
+    "model": "openai/gpt-oss-20b",
+    "effort": "low",
+    "cap": 5800,
+    "tasks": [
+      "rational",
+      "cutoff"
+    ],
+    "phase_two": true,
+    "image": "sha256:fa21cdea870a8737777d99099bdc130d9133b2fd2c2196eea5d46edde2b0ce63",
+    "repair": true
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:0d6e188eac8e35a9c64b2a94eb3c27ec558b76e190179867d894e1c29977b660"
+}

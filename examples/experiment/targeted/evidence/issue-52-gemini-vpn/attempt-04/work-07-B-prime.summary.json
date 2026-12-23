@@ -1,0 +1,65 @@
+{
+  "plan_id": "sha256:3e8f3179d26e5fef18fbb800d6af8e25ae88ca7476becca3dd36fbc39ca290a7",
+  "rows": [
+    {
+      "task": "extrema",
+      "kind": "Одна ошибка в точном значении отрицательного локального максимума меняет глобальное сравнение.",
+      "status": "technical_failure",
+      "expected_total": "7",
+      "submission": "work-07",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "part"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_timeout",
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:3e8f3179d26e5fef18fbb800d6af8e25ae88ca7476becca3dd36fbc39ca290a7",
+    "wall_ms": 300047,
+    "finished_unix": 1797973899,
+    "attempts": [
+      {
+        "route": "work-07-B-prime",
+        "transport": "curl",
+        "round": 2,
+        "send": 2,
+        "wire_hash": "sha256:558561b7a68def424e57041e0319b4733bd8a45ade93b7ab0b1aa79ddab3d523",
+        "status": "timeout_unknown",
+        "sent_unix_ms": 1797973598659,
+        "requested": 8192,
+        "input_accounted": 12458,
+        "wait_ms": 0,
+        "vpn_recovery": true,
+        "transport_ms": 300030
+      }
+    ],
+    "wait_ms": 0,
+    "stop_reason": null,
+    "remaining_requests": 37,
+    "remaining_daily_requests": 477,
+    "logical_rounds": 15
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "plan_id": "sha256:59233d470aa567fff921e98f42938aaeb5446b431621fae49a3c99b6e4379608",
+  "rows": [
+    {
+      "task": "euler",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "status": "complete",
+      "expected_total": "6",
+      "submission": "work-10",
+      "total": "7",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "part",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "rationales": [
+        "Замена переменных и преобразование начальных условий выполнены полностью корректно.",
+        "Метод интегрирования выбран верно, но допущены арифметические ошибки при вычислении интегралов, приведшие к неверным коэффициентам в итоговой формуле.",
+        "Для предъявленной функции корректно проверены оба начальных условия и обращение оператора в правую часть.",
+        "Корректно обоснованы единственность решения, максимальный интервал (0,\\infty) и предел при x \\to 0+."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:59233d470aa567fff921e98f42938aaeb5446b431621fae49a3c99b6e4379608",
+    "wall_ms": 15101,
+    "finished_unix": 1797988906,
+    "attempts": [
+      {
+        "route": "work-10-D2",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797988893226,
+        "wire_hash": "sha256:b430d4a2698930d9166cd28e7cbfc478b9aa42c14678618930a8ed71205ee5fd",
+        "input_accounted": 2180,
+        "requested": 8192,
+        "timeout_ms": 116990,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 3355,
+          "connect_us": 3752,
+          "tls_us": 134731,
+          "first_byte_us": 12046084,
+          "total_us": 12051114
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:49f53dc250dccddbbb52682d56f30b3d2838a50860008fef065caeb09d34c45d",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2180,
+          "candidatesTokenCount": 290,
+          "thoughtsTokenCount": 4026,
+          "totalTokenCount": 6496
+        },
+        "normalized_response_hash": "sha256:e1d2b8bd1c00b6b099e433d2b4086d862ba2d99fea63926a9be09324e15418ff",
+        "transport_ms": 12079
+      }
+    ],
+    "wait_ms": 3009,
+    "stop_reason": null,
+    "remaining_requests": 9,
+    "remaining_daily_requests": 9,
+    "logical_rounds": 3
+  }
+}

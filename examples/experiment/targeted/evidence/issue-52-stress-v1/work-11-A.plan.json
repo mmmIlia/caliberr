@@ -1,0 +1,59 @@
+{
+  "commit": "a18dcf22c12f1f706977698be560f20dfe542fd6",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:adfb9d0dd18d768a791c3dd5c9918196d2a1edf4822cbef3842c689b9a92185d"
+  },
+  "manifest_hash": "sha256:73ca35fd3dea96f7caed1405b08039175e4c8a2be3042d2ab390869d7ec60835",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-3",
+  "max_calls": 1,
+  "max_requested_output_tokens": 4585,
+  "daily": {
+    "remaining_requests": 50,
+    "remaining_tokens": 31481
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "euler": {
+      "submission": "work-11",
+      "kind": "Две ошибки в связанных первообразных и независимый вывод о продолжении через ноль.",
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "request_hash": "sha256:44c993030fc0c5ff120098b94dd59b0a15532eec6323fb4c4d1b5720f955c354",
+      "payload_hash": "sha256:49845b336fd0930af0faacf38a304301e64f0c472d5ed0b9b096ffa665b84ec6",
+      "payload_bytes": 9447,
+      "max_completion_tokens": 4585,
+      "daily_reservation": 8000,
+      "wire_hash": "sha256:d56568956c273379753833dd6ae7a9349ab8946cb41a92d15cdd99efe0560a0f",
+      "estimated_input_tokens": 3415
+    }
+  },
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "openai/gpt-oss-120b",
+    "effort": "medium",
+    "tasks": [
+      "euler"
+    ],
+    "cap": 4585,
+    "image": null,
+    "stress_work": "work-11"
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:ca7c525a981dcfc3cea53c9d02ba47e4b37d377503e39cce8dda4b2b915fdcbc"
+}

@@ -1,0 +1,98 @@
+{
+  "commit": "22b2c1e4fa0c45147043ee270a155beb5bd5fc6a",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:21e7aedfb33116cc65fca55f398c0b9ecbee7ea54b889e1c11d32b1482991092"
+  },
+  "manifest_hash": "sha256:fef0643073073f427b28bd9288df3f76efdcc593d972e62363bafa6ebc9809c0",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  "prompt_version": "file-grading-5",
+  "max_calls": 1,
+  "max_requested_output_tokens": 8192,
+  "limits_per_minute": {
+    "requests": 15,
+    "input_tokens": 250000
+  },
+  "cases": {
+    "integral": {
+      "submission": "work-03",
+      "kind": "Пропущен арктангенс; формальная проверка снова теряет тот же член при сокращении.",
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "request_hash": "sha256:6aad6b9e81f78d95412d428794e69bb39e3c84dad4f61f1198b5fcd129cdd26a",
+      "payload_hash": "sha256:6f79110e7d1e41d78d0d7ef2306ceaaf2fe0d28d2249a7d48aa59eafe6da0efa",
+      "payload_bytes": 8908,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:78267504b0b36d3077297e6e4292e183b47d62b71749f5da0e823a7cc001a4b1",
+      "estimated_input_tokens": 9617,
+      "prompt_hash": "sha256:48d5fd4b8aef6bc462c70d403df0377f1fd04bc748c63eedb34d9015b947e82a",
+      "rubric_hash": "sha256:f523d8ec5c547caace4fbf0e87d9a5cb6106a590b3c262383518afbe23055996",
+      "submission_hash": "sha256:bad439deb9340b7a23d9c0db90dc6239f50f460eba10508de88e9424c02871b3"
+    }
+  },
+  "min_request_spacing_ms": 4050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "integral"
+    ],
+    "cap": 8192,
+    "image": null,
+    "stress_work": "work-03",
+    "gemini": {
+      "wire_protocol": "generateContent",
+      "model": "gemini-3.5-flash-lite",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "effort": "medium",
+      "grading_version": "file-grading-5",
+      "rpm": 15,
+      "input_tpm": 250000,
+      "rpd": 500,
+      "max_rounds": 12,
+      "max_sends": 12,
+      "output_per_round": 8192,
+      "http_timeout_ms": 120000,
+      "dialogue_timeout_ms": 480000,
+      "direct_pilot": {
+        "works": [
+          "work-10",
+          "work-03",
+          "work-01",
+          "work-06"
+        ],
+        "baseline": "issue-55-gemini-native-v1",
+        "arms": {
+          "D0": {
+            "effort": "medium"
+          },
+          "D1": {
+            "effort": "medium",
+            "materials": {
+              "work-10": "evidence/issue-58-direct-witnesses/materials/work-10.txt",
+              "work-03": "evidence/issue-58-direct-witnesses/materials/work-03.txt",
+              "work-01": "evidence/issue-58-direct-witnesses/materials/work-01.txt",
+              "work-06": "evidence/issue-58-direct-witnesses/materials/work-06.txt"
+            }
+          },
+          "D2": {
+            "effort": "high"
+          }
+        }
+      }
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:adb09cb82f1d9df3da60eb5024d8b3803d5afe38be239619487ff61c1fe5f500"
+}

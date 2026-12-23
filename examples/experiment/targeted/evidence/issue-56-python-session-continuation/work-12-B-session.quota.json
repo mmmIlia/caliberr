@@ -1,0 +1,66 @@
+{
+  "id": "sha256:1910b7070d848eba6d9e2f92536256c8c5f0396a0a12ae2e58554fee2490e82a",
+  "wall_ms": 124715,
+  "finished_unix": 1797985586,
+  "attempts": [
+    {
+      "route": "work-12-B-session",
+      "round": 1,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797985461810,
+      "wire_hash": "sha256:0270f463868281582192b4909d4c824219cb082a6abe4c11f58a2e774837fe7c",
+      "input_accounted": 2498,
+      "requested": 8192,
+      "timeout_ms": 118536,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 200,
+        "dns_us": 2700,
+        "connect_us": 3039,
+        "tls_us": 193165,
+        "first_byte_us": 2502316,
+        "total_us": 2502560
+      },
+      "http_status": 200,
+      "native_response_hash": "sha256:acf867c658c687f0f4393d4ab0f29548ccdf634afe38c664afd7ca2748d0bc25",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 2498,
+        "candidatesTokenCount": 605,
+        "totalTokenCount": 3103
+      },
+      "normalized_response_hash": "sha256:104b4992f4dc31eafafe1990162e1150dd5f432026c1f986392537bb55aac23f",
+      "transport_ms": 2513
+    },
+    {
+      "route": "work-12-B-session",
+      "round": 2,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "timeout_unknown",
+      "sent_unix_ms": 1797985465865,
+      "wire_hash": "sha256:726af7b0db452335286f2303a01ba9c0454ea1da8316c07dfc33deb480f4d725",
+      "input_accounted": 13483,
+      "requested": 8192,
+      "timeout_ms": 119009,
+      "curl": {
+        "exit_code": 28,
+        "http_status": null,
+        "dns_us": 4301,
+        "connect_us": 4787,
+        "tls_us": 182903,
+        "first_byte_us": 0,
+        "total_us": 119014022
+      },
+      "transport_ms": 119041
+    }
+  ],
+  "wait_ms": 2450,
+  "stop_reason": null,
+  "remaining_requests": 8,
+  "remaining_daily_requests": 8,
+  "logical_rounds": 33
+}

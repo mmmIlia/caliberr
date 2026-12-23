@@ -1,0 +1,64 @@
+{
+  "plan_id": "sha256:245ac7c0ace39f22b744f5fe6bb79c6662269774ec391794eda99afc04145cfa",
+  "rows": [
+    {
+      "task": "taylor",
+      "kind": "В обращении косинуса потерян один смешанный член при восьмой степени. Последующие вычисления согласованы с этим коэффициентом.",
+      "status": "technical_failure",
+      "expected_total": "5",
+      "submission": "work-04",
+      "total": null,
+      "expected_levels": [
+        "part",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_timeout",
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:245ac7c0ace39f22b744f5fe6bb79c6662269774ec391794eda99afc04145cfa",
+    "wall_ms": 120041,
+    "finished_unix": 1797984327,
+    "attempts": [
+      {
+        "route": "work-04-B-session",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "timeout_unknown",
+        "sent_unix_ms": 1797984208897,
+        "wire_hash": "sha256:b8682de77b30131bfb16ffdadcdb6a41220446c4265d864e2a487f454eb3485c",
+        "input_accounted": 12344,
+        "requested": 8192,
+        "timeout_ms": 117472,
+        "transport_ms": 117498
+      }
+    ],
+    "wait_ms": 2526,
+    "stop_reason": null,
+    "remaining_requests": 32,
+    "remaining_daily_requests": 32,
+    "logical_rounds": 13
+  }
+}

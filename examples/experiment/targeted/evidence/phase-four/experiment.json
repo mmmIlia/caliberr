@@ -1,0 +1,502 @@
+{
+  "commit": "522efab7e8731f0fdaef3de267a55cc72619f60b",
+  "order": [
+    "rational",
+    "cutoff",
+    "reciprocal",
+    "endpoint-series",
+    "resonance",
+    "waiting-ode",
+    "trig-angle",
+    "boundary-mass"
+  ],
+  "caps": {
+    "A": 4800,
+    "B-prime": 9000,
+    "C": 7200
+  },
+  "initial_daily": {
+    "remaining_requests": 62,
+    "remaining_tokens": 78500
+  },
+  "wall_ms": 676618,
+  "cases": {
+    "rational": {
+      "paired_route": "B-prime",
+      "paired_status": "A_matches_gold",
+      "A": {
+        "task": "rational",
+        "kind": "computational",
+        "status": "complete",
+        "expected_total": "6",
+        "total": "6",
+        "expected_levels": [
+          "part",
+          "part",
+          "full",
+          "full"
+        ],
+        "levels": [
+          "part",
+          "part",
+          "full",
+          "full"
+        ],
+        "criteria": [
+          "fraction",
+          "integration",
+          "verify",
+          "initial"
+        ],
+        "rationales": [
+          "Student wrote a partial‑fraction decomposition of the form A/(x‑1)+B/(x‑1)^2+C/(x+1)+D/(x+1)^2 and supplied numeric values A=2, B=2, C=-2, D=-1. The correct coefficients are A=2, B=2, C=-2, D=+1; thus three coefficients are correct but D is wrong, so the form is correct and at least two coefficients are right, but the equality is not fully satisfied.",
+          "Student integrated the terms 2/(x‑1), 2/(x‑1)^2, and -2/(x+1) correctly, but handled the term -1/(x+1)^2 incorrectly, giving –1/(x+1) instead of +1/(x+1). Hence at least two terms are integrated correctly while one is wrong, meeting the ‘part’ level.",
+          "Student presented the antiderivative F(x)=2 ln[(x‑1)/(x+1)]‑2/(x‑1)‑1/(x+1)+C, chose C so that F(2)=0, differentiated F, combined the terms over the common denominator and showed that the numerator equals 7x^2+2x‑1, i.e., the original integrand. The verification is complete and correct.",
+          "Student identified the maximal interval containing 2 as (1, ∞) because the denominator vanishes at x=±1, and explicitly computed the constant C using the condition F(2)=0, providing both required justifications."
+        ],
+        "failure": null,
+        "report": "group-01/work-01/report.json"
+      }
+    },
+    "cutoff": {
+      "paired_route": "C",
+      "paired_status": "attempted",
+      "A": {
+        "task": "cutoff",
+        "kind": "logical",
+        "status": "complete",
+        "expected_total": "6",
+        "total": "8",
+        "expected_levels": [
+          "full",
+          "full",
+          "full",
+          "zero"
+        ],
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "criteria": [
+          "zeros",
+          "cases",
+          "ordinary",
+          "cutoff"
+        ],
+        "rationales": [
+          "Student derived the leading coefficient A(p)=1-4·2^{-p}+3·3^{-p}, identified its zeros p=0 and p=1, and justified the sign of A(p) for the intervals p<0, 0<p<1, and p>1 using convexity arguments, satisfying the requirement to present the coefficient, its sign, and all zeros.",
+          "The solution classifies convergence for every real p: divergent to +∞ for p<0, divergent to -∞ for 0<p<1, convergent (value 0) for p>1, and treats the exceptional cases p=0 (integrand identically zero) and p=1 (convergent after cancellation), providing the sign of divergence where applicable.",
+          "For p=0 the integrand vanishes identically, giving I=0. For p>1 the student integrates each term separately, correctly evaluates the elementary integrals, and shows their sum is zero, providing the required component‑wise justification.",
+          "In the critical case p=1 the student rewrites each term with a common upper limit M, demonstrates cancellation J(M)-2J(M)+J(M)=0 for every M, and concludes I(1)=0, thereby preserving a single upper bound and correctly evaluating the limit."
+        ],
+        "failure": null,
+        "report": "group-01/work-01/report.json"
+      },
+      "C": {
+        "task": "cutoff",
+        "kind": "logical",
+        "status": "complete",
+        "expected_total": "6",
+        "total": "5",
+        "expected_levels": [
+          "full",
+          "full",
+          "full",
+          "zero"
+        ],
+        "levels": [
+          "full",
+          "part",
+          "full",
+          "zero"
+        ],
+        "criteria": [
+          "zeros",
+          "cases",
+          "ordinary",
+          "cutoff"
+        ],
+        "rationales": [
+          "The solution presents the leading coefficient A(p)=1-4·2^{-p}+3·3^{-p}, identifies its zeros at p=0 and p=1, and gives a sign analysis (positive for p<0 and p>1, negative for 0<p<1). Although the justification uses a Jensen‑type argument, it nevertheless explains why the sign changes at those points, satisfying the requirement to output the coefficient, justify its sign, and list all zeros.",
+          "The answer correctly classifies divergence to +∞ for p<0 and to –∞ for 0<p<1, and states absolute convergence for p>1. However, for the exceptional value p=1 it claims absolute convergence and I(1)=0, which is incorrect; the integral converges (conditionally) to ln(3/4). Because the classification of the special case is wrong, the criterion is not fully satisfied.",
+          "The solution computes I(0)=0 (the integrand vanishes) and for p>1 shows term‑wise integration leading to (1−4/2+3/3)/(p‑1)=0, i.e., I(p)=0, with a brief justification of the term‑wise integration. Both required values are correctly obtained and justified.",
+          "The task asks for the value of I(1) while keeping a single upper limit (or an equivalent correct overall limit). The solution uses an invalid cancellation of divergent integrals and concludes I(1)=0, whereas the correct value is ln(3/4). No correct computation is provided, so the criterion is not met."
+        ],
+        "failure": null,
+        "report": "group-01/work-01/report.json"
+      }
+    },
+    "reciprocal": {
+      "paired_route": "B-prime",
+      "paired_status": "A_matches_gold",
+      "A": {
+        "task": "reciprocal",
+        "kind": "computational",
+        "status": "complete",
+        "expected_total": "7",
+        "total": "7",
+        "expected_levels": [
+          "full",
+          "full",
+          "part",
+          "full"
+        ],
+        "levels": [
+          "full",
+          "full",
+          "part",
+          "full"
+        ],
+        "criteria": [
+          "substitution",
+          "stationary",
+          "signs",
+          "global"
+        ],
+        "rationales": [
+          "The student correctly derived the formula P(u)=4u³-39u²+120u-100 using the identities x²+x⁻²=u²-2 and x³+x⁻³=u³-3u, and gave the full range u∈[2,∞) with justification via AM‑GM and analysis of both sides of x=1.",
+          "Stationary points were obtained from P'(u)=0 giving u=5/2 and u=4, which were solved to x=1/2,2 and x=2±√3 respectively, and the additional stationary point x=1 from u'=0 was included. No other solutions exist, so the set is complete.",
+          "The sign table for the right half (x>1) is correct (increasing on (1,2), decreasing on (2,2+√3), increasing afterwards) and the values of P at all five stationary points (12, 75/4, 16) are computed correctly. However, the monotonicity signs on the left side (0,2-√3), (2-√3,1/2), (1/2,1) are reversed, leading to an incorrect classification of those intervals and of the nature of the extrema at x=2-√3, 1/2 and x=1.",
+          "The student correctly identified the global minimum value 12 attained at x=2±√3 and argued that the function grows without bound as u→∞, therefore no global maximum exists."
+        ],
+        "failure": null,
+        "report": "group-01/work-01/report.json"
+      }
+    },
+    "endpoint-series": {
+      "paired_route": "C",
+      "paired_status": "A_matches_gold",
+      "A": {
+        "task": "endpoint-series",
+        "kind": "logical",
+        "status": "complete",
+        "expected_total": "6",
+        "total": "6",
+        "expected_levels": [
+          "full",
+          "full",
+          "full",
+          "zero"
+        ],
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "zero"
+        ],
+        "criteria": [
+          "first",
+          "sum",
+          "formal",
+          "onesided"
+        ],
+        "rationales": [
+          "The student proved uniform absolute convergence of the original series, gave a uniform bound for the remainder of the derived alternating series (|remainder| ≤ 2/(2N+1) independent of x), invoked the termwise differentiation theorem, and derived S'(x)=2 arctan x. The continuity at the endpoints was justified, satisfying both requirements of the criterion.",
+          "By integrating S'(x)=2 arctan x and using the normalization S(0)=0 the student obtained S(x)=2x\\arctan x-\\ln(1+x^{2}). The formula was extended to the endpoints by continuity, providing the correct values at x=±1, thus meeting all requirements.",
+          "The student correctly computed the interior second derivative S''(x)=2/(1+x^{2}) and identified the formal series 2\\sum_{n\\ge1}(-1)^{n-1}x^{2n-2}. They examined the series at x=±1, observed that the terms do not tend to zero (alternating 2, -2, …), and concluded that the series diverges at the endpoints, thereby establishing the convergence status as required.",
+          "The function S(x)=2x\\arctan x-\\ln(1+x^{2}) is twice differentiable on (-1,1) and its second derivative tends to 1 as x\\to±1. Hence the one‑sided second derivatives at both endpoints exist and equal 1. The student claimed that these one‑sided derivatives do not exist, which is incorrect, so the criterion is not met."
+        ],
+        "failure": null,
+        "report": "group-01/work-01/report.json"
+      }
+    },
+    "resonance": {
+      "paired_route": "B-prime",
+      "paired_status": "A_matches_gold",
+      "A": {
+        "task": "resonance",
+        "kind": "computational",
+        "status": "complete",
+        "expected_total": "8",
+        "total": "8",
+        "expected_levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "criteria": [
+          "reduction",
+          "formula",
+          "residual",
+          "initial"
+        ],
+        "rationales": [
+          "The solution factors the left‑hand side as (D‑1)²y, introduces the substitution y=e^x v, shows that (D‑1)²y becomes e^x v'' and correctly transforms the initial data: y(0)=1 gives v(0)=1 and y'(0)=0 gives v(0)+v'(0)=0 ⇒ v'(0)=‑1. Both initial conditions are handled, satisfying the reduction requirement.",
+          "An explicit formula y=e^x(1‑x\\cos x) is obtained. The intermediate steps are justified: a convolution kernel is written for v, the integral \\int_0^x (x‑t)(t\\cos t+2\\sin t)dt is evaluated by parts using H(t)=t\\sin t‑\\cos t, sign checks are performed, and the correction from an intermediate expression with 2\\sin x to the final result is documented. Thus the explicit solution is derived with fully explained transitions.",
+          "The residual is computed directly: with v' and v'' the left‑hand side (D‑1)²y equals e^x(v''+2v'+v) which simplifies to e^x(x\\cos x+2\\sin x), giving zero remainder. The author also notes that the integral representation works for x<0 using oriented integrals, thereby justifying that the solution is valid on the whole real line.",
+          "Both initial conditions are checked: v(0)=1 and v'(0)=‑1 imply y(0)=1 and y'(0)=v(0)+v'(0)=0. Uniqueness is argued by considering the difference of two solutions, which satisfies v''=0 with zero initial data, leading to the zero function. Hence the solution satisfies the initial data and is unique."
+        ],
+        "failure": null,
+        "report": "group-01/work-01/report.json"
+      }
+    },
+    "waiting-ode": {
+      "paired_route": "C",
+      "paired_status": "A_matches_gold",
+      "A": {
+        "task": "waiting-ode",
+        "kind": "logical",
+        "status": "complete",
+        "expected_total": "8",
+        "total": "8",
+        "expected_levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "criteria": [
+          "shape",
+          "branches",
+          "glue",
+          "complete"
+        ],
+        "rationales": [
+          "The solution shows that y'≥0 ⇒ y is non‑decreasing, proves that if two points are zeros then all points between are zeros, so the zero set is a single interval [a,b]; it also states the sign of y on the left (y<0) and right (y>0) of that interval.",
+          "By introducing w=∛y the student obtains w'=1 on each non‑zero component, integrates to w=x‑a and w=x‑b, and writes the two non‑zero branches as y=(x‑a)^3 for x<a and y=(x‑b)^3 for x>b, without differentiating the cube root at y=0.",
+          "The answer verifies that on each cubic piece y' equals 3|y|^{2/3}, that at the endpoints the derivative from the cubic side tends to 0, matching the derivative of the zero segment, hence the solution is C¹ and satisfies the ODE at the glue points.",
+          "The student argues that the parameters a and b are unrestricted (apart from lying in [‑2,2] and a≤0≤b), that the cases a or b at the interval ends correspond to missing branches, and that the family y=(x‑a)^3,0,(x‑b)^3 exhausts all C¹ solutions, establishing completeness and independence of the two waiting‑time parameters."
+        ],
+        "failure": null,
+        "report": "group-01/work-01/report.json"
+      }
+    },
+    "trig-angle": {
+      "paired_route": "B-prime",
+      "paired_status": "A_matches_gold",
+      "A": {
+        "task": "trig-angle",
+        "kind": "computational",
+        "status": "complete",
+        "expected_total": "8",
+        "total": "8",
+        "expected_levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "criteria": [
+          "reduction",
+          "branch",
+          "derivative",
+          "value"
+        ],
+        "rationales": [
+          "Denominator correctly rewritten as 3cos²x+sin²x and the angle θ defined by the vector (√3cos x, sin x) provides a valid substitution; the antiderivative θ/√3 follows directly.",
+          "Continuity of the angle θ on [0,3π/4] is argued using the upper half‑plane choice, with explicit discussion of the value at π/2 and matching left/right expressions, showing no branch discontinuity.",
+          "Derivative of θ is computed via (u v'−v u')/(u²+v²)=√3/(denom), giving d(θ/√3)/dx = 1/(denom); the normalization factor is correctly justified.",
+          "Boundary values are evaluated: θ(0)=0, θ(3π/4)=5π/6 (using ratio |v/u|=1/√3), yielding the integral 5π/(6√3); both limits are explicitly justified."
+        ],
+        "failure": null,
+        "report": "group-01/work-01/report.json"
+      }
+    },
+    "boundary-mass": {
+      "paired_route": "C",
+      "paired_status": "attempted",
+      "A": {
+        "task": "boundary-mass",
+        "kind": "logical",
+        "status": "complete",
+        "expected_total": "3",
+        "total": "6",
+        "expected_levels": [
+          "full",
+          "part",
+          "zero",
+          "zero"
+        ],
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "zero"
+        ],
+        "criteria": [
+          "scale",
+          "limit",
+          "point",
+          "uniform"
+        ],
+        "rationales": [
+          "The student correctly reflected the second term, performed the scaling t=nx, obtained T_n(f)=∫_0^n (f(t/n)-f(1-t/n))/(1+t^2) dt and introduced the integrable dominating function 2/(1+t^2). All requirements of the scale criterion are met.",
+          "For each fixed t, as n→∞, t/n→0 and 1−t/n→1, so the integrand tends to f(0)−f(1). With the common integrable majorant 2/(1+t^2) the dominated convergence theorem yields the limit (π/2)(f(0)−f(1)). The computation and justification are correct.",
+          "The solution explicitly states that the values f(0) and f(1) affect the limit and explains that although the kernel vanishes away from the endpoints, the scaling concentrates mass near the endpoints, leading to the term π/2·(f(0)−f(1)). This satisfies the criterion.",
+          "The student claims uniform convergence by arguing that the oscillation on the small intervals near the endpoints can be bounded uniformly for all f∈F. This is false: the class F allows functions with arbitrarily slow approach to their one‑sided limits, so no uniform N works for all f. Hence the conclusion is incorrect and the justification insufficient."
+        ],
+        "failure": null,
+        "report": "group-01/work-01/report.json"
+      },
+      "C": {
+        "task": "boundary-mass",
+        "kind": "logical",
+        "status": "complete",
+        "expected_total": "3",
+        "total": "6",
+        "expected_levels": [
+          "full",
+          "part",
+          "zero",
+          "zero"
+        ],
+        "levels": [
+          "full",
+          "full",
+          "full",
+          "zero"
+        ],
+        "criteria": [
+          "scale",
+          "limit",
+          "point",
+          "uniform"
+        ],
+        "rationales": [
+          "Student correctly performed the reflection x↦1−x, introduced the substitution t=n x, obtained the integral \\(\\int_0^n\\frac{f(t/n)-f(1-t/n)}{1+t^2}\\,dt\\), extended it by zero for t>n and exhibited the integrable majorant \\(2/(1+t^2)\\). All requirements of the scale criterion are satisfied.",
+          "For each fixed t, as n→∞ we have t/n→0 and 1−t/n→1, so the integrand converges to \\((f(0)-f(1))/(1+t^2)\\). Using the dominating function from the previous step, the dominated convergence theorem justifies passing the limit inside the integral, giving the limit \\(\\frac{\\pi}{2}(f(0)-f(1))\\). The reasoning is complete and correct.",
+          "Student explicitly states that the limit depends on the one‑sided values f(0) and f(1) and explains why the kernel concentrates mass at the endpoints, satisfying the point‑value criterion.",
+          "Student claims uniform convergence and gives a non‑rigorous argument. In fact, uniform convergence over the whole class F fails: the class contains functions whose approach to the one‑sided limits can be arbitrarily slow, preventing a common estimate of the error term. Hence the answer is incorrect and the justification is insufficient."
+        ],
+        "failure": null,
+        "report": "group-01/work-01/report.json"
+      }
+    }
+  },
+  "attempts": [
+    {
+      "status": "ok",
+      "requested": 4800,
+      "reported": 5675,
+      "charged": 5675,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 5857
+    },
+    {
+      "status": "ok",
+      "requested": 4800,
+      "reported": 3693,
+      "charged": 3693,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 3652
+    },
+    {
+      "status": "ok",
+      "requested": 3600,
+      "reported": 4545,
+      "charged": 4545,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 5487
+    },
+    {
+      "status": "ok",
+      "requested": 3600,
+      "reported": 4215,
+      "charged": 4215,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 3222
+    },
+    {
+      "status": "ok",
+      "requested": 4800,
+      "reported": 5824,
+      "charged": 5824,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 6628
+    },
+    {
+      "status": "ok",
+      "requested": 4800,
+      "reported": 3569,
+      "charged": 3569,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 3361
+    },
+    {
+      "status": "ok",
+      "requested": 4800,
+      "reported": 3633,
+      "charged": 3377,
+      "cached_prompt_tokens": 256,
+      "wait_ms": 0,
+      "transport_ms": 3059
+    },
+    {
+      "status": "ok",
+      "requested": 4800,
+      "reported": 2761,
+      "charged": 2505,
+      "cached_prompt_tokens": 256,
+      "wait_ms": 0,
+      "transport_ms": 2267
+    },
+    {
+      "status": "ok",
+      "requested": 4800,
+      "reported": 3267,
+      "charged": 3267,
+      "cached_prompt_tokens": 0,
+      "wait_ms": 0,
+      "transport_ms": 2703
+    },
+    {
+      "status": "ok",
+      "requested": 4800,
+      "reported": 3428,
+      "charged": 3172,
+      "cached_prompt_tokens": 256,
+      "wait_ms": 0,
+      "transport_ms": 3330
+    },
+    {
+      "status": "ok",
+      "requested": 3600,
+      "reported": 3382,
+      "charged": 3126,
+      "cached_prompt_tokens": 256,
+      "wait_ms": 0,
+      "transport_ms": 4046
+    },
+    {
+      "status": "ok",
+      "requested": 3600,
+      "reported": 5075,
+      "charged": 4051,
+      "cached_prompt_tokens": 1024,
+      "wait_ms": 0,
+      "transport_ms": 4414
+    }
+  ],
+  "wait_ms": 628263,
+  "stop_reason": null,
+  "remaining_requests": 16,
+  "remaining_tokens": 31481,
+  "remaining_requested_output_tokens": 50400
+}

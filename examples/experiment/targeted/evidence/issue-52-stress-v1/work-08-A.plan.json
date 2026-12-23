@@ -1,0 +1,59 @@
+{
+  "commit": "a18dcf22c12f1f706977698be560f20dfe542fd6",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:adfb9d0dd18d768a791c3dd5c9918196d2a1edf4822cbef3842c689b9a92185d"
+  },
+  "manifest_hash": "sha256:8d2cbc940af7460892f31faa6e3a735e77fac61546215493750a1700238aa489",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "prompt_version": "file-grading-3",
+  "max_calls": 1,
+  "max_requested_output_tokens": 4323,
+  "daily": {
+    "remaining_requests": 50,
+    "remaining_tokens": 31481
+  },
+  "limits_per_minute": {
+    "requests": 10,
+    "tokens": 8000
+  },
+  "min_request_spacing_seconds": 61,
+  "cases": {
+    "extrema": {
+      "submission": "work-08",
+      "kind": "Правильное точное сравнение с рациональной оценкой логарифма.",
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "request_hash": "sha256:c58a201c41f2a98575c2d5d61d1d53ad2426adbc6232c9ca466025bc6242fde1",
+      "payload_hash": "sha256:c96e7c69f18b5c73f6c130475560031d2cda27bff22e069ec65e3a3dede0012e",
+      "payload_bytes": 10235,
+      "max_completion_tokens": 4323,
+      "daily_reservation": 8000,
+      "wire_hash": "sha256:95aa5fbc5e8938774335135d7b6aa923d656d5fbc662dc25c8097cdef9c34ebc",
+      "estimated_input_tokens": 3677
+    }
+  },
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "openai/gpt-oss-120b",
+    "effort": "medium",
+    "tasks": [
+      "extrema"
+    ],
+    "cap": 4323,
+    "image": null,
+    "stress_work": "work-08"
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:6862a704100e76c67549e309553f390c4de320345a0bcaa574abed9175b1fb45"
+}

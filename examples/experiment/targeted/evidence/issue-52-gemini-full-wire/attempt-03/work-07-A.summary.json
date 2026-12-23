@@ -1,0 +1,67 @@
+{
+  "plan_id": "sha256:afe74d44cf8440a1fa8ca9b44beaf33094881e6481194898939c9936afc67556",
+  "rows": [
+    {
+      "task": "extrema",
+      "kind": "Одна ошибка в точном значении отрицательного локального максимума меняет глобальное сравнение.",
+      "status": "complete",
+      "expected_total": "7",
+      "submission": "work-07",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "part"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "rationales": [
+        "Область определения найдена правильно (x != 0), и вычислены все четыре бесконечных предела с достаточным обоснованием.",
+        "Производная найдена верно, разложение на множители и корни (стационарные точки) определены правильно и полностью.",
+        "Знаки производной на обеих компонентах и классификация всех стационарных точек по типам экстремума обоснованы верно.",
+        "Существование и значения глобальных экстремумов определены верно, а сравнение двух отрицательных локальных максимумов проведено точно без приближений."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:afe74d44cf8440a1fa8ca9b44beaf33094881e6481194898939c9936afc67556",
+    "wall_ms": 3830,
+    "finished_unix": 1797970272,
+    "attempts": [
+      {
+        "route": "work-07-A",
+        "transport": "curl",
+        "round": 1,
+        "send": 1,
+        "wire_hash": "sha256:92bde6cf17faba958da70d9f93dde70e5a5aa0804da6e48c96464f31a57311a4",
+        "status": "ok",
+        "sent_unix_ms": 1797970267636,
+        "requested": 8192,
+        "input_accounted": 1976,
+        "wait_ms": 0,
+        "reported_model": "gemini-3.5-flash-lite",
+        "prompt_tokens": 1976,
+        "completion_tokens": 298,
+        "transport_ms": 3821
+      }
+    ],
+    "wait_ms": 0,
+    "stop_reason": null,
+    "remaining_requests": 51,
+    "remaining_daily_requests": 491,
+    "logical_rounds": 6
+  }
+}

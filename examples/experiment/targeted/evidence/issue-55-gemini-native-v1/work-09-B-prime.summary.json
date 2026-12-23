@@ -1,0 +1,120 @@
+{
+  "plan_id": "sha256:02dbf3a1a5ad37a8d59a6889baada61af63cc7f162edc91faec76a1216cade5d",
+  "rows": [
+    {
+      "task": "extrema",
+      "kind": "Потерян знак знаменателя слева; отдельная ошибка при численном значении правого минимума.",
+      "status": "complete",
+      "expected_total": "6",
+      "submission": "work-09",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "part",
+        "part"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "rationales": [
+        "Область определения x ≠ 0 найдена верно, пределы на бесконечности и односторонние пределы в нуле также найдены верно с обоснованием.",
+        "Производная найдена верно, её числитель успешно разложен на множители и получен полный набор всех пяти стационарных точек (-2, -1, -2/3, 1/2, 1).",
+        "Знаки производной на обеих компонентах определены правильно через метод интервалов, все стационарные точки корректно классифицированы по типам экстремумов.",
+        "Глобальные экстремумы на компонентах и всей области определены правильно, отсутствие глобальных экстремумов на положительной компоненте обосновано верно."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:02dbf3a1a5ad37a8d59a6889baada61af63cc7f162edc91faec76a1216cade5d",
+    "wall_ms": 12241,
+    "finished_unix": 1797980839,
+    "attempts": [
+      {
+        "route": "work-09-B-prime",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797980828218,
+        "wire_hash": "sha256:ccf8a2c9e8d434ecbccc733ff47d319819a8071a896786f30872cc6f5aa77a56",
+        "input_accounted": 2362,
+        "requested": 8192,
+        "timeout_ms": 117550,
+        "http_status": 200,
+        "native_response_hash": "sha256:1e813701bcf0965b47dbdfd094f644776160172b36c70edd6b542fd186ac63a2",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2362,
+          "candidatesTokenCount": 131,
+          "totalTokenCount": 2493
+        },
+        "normalized_response_hash": "sha256:ded945ccec7d61c977f9a87e9c244eb48b7d72ab92b967a36444b47268a0b7d2",
+        "transport_ms": 1123
+      },
+      {
+        "route": "work-09-B-prime",
+        "round": 2,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797980832270,
+        "wire_hash": "sha256:ce62ce0a42307e858867f77ddebbe7a02bcd93783ee4ca1de9d7e3f4353f2f15",
+        "input_accounted": 2676,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "http_status": 200,
+        "native_response_hash": "sha256:09e8a86f5e7133decb2ced821cd7d30e8f8ebd873d5f59007a38e3fdd333808d",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2676,
+          "candidatesTokenCount": 142,
+          "totalTokenCount": 2818
+        },
+        "normalized_response_hash": "sha256:50d2dd034d9bb4148f9a052fc1c438494e08c1707b586e0d440b134781ba6ea5",
+        "transport_ms": 1081
+      },
+      {
+        "route": "work-09-B-prime",
+        "round": 3,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797980836327,
+        "wire_hash": "sha256:3722b6a6d716343a0bd4d413771a3c39f11f0aa808483e85fe7e78122c181db7",
+        "input_accounted": 2878,
+        "requested": 8192,
+        "timeout_ms": 117307,
+        "http_status": 200,
+        "native_response_hash": "sha256:2ced0921559cc759d988840209c90e806cbfff95b40174d40b09dcbb6f097f36",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2878,
+          "candidatesTokenCount": 335,
+          "totalTokenCount": 3213
+        },
+        "normalized_response_hash": "sha256:e8c73cdb644099140493c7ddb8f76345cf153f846cb6f11416c0bd349e078646",
+        "transport_ms": 1668
+      }
+    ],
+    "wait_ms": 5137,
+    "stop_reason": null,
+    "remaining_requests": 28,
+    "remaining_daily_requests": 445,
+    "logical_rounds": 32
+  }
+}

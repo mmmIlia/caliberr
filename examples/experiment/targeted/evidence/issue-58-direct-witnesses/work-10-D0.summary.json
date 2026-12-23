@@ -1,0 +1,83 @@
+{
+  "plan_id": "sha256:34b7ac70a8c53f56de51e8fb7bbe62447a9c0679d8036040b8974f23931fbf55",
+  "rows": [
+    {
+      "task": "euler",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "status": "complete",
+      "expected_total": "6",
+      "submission": "work-10",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "rationales": [
+        "The student correctly applies the substitution t = log x and y = x^2 v(t), and transforms both initial conditions correctly to v(0) = 2 and v'(0) = -1.",
+        "The student correctly integrates the reduced equation twice using the kernel method/integration by parts and obtains the explicit formula for the solution.",
+        "The student explicitly checks the residual (verifying v'' = g(t)) and checks both initial conditions at x = 1.",
+        "The student correctly addresses uniqueness using linear differential equation theory, determines the maximal interval (0, \\infty), and correctly finds the limit as x \\to 0+."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:34b7ac70a8c53f56de51e8fb7bbe62447a9c0679d8036040b8974f23931fbf55",
+    "wall_ms": 1491,
+    "finished_unix": 1797988887,
+    "attempts": [
+      {
+        "route": "work-10-D0",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797988885117,
+        "wire_hash": "sha256:bd19ca30f94cd14a74b76229146361055c44addf03cfab9d1e9ded7b1bfed450",
+        "input_accounted": 2180,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 59961,
+          "connect_us": 60279,
+          "tls_us": 276093,
+          "first_byte_us": 1464829,
+          "total_us": 1465759
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:d4d22dd84b1374859a2d77cc715d8e7c1bb1ba52d67aa6112dbd4f644aa3f5f2",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2180,
+          "candidatesTokenCount": 224,
+          "totalTokenCount": 2404
+        },
+        "normalized_response_hash": "sha256:7606c581144516511b80e97337ed132b7b1fea2702f39e5b3b78c5c25a58f540",
+        "transport_ms": 1483
+      }
+    ],
+    "wait_ms": 0,
+    "stop_reason": null,
+    "remaining_requests": 11,
+    "remaining_daily_requests": 11,
+    "logical_rounds": 1
+  }
+}

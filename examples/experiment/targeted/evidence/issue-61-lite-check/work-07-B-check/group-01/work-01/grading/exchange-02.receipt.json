@@ -1,0 +1,23 @@
+{
+  "route": "work-07-B-check",
+  "round": 2,
+  "send": 1,
+  "transport": "curl_http1_1_generateContent",
+  "status": "timeout_unknown",
+  "sent_unix_ms": 1797999178027,
+  "wire_hash": "sha256:c4c679ff87e0f9ab38cf7d5bb22432164bd4d564c3970aabc10ac97c6fa136b3",
+  "input_accounted": 13728,
+  "requested": 8192,
+  "timeout_ms": 45000,
+  "curl": {
+    "exit_code": 28,
+    "http_status": null,
+    "dns_us": 7745,
+    "connect_us": 8547,
+    "tls_us": 250255,
+    "first_byte_us": 0,
+    "total_us": 45002371
+  },
+  "usage_unknown": true,
+  "transport_ms": 45051
+}
