@@ -19,6 +19,7 @@ from uuid import uuid4
 
 from caliberr._prompts import prompt_text
 from caliberr.codec import InvalidContract, JSONValue, canonical_json, hash_json, load_json, to_wire
+from caliberr.criterion_checks import CHECK_CONTRACT, CHECK_GRADING_PROMPT
 from caliberr.diagnostics import _read, _write
 from caliberr.direct import (
     ChatCompletionsProvider,
@@ -45,7 +46,7 @@ from caliberr.stage_definitions import (
     SUBMIT_EVALUATION,
     criterion_response_format,
 )
-from caliberr.stages import _messages, stage_plan_artifact
+from caliberr.stages import _messages, stage_plan_artifact, stage_tools
 from caliberr.tool_analysis import _dialogue_payload, _tool_allowance, tool_definitions
 from caliberr.tool_contracts import Tool, ToolResult
 
@@ -241,6 +242,8 @@ def selected_manifest(settings: dict[str, Any] | None) -> Iterator[Path]:
                     group["tools"][0]["config"] = {"scope": "evaluation"}
                     group["recover_execution_errors"] = True
                 group["stages"] = [{"kind": "grading", "tools": True}]
+                if settings.get("check_contract"):
+                    group["check_contract"] = settings["check_contract"]
             else:
                 group["stages"] = [{"kind": "analysis", "tools": False}, *group["stages"]]
     if rounds > 1 or phase_three:
@@ -296,7 +299,9 @@ def preflight(
     qwen = settings.get("qwen_content") if settings else None
     content = gemini or bool(qwen)
     grading_version = (
-        CRITERION_GRADING_PROMPT
+        CHECK_GRADING_PROMPT
+        if settings and settings.get("check_contract")
+        else CRITERION_GRADING_PROMPT
         if configured
         else SESSION_GRADING_PROMPT
         if settings
@@ -378,7 +383,7 @@ def preflight(
         payload = _dialogue_payload(
             request.plan,
             _messages(request, group.message, stage, []),
-            tool_definitions(group.tools if stage.tools else ()),
+            tool_definitions(stage_tools(stage, request, group.tools)),
             cap,
             terminal=SUBMIT_EVALUATION if stage.kind == "grading" and not content else None,
             response_format=criterion_response_format(stage.kind, request) if configured else None,
@@ -588,7 +593,9 @@ def prepare(
             config = settings["gemini"]
             plan.update(
                 endpoint=config["endpoint"],
-                prompt_version=CRITERION_GRADING_PROMPT
+                prompt_version=CHECK_GRADING_PROMPT
+                if settings.get("check_contract")
+                else CRITERION_GRADING_PROMPT
                 if settings.get("criterion_stages")
                 else SESSION_GRADING_PROMPT
                 if settings.get("python_scope") == "evaluation" and not config.get("prompt_pilot")
@@ -841,6 +848,36 @@ class PairedGroq(DiagnosticGroq):
             _write(stem.with_suffix(".pacing.json"), pacing)
 
 
+def native_retry_delays(policy: object) -> tuple[int, int, int]:
+    if policy is None:
+        return 0, 0, 0
+    expect(
+        isinstance(policy, dict)
+        and not set(policy)
+        - {"max_retries", "delay_seconds", "timeout_delay_seconds", "http_503_delay_seconds"}
+        and type(policy.get("max_retries")) is int
+        and 0 <= policy["max_retries"] <= 2,
+        "Invalid native retry policy",
+    )
+    assert isinstance(policy, dict)
+    fallback = policy.get("delay_seconds", 0)
+    timeout = policy.get("timeout_delay_seconds", fallback)
+    overload = policy.get("http_503_delay_seconds", fallback)
+    count = policy["max_retries"]
+    expect(
+        type(fallback) is int
+        and 0 <= fallback <= 180
+        and type(timeout) is int
+        and 0 <= timeout <= 180
+        and type(overload) is int
+        and 0 <= overload <= 180
+        and (count == 0 or (timeout > 0 and overload > 0)),
+        "Native retry delays must be bounded and explicit",
+    )
+    assert isinstance(timeout, int) and isinstance(overload, int)
+    return count, timeout, overload
+
+
 class GeminiQuota:
     """Free provider quota and experiment-wide logical/physical limits."""
 
@@ -848,6 +885,8 @@ class GeminiQuota:
         self, config: dict[str, Any], remaining_daily: int, prior: list[dict[str, Any]]
     ) -> None:
         self.config = config
+        self.retry_delays = native_retry_delays(config.get("native_retry"))
+        self.deadline: float | None = None
         self.execution: dict[str, int] | None = None
         self.use_curl = False
         self.saved_work10: tuple[bytes, bytes] | None = None
@@ -876,7 +915,15 @@ class GeminiQuota:
         if self.reason:
             raise _QuotaStop(self.reason)
 
+    def time_left(self, timeout_ms: int) -> int:
+        if self.deadline is None:
+            return timeout_ms
+        return min(timeout_ms, int((self.deadline - time.monotonic()) * 1000) - 1250)
+
     def admit(self, estimate: int, timeout_ms: int) -> int:
+        timeout_ms = self.time_left(timeout_ms)
+        if timeout_ms < 5000 and self.config.get("pilot_timeout_seconds"):
+            self.reason = "Six-minute live pilot deadline exhausted"
         if self.calls_left <= 0 or self.daily_left <= 0:
             self.reason = "Gemini physical or Free daily request allowance exhausted"
         if estimate > self.tpm:
@@ -1524,11 +1571,11 @@ class GeminiNativeProvider(ChatCompletionsProvider):
             self.quota.reason = (
                 "Native Gemini round already dispatched or logical allowance exhausted"
             )
-        policy = self.quota.config.get("native_retry")
+        max_retries, timeout_delay, overload_delay = self.quota.retry_delays
         deadline = time.monotonic() + timeout_ms / 1000
         http_limit = self.quota.config["http_timeout_ms"]
         requested = _read(stem.with_suffix(".request.json"))["max_completion_tokens"]
-        for send in range(1, 2 + (policy["max_retries"] if policy else 0)):
+        for send in range(1, 2 + max_retries):
             attempt = stem if send == 1 else stem.with_name(f"{stem.name}-send-{send:02}")
             try:
                 remaining = self.quota.admit(
@@ -1544,7 +1591,7 @@ class GeminiNativeProvider(ChatCompletionsProvider):
                     },
                 )
                 raise
-            if policy and remaining < http_limit:
+            if max_retries and remaining < http_limit and (send > 1 or self.quota.deadline is None):
                 raise TimeoutError("Insufficient time for a full native HTTP attempt")
             attempt.with_suffix(".wire.json").write_bytes(wire)
             try:
@@ -1558,7 +1605,7 @@ class GeminiNativeProvider(ChatCompletionsProvider):
                     send,
                     requested,
                     min(remaining, http_limit),
-                    bool(policy),
+                    max_retries > 0,
                 )
             except (HTTPProviderError, TimeoutError) as exc:
                 receipt = self.quota.attempts[-1]
@@ -1574,13 +1621,19 @@ class GeminiNativeProvider(ChatCompletionsProvider):
                         and "native_response_hash" not in receipt
                     )
                 )
-                if not policy or send > policy["max_retries"] or not retryable or self.quota.reason:
+                if send > max_retries or not retryable or self.quota.reason:
                     raise
                 if min(self.quota.calls_left, self.quota.daily_left) <= 0:
                     self.quota.reason = "Gemini physical or Free daily request allowance exhausted"
                     raise
-                delay = max(policy["delay_seconds"], receipt.get("retry_after_seconds", 0))
-                if time.monotonic() + delay + http_limit / 1000 >= deadline:
+                delay = max(
+                    overload_delay if receipt["status"] == "http_503" else timeout_delay,
+                    receipt.get("retry_after_seconds", 0),
+                )
+                if (
+                    time.monotonic() + delay + http_limit / 1000 >= deadline
+                    or self.quota.time_left((delay * 1000) + http_limit) < delay * 1000 + http_limit
+                ):
                     raise
                 print(
                     f"{self.route} round {round_number}: {receipt['status']}; retry in {delay}s",
@@ -1619,6 +1672,10 @@ class GeminiNativeProvider(ChatCompletionsProvider):
         }
         _write(stem.with_suffix(".dispatch.json"), receipt)
         sent = time.monotonic()
+        if self.quota.deadline is None and (
+            limit := self.quota.config.get("pilot_timeout_seconds")
+        ):
+            self.quota.deadline = sent + limit
         self.quota.last_sent = sent
         self.quota.calls_left -= 1
         self.quota.daily_left -= 1
@@ -2358,6 +2415,21 @@ def _prompt_pilot_selection(
     return selected, correct[0] if correct else None
 
 
+def _criterion_wire_input(contents: list[JSONValue]) -> JSONValue:
+    (message,) = contents
+    assert isinstance(message, dict) and isinstance(message["parts"], list)
+    original, reference = message["parts"]
+    assert isinstance(original, dict) and isinstance(reference, dict)
+    assert isinstance(original["text"], str) and isinstance(reference["text"], str)
+    request = load_json(original["text"])
+    assert isinstance(request, dict)
+    return {
+        "bundle": request["bundle"],
+        "submission": request["submission"],
+        "reference": load_json(reference["text"]),
+    }
+
+
 def run_native_gemini(
     output: Path,
     commit: str,
@@ -2377,21 +2449,21 @@ def run_native_gemini(
     criterion_pilot = profile.get("criterion_pilot")
     direct_pilot = profile.get("direct_pilot")
     prompt_pilot = profile.get("prompt_pilot")
+    check_pilot = profile.get("check_pilot")
     all_errors = bool(prompt_pilot and prompt_pilot.get("followup") == "B-plus")
     retry = profile.get("native_retry")
+    max_retries, timeout_delay, overload_delay = native_retry_delays(retry)
     expect(
-        (retry is None) == (unfinished_from is None)
-        and (retry is None or retry == {"max_retries": 1, "delay_seconds": 60})
-        and bool(missing) == (unfinished_from is not None),
-        "Invalid native closeout retry policy",
+        bool(missing) == (unfinished_from is not None),
+        "Choose missing routes only for native closeout",
     )
     if all_errors:
         ceiling = len(STRESS_ORDER) * 4
         profile = {**profile, "max_rounds": ceiling, "max_sends": ceiling}
     expect(
-        sum(map(bool, (criterion_pilot, direct_pilot, prompt_pilot))) <= 1
+        sum(map(bool, (criterion_pilot, direct_pilot, prompt_pilot, check_pilot))) <= 1
         and (
-            not (criterion_pilot or direct_pilot or prompt_pilot)
+            not (criterion_pilot or direct_pilot or prompt_pilot or check_pilot)
             or (baseline is None and resume_from is None)
         )
         and (image is None) == bool(direct_pilot),
@@ -2408,7 +2480,13 @@ def run_native_gemini(
         and profile["effort"] in {"minimal", "low", "medium", "high"}
         and type(profile.get("server_json_schema", True)) is bool
         and profile["grading_version"]
-        == (RUBRIC_GRADING_PROMPT if all_errors else RECOVERABLE_GRADING_PROMPT),
+        == (
+            CHECK_GRADING_PROMPT
+            if check_pilot
+            else RUBRIC_GRADING_PROMPT
+            if all_errors
+            else RECOVERABLE_GRADING_PROMPT
+        ),
         "Expected the approved native Gemini grading profile",
     )
     expect(
@@ -2509,8 +2587,10 @@ def run_native_gemini(
             "stress_work": work,
             "gemini": profile,
         }
-        if arm == "B-session" or (prompt_pilot and paired):
+        if arm in {"B-session", "B-check"} or (prompt_pilot and paired):
             settings["python_scope"] = "evaluation"
+        if arm == "B-check":
+            settings["check_contract"] = CHECK_CONTRACT
         if prompt_pilot and arm != "A" and not all_errors:
             settings["gemini"] = {**profile, "grading_version": prompt_pilot["grading_version"]}
         if criterion_pilot:
@@ -2546,7 +2626,56 @@ def run_native_gemini(
             and partial_journal["followup"] is None,
             "Expected a stopped direct baseline on the same native profile",
         )
-    if all_errors:
+    if check_pilot:
+        order = tuple(check_pilot["works"])
+        expect(
+            order == ("work-03", "work-09", "work-07", "work-11")
+            and profile["model"] == "gemini-3.5-flash-lite"
+            and profile["effort"] == "medium"
+            and profile.get("server_json_schema") is True
+            and profile["pilot_timeout_seconds"] == 360
+            and profile["output_per_round"] == 8192
+            and profile["http_timeout_ms"] == 45000
+            and profile["max_rounds"] == 12
+            and profile["max_sends"] == 24,
+            "Invalid criterion checks pilot profile",
+        )
+        historical = ROOT / "evidence/issue-60-lite-closeout"
+        comparison = {
+            row["work"]: row for row in _read(historical / "comparison.json")["comparison"]
+        }
+        sources = {
+            "original": historical.parent / "issue-60-native-comparison/lite",
+            "continuation": historical.parent / "issue-60-lite-continuation",
+            "closeout": historical,
+        }
+        for work in order:
+            capture = {}
+            plan = route_plan(work, "B-check", image, capture)
+            (case,) = plan["cases"].values()
+            (wire,) = capture.values()
+            baseline_row = comparison[work]["lite A"]
+            source = sources[baseline_row["source"]]
+            prior_plan = _read(source / f"{work}-A.plan.json")
+            (prior_case,) = prior_plan["cases"].values()
+            old_dir = (source / baseline_row["report"]).parent / "grading"
+            previous = (old_dir / "exchange-01.wire.json").read_bytes()
+            new_body, old_body = load_json(wire.decode()), load_json(previous.decode())
+            assert isinstance(new_body, dict) and isinstance(old_body, dict)
+            new_contents, old_contents = new_body["contents"], old_body["contents"]
+            assert isinstance(new_contents, list) and isinstance(old_contents, list)
+            new_submission, old_submission = (
+                _criterion_wire_input(contents) for contents in (new_contents, old_contents)
+            )
+            expect(
+                new_submission == old_submission
+                and all(case[key] == prior_case[key] for key in ("rubric_hash", "submission_hash"))
+                and plan["max_calls"] == 3
+                and plan["max_requested_output_tokens"] == 24576,
+                f"{work}: criterion checks pilot inputs or call ceiling differ",
+            )
+            plans[f"{work}-B-check"] = plan
+    elif all_errors:
         order = STRESS_ORDER
         expect(
             (len(order) <= remaining_daily or unfinished_from is not None)
@@ -2961,7 +3090,11 @@ def run_native_gemini(
         "pilot_order": list(pilot),
         "corpus_order": list(STRESS_ORDER),
         "plans": {name: plan["id"] for name, plan in plans.items()},
-        **({"route_order": list(plans)} if criterion_pilot or direct_pilot or prompt_pilot else {}),
+        **(
+            {"route_order": list(plans)}
+            if criterion_pilot or direct_pilot or prompt_pilot or check_pilot
+            else {}
+        ),
         **(
             {
                 "selection_rule": "all_incorrect_A_in_order_then_first_exact_A"
@@ -3029,15 +3162,22 @@ def run_native_gemini(
     if all_errors:
         quota.execution["http_timeout_ms"] += 61000
     if closeout:
-        assert retry is not None
         quota.rounds.clear()
         quota.config = {**profile, "max_rounds": closeout["logical_limit"]}
+    if max_retries:
+        http_ms = profile["http_timeout_ms"]
         exchange_allowance = (
-            2 * profile["http_timeout_ms"] + 2 * retry["delay_seconds"] * 1000 + 5000
+            (1 + max_retries) * http_ms
+            + (max_retries + 1) * max(timeout_delay, overload_delay, 60) * 1000
+            + 5000
         )
+        rounds_per_route = max(plan["max_calls"] for plan in plans.values())
+        route_allowance = rounds_per_route * exchange_allowance + 30000
+        if check_pilot:
+            route_allowance = min(route_allowance, profile["pilot_timeout_seconds"] * 1000)
         quota.execution = {
-            "http_timeout_ms": exchange_allowance,
-            "dialogue_timeout_ms": 3 * exchange_allowance + 30000,
+            "http_timeout_ms": min(exchange_allowance, route_allowance),
+            "dialogue_timeout_ms": route_allowance,
         }
     rows: dict[str, Any] = {}
     statuses: dict[str, str] = {}
@@ -3058,6 +3198,9 @@ def run_native_gemini(
             statuses[name] = "skipped_unsupported_high"
             return
         if quota.reason or name in rows:
+            return
+        if check_pilot and quota.time_left(5000) < 5000:
+            quota.reason = "Six-minute live pilot deadline exhausted"
             return
         plan = plans[name]
         if all_errors and min(quota.calls_left, quota.daily_left) < plan["max_calls"]:
@@ -3198,7 +3341,9 @@ def run_native_gemini(
                     name: plan["id"] for name, plan in plans.items() if name.endswith("-B-plus")
                 },
             }
-        elif checkpoint is not None or criterion_pilot or direct_pilot or prompt_pilot:
+        elif (
+            checkpoint is not None or criterion_pilot or direct_pilot or prompt_pilot or check_pilot
+        ):
             for name in plans:
                 run_route(name)
                 if quota.reason:

@@ -1,0 +1,25 @@
+{
+  "wire_protocol": "generateContent",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  "effort": "medium",
+  "server_json_schema": true,
+  "grading_version": "file-grading-9",
+  "rpm": 15,
+  "input_tpm": 250000,
+  "rpd": 500,
+  "max_rounds": 12,
+  "max_sends": 24,
+  "output_per_round": 8192,
+  "http_timeout_ms": 45000,
+  "dialogue_timeout_ms": 360000,
+  "pilot_timeout_seconds": 360,
+  "native_retry": {
+    "max_retries": 1,
+    "timeout_delay_seconds": 10,
+    "http_503_delay_seconds": 60
+  },
+  "check_pilot": {
+    "works": ["work-03", "work-09", "work-07", "work-11"]
+  }
+}

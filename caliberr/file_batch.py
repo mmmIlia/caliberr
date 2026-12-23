@@ -25,6 +25,7 @@ from .codec import (
     request_from_wire,
     to_wire,
 )
+from .criterion_checks import CHECK_CONTRACT, CHECK_GRADING_PROMPT
 from .direct import (
     FILE_DIRECT_PROMPT,
     FILE_TOOL_PROMPT,
@@ -272,7 +273,7 @@ def _prepare_group(
     if strategy is not None:
         fields += " tools stages tool_budget"
         if isinstance(value, dict):
-            for name in ("recover_execution_errors", "analysis_contract"):
+            for name in ("recover_execution_errors", "analysis_contract", "check_contract"):
                 if name in value:
                     fields += " " + name
     elif tool_profile is not None:
@@ -413,7 +414,7 @@ def _selections(group: JSONValue, *, staged: bool) -> tuple[ToolSelection, ...]:
     if staged:
         fields += " stages tool_budget"
         if isinstance(group, dict):
-            for name in ("recover_execution_errors", "analysis_contract"):
+            for name in ("recover_execution_errors", "analysis_contract", "check_contract"):
                 if name in group:
                     fields += " " + name
     raw = _obj(group, "/groups", fields)
@@ -603,7 +604,17 @@ def _load_manifest(
         group_prompt = prompt
         if mode == "staged":
             assert isinstance(item, dict)
-            if "analysis_contract" in item:
+            if "check_contract" in item:
+                if (
+                    item["check_contract"] != CHECK_CONTRACT
+                    or "analysis_contract" in item
+                    or not session
+                    or len(selected) != 1
+                    or item.get("recover_execution_errors") is False
+                ):
+                    raise InvalidContract("/groups/check_contract")
+                group_prompt = CHECK_GRADING_PROMPT
+            elif "analysis_contract" in item:
                 if item["analysis_contract"] != "criterion-analysis-1":
                     raise InvalidContract("/groups/analysis_contract")
                 group_prompt = CRITERION_GRADING_PROMPT

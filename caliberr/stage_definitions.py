@@ -8,6 +8,7 @@ from typing import Literal
 
 from ._prompts import prompt_text
 from .codec import InvalidContract, JSONValue, _array, _obj, load_json
+from .criterion_checks import CHECK_GRADING_PROMPT
 from .models import Candidate, EvaluationRequest, ModelPlan, Producer
 from .tool_analysis import TerminalOutput, ToolEvent, _candidate
 
@@ -26,6 +27,7 @@ CONTENT_GRADING_VERSIONS = (
     SESSION_GRADING_PROMPT,
     CRITERION_GRADING_PROMPT,
     RUBRIC_GRADING_PROMPT,
+    CHECK_GRADING_PROMPT,
 )
 StageKind = Literal["decompose", "analysis", "grading"]
 MAX_STAGE_OUTPUT_BYTES = 8192
@@ -263,7 +265,7 @@ def stage_prompt(kind: StageKind, tools: bool, version: str) -> str:
     if kind == "analysis" and version == CRITERION_ANALYSIS_PROMPT:
         return prompt_text(version + ("-python" if tools else ""))
     if kind == "grading" and version in CONTENT_GRADING_VERSIONS:
-        if version == SESSION_GRADING_PROMPT and not tools:
+        if version in (SESSION_GRADING_PROMPT, CHECK_GRADING_PROMPT) and not tools:
             raise InvalidContract("/stages/tools")
         return prompt_text(version + ("-python" if tools else ""))
     review = _MATHEMATICAL_REVIEW if kind in ("analysis", "grading") else ""

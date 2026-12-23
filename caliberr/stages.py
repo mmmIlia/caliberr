@@ -16,6 +16,13 @@ from .codec import (
     hash_json,
     to_wire,
 )
+from .criterion_checks import (
+    CHECK_CONTRACT,
+    CHECK_GRADING_PROMPT,
+    CriterionPython,
+    check_candidate,
+    check_response_format,
+)
 from .direct import TextProvider, bytes_hash
 from .models import (
     Candidate,
@@ -149,6 +156,13 @@ def stage_plan(
         or any(stage.budget.max_tool_calls > 1 for stage in stages)
     ):
         raise InvalidContract("/stages")
+    if grading_version == CHECK_GRADING_PROMPT and (
+        selected != {"grading": True}
+        or budget.max_tool_calls > 2
+        or budget.max_rounds > 3
+        or recover_execution_errors is False
+    ):
+        raise InvalidContract("/stages")
     return StagePlan(tuple(stages), budget, recover_execution_errors)
 
 
@@ -168,6 +182,18 @@ def _messages(
     return messages
 
 
+def stage_tools(
+    stage: Stage, request: EvaluationRequest, tools: tuple[Tool, ...]
+) -> tuple[Tool, ...]:
+    if not stage.tools:
+        return ()
+    if stage.prompt_version != CHECK_GRADING_PROMPT:
+        return tools
+    if len(tools) != 1 or tools[0].name != "python_execute":
+        raise InvalidContract("/stages/tools")
+    return (CriterionPython(tools[0], tuple(item.id for item in request.bundle.criteria), 16384),)
+
+
 def stage_inputs_fit(
     request: EvaluationRequest, context: str, strategy: StagePlan, tools: tuple[Tool, ...]
 ) -> bool:
@@ -178,10 +204,12 @@ def stage_inputs_fit(
             plan,
             stage.budget,
             _messages(request, context, stage, []),
-            tools if stage.tools else (),
+            stage_tools(stage, request, tools),
             terminal=SUBMIT_EVALUATION if stage.prompt_version == GRADING_PROMPT else None,
             response_format=(
-                criterion_response_format(stage.kind, request)
+                check_response_format(request)
+                if stage.prompt_version == CHECK_GRADING_PROMPT
+                else criterion_response_format(stage.kind, request)
                 if strategy.stages[-1].prompt_version == CRITERION_GRADING_PROMPT
                 else None
             ),
@@ -252,7 +280,7 @@ class StageEvaluator:
         for stage in self.strategy.stages:
             started = time.monotonic()
             provider = self.provider_for_stage(stage.kind)
-            dialogue = Dialogue(provider, self.tools if stage.tools else ())
+            dialogue = Dialogue(provider, stage_tools(stage, request, self.tools))
             parser = STAGE_DEFINITIONS[stage.kind].parse
 
             def save_event(event: ToolEvent) -> None:
@@ -262,6 +290,8 @@ class StageEvaluator:
             def parse(content: object) -> "JSONValue | Candidate":
                 if stage.prompt_version == CRITERION_ANALYSIS_PROMPT:
                     return criterion_analysis(content, request, tuple(dialogue.events))
+                if stage.prompt_version == CHECK_GRADING_PROMPT:
+                    return check_candidate(content, request, self.producer, dialogue.events)
                 return parser(content, request, self.producer)
 
             result, code = dialogue.run(
@@ -282,11 +312,15 @@ class StageEvaluator:
                 reserve_final_round=(
                     criterion_pipeline or stage.prompt_version in CONTENT_GRADING_VERSIONS
                 ),
-                response_format=criterion_response_format(stage.kind, request)
-                if criterion_pipeline
-                else None,
+                response_format=(
+                    check_response_format(request)
+                    if stage.prompt_version == CHECK_GRADING_PROMPT
+                    else criterion_response_format(stage.kind, request)
+                    if criterion_pipeline
+                    else None
+                ),
                 recover_execution_errors=(
-                    stage.prompt_version == RECOVERABLE_GRADING_PROMPT
+                    stage.prompt_version in (RECOVERABLE_GRADING_PROMPT, CHECK_GRADING_PROMPT)
                     if self.strategy.recover_execution_errors is None
                     else self.strategy.recover_execution_errors
                 ),
@@ -362,6 +396,8 @@ def stage_plan_artifact(strategy: StagePlan) -> dict[str, JSONValue]:
     version = strategy.stages[-1].prompt_version
     if recover is not None:
         plan["recover_execution_errors"] = recover
+    if version == CHECK_GRADING_PROMPT:
+        plan["check_contract"] = CHECK_CONTRACT
     if version == GRADING_PROMPT:
         plan["terminal_output"] = SUBMIT_EVALUATION.definition()
     return {**plan, "hash": hash_json(plan)}
