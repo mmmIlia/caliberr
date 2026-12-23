@@ -838,6 +838,29 @@ class GeminiQuota:
         }
 
 
+_CURL_TIMES = {
+    "dns_us": "time_namelookup",
+    "connect_us": "time_connect",
+    "tls_us": "time_appconnect",
+    "first_byte_us": "time_starttransfer",
+    "total_us": "time_total",
+}
+
+
+def _curl_receipt(output: bytes, exit_code: int | None) -> dict[str, int | None]:
+    fields = output.split()
+    status = int(fields[0]) if fields and re.fullmatch(rb"[0-9]{3}", fields[0]) else 0
+    receipt: dict[str, int | None] = {"exit_code": exit_code, "http_status": status or None}
+    for key, index in zip(_CURL_TIMES, range(1, len(_CURL_TIMES) + 1), strict=True):
+        value = fields[index] if index < len(fields) else b""
+        if re.fullmatch(rb"[0-9]{1,6}\.[0-9]{6}", value):
+            seconds, micros = value.split(b".")
+            receipt[key] = int(seconds) * 1_000_000 + int(micros)
+        else:
+            receipt[key] = None
+    return receipt
+
+
 def _content_curl(
     provider: ChatCompletionsProvider,
     wire: bytes,
@@ -845,7 +868,11 @@ def _content_curl(
     limits: Path | None = None,
     *,
     key_header: str = "Authorization: Bearer ",
+    receipt: dict[str, Any] | None = None,
 ) -> bytes:
+    write_out = "%{http_code}"
+    if receipt is not None:
+        write_out += "".join(" %{" + timing + "}" for timing in _CURL_TIMES.values())
     # Match the successful direct HTTP/1.1 request. The key goes through stdin.
     with tempfile.TemporaryDirectory() as temporary:
         directory = Path(temporary)
@@ -881,7 +908,7 @@ def _content_curl(
                     "131072",
                     *(["--dump-header", str(headers)] if limits is not None else []),
                     "--write-out",
-                    "%{http_code}",
+                    write_out,
                     provider.endpoint,
                 ],
                 input=f'header = "{key_header}{provider.api_key}"\n'.encode(),
@@ -890,9 +917,15 @@ def _content_curl(
                 check=False,
             )
         except subprocess.TimeoutExpired as exc:
+            if receipt is not None:
+                receipt["curl"] = _curl_receipt(exc.output or b"", None)
             raise TimeoutError() from exc
         except OSError as exc:
+            if receipt is not None:
+                receipt["curl"] = _curl_receipt(b"", None)
             raise AdapterError("curl unavailable") from exc
+        if receipt is not None:
+            receipt["curl"] = _curl_receipt(result.stdout, result.returncode)
         raw = response.read_bytes() if response.exists() else b""
         if limits is not None and headers.exists():
             quota_headers = {}
@@ -907,7 +940,8 @@ def _content_curl(
             _write(limits, quota_headers)
     if result.returncode == 28:
         raise TimeoutError()
-    status = int(result.stdout) if result.stdout.isdigit() else 0
+    status_text = result.stdout.split(maxsplit=1)[0] if result.stdout.strip() else b""
+    status = int(status_text) if status_text.isdigit() else 0
     if result.returncode != 0:
         raise HTTPProviderError(status or None, raw)
     if status != 200:
@@ -1393,7 +1427,9 @@ class GeminiNativeProvider(ChatCompletionsProvider):
         self.quota.daily_left -= 1
         self.quota.rounds.add(round_id)
         try:
-            raw = _content_curl(self, wire, remaining, key_header="x-goog-api-key: ")
+            raw = _content_curl(
+                self, wire, remaining, key_header="x-goog-api-key: ", receipt=receipt
+            )
             receipt["http_status"] = 200
             self._retain_native(stem, raw, receipt)
             receipt["status"] = "malformed_response"
@@ -1917,6 +1953,76 @@ def _baseline_link(root: Path, name: str, row: dict[str, Any], source: str) -> d
     }
 
 
+def _native_session_checkpoint(
+    source: Path, baseline_plan: dict[str, Any], profile: dict[str, Any]
+) -> tuple[dict[str, Any], dict[str, Any], int]:
+    frozen = _read(source / "plan.json")
+    journal = _read(source / "experiment.json")
+    _check_plan_hash(frozen)
+    expect(
+        all(journal.get(key) == value for key, value in frozen.items())
+        and frozen["profile"] == profile
+        and frozen["baseline_plan"] == baseline_plan["id"]
+        and bool(journal["stop_reason"]),
+        "Expected a stopped native session experiment with the same profile and baseline",
+    )
+    attempts = journal["attempts"]
+    recorded = []
+    for path in source.glob("*/group-*/work-*/grading/*.dispatch.json"):
+        prefix = path.with_name(path.name.removesuffix(".dispatch.json"))
+        dispatch = _read(path)
+        receipt = _read(prefix.with_suffix(".receipt.json"))
+        expect(
+            all(
+                receipt[key] == dispatch[key]
+                for key in (
+                    "route",
+                    "round",
+                    "send",
+                    "sent_unix_ms",
+                    "wire_hash",
+                    "requested",
+                    "timeout_ms",
+                )
+            )
+            and receipt["route"] == path.relative_to(source).parts[0]
+            and receipt["wire_hash"] == bytes_hash(prefix.with_suffix(".wire.json").read_bytes()),
+            "An original native dispatch differs from its receipt or wire",
+        )
+        recorded.append(receipt)
+    recorded.sort(key=lambda entry: (entry["sent_unix_ms"], entry["route"], entry["round"]))
+    started = {entry["route"] for entry in recorded}
+    sessions = [f"{work}-B-session" for work in frozen["session_order"]]
+    pending = [name for name in sessions if name not in started]
+    route_rounds = {(entry["route"], entry["round"]) for entry in recorded}
+    expect(
+        recorded == attempts
+        and len(recorded) == len(route_rounds) == journal["logical_rounds"]
+        and set(frozen["plans"]) == set(sessions) | set(frozen["supplement"])
+        and started <= set(frozen["plans"])
+        and set(frozen["supplement"]) <= started
+        and pending == journal["remaining"]
+        and all(journal["statuses"].get(name, "not_sent") == "not_sent" for name in pending)
+        and all(journal["statuses"].get(name, "not_sent") != "not_sent" for name in started),
+        "Invalid native continuation queue or incomplete dispatch journal",
+    )
+    session_sent = sum(entry["route"] in sessions for entry in recorded)
+    absolute = frozen["supplement_call_limit"] + frozen["session_call_limit"]
+    budget = min(
+        absolute - len(recorded),
+        frozen["session_call_limit"] - session_sent,
+        profile["max_sends"] - len(recorded),
+        profile["max_rounds"] - len(route_rounds),
+        3 * len(pending),
+    )
+    expect(
+        0 < budget <= journal["remaining_requests"]
+        and len(recorded) - session_sent <= frozen["supplement_call_limit"],
+        "Native continuation exceeds the frozen allowances",
+    )
+    return frozen, journal, budget
+
+
 def run_native_gemini(
     output: Path,
     commit: str,
@@ -1925,6 +2031,7 @@ def run_native_gemini(
     remaining_daily: int,
     *,
     baseline: Path | None = None,
+    resume_from: Path | None = None,
 ) -> None:
     endpoint = urlsplit(profile["endpoint"])
     expect(
@@ -1979,6 +2086,15 @@ def run_native_gemini(
             "Native baseline profile or corpus order differs",
         )
         _check_plan_hash(original)
+
+    checkpoint = None
+    if resume_from is not None:
+        expect(
+            original is not None and resume_from.resolve() not in output.resolve().parents,
+            "Native continuation requires its original baseline and a separate output directory",
+        )
+        assert original is not None
+        checkpoint = _native_session_checkpoint(resume_from, original, profile)
 
     def route_plan(work: str, arm: str, runtime: str | None) -> dict[str, Any]:
         paired = arm != "A"
@@ -2039,9 +2155,59 @@ def run_native_gemini(
         for work in order:
             for arm in arms:
                 plans[f"{work}-{arm}"] = route_plan(work, arm, image if arm == "B-prime" else None)
+    resumed_rows: dict[str, Any] = {}
+    resumed_accepted: dict[str, Any] = {}
+    previous_sends: list[dict[str, Any]] = []
+    resume_limit = None
+    if checkpoint is not None:
+        assert resume_from is not None
+        saved_plan, journal, resume_limit = checkpoint
+        expect(first_records == journal["baseline_accepted"], "Inherited baseline reports differ")
+        expect(
+            [f"{work}-{arm}" for work, arm in supplement] == saved_plan["supplement"]
+            and list(order) == saved_plan["session_order"],
+            "Original supplement or session order differs",
+        )
+        for name, plan in plans.items():
+            original_route = _read(resume_from / f"{name}.plan.json")
+            _check_plan_hash(original_route)
+            expect(
+                original_route["id"] == saved_plan["plans"][name]
+                and all(
+                    original_route[key] == plan[key]
+                    for key in (
+                        "manifest_hash",
+                        "gold_hash",
+                        "cases",
+                        "settings",
+                        "prompt_version",
+                        "max_calls",
+                        "max_requested_output_tokens",
+                    )
+                ),
+                f"{name}: continuation differs from the original frozen route",
+            )
+            if name not in journal["remaining"]:
+                row = _native_baseline_row(resume_from, name, plan)
+                expect(row == journal["cases"][name], f"{name}: inherited result differs")
+                resumed_rows[name] = row
+                if row["status"] == "complete":
+                    resumed_accepted[name] = _baseline_link(resume_from, name, row, "original_run")
+        expect(
+            {
+                name: {**resumed_accepted[name], "source": "supplement"}
+                for name in saved_plan["supplement"]
+                if name in resumed_accepted
+            }
+            == journal["supplement_accepted"],
+            "Inherited supplement reports differ",
+        )
+        previous_sends = journal["attempts"]
+        plans = {name: plans[name] for name in journal["remaining"]}
+
     frozen: dict[str, Any] = {
         "commit": commit,
-        "experiment": uuid4().hex,
+        "experiment": checkpoint[0]["experiment"] if checkpoint else uuid4().hex,
         "profile": profile,
         "remaining_daily_at_start": remaining_daily,
         "pilot_order": list(pilot),
@@ -2058,11 +2224,24 @@ def run_native_gemini(
             if original
             else {}
         ),
+        **(
+            {
+                "parent_plan_id": checkpoint[0]["id"],
+                "parent_journal_hash": bytes_hash((resume_from / "experiment.json").read_bytes()),
+                "continuation_call_limit": resume_limit,
+                "original_call_limit": checkpoint[0]["supplement_call_limit"]
+                + checkpoint[0]["session_call_limit"],
+            }
+            if checkpoint is not None and resume_from is not None
+            else {}
+        ),
     }
     frozen["id"] = hash_json(frozen)
     _write(output / "plan.json", frozen)
-    quota = GeminiQuota(profile, remaining_daily, [])
-    if original is not None:
+    quota = GeminiQuota(profile, remaining_daily, previous_sends)
+    if resume_limit is not None:
+        quota.calls_left = min(quota.calls_left, resume_limit)
+    elif original is not None:
         quota.calls_left = min(quota.calls_left, 45)
     quota.execution = {name: profile[name] for name in ("dialogue_timeout_ms", "http_timeout_ms")}
     rows: dict[str, Any] = {}
@@ -2072,11 +2251,8 @@ def run_native_gemini(
     checked: set[str] = set()
     started = time.monotonic()
 
-    def run_route(work: str, arm: str) -> None:
-        if quota.reason:
-            return
-        name = f"{work}-{arm}"
-        if name in rows:
+    def run_route(name: str) -> None:
+        if quota.reason or name in rows:
             return
         plan = plans[name]
         run(plan, plan["id"], output / name, shared_quota=quota)
@@ -2141,10 +2317,15 @@ def run_native_gemini(
         return False
 
     try:
-        if original is not None:
+        if checkpoint is not None:
+            for name in plans:
+                run_route(name)
+                if quota.reason:
+                    break
+        elif original is not None:
             for work, arm in supplement:
-                run_route(work, arm)
                 name = f"{work}-{arm}"
+                run_route(name)
                 if statuses.get(name) == "complete":
                     row = _native_baseline_row(output, name, plans[name])
                     supplement_records[name] = _baseline_link(output, name, row, "supplement")
@@ -2154,17 +2335,17 @@ def run_native_gemini(
             for work in order:
                 if quota.reason:
                     break
-                run_route(work, "B-session")
+                run_route(f"{work}-B-session")
         else:
             for work in pilot:
-                run_route(work, "B-prime")
-                run_route(work, "A")
+                run_route(f"{work}-B-prime")
+                run_route(f"{work}-A")
                 if quota.reason:
                     break
                 if pilot_passed():
                     for remaining in STRESS_ORDER:
                         for arm in arms:
-                            run_route(remaining, arm)
+                            run_route(f"{remaining}-{arm}")
                         if quota.reason:
                             break
                     break
@@ -2182,6 +2363,19 @@ def run_native_gemini(
                 "cases": rows,
                 "statuses": statuses,
                 "pilot_review": gate,
+                **(
+                    {
+                        "prior_attempts": previous_sends,
+                        "prior_cases": resumed_rows,
+                        "prior_accepted": resumed_accepted,
+                        "cumulative_sends": len(previous_sends) + len(quota.attempts),
+                        "original_budget_remaining": frozen["original_call_limit"]
+                        - len(previous_sends)
+                        - len(quota.attempts),
+                    }
+                    if checkpoint is not None
+                    else {}
+                ),
                 **(
                     {"baseline_accepted": first_records, "supplement_accepted": supplement_records}
                     if original
@@ -2787,6 +2981,7 @@ def main() -> None:
     gemini.add_argument("--import-503", type=Path)
     gemini.add_argument("--transport", choices=("curl", "urllib"), default="urllib")
     gemini.add_argument("--resume-pairs", action="store_true")
+    gemini.add_argument("--resume-from", type=Path, help="Stopped native session experiment")
     gemini.add_argument(
         "--baseline", type=Path, help="Native run supplying prior accepted A/B-prime and gaps"
     )
@@ -2846,7 +3041,7 @@ def main() -> None:
         if profile.get("wire_protocol") == "generateContent":
             expect(
                 not args.import_503 and not args.resume_pairs,
-                "Native Gemini starts a fresh experiment",
+                "Native Gemini accepts --resume-from for a stopped session experiment",
             )
             run_native_gemini(
                 args.output,
@@ -2855,8 +3050,10 @@ def main() -> None:
                 profile,
                 args.remaining_requests,
                 baseline=args.baseline,
+                resume_from=args.resume_from,
             )
             return
+        expect(args.resume_from is None, "--resume-from requires a native Gemini profile")
         run_gemini(
             args.output,
             args.commit,
