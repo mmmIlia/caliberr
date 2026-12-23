@@ -1,0 +1,83 @@
+{
+  "plan_id": "sha256:e1f593366acc1f41c0cbc39254598221249bac15c25a916e28c1b45a8fc7b4fa",
+  "rows": [
+    {
+      "task": "extrema",
+      "kind": "Одна ошибка в точном значении отрицательного локального максимума меняет глобальное сравнение.",
+      "status": "complete",
+      "expected_total": "7",
+      "submission": "work-07",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "full",
+        "full",
+        "part"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "domain",
+        "stationary",
+        "local",
+        "global"
+      ],
+      "rationales": [
+        "Студент верно нашёл область определения x != 0 и все четыре бесконечных предела с достаточными пояснениями поведения вблизи нуля и на бесконечности.",
+        "Производная найдена правильно, приведено разложение на множители и получен полный набор всех пяти стационарных точек.",
+        "Знаки производной исследованы на обеих компонентах области, все стационарные точки корректно классифицированы по их знакам на типы минимумов и максимумов.",
+        "Глобальные экстремумы на компонентах и всей области определены правильно, а также приведено точное безошибочное сравнение двух отрицательных локальных максимумов через интегральную оценку логарифма."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:e1f593366acc1f41c0cbc39254598221249bac15c25a916e28c1b45a8fc7b4fa",
+    "wall_ms": 3498,
+    "finished_unix": 1797993592,
+    "attempts": [
+      {
+        "route": "work-07-A",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797993588167,
+        "wire_hash": "sha256:17b492fb8497fb34cd83396e738692a08d5853926b550bec73b046dd2a118481",
+        "input_accounted": 2042,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 200,
+          "dns_us": 4777,
+          "connect_us": 5500,
+          "tls_us": 195734,
+          "first_byte_us": 2875107,
+          "total_us": 2875523
+        },
+        "http_status": 200,
+        "native_response_hash": "sha256:a95c64d6df71be7e216bc26f88d4981b3a97b5f0e008b08254f437609861ca80",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2042,
+          "candidatesTokenCount": 328,
+          "totalTokenCount": 2370
+        },
+        "normalized_response_hash": "sha256:29ba139516c604a7e663f4ad15b5cb31be40d6c6b2170c119352ce81c3ef4e29",
+        "transport_ms": 2901
+      }
+    ],
+    "wait_ms": 580,
+    "stop_reason": null,
+    "remaining_requests": 44,
+    "remaining_daily_requests": 44,
+    "logical_rounds": 4
+  }
+}

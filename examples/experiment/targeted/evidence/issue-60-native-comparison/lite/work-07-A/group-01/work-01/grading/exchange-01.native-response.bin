@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"decisions\": [\n    {\n      \"criterion_id\": \"domain\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Студент верно нашёл область определения x != 0 и все четыре бесконечных предела с достаточными пояснениями поведения вблизи нуля и на бесконечности.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"stationary\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Производная найдена правильно, приведено разложение на множители и получен полный набор всех пяти стационарных точек.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"local\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Знаки производной исследованы на обеих компонентах области, все стационарные точки корректно классифицированы по их знакам на типы минимумов и максимумов.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"global\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Глобальные экстремумы на компонентах и всей области определены правильно, а также приведено точное безошибочное сравнение двух отрицательных локальных максимумов через интегральную оценку логарифма.\",\n      \"unresolved_reason\": null\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3ursoYn7b1y66woNa+keqGsiCyvvYVZrt0/CWvGcKAMcWYG0y/9icKsCUVoy6jxEwiEzms0BIMsTI000IaNPPhEGoAKFGY2SHnnKAE4X0kOsYLTVg/RHxdkfbvhRmWN+OBTHsWfKQ2Rc+K3RtT5bbMUL6fkCQeT9yhd+jhovr4KcdQM57fOoqhKDXCG3At+9F9t99XqRZtSlyGBI70="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 2042,
+    "candidatesTokenCount": 328,
+    "totalTokenCount": 2370,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2042
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "djQra8DvKZOK7M8Pv4TAmAk"
+}
