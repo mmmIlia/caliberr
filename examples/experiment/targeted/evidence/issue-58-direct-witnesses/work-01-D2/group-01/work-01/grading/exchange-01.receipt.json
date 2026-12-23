@@ -1,0 +1,22 @@
+{
+  "route": "work-01-D2",
+  "round": 1,
+  "send": 1,
+  "transport": "curl_http1_1_generateContent",
+  "status": "timeout_unknown",
+  "sent_unix_ms": 1797989036754,
+  "wire_hash": "sha256:c2c4f5336b2a61c96420c6f764cd5390f4562210bc442277f87c2b502e55d427",
+  "input_accounted": 9446,
+  "requested": 8192,
+  "timeout_ms": 117366,
+  "curl": {
+    "exit_code": 28,
+    "http_status": null,
+    "dns_us": 2898,
+    "connect_us": 3289,
+    "tls_us": 195974,
+    "first_byte_us": 0,
+    "total_us": 117370282
+  },
+  "transport_ms": 117398
+}

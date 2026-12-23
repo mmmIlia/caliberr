@@ -1,0 +1,75 @@
+{
+  "plan_id": "sha256:cd36f091b105444d7207d79a700ce99be5de90ed4b068a8bbfe2946f482b21e7",
+  "rows": [
+    {
+      "task": "euler",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "status": "technical_failure",
+      "expected_total": "6",
+      "submission": "work-10",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_error",
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:cd36f091b105444d7207d79a700ce99be5de90ed4b068a8bbfe2946f482b21e7",
+    "wall_ms": 3576,
+    "finished_unix": 1797988891,
+    "attempts": [
+      {
+        "route": "work-10-D1",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "http_503",
+        "sent_unix_ms": 1797988889174,
+        "wire_hash": "sha256:cdb3f8b438dc0b46273a5ceccb1e314974877c345a8437abbac0b188fccf2774",
+        "input_accounted": 11370,
+        "requested": 8192,
+        "timeout_ms": 117455,
+        "curl": {
+          "exit_code": 0,
+          "http_status": 503,
+          "dns_us": 4897,
+          "connect_us": 5559,
+          "tls_us": 136209,
+          "first_byte_us": 995467,
+          "total_us": 995857
+        },
+        "http_status": 503,
+        "native_response_hash": "sha256:01f5c7d4e4d8ec06c8098777e731b3d552ba518feb02b681f6c569edcd9c6f6d",
+        "transport_ms": 1019
+      }
+    ],
+    "wait_ms": 2540,
+    "stop_reason": null,
+    "remaining_requests": 10,
+    "remaining_daily_requests": 10,
+    "logical_rounds": 2
+  }
+}

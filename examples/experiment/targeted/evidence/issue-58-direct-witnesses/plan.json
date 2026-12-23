@@ -1,0 +1,93 @@
+{
+  "commit": "22b2c1e4fa0c45147043ee270a155beb5bd5fc6a",
+  "experiment": "ff4ec446f8964366ab83c0fa66eff2e5",
+  "profile": {
+    "wire_protocol": "generateContent",
+    "model": "gemini-3.5-flash-lite",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+    "effort": "medium",
+    "grading_version": "file-grading-5",
+    "rpm": 15,
+    "input_tpm": 250000,
+    "rpd": 500,
+    "max_rounds": 12,
+    "max_sends": 12,
+    "output_per_round": 8192,
+    "http_timeout_ms": 120000,
+    "dialogue_timeout_ms": 480000,
+    "direct_pilot": {
+      "works": [
+        "work-10",
+        "work-03",
+        "work-01",
+        "work-06"
+      ],
+      "baseline": "issue-55-gemini-native-v1",
+      "arms": {
+        "D0": {
+          "effort": "medium"
+        },
+        "D1": {
+          "effort": "medium",
+          "materials": {
+            "work-10": "evidence/issue-58-direct-witnesses/materials/work-10.txt",
+            "work-03": "evidence/issue-58-direct-witnesses/materials/work-03.txt",
+            "work-01": "evidence/issue-58-direct-witnesses/materials/work-01.txt",
+            "work-06": "evidence/issue-58-direct-witnesses/materials/work-06.txt"
+          }
+        },
+        "D2": {
+          "effort": "high"
+        }
+      }
+    }
+  },
+  "remaining_daily_at_start": 12,
+  "pilot_order": [
+    "work-10",
+    "work-07"
+  ],
+  "corpus_order": [
+    "work-04",
+    "work-10",
+    "work-03",
+    "work-07",
+    "work-05",
+    "work-01",
+    "work-11",
+    "work-09",
+    "work-06",
+    "work-12",
+    "work-02",
+    "work-08"
+  ],
+  "plans": {
+    "work-10-D0": "sha256:34b7ac70a8c53f56de51e8fb7bbe62447a9c0679d8036040b8974f23931fbf55",
+    "work-10-D1": "sha256:cd36f091b105444d7207d79a700ce99be5de90ed4b068a8bbfe2946f482b21e7",
+    "work-10-D2": "sha256:59233d470aa567fff921e98f42938aaeb5446b431621fae49a3c99b6e4379608",
+    "work-03-D1": "sha256:c8dc0ea63e6233bb1fafd710c40ef5972e120bbf81970037f6f579b84a6ae85d",
+    "work-03-D2": "sha256:0df81dee2a25ac13c13babc6db2bad45f1834823d46347e5c29a7f9f98189700",
+    "work-03-D0": "sha256:adb09cb82f1d9df3da60eb5024d8b3803d5afe38be239619487ff61c1fe5f500",
+    "work-01-D2": "sha256:a1e930ab3a4506394a861ec56b8905a23310d99c8ba1c74836394f35b2580b0f",
+    "work-01-D0": "sha256:538e48e910d919445a991e5daad7124b186bdc9d577f9ad6ff669c875a11e5be",
+    "work-01-D1": "sha256:c1a0d6084583ff4905de7aa88895515f0222bb4955558ea9d0d5ee8b453161f0",
+    "work-06-D0": "sha256:1db6247b0e83bb9b97d98d312380d710b6ca87670700d16bca99fef8e102811f",
+    "work-06-D1": "sha256:776dc53b41ac5c9550b4e237559c79f27696cda09ac202c54ab5e6aaecb20481",
+    "work-06-D2": "sha256:14cd4e2f959e791be3ef0ed731febfe7658314f3eafdda211c319ee5c28b7974"
+  },
+  "route_order": [
+    "work-10-D0",
+    "work-10-D1",
+    "work-10-D2",
+    "work-03-D1",
+    "work-03-D2",
+    "work-03-D0",
+    "work-01-D2",
+    "work-01-D0",
+    "work-01-D1",
+    "work-06-D0",
+    "work-06-D1",
+    "work-06-D2"
+  ],
+  "id": "sha256:45f9c4970405a6db43c850ba87ca24e7a0ab38d0cd6ec8dda7307de620672725"
+}

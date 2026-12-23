@@ -1,0 +1,73 @@
+{
+  "plan_id": "sha256:c8dc0ea63e6233bb1fafd710c40ef5972e120bbf81970037f6f579b84a6ae85d",
+  "rows": [
+    {
+      "task": "integral",
+      "kind": "Пропущен арктангенс; формальная проверка снова теряет тот же член при сокращении.",
+      "status": "technical_failure",
+      "expected_total": "5",
+      "submission": "work-03",
+      "total": null,
+      "expected_levels": [
+        "full",
+        "part",
+        "zero",
+        "full"
+      ],
+      "levels": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "criteria": [
+        "transform",
+        "primitive",
+        "verify",
+        "normalize"
+      ],
+      "rationales": [
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion",
+        "Direct evaluator failed; no student conclusion"
+      ],
+      "failure": "grading:provider_timeout",
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:c8dc0ea63e6233bb1fafd710c40ef5972e120bbf81970037f6f579b84a6ae85d",
+    "wall_ms": 120030,
+    "finished_unix": 1797989026,
+    "attempts": [
+      {
+        "route": "work-03-D1",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "timeout_unknown",
+        "sent_unix_ms": 1797988905333,
+        "wire_hash": "sha256:b97b9e73ddb5b9f63418f89378dd76b3c129d94a3b74a73406e99120a9e18106",
+        "input_accounted": 10930,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "curl": {
+          "exit_code": 28,
+          "http_status": null,
+          "dns_us": 2810,
+          "connect_us": 3190,
+          "tls_us": 127561,
+          "first_byte_us": 0,
+          "total_us": 120001304
+        },
+        "transport_ms": 120018
+      }
+    ],
+    "wait_ms": 0,
+    "stop_reason": null,
+    "remaining_requests": 8,
+    "remaining_daily_requests": 8,
+    "logical_rounds": 4
+  }
+}

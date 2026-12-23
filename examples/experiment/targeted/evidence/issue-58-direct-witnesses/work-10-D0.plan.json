@@ -1,0 +1,98 @@
+{
+  "commit": "22b2c1e4fa0c45147043ee270a155beb5bd5fc6a",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:21e7aedfb33116cc65fca55f398c0b9ecbee7ea54b889e1c11d32b1482991092"
+  },
+  "manifest_hash": "sha256:3975488d2b63842e1d0d27715c219341a833db31b9170fdb67b60cd4bade5ed4",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  "prompt_version": "file-grading-5",
+  "max_calls": 1,
+  "max_requested_output_tokens": 8192,
+  "limits_per_minute": {
+    "requests": 15,
+    "input_tokens": 250000
+  },
+  "cases": {
+    "euler": {
+      "submission": "work-10",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "request_hash": "sha256:3aebc92bd8d96333c65d25e3ee46d412cd995ac0ade62dbcbacfbb11c75d8aa1",
+      "payload_hash": "sha256:88521d6fcf9bdc204ec3125b9da3c1388a8f5516f40575c6bd888e24347d538c",
+      "payload_bytes": 9412,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:bd19ca30f94cd14a74b76229146361055c44addf03cfab9d1e9ded7b1bfed450",
+      "estimated_input_tokens": 10121,
+      "prompt_hash": "sha256:48d5fd4b8aef6bc462c70d403df0377f1fd04bc748c63eedb34d9015b947e82a",
+      "rubric_hash": "sha256:1e2d62b027a73a81fd4caee7cbb6a0de0e3c33fef6ce09dd4fdb3f32e9dbc369",
+      "submission_hash": "sha256:b2d9d9d84bb52e9b54875e6c28d2b0d220f7c5fe575ecf0917386df876225715"
+    }
+  },
+  "min_request_spacing_ms": 4050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": false,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "euler"
+    ],
+    "cap": 8192,
+    "image": null,
+    "stress_work": "work-10",
+    "gemini": {
+      "wire_protocol": "generateContent",
+      "model": "gemini-3.5-flash-lite",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "effort": "medium",
+      "grading_version": "file-grading-5",
+      "rpm": 15,
+      "input_tpm": 250000,
+      "rpd": 500,
+      "max_rounds": 12,
+      "max_sends": 12,
+      "output_per_round": 8192,
+      "http_timeout_ms": 120000,
+      "dialogue_timeout_ms": 480000,
+      "direct_pilot": {
+        "works": [
+          "work-10",
+          "work-03",
+          "work-01",
+          "work-06"
+        ],
+        "baseline": "issue-55-gemini-native-v1",
+        "arms": {
+          "D0": {
+            "effort": "medium"
+          },
+          "D1": {
+            "effort": "medium",
+            "materials": {
+              "work-10": "evidence/issue-58-direct-witnesses/materials/work-10.txt",
+              "work-03": "evidence/issue-58-direct-witnesses/materials/work-03.txt",
+              "work-01": "evidence/issue-58-direct-witnesses/materials/work-01.txt",
+              "work-06": "evidence/issue-58-direct-witnesses/materials/work-06.txt"
+            }
+          },
+          "D2": {
+            "effort": "high"
+          }
+        }
+      }
+    }
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:34b7ac70a8c53f56de51e8fb7bbe62447a9c0679d8036040b8974f23931fbf55"
+}
