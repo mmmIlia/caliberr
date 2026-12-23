@@ -285,6 +285,7 @@ def _dialogue_payload(
     allowance: int,
     *,
     terminal: TerminalOutput | None = None,
+    response_format: JSONValue = None,
 ) -> bytes:
     body: dict[str, JSONValue] = {
         "model": plan.model.model,
@@ -298,7 +299,7 @@ def _dialogue_payload(
     elif definitions:
         body.update({"tools": definitions, "tool_choice": "auto"})
     else:
-        body["response_format"] = {"type": "json_object"}
+        body["response_format"] = response_format or {"type": "json_object"}
     return canonical_json(body).encode("utf-8")
 
 
@@ -326,8 +327,16 @@ def dialogue_input_fits(
     tools: tuple[Tool, ...],
     *,
     terminal: TerminalOutput | None = None,
+    response_format: JSONValue = None,
 ) -> bool:
-    return _initial_payload_fits(plan, budget, messages, tool_definitions(tools), terminal=terminal)
+    return _initial_payload_fits(
+        plan,
+        budget,
+        messages,
+        tool_definitions(tools),
+        terminal=terminal,
+        response_format=response_format,
+    )
 
 
 def _initial_payload_fits(
@@ -337,6 +346,7 @@ def _initial_payload_fits(
     definitions: list[JSONValue],
     *,
     terminal: TerminalOutput | None = None,
+    response_format: JSONValue = None,
 ) -> bool:
     if terminal is not None and (budget.max_rounds == 1 or budget.max_tool_calls == 0):
         definitions = []
@@ -347,6 +357,7 @@ def _initial_payload_fits(
             definitions,
             _tool_allowance(plan, budget.max_output_tokens_total, budget.max_rounds),
             terminal=terminal,
+            response_format=response_format,
         )
     )
     return (
@@ -429,6 +440,7 @@ class Dialogue:
         reserve_final_round: bool = False,
         exchange_timeout_ms: int | None = None,
         recover_execution_errors: bool = False,
+        response_format: JSONValue = None,
     ) -> tuple[Final | None, FailureCode | None]:
         definitions = tool_definitions(self.available)
         gemini_history = reserve_final_round and plan.model.provider == "gemini"
@@ -466,6 +478,7 @@ class Dialogue:
                     definitions if math_available else [],
                     allowance,
                     terminal=terminal,
+                    response_format=response_format,
                 )
             except InvalidContract:
                 self.failure, code = "context_or_trace_budget", "adapter_error"

@@ -528,6 +528,61 @@ class StageTests(unittest.TestCase):
         self.assertNotEqual(saved[0]["call_id"], saved[1]["call_id"])
         self.assertEqual(read(path)["result"]["analysis"]["scoring"]["total"], "3.75")
 
+    def test_native_criterion_analysis_uses_distinct_schema_and_real_tool_reference(self) -> None:
+        final = self.configure_native()
+        self.options(("analysis", "grading"), {"analysis"})
+        self.group["analysis_contract"] = "criterion-analysis-1"
+        ids = [row["criterion_id"] for row in json.loads(final)["decisions"]]
+        for reference in (1, 2):
+            with self.subTest(reference=reference):
+                observations = {
+                    "criteria": [
+                        {
+                            "criterion_id": criterion,
+                            "limitations": None,
+                            "checks": [{
+                                "claim": "The calculation gives 4",
+                                "explanation": "The returned sum is 4",
+                                "verdict": "supported",
+                                "tool_call": reference,
+                            }],
+                        }
+                        for criterion in ids
+                    ]
+                }
+                analysis = NativeFixture([
+                    native_reply([{"functionCall": {
+                        "name": "python_execute", "args": {"code": "print(2+2)"},
+                    }}]),
+                    native_reply([{"text": json.dumps(observations)}]),
+                ])
+                grading = NativeFixture([native_reply([{"text": final}])])
+
+                class StagedNative:
+                    id = "gemini"
+                    complete = analysis.complete
+
+                    def for_stage(self, kind: str) -> NativeFixture:
+                        return {"analysis": analysis, "grading": grading}[kind]
+
+                ok = ToolResult("ok", "4\n", "", 0, FAKE_IMAGE, 1)
+                with patch.object(PythonTool, "execute", return_value=ok) as python:
+                    name = f"criterion-{reference}"
+                    index = self.run_batch(name, factory=lambda *_: StagedNative(), image=FAKE_IMAGE)
+                python.assert_called_once()
+                first, continued = analysis.requests
+                self.assertIn("tools", first)
+                self.assertNotIn("responseJsonSchema", first["generationConfig"])
+                self.assertIn("criteria", continued["generationConfig"]["responseJsonSchema"]["properties"])
+                self.assertEqual(len(grading.requests), int(reference == 1))
+                if reference == 1:
+                    (path,) = self.attempts(name, index)
+                    request = grading.requests[0]
+                    self.assertNotIn("tools", request)
+                    self.assertIn("decisions", request["generationConfig"]["responseJsonSchema"]["properties"])
+                    self.assertIn("prior_tool_actions", json.dumps(request["contents"]))
+                    self.assertEqual(read(path)["result"]["analysis"]["scoring"]["total"], "3.75")
+
     def test_native_scorer_accepts_only_complete_stop(self) -> None:
         final = self.configure_native()
         bad = json.loads(final)

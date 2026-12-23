@@ -9,7 +9,7 @@ import tempfile
 import time
 from collections.abc import Iterator
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -33,13 +33,15 @@ from caliberr.python_tool import PythonTool
 from caliberr.scoring import score_levels
 from caliberr.stage_definitions import (
     CONTENT_GRADING_VERSIONS,
+    CRITERION_GRADING_PROMPT,
     GRADING_PROMPT,
     RECOVERABLE_GRADING_PROMPT,
     SESSION_GRADING_PROMPT,
     STRICT_CONTENT_GRADING_PROMPT,
     SUBMIT_EVALUATION,
+    criterion_response_format,
 )
-from caliberr.stages import _messages
+from caliberr.stages import _messages, stage_plan_artifact
 from caliberr.tool_analysis import _dialogue_payload, _tool_allowance, tool_definitions
 from caliberr.tool_contracts import Tool, ToolResult
 
@@ -196,7 +198,8 @@ def selected_manifest(settings: dict[str, Any] | None) -> Iterator[Path]:
     if settings.get("gemini"):
         source["model"]["provider"] = "gemini"
     cap = settings["cap"]
-    per_reply = cap
+    configured = settings.get("criterion_stages")
+    per_reply = cap // 3 if configured else cap
     if settings.get("phase_four") and settings.get("phase_two"):
         (task,) = settings["tasks"]
         per_reply = cap // (3 if work_id or PHASE_THREE[task] == "B-prime" else 2)
@@ -208,7 +211,18 @@ def selected_manifest(settings: dict[str, Any] | None) -> Iterator[Path]:
         group["tool_budget"]["max_output_tokens_total"] = cap
         if phase_three:
             group["tool_budget"]["timeout_ms"] = 600000
-        if settings.get("phase_two"):
+        if configured:
+            group["analysis_contract"] = "criterion-analysis-1"
+            group["stages"] = configured
+            group["recover_execution_errors"] = True
+            rounds = 3
+            use_python = any(stage["tools"] for stage in configured)
+            group["tool_budget"].update(max_rounds=rounds, max_tool_calls=int(use_python))
+            if use_python:
+                group["tools"] = [
+                    {"name": "python_execute", "version": "1", "config": {"scope": "evaluation"}}
+                ]
+        elif settings.get("phase_two"):
             task = Path(group["task"]).parent.name
             tools = bool(work_id) or (PHASE_THREE if phase_three else PHASE_TWO)[task] == "B-prime"
             rounds = 3 if closing and tools else 2
@@ -245,7 +259,8 @@ def preflight(
     phase_three = bool(settings and settings.get("phase_three"))
     closing = bool(settings and (settings.get("close_phase_three") or settings.get("phase_four")))
     routes = PHASE_THREE if phase_three else PHASE_TWO
-    sandbox = settings.get("image") if paired and settings else None
+    configured = settings.get("criterion_stages") if settings else None
+    sandbox = settings.get("image") if settings and (configured or paired) else None
     gemini_config = settings.get("gemini") if settings else None
     gemini = bool(gemini_config)
     native = (
@@ -256,7 +271,9 @@ def preflight(
     qwen = settings.get("qwen_content") if settings else None
     content = gemini or bool(qwen)
     grading_version = (
-        SESSION_GRADING_PROMPT
+        CRITERION_GRADING_PROMPT
+        if configured
+        else SESSION_GRADING_PROMPT
         if settings and settings.get("python_scope") == "evaluation"
         else native["grading_version"]
         if native
@@ -287,9 +304,15 @@ def preflight(
         stages = group.strategy.stages
         stage = stages[0]
         (work,) = group.works
-        delegate = paired and (bool(work_id) or routes[task] == "B-prime")
+        delegate = (
+            any(item["tools"] for item in configured)
+            if configured
+            else paired and (bool(work_id) or routes[task] == "B-prime")
+        )
         expected_stages = (
-            (("analysis", False), ("grading", False))
+            tuple((item["kind"], item["tools"]) for item in configured)
+            if configured
+            else (("analysis", False), ("grading", False))
             if paired and not delegate
             else (("grading", delegate),)
         )
@@ -300,7 +323,7 @@ def preflight(
             and tuple(tool.name for tool in group.tools)
             == (("python_execute",) if delegate else ())
             and sum(item.budget.max_rounds for item in stages)
-            == (3 if closing and delegate else 2 if paired else 1),
+            == (3 if configured or (closing and delegate) else 2 if paired else 1),
             "Unexpected diagnostic strategy",
         )
         assert request is not None and isinstance(request.plan, ModelPlan)
@@ -325,9 +348,10 @@ def preflight(
         payload = _dialogue_payload(
             request.plan,
             _messages(request, group.message, stage, []),
-            tool_definitions(group.tools),
+            tool_definitions(group.tools if stage.tools else ()),
             cap,
             terminal=SUBMIT_EVALUATION if stage.kind == "grading" and not content else None,
+            response_format=criterion_response_format(stage.kind, request) if configured else None,
         )
         wire = (
             NativeDialogue(model, native["effort"]).request(payload)
@@ -411,7 +435,16 @@ def preflight(
                     and estimate <= qwen.get("itpm", qwen["tpm"])
                     and cap <= qwen.get("otpm", qwen["tpm"])
                 )
-        if paired:
+        if configured:
+            cases[task]["stage_plan"] = stage_plan_artifact(group.strategy)
+            tool_profile = load_json(group.tool_profile) if group.tool_profile else None
+            assert tool_profile is None or isinstance(tool_profile, dict)
+            cases[task]["tool_profile_hash"] = tool_profile["hash"] if tool_profile else None
+            cases[task]["schema_hashes"] = {
+                item.kind: hash_json(criterion_response_format(item.kind, request))
+                for item in stages
+            }
+        elif paired:
             cases[task]["strategy"] = "B-prime" if work_id else routes[task]
     expect(
         set(cases) == (set(settings["tasks"]) if settings else set(gold)),
@@ -519,7 +552,9 @@ def prepare(
             config = settings["gemini"]
             plan.update(
                 endpoint=config["endpoint"],
-                prompt_version=SESSION_GRADING_PROMPT
+                prompt_version=CRITERION_GRADING_PROMPT
+                if settings.get("criterion_stages")
+                else SESSION_GRADING_PROMPT
                 if settings.get("python_scope") == "evaluation"
                 else config.get("grading_version", STRICT_CONTENT_GRADING_PROMPT),
                 limits_per_minute={
@@ -1376,6 +1411,20 @@ class GeminiNativeProvider(ChatCompletionsProvider):
     directory: Path
     initial_hash: str
     route: str
+    stage_kinds: tuple[str, ...] = ()
+    stage: str | None = None
+
+    def for_stage(self, kind: str) -> "GeminiNativeProvider":
+        if not self.stage_kinds:
+            return self
+        expect(kind in self.stage_kinds, "Stage differs from the frozen native plan")
+        return replace(
+            self,
+            dialogue=NativeDialogue(self.dialogue.model, self.dialogue.effort),
+            directory=self.directory.parent / kind,
+            initial_hash=self.initial_hash if kind == self.stage_kinds[0] else "",
+            stage=kind,
+        )
 
     def complete(self, payload: bytes, *, timeout_ms: int) -> bytes:
         ordinal = len(list(self.directory.glob("exchange-*.request.json")))
@@ -1384,12 +1433,17 @@ class GeminiNativeProvider(ChatCompletionsProvider):
         wire_hash = bytes_hash(wire)
         estimate = len(wire) + 256
         key = self.api_key.encode()
-        round_id = (self.route, ordinal)
+        round_number = (
+            1 + sum(item["route"] == self.route for item in self.quota.attempts)
+            if self.stage
+            else ordinal
+        )
+        round_id = (self.route, round_number)
         if not self.allow_network or _reply_contains_key(wire, key, escaped=True):
             self.quota.reason = (
                 "Native Gemini outbound request failed the credential or network guard"
             )
-        if ordinal == 1 and wire_hash != self.initial_hash:
+        if ordinal == 1 and self.initial_hash and wire_hash != self.initial_hash:
             self.quota.reason = "Native Gemini first wire differs from the frozen plan"
         if (
             round_id in self.quota.rounds
@@ -1410,7 +1464,8 @@ class GeminiNativeProvider(ChatCompletionsProvider):
         requested = _read(stem.with_suffix(".request.json"))["max_completion_tokens"]
         receipt: dict[str, Any] = {
             "route": self.route,
-            "round": ordinal,
+            "round": round_number,
+            **({"stage": self.stage, "stage_round": ordinal} if self.stage else {}),
             "send": 1,
             "transport": "curl_http1_1_generateContent",
             "status": "unknown",
@@ -1508,7 +1563,8 @@ def run_batch(
 ) -> None:
     settings = plan.get("settings")
     paired = bool(settings and settings.get("phase_two"))
-    sandbox_image = settings["image"] if settings and paired else None
+    configured = settings.get("criterion_stages") if settings else None
+    sandbox_image = settings["image"] if settings and (configured or paired) else None
     repair = bool(settings and settings.get("repair"))
     phase_three = bool(settings and settings.get("phase_three"))
     closing = bool(settings and settings.get("close_phase_three"))
@@ -1557,6 +1613,7 @@ def run_batch(
                     quota=quota,
                     directory=work / "grading",
                     initial_hash=cases[task]["wire_hash"],
+                    stage_kinds=tuple(stage["kind"] for stage in configured) if configured else (),
                 )
             return GeminiProvider(
                 "gemini",
@@ -2033,6 +2090,11 @@ def run_native_gemini(
     baseline: Path | None = None,
     resume_from: Path | None = None,
 ) -> None:
+    criterion_pilot = profile.get("criterion_pilot")
+    expect(
+        not criterion_pilot or (baseline is None and resume_from is None),
+        "The criterion pilot uses a fresh plan and ledger",
+    )
     endpoint = urlsplit(profile["endpoint"])
     expect(
         endpoint.scheme == "https"
@@ -2112,11 +2174,33 @@ def run_native_gemini(
         }
         if arm == "B-session":
             settings["python_scope"] = "evaluation"
+        if criterion_pilot:
+            settings["phase_two"] = False
+            settings["cap"] = 3 * profile["output_per_round"]
+            settings["criterion_stages"] = criterion_pilot[arm]
         return prepare(output / f"{work}-{arm}.plan.json", commit, {}, settings)
 
     first_records: dict[str, Any] = {}
     supplement: list[tuple[str, str]] = []
-    if baseline is not None:
+    if criterion_pilot:
+        order = tuple(criterion_pilot["works"])
+        expect(
+            len(order) == len(set(order)) == 6
+            and all(work in task_for for work in order)
+            and profile["max_rounds"] == profile["max_sends"] == 36,
+            "Expected six distinct diagnostic works and a 36-exchange ceiling",
+        )
+        for index, work in enumerate(order):
+            arms_for_work = ("C0", "C1") if index % 2 == 0 else ("C1", "C0")
+            for arm in arms_for_work:
+                plan = route_plan(work, arm, image if arm == "C1" else None)
+                expect(
+                    plan["max_calls"] == 3
+                    and plan["max_requested_output_tokens"] == 3 * profile["output_per_round"],
+                    "Criterion routes must have identical three-exchange budgets",
+                )
+                plans[f"{work}-{arm}"] = plan
+    elif baseline is not None:
         assert original is not None
         prior = _read(baseline / "experiment.json")
         expect(prior["id"] == original["id"], "Baseline journal refers to a different plan")
@@ -2213,6 +2297,7 @@ def run_native_gemini(
         "pilot_order": list(pilot),
         "corpus_order": list(STRESS_ORDER),
         "plans": {name: plan["id"] for name, plan in plans.items()},
+        **({"route_order": list(plans)} if criterion_pilot else {}),
         **(
             {
                 "baseline_plan": original["id"],
@@ -2317,7 +2402,7 @@ def run_native_gemini(
         return False
 
     try:
-        if checkpoint is not None:
+        if checkpoint is not None or criterion_pilot:
             for name in plans:
                 run_route(name)
                 if quota.reason:

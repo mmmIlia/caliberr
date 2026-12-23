@@ -9,7 +9,7 @@ from typing import Literal
 from ._prompts import prompt_text
 from .codec import InvalidContract, JSONValue, _array, _obj, load_json
 from .models import Candidate, EvaluationRequest, ModelPlan, Producer
-from .tool_analysis import TerminalOutput, _candidate
+from .tool_analysis import TerminalOutput, ToolEvent, _candidate
 
 LEGACY_GRADING_PROMPT = "file-grading-1"
 CONTENT_GRADING_PROMPT = "file-grading-2"
@@ -17,10 +17,13 @@ GRADING_PROMPT = "file-grading-3"
 STRICT_CONTENT_GRADING_PROMPT = "file-grading-4"
 RECOVERABLE_GRADING_PROMPT = "file-grading-5"
 SESSION_GRADING_PROMPT = "file-grading-6"
+CRITERION_GRADING_PROMPT = "file-grading-7"
+CRITERION_ANALYSIS_PROMPT = "file-analysis-3"
 CONTENT_GRADING_VERSIONS = (
     STRICT_CONTENT_GRADING_PROMPT,
     RECOVERABLE_GRADING_PROMPT,
     SESSION_GRADING_PROMPT,
+    CRITERION_GRADING_PROMPT,
 )
 StageKind = Literal["decompose", "analysis", "grading"]
 MAX_STAGE_OUTPUT_BYTES = 8192
@@ -58,6 +61,126 @@ SUBMIT_EVALUATION = TerminalOutput(
         "additionalProperties": False,
     },
 )
+
+
+_CRITERION_VERDICTS = ("supported", "contradicted", "insufficient", "not_applicable")
+
+
+def _response_schema(name: str, properties: dict[str, JSONValue]) -> JSONValue:
+    return {
+        "type": "json_schema",
+        "json_schema": {
+            "name": name,
+            "strict": True,
+            "schema": {
+                "type": "object",
+                "properties": properties,
+                "required": list(properties),
+                "additionalProperties": False,
+            },
+        },
+    }
+
+
+_CRITERION_CHECK_SCHEMA: dict[str, JSONValue] = {
+    "claim": {"type": "string"},
+    "explanation": {"type": "string"},
+    "verdict": {"type": "string", "enum": list(_CRITERION_VERDICTS)},
+    "tool_call": {"type": ["integer", "null"]},
+}
+
+
+def criterion_analysis(
+    content: object, request: EvaluationRequest, tools: tuple[ToolEvent, ...]
+) -> JSONValue:
+    if type(content) is not str or len(content.encode()) > MAX_STAGE_OUTPUT_BYTES:
+        raise InvalidContract("/stage/result")
+    parsed = _obj(load_json(content), "/stage/result", "criteria")
+    criteria = request.bundle.criteria
+    records = _array(
+        parsed["criteria"], "/stage/criteria", minimum=len(criteria), maximum=len(criteria)
+    )
+    for record, criterion in zip(records, criteria, strict=True):
+        row = _obj(record, "/stage/criteria", "criterion_id checks limitations")
+        if row["criterion_id"] != criterion.id:
+            raise InvalidContract("/stage/criterion_id")
+        limitations = row["limitations"]
+        if limitations is not None:
+            _analysis_text(limitations)
+        for item in _array(row["checks"], "/stage/checks", minimum=1, maximum=3):
+            check = _obj(item, "/stage/checks", "claim explanation verdict tool_call")
+            for field in ("claim", "explanation"):
+                _analysis_text(check[field])
+            if check["verdict"] not in _CRITERION_VERDICTS:
+                raise InvalidContract("/stage/verdict")
+            call = check["tool_call"]
+            if call is not None and (
+                type(call) is not int
+                or not 1 <= call <= len(tools)
+                or tools[call - 1].result.status != "ok"
+            ):
+                raise InvalidContract("/stage/tool_call")
+    return parsed
+
+
+def _analysis_text(value: JSONValue) -> None:
+    if type(value) is not str or not value.strip() or len(value.encode()) > 1024:
+        raise InvalidContract("/stage/text")
+
+
+def criterion_response_format(kind: StageKind, request: EvaluationRequest) -> JSONValue:
+    if kind == "grading":
+        return {
+            "type": "json_schema",
+            "json_schema": {
+                "name": "criterion_decisions",
+                "strict": True,
+                "schema": SUBMIT_EVALUATION.parameters,
+            },
+        }
+    if kind == "decompose":
+        return _response_schema(
+            "decomposition",
+            {
+                **{
+                    name: {"type": "array", "items": {"type": "string"}}
+                    for name in ("claims", "transitions", "assumptions", "conclusions")
+                },
+                "limitations": {"type": ["string", "null"]},
+            },
+        )
+    properties: dict[str, JSONValue] = {
+        "criterion_id": {"type": "string", "enum": [item.id for item in request.bundle.criteria]},
+        "limitations": {"type": ["string", "null"]},
+        "checks": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+                "type": "object",
+                "properties": _CRITERION_CHECK_SCHEMA,
+                "required": list(_CRITERION_CHECK_SCHEMA),
+                "additionalProperties": False,
+            },
+        },
+    }
+    count = len(request.bundle.criteria)
+    return _response_schema(
+        "criterion_analysis_v1",
+        {
+            "criteria": {
+                "type": "array",
+                "minItems": count,
+                "maxItems": count,
+                "items": {
+                    "type": "object",
+                    "properties": properties,
+                    "required": list(properties),
+                    "additionalProperties": False,
+                },
+            }
+        },
+    )
 
 
 def _observations(content: object, fields: str) -> JSONValue:
@@ -135,6 +258,8 @@ STAGE_DEFINITIONS: dict[StageKind, StageDefinition] = {
 
 
 def stage_prompt(kind: StageKind, tools: bool, version: str) -> str:
+    if kind == "analysis" and version == CRITERION_ANALYSIS_PROMPT:
+        return prompt_text(version + ("-python" if tools else ""))
     if kind == "grading" and version in CONTENT_GRADING_VERSIONS:
         if version == SESSION_GRADING_PROMPT and not tools:
             raise InvalidContract("/stages/tools")

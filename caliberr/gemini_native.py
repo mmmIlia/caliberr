@@ -114,11 +114,17 @@ class NativeDialogue:
                 )
             native["tools"] = [{"functionDeclarations": declarations}]
             native["toolConfig"] = {"functionCallingConfig": {"mode": "AUTO"}}
-        elif body.get("response_format") == {"type": "json_object"}:
-            generation["responseMimeType"] = "application/json"
-            generation["responseJsonSchema"] = SUBMIT_EVALUATION.parameters
         else:
-            raise InvalidContract()
+            response_format = _object(body.get("response_format"))
+            generation["responseMimeType"] = "application/json"
+            if response_format == {"type": "json_object"}:
+                # Frozen native v5/v6 wire used this compatibility default.
+                generation["responseJsonSchema"] = SUBMIT_EVALUATION.parameters
+            elif response_format.get("type") == "json_schema":
+                definition = _object(response_format.get("json_schema"))
+                generation["responseJsonSchema"] = _object(definition.get("schema"))
+            else:
+                raise InvalidContract()
         # Original native parts may include provider metadata with finite floats.
         return json.dumps(
             native, ensure_ascii=False, allow_nan=False, separators=(",", ":")

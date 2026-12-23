@@ -29,10 +29,14 @@ from .provenance import AnalysisOrigin
 from .scoring import ScoredResult
 from .stage_definitions import (
     CONTENT_GRADING_VERSIONS,
+    CRITERION_ANALYSIS_PROMPT,
+    CRITERION_GRADING_PROMPT,
     LEGACY_GRADING_PROMPT,
     RECOVERABLE_GRADING_PROMPT,
     STAGE_DEFINITIONS,
     SUBMIT_EVALUATION,
+    criterion_analysis,
+    criterion_response_format,
     stage_prompt,
 )
 from .stage_definitions import GRADING_PROMPT as GRADING_PROMPT
@@ -134,9 +138,17 @@ def stage_plan(
         version = STAGE_DEFINITIONS[kind].version
         if kind == "grading":
             version = grading_version
+        elif kind == "analysis" and grading_version == CRITERION_GRADING_PROMPT:
+            version = CRITERION_ANALYSIS_PROMPT
         elif grading_version == LEGACY_GRADING_PROMPT:
             version = f"file-{kind}-1"
         stages.append(Stage(kind, uses_tools, version, limit))
+    if grading_version == CRITERION_GRADING_PROMPT and (
+        "analysis" not in selected
+        or selected["grading"]
+        or any(stage.budget.max_tool_calls > 1 for stage in stages)
+    ):
+        raise InvalidContract("/stages")
     return StagePlan(tuple(stages), budget, recover_execution_errors)
 
 
@@ -168,6 +180,11 @@ def stage_inputs_fit(
             _messages(request, context, stage, []),
             tools if stage.tools else (),
             terminal=SUBMIT_EVALUATION if stage.prompt_version == GRADING_PROMPT else None,
+            response_format=(
+                criterion_response_format(stage.kind, request)
+                if strategy.stages[-1].prompt_version == CRITERION_GRADING_PROMPT
+                else None
+            ),
         )
         for stage in strategy.stages
     )
@@ -231,6 +248,7 @@ class StageEvaluator:
         )
         deadline = time.monotonic() + total_timeout / 1000
         handoff: list[JSONValue] = []
+        criterion_pipeline = self.strategy.stages[-1].prompt_version == CRITERION_GRADING_PROMPT
         for stage in self.strategy.stages:
             started = time.monotonic()
             provider = self.provider_for_stage(stage.kind)
@@ -241,13 +259,18 @@ class StageEvaluator:
                 if self.record_tool is not None:
                     self.record_tool(stage.kind, event)
 
+            def parse(content: object) -> "JSONValue | Candidate":
+                if stage.prompt_version == CRITERION_ANALYSIS_PROMPT:
+                    return criterion_analysis(content, request, tuple(dialogue.events))
+                return parser(content, request, self.producer)
+
             result, code = dialogue.run(
                 plan,
                 replace(stage.budget, timeout_ms=total_timeout)
                 if self.execution_timeouts_ms
                 else stage.budget,
                 _messages(request, self.context, stage, handoff),
-                lambda content: parser(content, request, self.producer),
+                parse,
                 deadline=(
                     deadline
                     if self.execution_timeouts_ms
@@ -256,7 +279,12 @@ class StageEvaluator:
                 stop_on_tool_failure=True,
                 record_tool=save_event,
                 terminal=SUBMIT_EVALUATION if stage.prompt_version == GRADING_PROMPT else None,
-                reserve_final_round=stage.prompt_version in CONTENT_GRADING_VERSIONS,
+                reserve_final_round=(
+                    criterion_pipeline or stage.prompt_version in CONTENT_GRADING_VERSIONS
+                ),
+                response_format=criterion_response_format(stage.kind, request)
+                if criterion_pipeline
+                else None,
                 recover_execution_errors=(
                     stage.prompt_version == RECOVERABLE_GRADING_PROMPT
                     if self.strategy.recover_execution_errors is None

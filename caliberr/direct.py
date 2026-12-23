@@ -10,7 +10,7 @@ import subprocess
 import sys
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Protocol
+from typing import Protocol, runtime_checkable
 from urllib.parse import urlsplit
 
 from ._prompts import prompt_text
@@ -59,6 +59,13 @@ class TextProvider(Protocol):
     def id(self) -> str: ...
 
     def complete(self, payload: bytes, *, timeout_ms: int) -> bytes: ...
+
+
+@runtime_checkable
+class StageScopedProvider(Protocol):
+    """Optional application boundary for transports with per-stage conversation state."""
+
+    def for_stage(self, kind: str) -> TextProvider: ...
 
 
 class HTTPProviderError(AdapterError):

@@ -31,6 +31,7 @@ from .direct import (
     ChatCompletionsProvider,
     HTTPProviderError,
     ModelEvaluator,
+    StageScopedProvider,
     TextProvider,
     _provider_envelope,
     bytes_hash,
@@ -59,6 +60,7 @@ from .scoring import (
 )
 from .stage_definitions import (
     CONTENT_GRADING_VERSIONS,
+    CRITERION_GRADING_PROMPT,
     RECOVERABLE_GRADING_PROMPT,
     SESSION_GRADING_PROMPT,
     SUBMIT_EVALUATION,
@@ -268,8 +270,10 @@ def _prepare_group(
     fields = "task rubric materials solutions"
     if strategy is not None:
         fields += " tools stages tool_budget"
-        if isinstance(value, dict) and "recover_execution_errors" in value:
-            fields += " recover_execution_errors"
+        if isinstance(value, dict):
+            for name in ("recover_execution_errors", "analysis_contract"):
+                if name in value:
+                    fields += " " + name
     elif tool_profile is not None:
         fields += " tools"
     raw = _obj(value, "/groups", fields)
@@ -407,8 +411,10 @@ def _selections(group: JSONValue, *, staged: bool) -> tuple[ToolSelection, ...]:
     fields = "task rubric materials solutions tools"
     if staged:
         fields += " stages tool_budget"
-        if isinstance(group, dict) and "recover_execution_errors" in group:
-            fields += " recover_execution_errors"
+        if isinstance(group, dict):
+            for name in ("recover_execution_errors", "analysis_contract"):
+                if name in group:
+                    fields += " " + name
     raw = _obj(group, "/groups", fields)
     selected = []
     names: set[str] = set()
@@ -595,8 +601,12 @@ def _load_manifest(
         )
         group_prompt = prompt
         if mode == "staged":
-            if session:
-                assert isinstance(item, dict)
+            assert isinstance(item, dict)
+            if "analysis_contract" in item:
+                if item["analysis_contract"] != "criterion-analysis-1":
+                    raise InvalidContract("/groups/analysis_contract")
+                group_prompt = CRITERION_GRADING_PROMPT
+            elif session:
                 configured_stages = item["stages"]
                 grading_uses_tools = (
                     isinstance(configured_stages, list)
@@ -954,7 +964,10 @@ def _score_with_tools(
         def record_stage(kind: str) -> TextProvider:
             directory = attempt / kind
             directory.mkdir()
-            return _RecordingProvider(provider, directory, guarded_keys=keys, staged=True)
+            scoped = (
+                provider.for_stage(kind) if isinstance(provider, StageScopedProvider) else provider
+            )
+            return _RecordingProvider(scoped, directory, guarded_keys=keys, staged=True)
 
         events: dict[str, int] = {}
 
@@ -1017,11 +1030,15 @@ def run_file_batch(
             grading_version not in CONTENT_GRADING_VERSIONS
             or not 1 <= _execution_timeouts_ms[1] <= _execution_timeouts_ms[0] <= 3_300_000
             or any(
-                group.strategy is None or len(group.strategy.stages) != 1
+                group.strategy is None
+                or (
+                    len(group.strategy.stages) != 1
+                    and group.strategy.stages[-1].prompt_version != CRITERION_GRADING_PROMPT
+                )
                 for group in prepared.groups
             )
         ):
-            raise BatchInputError("Execution deadlines require single-stage strict grading")
+            raise BatchInputError("Execution deadlines require strict content grading")
         if _expected is not None and prepared != _expected:
             raise BatchInputError("Prepared inputs differ from the approved run plan")
         # Reject aliases and traversal before creating the output root.
