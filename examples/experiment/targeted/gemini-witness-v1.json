@@ -1,0 +1,41 @@
+{
+  "wire_protocol": "generateContent",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  "effort": "medium",
+  "grading_version": "file-grading-5",
+  "rpm": 15,
+  "input_tpm": 250000,
+  "rpd": 500,
+  "max_rounds": 12,
+  "max_sends": 12,
+  "output_per_round": 8192,
+  "http_timeout_ms": 120000,
+  "dialogue_timeout_ms": 480000,
+  "direct_pilot": {
+    "works": [
+      "work-10",
+      "work-03",
+      "work-01",
+      "work-06"
+    ],
+    "baseline": "issue-55-gemini-native-v1",
+    "arms": {
+      "D0": {
+        "effort": "medium"
+      },
+      "D1": {
+        "effort": "medium",
+        "materials": {
+          "work-10": "evidence/issue-58-direct-witnesses/materials/work-10.txt",
+          "work-03": "evidence/issue-58-direct-witnesses/materials/work-03.txt",
+          "work-01": "evidence/issue-58-direct-witnesses/materials/work-01.txt",
+          "work-06": "evidence/issue-58-direct-witnesses/materials/work-06.txt"
+        }
+      },
+      "D2": {
+        "effort": "high"
+      }
+    }
+  }
+}

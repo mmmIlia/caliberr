@@ -4,6 +4,7 @@ import argparse
 import fcntl
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 import time
@@ -242,6 +243,26 @@ def selected_manifest(settings: dict[str, Any] | None) -> Iterator[Path]:
     if rounds > 1 or phase_three:
         source["timeout_ms"] = 120000
     source["limits"] = {"max_calls": rounds * len(tasks), "max_output_tokens": cap * len(tasks)}
+    if material := settings.get("reference_material"):
+        (group,) = source["groups"]
+        expect(
+            bool(work_id) and not group["materials"], "Expected one stress work without materials"
+        )
+        name = f"witnesses/{work_id}.txt"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            for relative in (group["task"], group["rubric"], *group["solutions"]):
+                target = root / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(path.parent / relative, target)
+            target = root / name
+            target.parent.mkdir()
+            shutil.copyfile(ROOT / material, target)
+            group["materials"] = [name]
+            manifest_path = root / "manifest.json"
+            manifest_path.write_bytes(canonical_json(source).encode())
+            yield manifest_path
+        return
     with tempfile.NamedTemporaryFile(dir=path.parent, suffix=".json") as manifest:
         manifest.write(canonical_json(source).encode())
         manifest.flush()
@@ -253,6 +274,7 @@ def preflight(
     settings: dict[str, Any] | None = None,
     *,
     check_minute: bool = True,
+    wire_capture: dict[str, bytes] | None = None,
 ) -> tuple[PreparedBatch, dict[str, Any]]:
     paired = bool(settings and settings.get("phase_two"))
     repair = bool(settings and settings.get("repair"))
@@ -298,7 +320,10 @@ def preflight(
         task = group.snapshot.bundle.id
         expect(task not in cases, "Expected distinct tasks")
         expect(
-            len(group.works) == 1 and not group.snapshot.materials, "Unexpected input population"
+            len(group.works) == 1
+            and len(group.snapshot.materials)
+            == int(bool(settings and settings.get("reference_material"))),
+            "Unexpected input population",
         )
         assert group.strategy is not None
         stages = group.strategy.stages
@@ -370,6 +395,8 @@ def preflight(
                 phase_three=phase_three,
             )
         )
+        if wire_capture is not None:
+            wire_capture[task] = wire
         estimate = (len(wire) + 2) // 3 + 256
         if settings and model == MODEL and settings["effort"] == "low" and not paired:
             # Anchor to the measured 1828 input tokens for the frozen rational request.
@@ -489,6 +516,8 @@ def prepare(
     daily: dict[str, int],
     settings: dict[str, Any] | None = None,
     prior: list[dict[str, Any]] | None = None,
+    *,
+    wire_capture: dict[str, bytes] | None = None,
 ) -> dict[str, Any]:
     expect(re.fullmatch(r"[a-f0-9]{40}", commit) is not None, "Expected an exact Git commit")
     phase_three = bool(settings and settings.get("phase_three"))
@@ -514,7 +543,7 @@ def prepare(
             - sum(a["charged"] for a in attempts),
         }
     with selected_manifest(settings) as manifest:
-        batch, cases = preflight(manifest, settings)
+        batch, cases = preflight(manifest, settings, wire_capture=wire_capture)
     gemini = bool(settings and settings.get("gemini"))
     admitted_calls = 1 if phase_four else batch.max_calls
     if not gemini:
@@ -2080,10 +2109,31 @@ def _native_session_checkpoint(
     return frozen, journal, budget
 
 
+def _comparable_witness_wire(wire: bytes) -> dict[str, Any]:
+    raw = load_json(wire.decode())
+    assert isinstance(raw, dict)
+    body: dict[str, Any] = raw
+    (user,) = body["contents"]
+    original, reference = user["parts"]
+    request = load_json(original["text"])
+    context = load_json(reference["text"])
+    assert isinstance(request, dict) and isinstance(context, dict)
+    evaluation = request["plan"]
+    assert isinstance(evaluation, dict)
+    expect(
+        context["kind"] == "reference_materials" and context["context_hash"] == evaluation["id"],
+        "Reference material must use the original file contract",
+    )
+    del evaluation["id"], evaluation["hash"], context["context_hash"], context["materials"]
+    original["text"] = canonical_json(request)
+    reference["text"] = canonical_json(context)
+    return body
+
+
 def run_native_gemini(
     output: Path,
     commit: str,
-    image: str,
+    image: str | None,
     profile: dict[str, Any],
     remaining_daily: int,
     *,
@@ -2091,9 +2141,12 @@ def run_native_gemini(
     resume_from: Path | None = None,
 ) -> None:
     criterion_pilot = profile.get("criterion_pilot")
+    direct_pilot = profile.get("direct_pilot")
     expect(
-        not criterion_pilot or (baseline is None and resume_from is None),
-        "The criterion pilot uses a fresh plan and ledger",
+        not (criterion_pilot and direct_pilot)
+        and (not (criterion_pilot or direct_pilot) or (baseline is None and resume_from is None))
+        and (image is None) == bool(direct_pilot),
+        "Choose a fresh native pilot and a Docker image only for the tool routes",
     )
     endpoint = urlsplit(profile["endpoint"])
     expect(
@@ -2158,8 +2211,10 @@ def run_native_gemini(
         assert original is not None
         checkpoint = _native_session_checkpoint(resume_from, original, profile)
 
-    def route_plan(work: str, arm: str, runtime: str | None) -> dict[str, Any]:
-        paired = arm != "A"
+    def route_plan(
+        work: str, arm: str, runtime: str | None, wire_capture: dict[str, bytes] | None = None
+    ) -> dict[str, Any]:
+        paired = arm != "A" and not direct_pilot
         settings = {
             "phase_four": True,
             "phase_three": True,
@@ -2178,11 +2233,65 @@ def run_native_gemini(
             settings["phase_two"] = False
             settings["cap"] = 3 * profile["output_per_round"]
             settings["criterion_stages"] = criterion_pilot[arm]
-        return prepare(output / f"{work}-{arm}.plan.json", commit, {}, settings)
+        if direct_pilot:
+            variant = direct_pilot["arms"][arm]
+            settings["effort"] = variant["effort"]
+            settings["gemini"] = {**profile, "effort": variant["effort"]}
+            if material := variant.get("materials", {}).get(work):
+                settings["reference_material"] = material
+        return prepare(
+            output / f"{work}-{arm}.plan.json", commit, {}, settings, wire_capture=wire_capture
+        )
 
     first_records: dict[str, Any] = {}
     supplement: list[tuple[str, str]] = []
-    if criterion_pilot:
+    if direct_pilot:
+        order = tuple(direct_pilot["works"])
+        variants = direct_pilot["arms"]
+        names = tuple(variants)
+        expect(
+            len(order) == len(set(order)) == 4
+            and all(work in task_for for work in order)
+            and names in {("D0", "D1"), ("D0", "D1", "D2")}
+            and len(order) * len(names) == profile["max_rounds"] == profile["max_sends"] <= 12
+            and remaining_daily >= profile["max_sends"]
+            and profile["output_per_round"] == 8192
+            and profile["http_timeout_ms"] == 120000
+            and variants["D0"] == {"effort": "medium"}
+            and variants["D1"]["effort"] == "medium"
+            and set(variants["D1"]["materials"]) == set(order)
+            and ("D2" not in variants or variants["D2"] == {"effort": "high"}),
+            "Invalid one-shot witness pilot configuration",
+        )
+        historical = ROOT / "evidence" / direct_pilot["baseline"]
+        for index, work in enumerate(order):
+            first = (
+                historical / f"{work}-A/group-01/work-01/grading/exchange-01.wire.json"
+            ).read_bytes()
+            expect(first, f"Missing historical direct wire: {work}")
+            rotation = index % len(names)
+            for arm in (*names[rotation:], *names[:rotation]):
+                capture: dict[str, bytes] = {}
+                plan = route_plan(work, arm, None, capture)
+                (wire,) = capture.values()
+                if arm == "D0":
+                    parity = wire == first
+                elif arm == "D1":
+                    parity = _comparable_witness_wire(wire) == _comparable_witness_wire(first)
+                else:
+                    expected = _read(
+                        historical / f"{work}-A/group-01/work-01/grading/exchange-01.wire.json"
+                    )
+                    expected["generationConfig"]["thinkingConfig"] = {"thinkingLevel": "HIGH"}
+                    parity = load_json(wire.decode()) == expected
+                expect(
+                    parity
+                    and plan["max_calls"] == 1
+                    and plan["max_requested_output_tokens"] == 8192,
+                    f"{work}-{arm}: direct wire or one-shot budget differs",
+                )
+                plans[f"{work}-{arm}"] = plan
+    elif criterion_pilot:
         order = tuple(criterion_pilot["works"])
         expect(
             len(order) == len(set(order)) == 6
@@ -2297,7 +2406,7 @@ def run_native_gemini(
         "pilot_order": list(pilot),
         "corpus_order": list(STRESS_ORDER),
         "plans": {name: plan["id"] for name, plan in plans.items()},
-        **({"route_order": list(plans)} if criterion_pilot else {}),
+        **({"route_order": list(plans)} if criterion_pilot or direct_pilot else {}),
         **(
             {
                 "baseline_plan": original["id"],
@@ -2334,9 +2443,14 @@ def run_native_gemini(
     gate: list[dict[str, str]] = []
     supplement_records: dict[str, Any] = {}
     checked: set[str] = set()
+    unsupported_high = False
     started = time.monotonic()
 
     def run_route(name: str) -> None:
+        nonlocal unsupported_high
+        if unsupported_high and name.endswith("-D2"):
+            statuses[name] = "skipped_unsupported_high"
+            return
         if quota.reason or name in rows:
             return
         plan = plans[name]
@@ -2347,6 +2461,16 @@ def run_native_gemini(
         rows[name] = row
         sent = summary["quota"]["attempts"]
         statuses[name] = row["status"] if sent else "not_sent"
+        if direct_pilot and name.endswith("-D2") and sent and sent[-1]["status"] == "http_400":
+            response = output / name / row["report"]
+            raw = response.parent / "grading/exchange-01.native-response.bin"
+            if raw.is_file():
+                error = raw.read_text(encoding="utf-8", errors="replace").lower()
+                if "thinking" in error and any(
+                    word in error for word in ("not supported", "unsupported", "not available")
+                ):
+                    unsupported_high = True
+                    quota.reason = None
         for entry in sent:
             unavailable = entry["status"] in {
                 "http_503",
@@ -2402,7 +2526,7 @@ def run_native_gemini(
         return False
 
     try:
-        if checkpoint is not None or criterion_pilot:
+        if checkpoint is not None or criterion_pilot or direct_pilot:
             for name in plans:
                 run_route(name)
                 if quota.reason:
@@ -3059,7 +3183,7 @@ def main() -> None:
     phase_four.add_argument("--prior-a", type=Path)
     gemini = actions.add_parser("gemini")
     gemini.add_argument("--commit", required=True)
-    gemini.add_argument("--sandbox-image", required=True)
+    gemini.add_argument("--sandbox-image")
     gemini.add_argument("--remaining-requests", type=int, required=True)
     gemini.add_argument("--profile", type=Path, required=True)
     gemini.add_argument("--output", type=Path, required=True)
@@ -3139,6 +3263,7 @@ def main() -> None:
             )
             return
         expect(args.resume_from is None, "--resume-from requires a native Gemini profile")
+        expect(bool(args.sandbox_image), "Provide --sandbox-image for Gemini tool routes")
         run_gemini(
             args.output,
             args.commit,
