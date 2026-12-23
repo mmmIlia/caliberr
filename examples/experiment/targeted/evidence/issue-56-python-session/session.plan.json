@@ -1,0 +1,37 @@
+{
+  "parent_plan_id": "sha256:b4e453fc522d7908e07f11b58a842239da777e68b153be964267c43342ea8f8b",
+  "phase": "session",
+  "profile": {
+    "wire_protocol": "generateContent",
+    "model": "gemini-3.5-flash-lite",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+    "effort": "medium",
+    "grading_version": "file-grading-5",
+    "rpm": 15,
+    "input_tpm": 250000,
+    "rpd": 500,
+    "max_rounds": 48,
+    "max_sends": 60,
+    "output_per_round": 8192,
+    "http_timeout_ms": 120000,
+    "dialogue_timeout_ms": 480000
+  },
+  "routes": {
+    "work-10-B-session": "sha256:056bc143e2b0b6a10a49d47fa089a4dc5e6142e315a76f19a2638ffdd30ec040",
+    "work-04-B-session": "sha256:245ac7c0ace39f22b744f5fe6bb79c6662269774ec391794eda99afc04145cfa",
+    "work-03-B-session": "sha256:8046e12ddc544851da953f93512da97ddd5a6a6f231e44f452c170412c0ab919",
+    "work-07-B-session": "sha256:190e24bd58dd75dcb333d1b15b702fd9687937f565bc8a102793879c01b9626c",
+    "work-05-B-session": "sha256:7f8335a6d7f2ed6eff3535a8f57a2d8f75c54deb8412f8cc5e80155f7e5a8e98",
+    "work-01-B-session": "sha256:2281464c27937624b080d3b0406ecf95ed1af7df74c6e24e1ed54f8b7edd3a7e",
+    "work-11-B-session": "sha256:1853752505c5157097b16e7734d05a05e6ce4f2db3bb8f68ff7242c4f0868584",
+    "work-09-B-session": "sha256:b52e8ffe71e80b2e9ed0e5599ba37de6fab5072f65f56e101bd032d06fca5d52",
+    "work-06-B-session": "sha256:c5a5982611481035cd64d189013d41901d8dde27c13c7c64e5f011df9694b86c",
+    "work-12-B-session": "sha256:749f90aedf3974770b22e7056e36f7bba4e76b46131ae0d0fa304b805df9fea9",
+    "work-02-B-session": "sha256:94007a79780d9b647caac235e17e5ea67e1081dca85ef815895693a62e9633b7",
+    "work-08-B-session": "sha256:76f885325bc61f5f8fef07c8154c6cc0d951e566e322b7a75f99374db672ff6c"
+  },
+  "max_sends": 36,
+  "output_subdirectory": "session",
+  "baseline_plan_id": "sha256:9dc75ade58c73ff54787e13bfa998c66a1da04f7087ea5a848944f592661cd50",
+  "id": "sha256:e4c5e70a50973d4cf8dcfd56c9774145d8ef54211651f235b141328327d17e15"
+}

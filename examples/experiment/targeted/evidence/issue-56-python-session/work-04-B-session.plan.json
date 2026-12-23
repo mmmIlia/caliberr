@@ -1,0 +1,75 @@
+{
+  "commit": "8dc1dda8d1023cce2a16cb8f8cba048e65857fbb",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:8cb333bbc975baea50115484ba956383df9fbed007b3ea2ead577707a236d1a2"
+  },
+  "manifest_hash": "sha256:620c2afcf435ec2fad1d728806c2ced22b61e4a553a07e517bb17a064c8044d4",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  "prompt_version": "file-grading-6",
+  "max_calls": 3,
+  "max_requested_output_tokens": 24576,
+  "limits_per_minute": {
+    "requests": 15,
+    "input_tokens": 250000
+  },
+  "cases": {
+    "taylor": {
+      "submission": "work-04",
+      "kind": "В обращении косинуса потерян один смешанный член при восьмой степени. Последующие вычисления согласованы с этим коэффициентом.",
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "request_hash": "sha256:c72cbc49fec912fa0420d4213bc4c7069533dde5d9eaf599d569943551c6a721",
+      "payload_hash": "sha256:afc6fe18f882208bdf95eda4fae8ccda216937d2bb3ab4dd3325e185f60ad2c6",
+      "payload_bytes": 12018,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:b8682de77b30131bfb16ffdadcdb6a41220446c4265d864e2a487f454eb3485c",
+      "estimated_input_tokens": 12344,
+      "tool_profile_hash": "sha256:8f2b627b67f73402ae34d69c636ff994e79d12eff4b57312bba30e0852bdd7c6",
+      "prompt_hash": "sha256:98fd3f91763576fc5b48ae56d67d860c78d3605ccbf80dce5dce292e808b6571",
+      "rubric_hash": "sha256:f25ac7db1f9199fcaa05efeb2694c2373c0759d2b815659efd5127ffa47a0691",
+      "submission_hash": "sha256:5cd6e5cb16919ba644869faf8021375642702dd5d38730c68f40d027202320f5",
+      "strategy": "B-prime"
+    }
+  },
+  "min_request_spacing_ms": 4050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": true,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "taylor"
+    ],
+    "cap": 24576,
+    "image": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+    "stress_work": "work-04",
+    "gemini": {
+      "wire_protocol": "generateContent",
+      "model": "gemini-3.5-flash-lite",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "effort": "medium",
+      "grading_version": "file-grading-5",
+      "rpm": 15,
+      "input_tpm": 250000,
+      "rpd": 500,
+      "max_rounds": 48,
+      "max_sends": 60,
+      "output_per_round": 8192,
+      "http_timeout_ms": 120000,
+      "dialogue_timeout_ms": 480000
+    },
+    "python_scope": "evaluation"
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:245ac7c0ace39f22b744f5fe6bb79c6662269774ec391794eda99afc04145cfa"
+}

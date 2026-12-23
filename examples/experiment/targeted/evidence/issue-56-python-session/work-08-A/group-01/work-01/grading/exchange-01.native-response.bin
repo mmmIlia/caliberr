@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"decisions\": [\n    {\n      \"criterion_id\": \"domain\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The domain (-\\\\infty, 0) \\\\cup (0, \\\\infty) is correctly identified, and all four boundary limits at 0 and \\\\pm\\\\infty are properly found and justified.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"stationary\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The derivative is correctly found, the factorization or expansion is justified, and the full set of stationary points is found without errors.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"local\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The intervals of monotonicity and the signs of the derivative are correctly determined on both components, and all stationary points are classified by their signs.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"global\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Global extrema on the components and the whole domain are correctly determined, including the rigorous comparison of the two negative local maxima without approximations.\",\n      \"unresolved_reason\": null\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3tMEVc+MNtstY3MYaEKS4s4l0/HPDHrTAHOIwTOBknMFmQZg/Cs32v418TYYI+6GOxbBohufqMllW3Az6LQzwGZ18aIlvlQMOfnetzAyIgOiG1tCV8Lz9fxh3Fi6QugDTPOCp7xquHyoqM4WTJA1kLSnh9FMMIhQSWwSCWKivl3XzyJ4qKBQcl8ELmj9Xw1SLirWotcVdXZ3QF3m6A="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 2161,
+    "candidatesTokenCount": 299,
+    "totalTokenCount": 2460,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2161
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "wg8ra-yZFajKkdUPmJrHwAY"
+}

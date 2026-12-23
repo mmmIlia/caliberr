@@ -1,0 +1,75 @@
+{
+  "commit": "8dc1dda8d1023cce2a16cb8f8cba048e65857fbb",
+  "package": {
+    "version": "0.5.0",
+    "source_hash": "sha256:8cb333bbc975baea50115484ba956383df9fbed007b3ea2ead577707a236d1a2"
+  },
+  "manifest_hash": "sha256:ba586aff0cc9dc1dee4252160745fd5b1378f252370ebb6e0841a4bb0f1cdfcb",
+  "gold_hash": "sha256:550115cea1d12247cbd1b0a8e7da1bf31cd15ae6d6bff30cfb007cdc67bdf6cd",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  "prompt_version": "file-grading-6",
+  "max_calls": 3,
+  "max_requested_output_tokens": 24576,
+  "limits_per_minute": {
+    "requests": 15,
+    "input_tokens": 250000
+  },
+  "cases": {
+    "taylor": {
+      "submission": "work-06",
+      "kind": "Правильная композиция через производную логарифма, коэффициентное деление и точное чётное произведение.",
+      "criteria": [
+        "log-series",
+        "product",
+        "limit",
+        "remainder"
+      ],
+      "request_hash": "sha256:6e5c47c6c99c561263bc868c8f0d20f4c38a71fdacd5cb79793f0248cafcc989",
+      "payload_hash": "sha256:4009d21e4fbc0f185d4c2fe533b9956ff6627627a7690b1d10e0b393d8016caf",
+      "payload_bytes": 12202,
+      "max_completion_tokens": 8192,
+      "wire_hash": "sha256:fa34cbb13a4e76c8915b2f3569c9a94ee217e5e1b0b25d600fc6024aed532604",
+      "estimated_input_tokens": 12528,
+      "tool_profile_hash": "sha256:8f2b627b67f73402ae34d69c636ff994e79d12eff4b57312bba30e0852bdd7c6",
+      "prompt_hash": "sha256:98fd3f91763576fc5b48ae56d67d860c78d3605ccbf80dce5dce292e808b6571",
+      "rubric_hash": "sha256:f25ac7db1f9199fcaa05efeb2694c2373c0759d2b815659efd5127ffa47a0691",
+      "submission_hash": "sha256:7f3770a6c6356a0245222dfe955e0787786268fb6ca17d7888ead396f306d950",
+      "strategy": "B-prime"
+    }
+  },
+  "min_request_spacing_ms": 4050,
+  "settings": {
+    "phase_four": true,
+    "phase_three": true,
+    "phase_two": true,
+    "model": "gemini-3.5-flash-lite",
+    "effort": "medium",
+    "tasks": [
+      "taylor"
+    ],
+    "cap": 24576,
+    "image": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+    "stress_work": "work-06",
+    "gemini": {
+      "wire_protocol": "generateContent",
+      "model": "gemini-3.5-flash-lite",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "effort": "medium",
+      "grading_version": "file-grading-5",
+      "rpm": 15,
+      "input_tpm": 250000,
+      "rpd": 500,
+      "max_rounds": 48,
+      "max_sends": 60,
+      "output_per_round": 8192,
+      "http_timeout_ms": 120000,
+      "dialogue_timeout_ms": 480000
+    },
+    "python_scope": "evaluation"
+  },
+  "prior_calls": 0,
+  "prior_requested_output": 0,
+  "not_before_unix": 61,
+  "id": "sha256:c5a5982611481035cd64d189013d41901d8dde27c13c7c64e5f011df9694b86c"
+}

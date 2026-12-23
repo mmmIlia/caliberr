@@ -1,0 +1,120 @@
+{
+  "plan_id": "sha256:056bc143e2b0b6a10a49d47fa089a4dc5e6142e315a76f19a2638ffdd30ec040",
+  "rows": [
+    {
+      "task": "euler",
+      "kind": "Лишняя добавка в первообразной tg проходит проверку начальных данных, но портит уравнение; заявленная вторая производная скрывает дефект.",
+      "status": "complete",
+      "expected_total": "6",
+      "submission": "work-10",
+      "total": "8",
+      "expected_levels": [
+        "full",
+        "part",
+        "part",
+        "full"
+      ],
+      "levels": [
+        "full",
+        "full",
+        "full",
+        "full"
+      ],
+      "criteria": [
+        "reduction",
+        "formula",
+        "checks",
+        "scope"
+      ],
+      "rationales": [
+        "The student correctly applies the substitution t = log x and y = x^2 v(t), transforming the Cauchy problem into the correct second-order linear differential equation for v(t) with initial conditions v(0)=2 and v'(0)=-1.",
+        "The student correctly computes the explicit formula for the solution using integration by parts (or convolution/kernels), obtaining the exact solution v(t) and verifying the integration steps.",
+        "The student explicitly checks the residual of the differential equation via v'' = g(t) and verifies both initial conditions y(1)=2 and y'(1)=3.",
+        "The student correctly justifies uniqueness using linear ODE theory, determines the maximal interval (0, infinity), and evaluates the limit of the solution as x -> 0+."
+      ],
+      "failure": null,
+      "report": "group-01/work-01/report.json"
+    }
+  ],
+  "quota": {
+    "id": "sha256:056bc143e2b0b6a10a49d47fa089a4dc5e6142e315a76f19a2638ffdd30ec040",
+    "wall_ms": 10383,
+    "finished_unix": 1797984207,
+    "attempts": [
+      {
+        "route": "work-10-B-session",
+        "round": 1,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797984195972,
+        "wire_hash": "sha256:9c237b2a43a2523a49e5815d35c8a8a8792526ed848be941a968c5455214ee7c",
+        "input_accounted": 2574,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "http_status": 200,
+        "native_response_hash": "sha256:5dbef6a892ea9c70436764813674ad16a6786bd4707acdd07262c387c4c93cbf",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 2574,
+          "candidatesTokenCount": 607,
+          "totalTokenCount": 3181
+        },
+        "normalized_response_hash": "sha256:0379fffc6dfa1fc14afa7637b855b0bb337e5089a70eeda98046f79c6601943a",
+        "transport_ms": 3147
+      },
+      {
+        "route": "work-10-B-session",
+        "round": 2,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797984200027,
+        "wire_hash": "sha256:1f8f8076afca10a69ce8c2de218523ae4cc2e4747719a6d698003a8f1dd34d7b",
+        "input_accounted": 3347,
+        "requested": 8192,
+        "timeout_ms": 119635,
+        "http_status": 200,
+        "native_response_hash": "sha256:5f9679dceeeb266c3f5a4fd39adeae7c43da9bd02101d9fefb55e977888f3f8a",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 3347,
+          "candidatesTokenCount": 61,
+          "totalTokenCount": 3408
+        },
+        "normalized_response_hash": "sha256:6a616732c0b231ffc590e8e228ba08830f8812d6b43f0e38b3998d8bad5a02ab",
+        "transport_ms": 4787
+      },
+      {
+        "route": "work-10-B-session",
+        "round": 3,
+        "send": 1,
+        "transport": "curl_http1_1_generateContent",
+        "status": "ok",
+        "sent_unix_ms": 1797984204844,
+        "wire_hash": "sha256:f7c68fcf1881a40c96c97c69d8226fc41cf3f04b4e9ad1544ad0083c99cbf479",
+        "input_accounted": 3394,
+        "requested": 8192,
+        "timeout_ms": 120000,
+        "http_status": 200,
+        "native_response_hash": "sha256:536eb906bbe6a36a5ca6f3f74e1e22f347d80db0c26a7e4c1c3867c836f95078",
+        "finish_reason": "STOP",
+        "model_version": "gemini-3.5-flash-lite",
+        "usage": {
+          "promptTokenCount": 3394,
+          "candidatesTokenCount": 250,
+          "totalTokenCount": 3644
+        },
+        "normalized_response_hash": "sha256:ae7f01541c413f255ebf91b7fb1e6c03f9b3678545587da3daec97efe410b51e",
+        "transport_ms": 1381
+      }
+    ],
+    "wait_ms": 361,
+    "stop_reason": null,
+    "remaining_requests": 33,
+    "remaining_daily_requests": 33,
+    "logical_rounds": 12
+  }
+}

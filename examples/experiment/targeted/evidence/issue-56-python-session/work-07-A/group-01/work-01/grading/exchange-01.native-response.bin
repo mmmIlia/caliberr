@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"decisions\": [\n    {\n      \"criterion_id\": \"domain\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student correctly found the domain as x != 0 and evaluated all four boundary limits with appropriate justifications.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"stationary\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student found the correct derivative, successfully factored it into the complete set of five stationary points (-2, -1, -2/3, 1/2, 1), and fully justified the factorization.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"local\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student correctly analyzed the sign of the derivative across all intervals on both components and accurately classified all stationary points as local extrema.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"criterion_id\": \"global\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The student correctly determined the existence and values of global extrema on the components and the whole domain, including a rigorous comparison of the two competing negative local maxima without approximations.\",\n      \"unresolved_reason\": null\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3uXcQtq8L1MEKxYjspu/Ecrie5iqI5IdHV2KaYMkK03opZah4RIJOISYguTgwIVi4rStz/Q0EMTDNnZObiEw+EXmwU2kHfr0csQAB+7Fb7P6fPfW4W8n8qk7deMreejSVkoq713XdQ6PzmreAI7BiZOe+28y7vIET1jYszVk/ZXUZCvyT7u9MTcGqXxwwGVjOJrilf3D7U2zzh2CLY="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 2070,
+    "candidatesTokenCount": 303,
+    "totalTokenCount": 2373,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2070
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "Lg8ra_TZKrXMnsEPyvHUIA"
+}

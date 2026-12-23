@@ -1,0 +1,71 @@
+{
+  "id": "sha256:62fcd823f4af925bc2d32b66c7bfb6d4acfe0be90a6711d77064cd87b6bef039",
+  "wall_ms": 126947,
+  "finished_unix": 1797984192,
+  "attempts": [
+    {
+      "route": "work-06-B-prime",
+      "round": 1,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797984064879,
+      "wire_hash": "sha256:e30b65a5e836ab1d55c210e1cf56c89aff607bdae516fe8117e99db6870eb73a",
+      "input_accounted": 3080,
+      "requested": 8192,
+      "timeout_ms": 120000,
+      "http_status": 200,
+      "native_response_hash": "sha256:ab139a0d34cdf5c2f7650e408ca3cf1e31880db40ab7dcf98d5a78c19beb6c0c",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 3080,
+        "candidatesTokenCount": 751,
+        "totalTokenCount": 3831
+      },
+      "normalized_response_hash": "sha256:461a0fa216d696472eff39963125b10733737e87f83f99d322457128757a57a4",
+      "transport_ms": 4157
+    },
+    {
+      "route": "work-06-B-prime",
+      "round": 2,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797984069822,
+      "wire_hash": "sha256:abf29d31e47a70e21e3ad4da4f32132bd88de2554023d0aad0fd13e97e5db0a1",
+      "input_accounted": 4224,
+      "requested": 8192,
+      "timeout_ms": 120000,
+      "http_status": 200,
+      "native_response_hash": "sha256:b91e41f6a71bfe41e976c2d1cd218a77ac345cacaa940ab7ba48c5e6331d1975",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 4224,
+        "candidatesTokenCount": 257,
+        "totalTokenCount": 4481
+      },
+      "normalized_response_hash": "sha256:c2039edb2cd200bbced0e0e76b3280386eafda10a4ad7626afedf3b23307032b",
+      "transport_ms": 1553
+    },
+    {
+      "route": "work-06-B-prime",
+      "round": 3,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "timeout_unknown",
+      "sent_unix_ms": 1797984073874,
+      "wire_hash": "sha256:b2d7df6e79c118ffe15d96d92829a87bc633c15c286fe5df709063300646100f",
+      "input_accounted": 15879,
+      "requested": 8192,
+      "timeout_ms": 117900,
+      "transport_ms": 117940
+    }
+  ],
+  "wait_ms": 2099,
+  "stop_reason": null,
+  "remaining_requests": 37,
+  "remaining_daily_requests": 37,
+  "logical_rounds": 8
+}
