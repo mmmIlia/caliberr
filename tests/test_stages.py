@@ -13,6 +13,7 @@ from typing import Any
 from unittest.mock import patch
 
 from caliberr.codec import hash_json
+from caliberr.criterion_checks import CHECK_CONTRACT
 from caliberr.direct import (
     ChatCompletionsProvider,
     HTTPProviderError,
@@ -611,6 +612,78 @@ class StageTests(unittest.TestCase):
                     )
                     self.assertIn("prior_tool_actions", json.dumps(request["contents"]))
                     self.assertEqual(read(path)["result"]["analysis"]["scoring"]["total"], "3.75")
+
+    @unittest.skipUnless(IMAGE, "Explicit Docker image required")
+    def test_criterion_checks_batch_and_strict_private_final(self) -> None:
+        final = self.configure_native(tools=True)
+        self.group["tools"][0]["config"] = {"scope": "evaluation"}
+        self.group["check_contract"] = CHECK_CONTRACT
+        decisions = json.loads(final)["decisions"]
+        first, second = (row["criterion_id"] for row in decisions)
+        for row in decisions:
+            row["audit"] = [
+                {
+                    "claim": "Compare the exact expression",
+                    "student_work": "A calculation was written",
+                    "verdict": "supported",
+                    "reference": None,
+                    "basis": "The expressions agree",
+                    "applicable": True,
+                }
+            ]
+        decisions[0]["audit"][0]["reference"] = {"call": 1, "position": 1}
+        decisions[1]["audit"][0]["reference"] = {"call": 1, "position": 3}
+        arguments = {
+            "checks": [
+                {"criterion_id": first, "claim": "Define x as 42", "code": "x=42; print(x)"},
+                {"criterion_id": first, "claim": "A failing check", "code": "raise ValueError()"},
+                {"criterion_id": second, "claim": "Reuse x", "code": "print(x+1)"},
+            ]
+        }
+        for case in ("valid", "direct", "missing", "foreign", "failed", "reason", "unknown"):
+            with self.subTest(case=case):
+                args, result = deepcopy(arguments), deepcopy(decisions)
+                if case == "unknown":
+                    args["checks"][-1]["criterion_id"] = "foreign"
+                if case in ("missing", "foreign", "failed"):
+                    result[0]["audit"][0]["reference"]["position"] = {
+                        "missing": 4,
+                        "foreign": 3,
+                        "failed": 2,
+                    }[case]
+                if case == "reason":
+                    del result[0]["unresolved_reason"]
+                if case == "direct":
+                    for row in result:
+                        row["audit"][0]["reference"] = None
+                call = native_reply([{"functionCall": {"name": "python_execute", "args": args}}])
+                answer = native_reply([{"text": json.dumps({"decisions": result})}])
+                fixture = NativeFixture([answer] if case == "direct" else [call, answer])
+                name = f"checks-{case}"
+                index = self.run_batch(name, factory=lambda *_: fixture, image=IMAGE)
+                (path,) = self.attempts(name, index)
+                scored = read(path)["result"]["analysis"]["scoring"]
+                self.assertEqual(
+                    scored["total"] if scored else None,
+                    "3.75" if case in ("valid", "direct") else None,
+                )
+                if case == "direct":
+                    continue
+                event = read(path.parent / "grading/tool-01.json")["result"]
+                if case == "unknown":
+                    self.assertEqual(event["status"], "invalid_arguments")
+                    self.assertEqual(len(fixture.requests), 1)
+                    continue
+                checks = json.loads(event["stdout"])
+                self.assertEqual([x["status"] for x in checks], ["ok", "execution_error", "ok"])
+                self.assertEqual(checks[2]["stdout"], "43\n")
+                continuation = fixture.requests[-1]
+                self.assertEqual(
+                    continuation["contents"][-1]["parts"][0]["functionResponse"]["response"],
+                    event,
+                )
+                schema = continuation["generationConfig"]["responseJsonSchema"]
+                self.assertIn("audit", schema["properties"]["decisions"]["items"]["properties"])
 
     def test_native_scorer_accepts_only_complete_stop(self) -> None:
         final = self.configure_native()
