@@ -1,0 +1,147 @@
+{
+  "id": "sha256:85074b810707635059de2e34a466196804ca65a44bc2e3090ed6e0dade3e53fb",
+  "wall_ms": 164652,
+  "finished_unix": 1797999174,
+  "attempts": [
+    {
+      "route": "work-09-B-check",
+      "round": 1,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797999010530,
+      "wire_hash": "sha256:262210b298cf43e5cbe87fd9fab420a11aec98bf6bc9e9bb05c43333dd1733c9",
+      "input_accounted": 2575,
+      "requested": 8192,
+      "timeout_ms": 45000,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 200,
+        "dns_us": 4402,
+        "connect_us": 4954,
+        "tls_us": 137369,
+        "first_byte_us": 1504788,
+        "total_us": 1505390
+      },
+      "http_status": 200,
+      "native_response_hash": "sha256:10a40dc2b9fad87b52411791403bcb58e3534638d6733b206fbfe8b41bb8fbee",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 2575,
+        "candidatesTokenCount": 396,
+        "thoughtsTokenCount": 96,
+        "totalTokenCount": 3067
+      },
+      "normalized_response_hash": "sha256:3a9f3c0181ec978192796a8f5b768946d003efb9827dc61352969c6c77c22c41",
+      "transport_ms": 1532
+    },
+    {
+      "route": "work-09-B-check",
+      "round": 2,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "timeout_unknown",
+      "sent_unix_ms": 1797999014584,
+      "wire_hash": "sha256:6f82af8507f4898b7ca3a76105d00441464cdaf78241f9369782d7bef92b9cc5",
+      "input_accounted": 14647,
+      "requested": 8192,
+      "timeout_ms": 45000,
+      "curl": {
+        "exit_code": 28,
+        "http_status": null,
+        "dns_us": 2521,
+        "connect_us": 2858,
+        "tls_us": 201562,
+        "first_byte_us": 0,
+        "total_us": 45006068
+      },
+      "usage_unknown": true,
+      "transport_ms": 45025
+    },
+    {
+      "route": "work-09-B-check",
+      "round": 2,
+      "send": 2,
+      "transport": "curl_http1_1_generateContent",
+      "status": "ok",
+      "sent_unix_ms": 1797999069616,
+      "wire_hash": "sha256:6f82af8507f4898b7ca3a76105d00441464cdaf78241f9369782d7bef92b9cc5",
+      "input_accounted": 3352,
+      "requested": 8192,
+      "timeout_ms": 45000,
+      "curl": {
+        "exit_code": 0,
+        "http_status": 200,
+        "dns_us": 2879,
+        "connect_us": 3180,
+        "tls_us": 205612,
+        "first_byte_us": 2576516,
+        "total_us": 2577032
+      },
+      "http_status": 200,
+      "native_response_hash": "sha256:8a2dd389c65bb3dfad123fde76bd849b3cde2a7f6e29cd795a511227483b9234",
+      "finish_reason": "STOP",
+      "model_version": "gemini-3.5-flash-lite",
+      "usage": {
+        "promptTokenCount": 3352,
+        "candidatesTokenCount": 232,
+        "thoughtsTokenCount": 747,
+        "totalTokenCount": 4331
+      },
+      "normalized_response_hash": "sha256:8b14cdcd0ebdbc0e499f70107019364c2b70a7b7567c4f56b84bb69d7775f419",
+      "transport_ms": 2599
+    },
+    {
+      "route": "work-09-B-check",
+      "round": 3,
+      "send": 1,
+      "transport": "curl_http1_1_generateContent",
+      "status": "timeout_unknown",
+      "sent_unix_ms": 1797999073671,
+      "wire_hash": "sha256:8a739fd7a62e1ec5f0f86e15a05831adcbff53ddcea5a1e07918bbe8c3e68f85",
+      "input_accounted": 20122,
+      "requested": 8192,
+      "timeout_ms": 45000,
+      "curl": {
+        "exit_code": 28,
+        "http_status": null,
+        "dns_us": 5055,
+        "connect_us": 5737,
+        "tls_us": 149129,
+        "first_byte_us": 0,
+        "total_us": 45006135
+      },
+      "usage_unknown": true,
+      "transport_ms": 45031
+    },
+    {
+      "route": "work-09-B-check",
+      "round": 3,
+      "send": 2,
+      "transport": "curl_http1_1_generateContent",
+      "status": "timeout_unknown",
+      "sent_unix_ms": 1797999128709,
+      "wire_hash": "sha256:8a739fd7a62e1ec5f0f86e15a05831adcbff53ddcea5a1e07918bbe8c3e68f85",
+      "input_accounted": 20122,
+      "requested": 8192,
+      "timeout_ms": 45000,
+      "curl": {
+        "exit_code": 28,
+        "http_status": null,
+        "dns_us": 5538,
+        "connect_us": 6131,
+        "tls_us": 155702,
+        "first_byte_us": 0,
+        "total_us": 45007049
+      },
+      "usage_unknown": true,
+      "transport_ms": 45042
+    }
+  ],
+  "wait_ms": 24700,
+  "stop_reason": null,
+  "remaining_requests": 16,
+  "remaining_daily_requests": 16,
+  "logical_rounds": 6
+}

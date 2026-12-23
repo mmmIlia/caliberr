@@ -1,0 +1,66 @@
+{
+  "commit": "9f08568aad61964769561c1e17f9d75cde52b9dd",
+  "experiment": "12fc7c03e9d147e88dc55ce2143e6d1d",
+  "profile": {
+    "wire_protocol": "generateContent",
+    "model": "gemini-3.5-flash-lite",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+    "effort": "medium",
+    "server_json_schema": true,
+    "grading_version": "file-grading-9",
+    "rpm": 15,
+    "input_tpm": 250000,
+    "rpd": 500,
+    "max_rounds": 12,
+    "max_sends": 24,
+    "output_per_round": 8192,
+    "http_timeout_ms": 45000,
+    "dialogue_timeout_ms": 360000,
+    "pilot_timeout_seconds": 360,
+    "native_retry": {
+      "max_retries": 1,
+      "timeout_delay_seconds": 10,
+      "http_503_delay_seconds": 60
+    },
+    "check_pilot": {
+      "works": [
+        "work-03",
+        "work-09",
+        "work-07",
+        "work-11"
+      ]
+    }
+  },
+  "remaining_daily_at_start": 24,
+  "pilot_order": [
+    "work-10",
+    "work-07"
+  ],
+  "corpus_order": [
+    "work-04",
+    "work-10",
+    "work-03",
+    "work-07",
+    "work-05",
+    "work-01",
+    "work-11",
+    "work-09",
+    "work-06",
+    "work-12",
+    "work-02",
+    "work-08"
+  ],
+  "plans": {
+    "work-03-B-check": "sha256:09c037222f7992d93c126640a523ca5f658bb71317096190e692eb9c7e83c1cc",
+    "work-09-B-check": "sha256:85074b810707635059de2e34a466196804ca65a44bc2e3090ed6e0dade3e53fb",
+    "work-07-B-check": "sha256:34125c50b4b79d4e64909bfa8355674fdf92173a87991e1296302deef0d5e4cb",
+    "work-11-B-check": "sha256:1a5f4751327557b049d4fb12aa59f49d8a92eeefe4be79eb272f1fa45dbdd579"
+  },
+  "route_order": [
+    "work-03-B-check",
+    "work-09-B-check",
+    "work-07-B-check",
+    "work-11-B-check"
+  ],
+  "id": "sha256:93432ba38786a609c1ad17b4551f5729229f1657fff2eacc7f9f8a1088010b32"
+}

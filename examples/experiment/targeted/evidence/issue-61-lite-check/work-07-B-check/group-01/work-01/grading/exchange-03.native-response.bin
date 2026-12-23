@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\n  \"decisions\": [\n    {\n      \"audit\": [\n        {\n          \"applicable\": true,\n          \"basis\": \"The student correctly identifies the domain as x != 0.\",\n          \"claim\": \"The domain is x != 0\",\n          \"reference\": null,\n          \"student_work\": \"Область x\\\\ne0.\",\n          \"verdict\": \"supported\"\n        },\n        {\n          \"applicable\": true,\n          \"basis\": \"The student analyzes the behavior near zero, stating both sides go to -inf.\",\n          \"claim\": \"Limits at zero are -inf on both sides\",\n          \"reference\": null,\n          \"student_work\": \"У нуля вклад -24/x^2 сильнее логарифма: x^2\\\\log|x|\\\\to0, поэтому с обеих сторон f\\\\to-\\\\infty.\",\n          \"verdict\": \"supported\"\n        },\n        {\n          \"applicable\": true,\n          \"basis\": \"The student analyzes the behavior at infinity correctly (-inf on left, +inf on right).\",\n          \"claim\": \"Limits at infinity are -inf (left) and +inf (right)\",\n          \"reference\": null,\n          \"student_work\": \"На бесконечности f(x)/x^3\\\\to24, значит слева предел -\\\\infty, справа +\\\\infty.\",\n          \"verdict\": \"supported\"\n        }\n      ],\n      \"criterion_id\": \"domain\",\n      \"level_id\": \"full\",\n      \"rationale\": \"All requirements of the criterion (domain and all four limits with justifications) are met.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"audit\": [\n        {\n          \"applicable\": true,\n          \"basis\": \"Verified via symbolic computation that the derivative matches the student's claimed polynomial factor times 12/x^3.\",\n          \"claim\": \"Derivative and its factorization are correct\",\n          \"reference\": {\n            \"call\": 1,\n            \"position\": 1\n          },\n          \"student_work\": \"Дифференцирую и умножаю на x^3/12: \\\\frac{x^3 f'}{12}=6x^5+13x^4-6x^3-17x^2+4 =(x+2)(x+1)(3x+2)(2x-1)(x-1).\",\n          \"verdict\": \"supported\"\n        },\n        {\n          \"applicable\": true,\n          \"basis\": \"All five roots are correctly identified as stationary points.\",\n          \"claim\": \"Complete set of stationary points: -2, -1, -2/3, 1/2, 1\",\n          \"reference\": null,\n          \"student_work\": \"Отсюда максимумы при -2,-2/3,1/2, минимумы при -1,1.\",\n          \"verdict\": \"supported\"\n        }\n      ],\n      \"criterion_id\": \"stationary\",\n      \"level_id\": \"full\",\n      \"rationale\": \"The derivative, its factorization, and the full set of stationary points are correct.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"audit\": [\n        {\n          \"applicable\": true,\n          \"basis\": \"The student determines the sign changes of the derivative across all regions and correctly classifies the stationary points.\",\n          \"claim\": \"Sign analysis and classification of all stationary points\",\n          \"reference\": null,\n          \"student_work\": \"Справа от 1 знак положительный... знаки идут -,+, -,+. Отсюда максимумы при -2,-2/3,1/2, минимумы при -1,1.\",\n          \"verdict\": \"supported\"\n        }\n      ],\n      \"criterion_id\": \"local\",\n      \"level_id\": \"full\",\n      \"rationale\": \"Sign of derivative on components and classification of all stationary points are correctly justified.\",\n      \"unresolved_reason\": null\n    },\n    {\n      \"audit\": [\n        {\n          \"applicable\": true,\n          \"basis\": \"The student compares f(-2) and f(-2/3). Although their algebraic inequality claim f(-2) \u003c f(-2/3) is incorrect (since f(-2) = 258 - 204 log(2) approx 116.63 and f(-2/3) approx 104.27), they attempt the exact comparison between the two negative local maxima.\",\n          \"claim\": \"Compare competing values including negative local maxima\",\n          \"reference\": {\n            \"call\": 1,\n            \"position\": 2\n          },\n          \"student_work\": \"В частности f(-2)-f(-2/3)=1738/9-204\\\\log 3... Получаю f(-2)\u003cf(-2/3).\",\n          \"verdict\": \"contradicted\"\n        }\n      ],\n      \"criterion_id\": \"global\",\n      \"level_id\": \"part\",\n      \"rationale\": \"The student correctly determines that there are no global extrema on the right component and on the entire domain, and addresses the negative local maxima, but makes an error in comparing f(-2) and f(-2/3) (claiming f(-2) \u003c f(-2/3) when actually f(-2) \u003e f(-2/3)).\",\n      \"unresolved_reason\": null\n    }\n  ]\n}",
+            "thoughtSignature": "EqQBCqEBAVjVB3sn66AvAdau2OyspBLgUI2AV0JdF23sC6uRhhIyOiTEeexrENLDceirZbLEsCnYCBvGKp1sfNOgEOkq7spQMqT5I3VLeX+x/l2TRGiyIzQOxJhfI/PZDODsUE0F62hxGQV6Qu9abuAl6HaINqfFU/JORK2Ty9N1RI9zRi8fAZcmZMd7+4ll+0Edz/byXzCOTWh6thWo93n2f6sGIw8="
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3286,
+    "candidatesTokenCount": 1245,
+    "totalTokenCount": 4531,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3286
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-3.5-flash-lite",
+  "responseId": "h0ora5GbH-SDkdUP4-6RoQU"
+}
