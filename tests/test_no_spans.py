@@ -101,7 +101,7 @@ class NoSpansTests(unittest.TestCase):
                 )
 
     def test_installed_closeout_recordings_and_injected_bad_candidates(self) -> None:
-        root = ROOT / "tests/fixtures/replay/groq-closeout-2026-11-06"
+        root = ROOT / "examples/direct/experiments/groq-closeout-2026-11-06"
         self.assertEqual(
             (root / "API-correct/provider_request.json").read_bytes(),
             (root / "CLI-correct/provider_request.json").read_bytes(),

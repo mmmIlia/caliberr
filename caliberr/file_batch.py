@@ -852,6 +852,12 @@ def _run_prepared(
     if target != target.resolve(strict=False):
         raise BatchInputError("Output path must not use traversal or symlinks")
 
+    try:
+        with _directory_from_root(target.parent) as parent:
+            os.mkdir(target.name, mode=0o700, dir_fd=parent)
+    except OSError as exc:
+        raise BatchInputError(f"Cannot create output: {exc.strerror}") from exc
+
     providers: dict[tuple[str, str], TextProvider] = {}
     keys: set[str] = set()
     for group in prepared.groups:
@@ -884,11 +890,6 @@ def _run_prepared(
         ):
             raise BatchInputError("A provider credential appears in batch input")
 
-    try:
-        with _directory_from_root(target.parent) as parent:
-            os.mkdir(target.name, mode=0o700, dir_fd=parent)
-    except OSError as exc:
-        raise BatchInputError(f"Cannot create output: {exc.strerror}") from exc
     if prepared.catalog:
         _write_json(target / "tool-catalog.json", catalog_snapshot)
     index = BatchIndex(

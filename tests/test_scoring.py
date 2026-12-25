@@ -33,7 +33,7 @@ from caliberr.scoring import (
     freeze_demo_rubric,
 )
 
-RECORDS = ROOT / "tests/fixtures/replay/groq-closeout-2026-11-06"
+RECORDS = ROOT / "examples/direct/experiments/groq-closeout-2026-11-06"
 
 
 def request_for(case: str = "API-correct") -> EvaluationRequest:
@@ -101,7 +101,7 @@ class ScoringTests(unittest.TestCase):
         # On ambiguous text a computed zero is a known semantic model failure, not a safe verdict.
 
     def test_new_live_recording_replays_through_api_without_network(self) -> None:
-        folder = ROOT / "tests/fixtures/replay/scoring-recorded"
+        folder = ROOT / "examples/scoring/experiments/groq-2026-11-06/live"
         request = decode_request((folder / "request.json").read_text(encoding="utf-8"))
         assert isinstance(request, EvaluationRequest) and isinstance(request.plan, ModelPlan)
         result = evaluate_scored(
