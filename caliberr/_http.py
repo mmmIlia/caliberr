@@ -1,5 +1,7 @@
 """Fixed transport worker. Stdin carries credentials; stdout carries bounded response bytes.
 
+Stderr carries HTTP status metadata.
+
 Never invoked with code/URLs from a submission. Parent kills/reaps the whole exchange at
 the supplied deadline, including DNS/connect/slow headers. Not a plugin execution host.
 """
@@ -42,6 +44,7 @@ def main() -> int:
             request, timeout=job["timeout_ms"] / 1000
         ) as response:
             raw = response.read(MAX_JSON_BYTES + 1)
+            status = response.status
     except TimeoutError:
         return 3
     except HTTPError as exc:
@@ -66,6 +69,7 @@ def main() -> int:
     except (URLError, OSError, HTTPException):
         return 2
     sys.stdout.buffer.write(raw)
+    sys.stderr.write(str(status))
     return 0
 
 

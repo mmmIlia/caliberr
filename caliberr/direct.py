@@ -387,8 +387,7 @@ class ChatCompletionsProvider:
             status: int | None = None
             timed_out = False
             try:
-                raw = self._post(wire, timeout_ms=remaining)
-                status = 200
+                raw, status = self._post(wire, timeout_ms=remaining)
             except TimeoutError:
                 timed_out = True
                 raise
@@ -420,7 +419,7 @@ class ChatCompletionsProvider:
             time.sleep(delay)
         raise AssertionError("Bounded HTTP exchange exhausted")
 
-    def _post(self, payload: bytes, *, timeout_ms: int) -> bytes:
+    def _post(self, payload: bytes, *, timeout_ms: int) -> tuple[bytes, int]:
         try:
             url = urlsplit(self.endpoint)
             _ = url.port
@@ -476,4 +475,11 @@ class ChatCompletionsProvider:
             raise TimeoutError()
         if process.returncode != 0:
             raise RuntimeError("HTTP worker failed")
-        return process.stdout
+        status_bytes = process.stderr.strip()
+        if (
+            len(status_bytes) != 3
+            or not status_bytes.isdigit()
+            or not 200 <= int(status_bytes) < 300
+        ):
+            raise RuntimeError("HTTP worker returned an invalid success status")
+        return process.stdout, int(status_bytes)

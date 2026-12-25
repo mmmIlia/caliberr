@@ -24,3 +24,6 @@ P4-AC01–04, FR-03/04/05/08/15, AC-03/04/18/20/21.
 валидацию Core и Decimal scorer. Ответы v1/v2 файлового workflow, legacy replay
 и frozen corpus v2 сохраняются. Как запустить и сверить связь результата с
 финальным обменом описано в [демонстрации](../examples/stages/README.md).
+
+Историческое дополнение Issue #57 об опциональном анализе по критериям сохранено в
+[архивной версии ADR](https://github.com/mmmIlia/caliberr/blob/1349f89371c2cc899164ee476705960e823a1220/adr/0010-linear-file-stages.md).

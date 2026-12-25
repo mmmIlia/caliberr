@@ -186,6 +186,19 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual(wire[0], wire[1])
         self.assertEqual(json.loads(wire[0]), requests[0])
 
+    def test_native_success_records_actual_http_status(self) -> None:
+        self.only_slope()
+        response = native(part(final()))
+        with server([(201, response)]) as (endpoint, requests):
+            self.save(self.options(endpoint, "gemini"))
+            result = run_project(self.config, allow_network=True)
+        self.assertEqual(len(requests), 1)
+        self.assertEqual(result.works[0].status, "complete")
+        self.assertEqual(result.works[0].total, "3.75")
+        receipts = list(result.output.rglob("*-send-*.http.json"))
+        self.assertEqual(len(receipts), 1)
+        self.assertEqual(json.loads(receipts[0].read_bytes())["status"], 201)
+
     def test_native_cli_proxy_policy_uses_environment_and_no_proxy(self) -> None:
         self.only_slope()
         cli = Path(sys.executable).with_name("caliberr")
