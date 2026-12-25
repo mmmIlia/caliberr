@@ -1,4 +1,4 @@
-"""Test-only rubric mapping after the existing Core; no model, transport or approval I/O."""
+"""Exact provisional points for validated criterion levels."""
 
 import re
 from dataclasses import dataclass, field, replace
@@ -38,10 +38,9 @@ class DemoCriterion:
 
 @dataclass(frozen=True)
 class DemoRubric:
-    """Explicit trusted Python injection for synthetic tests, never teacher authority.
+    """Versioned provisional rubric points selected by the caller.
 
-    There is deliberately no public JSON authority loader. CLI selects one packaged fixture.
-    Executable caller code is trusted; this is not a sandbox or a signature scheme.
+    The legacy name and result vocabulary are retained for wire compatibility.
     """
 
     id: str
@@ -146,8 +145,10 @@ def _validate_rubric(rubric: DemoRubric, request: EvaluationRequest) -> None:
         ):
             raise InvalidContract("/demo_rubric", "invalid_bundle")
         maximum = decimal_points(mapped.max_points)
-        for level in mapped.levels:
-            if type(level) is not DemoLevel or decimal_points(level.points) > maximum:
+        for level, declared in zip(mapped.levels, original.levels, strict=True):
+            if decimal_points(level.points) > maximum or (
+                declared.points is not None and level.points != declared.points
+            ):
                 raise InvalidContract("/demo_rubric", "invalid_bundle")
 
 
