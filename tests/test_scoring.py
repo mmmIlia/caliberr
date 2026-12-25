@@ -235,6 +235,34 @@ class ScoringTests(unittest.TestCase):
             self.assertIsNone(result.scoring)
             self.assertFalse(port.calls)
 
+    def test_rejects_rehashed_map_that_disagrees_with_declared_level_points(self) -> None:
+        raw = json.loads(encode_json(request_for()))
+        raw["bundle"]["criteria"][0]["levels"][0]["points"] = "0"
+        request = rehash_request(raw)
+        assert isinstance(request.plan, ModelPlan)
+        original = limit_demo_rubric()
+        mapped = original.criteria[0]
+        contradictory = replace(
+            mapped, levels=(DemoLevel(mapped.levels[0].id, "0.5"), *mapped.levels[1:])
+        )
+        rubric = freeze_demo_rubric(
+            replace(
+                original,
+                bundle_ref=VersionedRef(
+                    request.bundle.id, request.bundle.version, request.bundle.hash
+                ),
+                criteria=(contradictory, *original.criteria[1:]),
+            )
+        )
+        port = FakeProvider(fake_reply(request, ("2", "2", "2")))
+        port.id = "groq-free"
+        result = evaluate_scored(
+            request, evaluator=ModelEvaluator(request.plan.model, port), demo_rubric=rubric
+        )
+        self.assertIsNone(result.scoring)
+        self.assertEqual(result.scoring_reason, "invalid_demo_rubric")
+        self.assertFalse(port.calls)
+
     def test_exact_decimal_full_core_flow_is_context_independent(self) -> None:
         from caliberr.codec import hash_json
 

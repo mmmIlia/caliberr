@@ -1,0 +1,5 @@
+{
+  "provider": {"kind": "controlled", "model": "controlled-1"},
+  "controlled": "alternate-responses.json",
+  "strategy": {"mode": "staged", "stages": [{"kind": "analysis", "tools": false}, {"kind": "grading", "tools": false}]}
+}

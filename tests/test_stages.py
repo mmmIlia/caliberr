@@ -13,9 +13,21 @@ from typing import Any
 from unittest.mock import patch
 
 from caliberr.codec import hash_json
-from caliberr.direct import ChatCompletionsProvider, HTTPProviderError, bytes_hash
+from caliberr.criterion_checks import CHECK_CONTRACT
+from caliberr.direct import (
+    ChatCompletionsProvider,
+    HTTPProviderError,
+    _provider_envelope,
+    bytes_hash,
+)
 from caliberr.file_batch import BatchIndex, BatchInputError, ProviderFactory, run_file_batch
+from caliberr.gemini_native import NativeDialogue, native_envelope
 from caliberr.python_tool import PythonTool
+from caliberr.stage_definitions import (
+    GRADING_PROMPT,
+    RECOVERABLE_GRADING_PROMPT,
+    STRICT_CONTENT_GRADING_PROMPT,
+)
 from caliberr.tool_contracts import ToolResult
 from caliberr.tools_cli import ScriptedDialogue
 
@@ -63,6 +75,35 @@ def names(payload: dict[str, Any]) -> list[str]:
     return [item["function"]["name"] for item in payload.get("tools", [])]
 
 
+class NativeFixture:
+    id = "gemini"
+
+    def __init__(self, replies: list[dict[str, Any]]) -> None:
+        self.translation = NativeDialogue("controlled-1", "medium")
+        self.replies = iter(replies)
+        self.requests: list[dict[str, Any]] = []
+        self.normalized: list[object] = []
+
+    def complete(self, payload: bytes, *, timeout_ms: int) -> bytes:
+        self.requests.append(json.loads(self.translation.request(payload)))
+        result = self.translation.response(*native_envelope(wire(next(self.replies))))
+        self.normalized.append(_provider_envelope(result))
+        return result
+
+
+def native_reply(parts: list[dict[str, Any]], finish: str = "STOP") -> dict[str, Any]:
+    return {
+        "candidates": [{"content": {"role": "model", "parts": parts}, "finishReason": finish}],
+        "usageMetadata": {
+            "promptTokenCount": 90,
+            "candidatesTokenCount": 40,
+            "thoughtsTokenCount": 60,
+            "cachedContentTokenCount": 20,
+            "totalTokenCount": 190,
+        },
+    }
+
+
 class StageTests(unittest.TestCase):
     def setUp(self) -> None:
         temp = tempfile.TemporaryDirectory()
@@ -96,6 +137,7 @@ class StageTests(unittest.TestCase):
         factory: ProviderFactory | None = None,
         image: str | None = None,
         catalog: Path | None = None,
+        grading_version: str = GRADING_PROMPT,
     ) -> BatchIndex:
         self.save()
         return run_file_batch(
@@ -104,6 +146,7 @@ class StageTests(unittest.TestCase):
             provider_factory=factory or self.provider,
             sandbox_image=image,
             tool_catalog=catalog,
+            grading_version=grading_version,
         )
 
     def cli(
@@ -290,6 +333,437 @@ class StageTests(unittest.TestCase):
                 else:
                     self.assertEqual(index.results[0].status, "technical_failure")
                     self.assertIsNone(result["analysis"]["scoring"])
+
+    def test_strict_content_grading_does_not_infer_omitted_fields(self) -> None:
+        self.options(("grading",))
+        self.group["solutions"] = ["slope/solutions/alternative.txt"]
+        terminal = json.loads(self.dialogues["slope", "alternative"][-1])
+        arguments = terminal["choices"][0]["message"]["tool_calls"][0]["function"]["arguments"]
+        decisions = json.loads(arguments)
+        for omit in (False, True):
+            with self.subTest(omit=omit):
+                if omit:
+                    del decisions["decisions"][0]["unresolved_reason"]
+                self.dialogues["slope", "alternative"] = (reply(decisions),)
+                name = f"strict-{omit}"
+                index = self.run_batch(name, grading_version=STRICT_CONTENT_GRADING_PROMPT)
+                (path,) = self.attempts(name, index)
+                payload = self.payload(path, "grading")
+                self.assertNotIn("tools", payload)
+                self.assertNotIn("tool_choice", payload)
+                self.assertNotIn("submit_evaluation", payload["messages"][0]["content"])
+                self.assertEqual(payload["response_format"], {"type": "json_object"})
+                result = read(path)["result"]["analysis"]
+                self.assertEqual(
+                    index.results[0].status, "technical_failure" if omit else "complete"
+                )
+                self.assertEqual(
+                    result["scoring"]["total"] if result["scoring"] else None,
+                    None if omit else "3.75",
+                )
+
+    def test_strict_content_grading_reserves_a_tool_free_final_request(self) -> None:
+        self.options(("grading",), {"grading"})
+        self.group["solutions"] = ["slope/solutions/alternative.txt"]
+        self.spec["model"]["provider"] = "gemini"
+        terminal = json.loads(self.dialogues["slope", "alternative"][-1])
+        arguments = terminal["choices"][0]["message"]["tool_calls"][0]["function"]["arguments"]
+        result = json.loads(reply(json.loads(arguments)))
+        math = json.loads(tool_call("python_execute", {"code": "print(12)"}))
+        call = math["choices"][0]["message"]["tool_calls"][0]
+        call["extra_content"] = {"google": {"thought_signature": "opaque"}}
+        math["model"] = "models/controlled-1"
+        with patch.object(
+            PythonTool, "execute", return_value=ToolResult("ok", "12\n", "", 0, FAKE_IMAGE, 1)
+        ) as compute:
+            index = self.run_batch(
+                "strict-python",
+                factory=lambda *_: ScriptedDialogue("gemini", (wire(math), wire(result))),
+                image=FAKE_IMAGE,
+                grading_version=STRICT_CONTENT_GRADING_PROMPT,
+            )
+        compute.assert_called_once()
+        (path,) = self.attempts("strict-python", index)
+        first = self.payload(path, "grading")
+        final = self.payload(path, "grading", 2)
+        self.assertEqual(names(first), ["python_execute"])
+        self.assertEqual(first["tool_choice"], "auto")
+        self.assertNotIn("tools", final)
+        self.assertNotIn("tool_choice", final)
+        self.assertEqual(final["messages"][3]["tool_calls"], [call])
+        self.assertEqual(final["messages"][4]["tool_call_id"], call["id"])
+        self.assertEqual(final["messages"][4]["name"], "python_execute")
+        self.assertEqual(index.results[0].status, "complete")
+
+    def test_content_grading_recovers_only_from_execution_error_in_v5(self) -> None:
+        self.options(("grading",), {"grading"})
+        self.group["solutions"] = ["slope/solutions/alternative.txt"]
+        self.group["tool_budget"].update(
+            max_rounds=3, max_tool_calls=2, max_output_tokens_total=3072
+        )
+        terminal = json.loads(self.dialogues["slope", "alternative"][-1])
+        args = terminal["choices"][0]["message"]["tool_calls"][0]["function"]["arguments"]
+        fail = tool_call("python_execute", {"code": "x"}, "first")
+        retry = tool_call("python_execute", {"code": "print(12)"}, "second")
+        final = reply(json.loads(args))
+        ordinary = ToolResult("execution_error", "", "NameError: x", 12, FAKE_IMAGE, 1)
+        success = ToolResult("ok", "12\n", "", 0, FAKE_IMAGE, 1)
+        fatal = ToolResult("timeout", "", "", None, FAKE_IMAGE, 1)
+        for name, version, responses, results, total in (
+            (
+                "retry",
+                RECOVERABLE_GRADING_PROMPT,
+                (fail, retry, final),
+                (ordinary, success),
+                "3.75",
+            ),
+            ("finish", RECOVERABLE_GRADING_PROMPT, (fail, final), (ordinary,), "3.75"),
+            ("fatal", RECOVERABLE_GRADING_PROMPT, (fail, final), (fatal,), None),
+            ("legacy", STRICT_CONTENT_GRADING_PROMPT, (fail, final), (ordinary,), None),
+        ):
+            with self.subTest(name=name):
+                self.dialogues["slope", "alternative"] = responses
+                with patch.object(PythonTool, "execute", side_effect=results) as compute:
+                    index = self.run_batch(name, image=FAKE_IMAGE, grading_version=version)
+                self.assertEqual(compute.call_count, len(results))
+                (path,) = self.attempts(name, index)
+                result = read(path)["result"]
+                score = result["analysis"]["scoring"]
+                self.assertEqual(score["total"] if score else None, total)
+                exchanges = result["stages"][0]["exchanges"]
+                if total is None:
+                    self.assertEqual(len(exchanges), 1)
+                    self.assertEqual(result["failure"], "grading:tool_failure_during_dialogue")
+                    continue
+                second = self.payload(path, "grading", 2)
+                tool_message = second["messages"][-1]
+                self.assertEqual(tool_message["tool_call_id"], "first")
+                body = json.loads(tool_message["content"])
+                self.assertEqual(body["status"], "execution_error")
+                self.assertEqual(body["stderr"], "NameError: x")
+                if name == "retry":
+                    third = self.payload(path, "grading", 3)
+                    self.assertNotIn("tools", third)
+                    self.assertEqual(third["messages"][-1]["tool_call_id"], "second")
+                    self.assertEqual(json.loads(third["messages"][-1]["content"])["stdout"], "12\n")
+
+    def configure_native(self, tools: bool = False) -> str:
+        self.options(("grading",), {"grading"} if tools else set())
+        self.group["solutions"] = ["slope/solutions/alternative.txt"]
+        self.spec["model"]["provider"] = "gemini"
+        terminal = json.loads(self.dialogues["slope", "alternative"][-1])
+        result: str = terminal["choices"][0]["message"]["tool_calls"][0]["function"]["arguments"]
+        return result
+
+    def native_batch(self, case: str, fixture: NativeFixture, *, tools: bool = False) -> Path:
+        index = self.run_batch(
+            case,
+            factory=lambda *_: fixture,
+            grading_version=RECOVERABLE_GRADING_PROMPT,
+            image=FAKE_IMAGE if tools else None,
+        )
+        (report,) = self.attempts(case, index)
+        return report
+
+    def test_native_parallel_history_and_real_tool_result_shape(self) -> None:
+        final = self.configure_native(tools=True)
+        self.group["tool_budget"]["max_tool_calls"] = 2
+        parts: list[dict[str, Any]] = [
+            {"text": "opaque thought", "thought": True, "thoughtSignature": "b3BhcXVl"},
+            {"text": "Checking", "thoughtSignature": "c2lnbmVk"},
+            {
+                "functionCall": {
+                    "name": "python_execute",
+                    "id": "provider.1",
+                    "args": {"code": "x"},
+                },
+                "thoughtSignature": "Zmlyc3Q=",
+            },
+            {"functionCall": {"name": "python_execute", "args": {"code": "print(2+2)"}}},
+        ]
+        fixture = NativeFixture([native_reply(parts), native_reply([{"text": final}])])
+        error = ToolResult("execution_error", "", "NameError: x", 12, FAKE_IMAGE, 2)
+        ok = ToolResult("ok", "4\n", "", 0, FAKE_IMAGE, 1)
+        with patch.object(PythonTool, "execute", side_effect=(error, ok)) as python:
+            path = self.native_batch("native-parallel", fixture, tools=True)
+        self.assertEqual(python.call_count, 2)
+        first, continuation = fixture.requests
+        original = self.payload(path, "grading")
+        self.assertEqual(
+            first["systemInstruction"]["parts"][0]["text"], original["messages"][0]["content"]
+        )
+        self.assertEqual(
+            [p["text"] for p in first["contents"][0]["parts"]],
+            [m["content"] for m in original["messages"][1:]],
+        )
+        self.assertEqual(names(original), ["python_execute"])
+        self.assertEqual(first["tools"][0]["functionDeclarations"][0]["name"], "python_execute")
+        self.assertEqual(first["toolConfig"]["functionCallingConfig"]["mode"], "AUTO")
+        self.assertNotIn("responseJsonSchema", first["generationConfig"])
+        self.assertEqual(first["generationConfig"]["thinkingConfig"], {"thinkingLevel": "MEDIUM"})
+        self.assertEqual(continuation["contents"][1], {"role": "model", "parts": parts})
+        self.assertNotIn("tools", continuation)
+        self.assertEqual(continuation["generationConfig"]["responseMimeType"], "application/json")
+        saved = [read(path.parent / f"grading/tool-{i:02}.json") for i in (1, 2)]
+        self.assertEqual(
+            continuation["contents"][2],
+            {
+                "role": "user",
+                "parts": [
+                    {
+                        "functionResponse": {
+                            "name": "python_execute",
+                            "id": "provider.1",
+                            "response": saved[0]["result"],
+                        }
+                    },
+                    {
+                        "functionResponse": {
+                            "name": "python_execute",
+                            "response": saved[1]["result"],
+                        }
+                    },
+                ],
+            },
+        )
+        self.assertNotEqual(saved[0]["call_id"], saved[1]["call_id"])
+        self.assertEqual(read(path)["result"]["analysis"]["scoring"]["total"], "3.75")
+
+    def test_native_criterion_analysis_uses_distinct_schema_and_real_tool_reference(self) -> None:
+        final = self.configure_native()
+        self.options(("analysis", "grading"), {"analysis"})
+        self.group["analysis_contract"] = "criterion-analysis-1"
+        ids = [row["criterion_id"] for row in json.loads(final)["decisions"]]
+        for case in ("valid", "unknown_tool", "unknown_criterion", "empty", "damaged", "fatal"):
+            with self.subTest(case=case):
+                observations = {
+                    "criteria": [
+                        {
+                            "criterion_id": criterion,
+                            "limitations": None,
+                            "checks": [
+                                {
+                                    "claim": "The calculation gives 4",
+                                    "explanation": "The returned sum is 4",
+                                    "verdict": "supported",
+                                    "tool_call": 2 if case == "unknown_tool" else 1,
+                                }
+                            ],
+                        }
+                        for criterion in ids
+                    ]
+                }
+                if case == "unknown_criterion":
+                    observations["criteria"][0]["criterion_id"] = "foreign"
+                content = {"empty": "", "damaged": "{"}.get(case, json.dumps(observations))
+                analysis = NativeFixture(
+                    [
+                        native_reply(
+                            [
+                                {
+                                    "functionCall": {
+                                        "name": "python_execute",
+                                        "args": {"code": "print(2+2)"},
+                                    }
+                                }
+                            ]
+                        ),
+                        native_reply([{"text": content}]),
+                    ]
+                )
+                grading = NativeFixture([native_reply([{"text": final}])])
+
+                class StagedNative:
+                    id = "gemini"
+                    complete = analysis.complete
+
+                    def for_stage(self, kind: str) -> NativeFixture:
+                        return {"analysis": analysis, "grading": grading}[kind]
+
+                tool_result = (
+                    ToolResult("timeout", "", "", None, FAKE_IMAGE, 1)
+                    if case == "fatal"
+                    else ToolResult("ok", "4\n", "", 0, FAKE_IMAGE, 1)
+                )
+                with patch.object(PythonTool, "execute", return_value=tool_result) as python:
+                    name = f"criterion-{case}"
+                    index = self.run_batch(
+                        name, factory=lambda *_: StagedNative(), image=FAKE_IMAGE
+                    )
+                python.assert_called_once()
+                (path,) = self.attempts(name, index)
+                self.assertEqual(len(grading.requests), int(case == "valid"))
+                if case != "valid":
+                    self.assertIsNone(read(path)["result"]["analysis"]["scoring"])
+                if case == "fatal":
+                    self.assertEqual(len(analysis.requests), 1)
+                    continue
+                first, continued = analysis.requests
+                self.assertIn("tools", first)
+                self.assertNotIn("responseJsonSchema", first["generationConfig"])
+                self.assertIn(
+                    "criteria", continued["generationConfig"]["responseJsonSchema"]["properties"]
+                )
+                if case == "valid":
+                    request = grading.requests[0]
+                    self.assertNotIn("tools", request)
+                    self.assertIn(
+                        "decisions", request["generationConfig"]["responseJsonSchema"]["properties"]
+                    )
+                    self.assertIn("prior_tool_actions", json.dumps(request["contents"]))
+                    self.assertEqual(read(path)["result"]["analysis"]["scoring"]["total"], "3.75")
+
+    @unittest.skipUnless(IMAGE, "Explicit Docker image required")
+    def test_criterion_checks_batch_and_strict_private_final(self) -> None:
+        final = self.configure_native(tools=True)
+        self.group["tools"][0]["config"] = {"scope": "evaluation"}
+        self.group["check_contract"] = CHECK_CONTRACT
+        decisions = json.loads(final)["decisions"]
+        first, second = (row["criterion_id"] for row in decisions)
+        for row in decisions:
+            row["audit"] = [
+                {
+                    "claim": "Compare the exact expression",
+                    "student_work": "A calculation was written",
+                    "verdict": "supported",
+                    "reference": None,
+                    "basis": "The expressions agree",
+                    "applicable": True,
+                }
+            ]
+        decisions[0]["audit"][0]["reference"] = {"call": 1, "position": 1}
+        decisions[1]["audit"][0]["reference"] = {"call": 1, "position": 3}
+        arguments = {
+            "checks": [
+                {"criterion_id": first, "claim": "Define x as 42", "code": "x=42; print(x)"},
+                {"criterion_id": first, "claim": "A failing check", "code": "raise ValueError()"},
+                {"criterion_id": second, "claim": "Reuse x", "code": "print(x+1)"},
+            ]
+        }
+        for case in ("valid", "direct", "missing", "foreign", "failed", "reason", "unknown"):
+            with self.subTest(case=case):
+                args, result = deepcopy(arguments), deepcopy(decisions)
+                if case == "unknown":
+                    args["checks"][-1]["criterion_id"] = "foreign"
+                if case in ("missing", "foreign", "failed"):
+                    result[0]["audit"][0]["reference"]["position"] = {
+                        "missing": 4,
+                        "foreign": 3,
+                        "failed": 2,
+                    }[case]
+                if case == "reason":
+                    del result[0]["unresolved_reason"]
+                if case == "direct":
+                    for row in result:
+                        row["audit"][0]["reference"] = None
+                call = native_reply([{"functionCall": {"name": "python_execute", "args": args}}])
+                answer = native_reply([{"text": json.dumps({"decisions": result})}])
+                fixture = NativeFixture([answer] if case == "direct" else [call, answer])
+                name = f"checks-{case}"
+                index = self.run_batch(name, factory=lambda *_: fixture, image=IMAGE)
+                (path,) = self.attempts(name, index)
+                scored = read(path)["result"]["analysis"]["scoring"]
+                self.assertEqual(
+                    scored["total"] if scored else None,
+                    "3.75" if case in ("valid", "direct") else None,
+                )
+                if case == "direct":
+                    continue
+                event = read(path.parent / "grading/tool-01.json")["result"]
+                if case == "unknown":
+                    self.assertEqual(event["status"], "invalid_arguments")
+                    self.assertEqual(len(fixture.requests), 1)
+                    continue
+                checks = json.loads(event["stdout"])
+                self.assertEqual([x["status"] for x in checks], ["ok", "execution_error", "ok"])
+                self.assertEqual(checks[2]["stdout"], "43\n")
+                continuation = fixture.requests[-1]
+                self.assertEqual(
+                    continuation["contents"][-1]["parts"][0]["functionResponse"]["response"],
+                    event,
+                )
+                schema = continuation["generationConfig"]["responseJsonSchema"]
+                self.assertIn("audit", schema["properties"]["decisions"]["items"]["properties"])
+
+    def test_native_scorer_accepts_only_complete_stop(self) -> None:
+        final = self.configure_native()
+        bad = json.loads(final)
+        del bad["decisions"][0]["unresolved_reason"]
+        for name, response, total in (
+            (
+                "valid",
+                native_reply([{"text": "ignored", "thought": True}, {"text": final}]),
+                "3.75",
+            ),
+            ("missing", native_reply([{"text": json.dumps(bad)}]), None),
+            ("truncated", native_reply([{"text": final}], "MAX_TOKENS"), None),
+            ("blocked", {"promptFeedback": {"blockReason": "SAFETY"}}, None),
+        ):
+            with self.subTest(name=name):
+                fixture = NativeFixture([response])
+                path = self.native_batch(name, fixture)
+                scored = read(path)["result"]["analysis"]["scoring"]
+                self.assertEqual(scored["total"] if scored else None, total)
+                if name == "valid":
+                    event = read(path.parent / "grading/exchange-01.meta.json")
+                    self.assertEqual(event["completion_tokens"], 100)
+
+    @unittest.skipUnless(IMAGE, "Explicit Docker image required")
+    def test_evaluation_scope_is_shared_only_within_one_work(self) -> None:
+        self.options(("grading",), {"grading"})
+        self.group["solutions"] = [
+            "slope/solutions/alternative.txt",
+            "slope/solutions/wrong-value.txt",
+        ]
+        self.group["tools"][0]["config"] = {"scope": "evaluation"}
+        self.group["recover_execution_errors"] = True
+        self.group["tool_budget"].update(
+            max_rounds=3, max_tool_calls=2, max_output_tokens_total=3072
+        )
+        terminal = json.loads(self.dialogues["slope", "alternative"][-1])
+        args = terminal["choices"][0]["message"]["tool_calls"][0]["function"]["arguments"]
+        final = reply(json.loads(args))
+        self.dialogues["slope", "alternative"] = (
+            tool_call("python_execute", {"code": "x = 42\nraise ValueError('example')"}, "first"),
+            tool_call("python_execute", {"code": "print(x)"}, "second"),
+            final,
+        )
+        self.dialogues["slope", "wrong-value"] = (
+            tool_call("python_execute", {"code": "print('x' in globals())"}),
+            final,
+        )
+        index = self.run_batch("session-scope", image=IMAGE)
+        first, second = self.attempts("session-scope", index)
+        self.assertEqual([row.status for row in index.results], ["complete", "complete"])
+        first_attempt = first.parent / "grading"
+        self.assertEqual(
+            read(first_attempt / "tool-01.json")["result"]["status"], "execution_error"
+        )
+        self.assertEqual(read(first_attempt / "tool-02.json")["result"]["stdout"], "42\n")
+        self.assertEqual(
+            read(second.parent / "grading/tool-01.json")["result"]["stdout"], "False\n"
+        )
+        profile = read(first.parents[1] / "tool-profile.json")
+        self.assertEqual(profile["tools"][0]["lifecycle_version"], "python-session-1")
+        self.assertEqual(read(first)["tool_profile_hash"], profile["hash"])
+        self.assertEqual(names(self.payload(first, "grading")), ["python_execute"])
+        self.assertIn(
+            "within this evaluation only", self.payload(first, "grading")["messages"][0]["content"]
+        )
+        self.assertEqual(read(first)["result"]["stages"][0]["prompt_version"], "file-grading-6")
+
+    def test_python_scope_config_is_validated_before_the_provider(self) -> None:
+        self.options(("grading",), {"grading"})
+        self.group["solutions"] = ["slope/solutions/alternative.txt"]
+        for config in ({"scope": "session"}, {"scope": "call", "rounds": 3}, ["call"]):
+            with self.subTest(config=config):
+                self.group["tools"][0]["config"] = config
+                with self.assertRaises(BatchInputError):
+                    self.run_batch(
+                        "invalid-scope",
+                        image=FAKE_IMAGE,
+                        factory=lambda *_: self.fail("provider factory called"),
+                    )
 
     def test_terminal_batch_is_exclusive_and_reserves_the_last_round(self) -> None:
         self.options(("grading",), {"grading"})

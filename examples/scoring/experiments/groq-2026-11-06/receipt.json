@@ -1,8 +1,0 @@
-{
-  "source": "live Groq, one call, no retry or paid fallback",
-  "free_confirmation": "owner statement, billing not independently verified",
-  "cli_exit": 0,
-  "elapsed_ms": 6242,
-  "wheel_sha256": "e4b9cac7caea22d685da8796ac68ce3a344697b32af5625f1d6e5951a8226d1a",
-  "installed_module": "/private/tmp/caliberr-w09-live-wheel-g66l3dqa/env/lib/python3.12/site-packages/caliberr/__init__.py"
-}

@@ -1,0 +1,9 @@
+{
+  "id": "residue",
+  "version": "1",
+  "condition": "Найдите вычет 1/(z−2) в точке z=2.",
+  "method_policy": {
+    "kind": "unrestricted",
+    "text": "Любой корректный метод."
+  }
+}

@@ -1,30 +1,16 @@
 ---
-name: Engineering slice
-description: Independently implementable vertical slice with observable acceptance
-title: "[Wxx] "
-labels: ["type:engineering", "status:backlog"]
+name: Engineering
+about: A concrete change to Caliberr
 ---
-## Problem / user-visible result
 
-## Work item and **specific release spec** (`Rxx`, `Wxx`, applicable `FR/NFR/AC`, release-specific `Rxx-AC`)
-Link a release contract if it exists. The general catalog is not the task's individual requirements.
+## Outcome
 
-## Boundaries, dependencies and non-goals
+What should a caller be able to do?
 
-## Input/output behavior, assumptions, unsupported cases
+## Acceptance
 
-## Task-specific acceptance cases: concrete input → observed output (valid, wrong, unknown, failure, security as applicable)
-- [ ] ...
-For each critical case, say which plausible defect it exposes and what remains untested. Avoid checklist-only tests.
+Give observable inputs, outputs, failure cases and constraints.
 
-## Reproducible fixture and CLI/API/browser demo
+## Boundaries
 
-## Definition of Ready
-- [ ] Relevant release-specific contract and global references reviewed, contradictions resolved
-- [ ] Owner-required policies/permissions either confirmed or explicitly deferred behind an offline boundary
-- [ ] Owner can state what newly works and what still does not
-- [ ] Reviewer knows exactly what observable evidence will prove completion
-
-## Design review / ADR needed?
-
-## Test and DoD evidence (fill after execution)
+State what is outside scope and any permissions needed.

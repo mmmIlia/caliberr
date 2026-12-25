@@ -1,0 +1,117 @@
+{
+  "schema_version": 3,
+  "mode": "staged",
+  "model": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "max_input_bytes": 65536,
+    "max_output_tokens": 4800
+  },
+  "timeout_ms": 120000,
+  "limits": {
+    "max_calls": 12,
+    "max_output_tokens": 57600
+  },
+  "groups": [
+    {
+      "task": "integral/task.json",
+      "rubric": "integral/rubric.json",
+      "materials": [],
+      "solutions": [
+        "integral/work-01.tex",
+        "integral/work-02.tex",
+        "integral/work-03.tex"
+      ],
+      "tools": [],
+      "stages": [
+        {
+          "kind": "grading",
+          "tools": false
+        }
+      ],
+      "tool_budget": {
+        "max_rounds": 1,
+        "max_tool_calls": 0,
+        "max_output_tokens_total": 4800,
+        "timeout_ms": 600000,
+        "tool_timeout_ms": 8000,
+        "trace_bytes": 524288
+      }
+    },
+    {
+      "task": "taylor/task.json",
+      "rubric": "taylor/rubric.json",
+      "materials": [],
+      "solutions": [
+        "taylor/work-04.tex",
+        "taylor/work-05.tex",
+        "taylor/work-06.tex"
+      ],
+      "tools": [],
+      "stages": [
+        {
+          "kind": "grading",
+          "tools": false
+        }
+      ],
+      "tool_budget": {
+        "max_rounds": 1,
+        "max_tool_calls": 0,
+        "max_output_tokens_total": 4800,
+        "timeout_ms": 600000,
+        "tool_timeout_ms": 8000,
+        "trace_bytes": 524288
+      }
+    },
+    {
+      "task": "extrema/task.json",
+      "rubric": "extrema/rubric.json",
+      "materials": [],
+      "solutions": [
+        "extrema/work-07.tex",
+        "extrema/work-08.tex",
+        "extrema/work-09.tex"
+      ],
+      "tools": [],
+      "stages": [
+        {
+          "kind": "grading",
+          "tools": false
+        }
+      ],
+      "tool_budget": {
+        "max_rounds": 1,
+        "max_tool_calls": 0,
+        "max_output_tokens_total": 4800,
+        "timeout_ms": 600000,
+        "tool_timeout_ms": 8000,
+        "trace_bytes": 524288
+      }
+    },
+    {
+      "task": "euler/task.json",
+      "rubric": "euler/rubric.json",
+      "materials": [],
+      "solutions": [
+        "euler/work-10.tex",
+        "euler/work-11.tex",
+        "euler/work-12.tex"
+      ],
+      "tools": [],
+      "stages": [
+        {
+          "kind": "grading",
+          "tools": false
+        }
+      ],
+      "tool_budget": {
+        "max_rounds": 1,
+        "max_tool_calls": 0,
+        "max_output_tokens_total": 4800,
+        "timeout_ms": 600000,
+        "tool_timeout_ms": 8000,
+        "trace_bytes": 524288
+      }
+    }
+  ]
+}
