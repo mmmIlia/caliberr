@@ -5,14 +5,9 @@ line-length = 100
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]
 
-[tool.ruff.lint.per-file-ignores]
-# Standalone scripts remain importable without creating a product package.
-"tests/test_doc_integrity.py" = ["E402"]
-
 [tool.mypy]
 python_version = "3.12"
 files = ["."]
-mypy_path = "tools"
 strict = true
 exclude = ["^build/"]
 check_untyped_defs = true
@@ -23,7 +18,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "caliberr"
 version = "0.5.0"
-description = "Headless experimental grading with optional stages and offline comparison"
+description = "Headless rubric-based grading with optional tool-assisted analysis"
 requires-python = ">=3.12,<3.13"
 dependencies = []
 
@@ -32,8 +27,6 @@ caliberr = "caliberr.cli:main"
 caliberr-compare = "caliberr.comparison:main"
 caliberr-tools = "caliberr.tools_cli:main"
 caliberr-files = "caliberr.file_cli:main"
-caliberr-diagnostics = "caliberr.diagnostics:main"
-caliberr-experiment = "caliberr.experiment:main"
 
 [tool.setuptools.packages.find]
 include = ["caliberr"]

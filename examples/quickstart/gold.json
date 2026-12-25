@@ -1,0 +1,6 @@
+[
+  {"task": "slope", "submission": "a", "total": "1.75", "levels": {"method": "partial", "value": "partial"}},
+  {"task": "slope", "submission": "b", "total": "0", "levels": {"method": "zero", "value": "zero"}},
+  {"task": "residue", "submission": "a", "total": "4", "levels": {"pole": "full", "residue": "full"}},
+  {"task": "residue", "submission": "b", "total": "0", "levels": {"pole": "zero", "residue": "zero"}}
+]

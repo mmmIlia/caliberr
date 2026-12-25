@@ -77,7 +77,7 @@ max_completion_tokens, JSON object output и локальная строгая �
 Первоначальный offline этап не имел O-03. 6 ноября владелец отдельно разрешил только
 Groq Free, `openai/gpt-oss-120b`, синтетические решения, без платного fallback. Free подтверждён
 заявлением владельца; billing console независимо не проверена. Ограниченный live smoke и
-ошибки записаны в [raw evidence/report](../examples/direct/experiments/groq-2026-11-06/README.md).
+ошибки записаны в [raw evidence/report](https://github.com/mmmIlia/caliberr/tree/1349f89371c2cc899164ee476705960e823a1220/examples/direct/experiments/groq-2026-11-06/README.md).
 Это не общее разрешение на будущие вызовы и не закрывает предметную приёмку R1-AC03/05.
 Fake HTTP server проверяет транспорт/контракт, fake источник явно назван и не доказывает математику.
 Даже разрешённый live finding — unverified hypothesis, needs_review, score=null, checks=[].
@@ -111,4 +111,4 @@ criterion rationale без source spans при сохранении полног
 версий и явного `no source references`; не называть такие rationale доказанной привязкой
 или математическим фактом. Для аудита/апелляций grounding остаётся отдельным требованием.
 В этом PR внесены датированные уточнения P-03, R1-AC03 и scope-note ADR-0003. V1 wire и Finding.spans не изменены. Ограниченный experimental scope принят с PR #20; R1 не объявляется выполненной.
-Результаты и ограничения — в [эксперименте](../examples/direct/experiments/groq-no-spans-2026-11-06/README.md).
+Результаты и ограничения — в [эксперименте](https://github.com/mmmIlia/caliberr/tree/1349f89371c2cc899164ee476705960e823a1220/examples/direct/experiments/groq-no-spans-2026-11-06/README.md).

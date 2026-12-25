@@ -1,0 +1,5 @@
+{
+  "provider": {"kind": "controlled", "model": "controlled-1"},
+  "controlled": "controlled.json",
+  "strategy": "direct"
+}

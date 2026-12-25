@@ -6,6 +6,8 @@ the supplied deadline, including DNS/connect/slow headers. Not a plugin executio
 
 import json
 import sys
+import time
+from email.utils import parsedate_to_datetime
 from http.client import HTTPException
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
@@ -29,7 +31,8 @@ def main() -> int:
     job = json.loads(data)
     headers = {"Content-Type": "application/json", "User-Agent": f"caliberr/{CORE_VERSION}"}
     if job["api_key"]:
-        headers["Authorization"] = "Bearer " + job["api_key"]
+        header = job.get("auth_header", "Authorization")
+        headers[header] = ("Bearer " if header == "Authorization" else "") + job["api_key"]
     request = Request(
         job["endpoint"], data=job["payload"].encode("utf-8"), headers=headers, method="POST"
     )
@@ -48,7 +51,16 @@ def main() -> int:
         except (OSError, HTTPException):
             return 2
         sys.stdout.buffer.write(raw)
-        sys.stderr.write(str(exc.code))
+        retry = exc.headers.get("Retry-After", "")
+        try:
+            seconds = (
+                int(retry)
+                if retry.isascii() and retry.isdigit() and len(retry) < 10
+                else (int(parsedate_to_datetime(retry).timestamp() - time.time()) + 1)
+            )
+        except (ValueError, OverflowError, TypeError):
+            seconds = 0
+        sys.stderr.write(f"{exc.code} {max(0, seconds) * 1000}")
         return 2
     except (URLError, OSError, HTTPException):
         return 2

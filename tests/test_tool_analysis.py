@@ -33,8 +33,7 @@ def config_for(case: str = "L-A1") -> ToolRequest:
     raw = (
         json.loads(
             (
-                ROOT
-                / "examples/direct/experiments/groq-closeout-2026-11-06/API-correct/request.json"
+                ROOT / "tests/fixtures/replay/groq-closeout-2026-11-06/API-correct/request.json"
             ).read_text()
         )
         if case == "L-A1"

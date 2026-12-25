@@ -11,6 +11,7 @@ from .codec import MAX_JSON_BYTES, decode_request, encode_json
 from .core import evaluate
 from .demo import limit_demo_rubric
 from .direct import ChatCompletionsProvider, ModelEvaluator
+from .file_batch import BatchInputError
 from .models import (
     AssessmentBundle,
     ContractError,
@@ -20,6 +21,7 @@ from .models import (
     ModelPlan,
     Rejected,
 )
+from .project import run_project
 from .replay import RecordedProvider, UnboundRecordedProvider
 from .scoring import ScoredResult, evaluate_scored
 from .scripted import ScriptedEvaluator
@@ -28,6 +30,9 @@ from .scripted import ScriptedEvaluator
 def main(argv: Sequence[str] | None = None, *, evaluator: DirectEvaluator | None = None) -> int:
     parser = argparse.ArgumentParser(prog="caliberr")
     commands = parser.add_subparsers(dest="command", required=True)
+    run = commands.add_parser("run", help="Evaluate a local project from one config")
+    run.add_argument("--config", type=Path, default=Path("caliberr.json"))
+    run.add_argument("--allow-network", action="store_true", help="Explicitly allow model requests")
     command = commands.add_parser(
         "evaluate",
         help="Scripted or explicitly configured model hypotheses; never an official grade",
@@ -59,6 +64,22 @@ def main(argv: Sequence[str] | None = None, *, evaluator: DirectEvaluator | None
     )
     freeze.add_argument("--input", required=True)
     args = parser.parse_args(argv)
+    if args.command == "run":
+        try:
+            project = run_project(args.config, allow_network=args.allow_network)
+        except BatchInputError as exc:
+            print(f"caliberr run: {exc}", file=sys.stderr)
+            return 2
+        print("Task / submission\tScore\tStatus")
+        for work in project.works:
+            score = work.total if work.total is not None else "—"
+            print(f"{work.task} / {work.submission}\t{score}/{work.maximum}\t{work.status}")
+        print(f"Reports: {project.output}")
+        return (
+            3
+            if any(work.status in {"technical_failure", "input_rejected"} for work in project.works)
+            else 0
+        )
     replay_path = (
         (args.replay_response or args.unbound_replay_response)
         if args.command == "evaluate"

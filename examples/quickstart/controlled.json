@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dialogues": [
+    {
+      "task_id": "slope",
+      "submission_id": "a",
+      "responses": [
+        "{\"model\": \"controlled-1\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"method\\\", \\\"level_id\\\": \\\"partial\\\", \\\"rationale\\\": \\\"Controlled: правило и подстановка в краткой записи.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"value\\\", \\\"level_id\\\": \\\"partial\\\", \\\"rationale\\\": \\\"Controlled: правило и подстановка в краткой записи.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+      ]
+    },
+    {
+      "task_id": "slope",
+      "submission_id": "b",
+      "responses": [
+        "{\"model\": \"controlled-1\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"method\\\", \\\"level_id\\\": \\\"zero\\\", \\\"rationale\\\": \\\"Controlled: неправильное выражение для производной.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"value\\\", \\\"level_id\\\": \\\"zero\\\", \\\"rationale\\\": \\\"Controlled: неправильное выражение для производной.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+      ]
+    },
+    {
+      "task_id": "residue",
+      "submission_id": "a",
+      "responses": [
+        "{\"model\": \"controlled-1\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"pole\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Controlled: простой полюс, вычет 1.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"residue\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Controlled: простой полюс, вычет 1.\\\", \\\"unresolved_reason\\\": null}]}\"}}]}"
+      ]
+    },
+    {
+      "task_id": "residue",
+      "submission_id": "b",
+      "responses": [
+        "{\"model\": \"controlled-1\", \"choices\": [{\"finish_reason\": \"stop\", \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"decisions\\\": [{\\\"criterion_id\\\": \\\"pole\\\", \\\"level_id\\\": \\\"full\\\", \\\"rationale\\\": \\\"Controlled: полюс указан, вычет не обоснован.\\\", \\\"unresolved_reason\\\": null}, {\\\"criterion_id\\\": \\\"residue\\\", \\\"level_id\\\": null, \\\"rationale\\\": \\\"Controlled: полюс указан, вычет не обоснован.\\\", \\\"unresolved_reason\\\": \\\"Недостаточно данных.\\\"}]}\"}}]}"
+      ]
+    }
+  ]
+}

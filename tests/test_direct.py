@@ -130,7 +130,7 @@ class FakeProvider:
 class DirectTests(unittest.TestCase):
     def test_recorded_groq_responses_replay_without_network_or_repair(self) -> None:
         # Offline replay of actual synthetic responses, NOT seven new live invocations.
-        root = ROOT / "examples/direct/experiments/groq-2026-11-06"
+        root = ROOT / "tests/fixtures/replay/groq-2026-11-06"
         for case in CASES:
             with self.subTest(case=case):
                 folder = root / case

@@ -34,40 +34,6 @@
   аргумента на `2πk` меняет вещественную часть показателя на `−2πk`, поэтому
   модули различны. Главная ветвь соответствует `k=0`.
 
-## Запуск
+## Воспроизведение
 
-Установите wheel по [README](../../README.md). Для python-assisted нужен
-существующий [изолированный образ](../tools/README.md), указанный по ID.
-Из корня репозитория:
-
-```bash
-caliberr_root=$(pwd -P)
-caliberr_out=$(mktemp -d)
-caliberr_out=$(cd "$caliberr_out" && pwd -P)/run
-caliberr-diagnostics run --corpus "$caliberr_root/examples/diagnostics" \
-  --output "$caliberr_out" --commit "$(git rev-parse HEAD)" \
-  --sandbox-image "$CALIBERR_SANDBOX_IMAGE"
-caliberr-diagnostics summarize --corpus "$caliberr_root/examples/diagnostics" \
-  --output "$caliberr_out" > "$caliberr_out/recomputed.json"
-diff "$caliberr_out/comparison.json" "$caliberr_out/recomputed.json"
-```
-
-`--split dev` запускает отдельную выборку. `run.json` хранит заявленный commit,
-версию пакета и привязки корпуса и реплик. В `direct/` и `python-assisted/`
-сохраняются штатные артефакты run_file_batch. `comparison.json` содержит данные
-по работам, задачам и режимам. `summarize` повторно читает артефакты без запросов
-и Docker. Стенд использует управляемые реплики. Токены в их usage синтетические,
-отсутствующий usage остаётся null. Время обмена измерено локально. Для direct
-доступна длительность провайдера, для python-assisted также время оценки v5.
-
-Ставки и ошибки представлены точными рациональными строками. Exact vector
-делится на число полных работ, criterion agreement — на число известных
-предложенных уровней, включая частичные. Отчёт содержит полный знаменатель.
-Normalized MAE в обоих режимах использует общие полные пары с положительным
-максимумом. Rescue/harm считаются по полным векторам тех же работ, включая
-случаи одинаковой суммы при различных уровнях. Переходы с неполным статусом
-идут отдельно. Нет общего подмножества — MAE равен null.
-
-У двух режимов разные действующие системные инструкции. Этот запуск проверяет
-файловый протокол, подсчёт и отчётность. Он не измеряет точность модели
-или изолированный эффект наличия инструмента.
+Исторические команды и полный файловый стенд находятся в [архивном README](https://github.com/mmmIlia/caliberr/blob/1349f89371c2cc899164ee476705960e823a1220/examples/diagnostics/README.md). Для новых сравнений см. [штатный запуск стенда](../../experiments/README.md).

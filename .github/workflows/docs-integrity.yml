@@ -1,9 +1,11 @@
-name: Python quality and repository integrity
+name: Caliberr offline quality
+
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+
 permissions:
   contents: read
 
@@ -18,53 +20,31 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version-file: .python-version
-      - run: python3.12 -m venv .venv
+      - run: python -m venv .venv
       - run: .venv/bin/python -m pip install -r requirements-dev.txt
-      - run: .venv/bin/python -m pip install --no-build-isolation --no-deps -e .
-      - run: .venv/bin/python -m pip check
       - run: .venv/bin/python -m ruff format --check .
       - run: .venv/bin/python -m ruff check .
       - run: .venv/bin/python -m mypy
-      - run: .venv/bin/python tools/check_repo.py
-      - name: Build pinned isolated Python runtime
+      - name: Build and verify sdist and wheel
+        run: |
+          .venv/bin/python -c 'from setuptools.build_meta import build_sdist; import sys; build_sdist(sys.argv[1])' "$RUNNER_TEMP"
+          .venv/bin/python -m pip wheel --no-build-isolation --no-deps --wheel-dir "$RUNNER_TEMP" "$RUNNER_TEMP"/caliberr-*.tar.gz
+          .venv/bin/python tools/check_distribution.py "$RUNNER_TEMP"/caliberr-*.tar.gz "$RUNNER_TEMP"/caliberr-*.whl
+          python -m venv "$RUNNER_TEMP/installed"
+          "$RUNNER_TEMP/installed/bin/python" -m pip install --no-deps "$RUNNER_TEMP"/caliberr-*.whl
+          "$RUNNER_TEMP/installed/bin/python" -m pip check
+      - name: Build the isolated Python sandbox
         run: |
           docker build -t caliberr-python:ci sandbox
           echo "CALIBERR_SANDBOX_IMAGE=$(docker image inspect caliberr-python:ci --format '{{.Id}}')" >> "$GITHUB_ENV"
-      - run: .venv/bin/python -m unittest discover -s tests -v
-      - name: Clean wheel, installed API/CLI and sandbox experiment
+      - name: Test the installed package and both public providers offline
         run: |
-          .venv/bin/python -m pip wheel --no-build-isolation --no-deps --wheel-dir "$RUNNER_TEMP/wheelhouse" .
-          python3.12 -m venv "$RUNNER_TEMP/caliberr-wheel"
-          "$RUNNER_TEMP/caliberr-wheel/bin/python" -m pip install --no-deps "$RUNNER_TEMP"/wheelhouse/caliberr-*.whl
           cd "$RUNNER_TEMP"
-          "$RUNNER_TEMP/caliberr-wheel/bin/python" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests" -v
-          "$RUNNER_TEMP/caliberr-wheel/bin/python" -I "$GITHUB_WORKSPACE/examples/tools/run_demo.py" --sandbox-image "$CALIBERR_SANDBOX_IMAGE" --output "$RUNNER_TEMP/tool-demo"
-          "$RUNNER_TEMP/caliberr-wheel/bin/caliberr-files" --manifest "$GITHUB_WORKSPACE/examples/files/manifest.json" --provider-id controlled --controlled "$GITHUB_WORKSPACE/examples/files/controlled.json" --output-dir "$RUNNER_TEMP/file-demo-direct"
-          "$RUNNER_TEMP/caliberr-wheel/bin/caliberr-files" --manifest "$GITHUB_WORKSPACE/examples/files/manifest-python.json" --provider-id controlled --controlled "$GITHUB_WORKSPACE/examples/files/controlled-python.json" --sandbox-image "$CALIBERR_SANDBOX_IMAGE" --output-dir "$RUNNER_TEMP/file-demo-python"
-          "$RUNNER_TEMP/caliberr-wheel/bin/caliberr-files" --manifest "$GITHUB_WORKSPACE/examples/tool-catalog/manifest.json" --tool-catalog "$GITHUB_WORKSPACE/examples/tool-catalog/catalog/catalog.json" --provider-id controlled --controlled "$GITHUB_WORKSPACE/examples/tool-catalog/controlled.json" --sandbox-image "$CALIBERR_SANDBOX_IMAGE" --output-dir "$RUNNER_TEMP/tool-catalog-demo"
-          "$RUNNER_TEMP/caliberr-wheel/bin/caliberr-files" --manifest "$GITHUB_WORKSPACE/examples/stages/manifest.json" --provider-id controlled --controlled "$GITHUB_WORKSPACE/examples/stages/controlled.json" --output-dir "$RUNNER_TEMP/stages-demo"
-          "$RUNNER_TEMP/caliberr-wheel/bin/caliberr-files" --manifest "$GITHUB_WORKSPACE/examples/stages/manifest-python.json" --provider-id controlled --controlled "$GITHUB_WORKSPACE/examples/stages/controlled-python.json" --sandbox-image "$CALIBERR_SANDBOX_IMAGE" --output-dir "$RUNNER_TEMP/stages-demo-tools"
-          "$RUNNER_TEMP/caliberr-wheel/bin/caliberr-diagnostics" run --corpus "$GITHUB_WORKSPACE/examples/diagnostics" --output "$RUNNER_TEMP/diagnostics" --sandbox-image "$CALIBERR_SANDBOX_IMAGE" --commit "$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)"
-          "$RUNNER_TEMP/caliberr-wheel/bin/caliberr-diagnostics" summarize --corpus "$GITHUB_WORKSPACE/examples/diagnostics" --output "$RUNNER_TEMP/diagnostics" > "$RUNNER_TEMP/diagnostics/recomputed.json"
-          diff "$RUNNER_TEMP/diagnostics/comparison.json" "$RUNNER_TEMP/diagnostics/recomputed.json"
-          p5="$RUNNER_TEMP/caliberr-wheel/bin/caliberr-experiment"
-          "$p5" --corpus "$GITHUB_WORKSPACE/examples/diagnostics" --output "$RUNNER_TEMP/p5" prepare --config "$GITHUB_WORKSPACE/examples/experiment/controlled.json" --commit "$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)" --sandbox-image "$CALIBERR_SANDBOX_IMAGE" --tool-catalog "$GITHUB_WORKSPACE/examples/tool-catalog/catalog/catalog.json"
-          "$p5" --corpus "$GITHUB_WORKSPACE/examples/diagnostics" --output "$RUNNER_TEMP/p5" run --split dev
-          "$p5" --corpus "$GITHUB_WORKSPACE/examples/diagnostics" --output "$RUNNER_TEMP/p5" run --split test
-          "$p5" --corpus "$GITHUB_WORKSPACE/examples/diagnostics" --output "$RUNNER_TEMP/p5" summarize --split test > "$RUNNER_TEMP/p5/recomputed.json"
-          cmp "$RUNNER_TEMP/p5/test/comparison.json" "$RUNNER_TEMP/p5/recomputed.json"
-      - name: Preserve offline experiment (no model API calls)
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: offline-tool-demo
-          path: |
-            ${{ runner.temp }}/tool-demo
-            ${{ runner.temp }}/file-demo-direct
-            ${{ runner.temp }}/file-demo-python
-            ${{ runner.temp }}/tool-catalog-demo
-            ${{ runner.temp }}/stages-demo
-            ${{ runner.temp }}/stages-demo-tools
-            ${{ runner.temp }}/diagnostics
-            ${{ runner.temp }}/p5
-          if-no-files-found: warn
+          "$RUNNER_TEMP/installed/bin/python" -I -m unittest discover -s "$GITHUB_WORKSPACE/tests" -v
+      - name: Run the documented project and external controlled comparison
+        run: |
+          cp -R examples/quickstart "$RUNNER_TEMP/quickstart"
+          cd "$RUNNER_TEMP/quickstart"
+          "$RUNNER_TEMP/installed/bin/caliberr" run --config caliberr.json
+          "$RUNNER_TEMP/installed/bin/python" -I "$GITHUB_WORKSPACE/experiments/compare.py" comparison.json "$RUNNER_TEMP/comparison"
+          "$RUNNER_TEMP/installed/bin/python" -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p["pairs"][0]["metrics"]["analyzed"]["mae"] == "1.25"; assert p["configurations"]["analyzed"]["coverage"] == {"technical_failure": 2, "complete": 2}' "$RUNNER_TEMP/comparison/comparison.json"

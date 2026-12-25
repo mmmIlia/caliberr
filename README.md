@@ -1,123 +1,105 @@
 # Caliberr
 
-**Независимый движок критериальной проверки развёрнутых математических решений.** Первая область — математический анализ, включая ТФКП. Сейчас разрабатываем **headless engine (Python API + CLI)**; сайт и LMS позже и отдельно.
+Caliberr предлагает предварительные оценки развёрнутых решений по вашей рубрике.
+Модель выбирает уровни критериев и объясняет их, Caliberr проверяет формат и
+считает баллы точно. Промежуточный анализ и изолированный Python с SymPy
+доступны по конфигурации. Проверку итогов и публикацию оценок выполняет человек.
 
-> W06: исполняемый **offline scripted контрактный срез** Python Core + CLI.
-> Это ещё не математический оценщик: только synthetic draft, `score=null`, review обязателен.
-> [Рабочая демонстрация и границы](examples/w06/README.md).
-> W07+W08: [draft freeze и direct-model путь](examples/direct/README.md), schema v2.
-> Выполнен ограниченный [Groq Free smoke](examples/direct/experiments/groq-2026-11-06/README.md);
-> обнаружены ошибки модели. Предметная приёмка остаётся открытой.
-> Живое выполнение — [GitHub Issues](https://github.com/mmmIlia/caliberr/issues) и PR.
+## Запуск за минуту
 
-> W09: [экспериментальные Decimal-баллы по явно выбранной synthetic demo-карте](examples/scoring/README.md).
-> Это не teacher-approved или официальная оценка; legacy v1/v2 сохраняют score=null.
-
-> W10: [офлайн сравнение и исполняемая композиция direct + optional fake](examples/foundation/README.md).
-> Другая тестовая рубрика, конфликт/unknown/отказ, повторяемые API/CLI прогоны; не проверка математики.
-
-## Что можно сделать прямо сейчас · практический старт
-
-Caliberr — headless-библиотека и CLI под **Python 3.12**. Файловый API и
-`caliberr-files` обрабатывают группы работ с условиями, рубриками вызывающей
-стороны и материалами. Доступны прямой, инструментальный и настраиваемый
-[стадийный режим](examples/stages/README.md). Итоги предварительные и требуют
-проверки.
-
-После установки `.venv` по инструкциям ниже можно получить готовый отчёт из **исторической**
-записи модели (без API-ключа и без сети):
-
-```bash
-.venv/bin/caliberr evaluate --demo-scoring \
-  --input examples/direct/experiments/groq-closeout-2026-11-06/API-correct/request.json \
-  --replay-response examples/direct/experiments/groq-closeout-2026-11-06/API-correct/provider_response.bin
-```
-
-Этот пример возвращает тестовое предложение **6/6** и пояснения. Для нового решения на
-том же задании сначала создайте собственный JSON-запрос с новым `submission.id/text/hash`;
-студенческий hash можно пересчитать через `caliberr.codec.hash_json` от
-`{"id": id, "format": "text", "text": text}` (см.
-[подготовку новых синтетических запросов](examples/direct/prepare.py)).
-После этого нужен **настоящий** вызов разрешённой модели, не replay чужой записи:
-
-```bash
-.venv/bin/caliberr evaluate --demo-scoring --input new-request.json \
-  --endpoint https://api.groq.com/openai/v1/chat/completions \
-  --provider-id groq-free --api-key-env GROQ_API_KEY --allow-network
-```
-
-Ключ `GROQ_API_KEY` должен находиться в окружении. Это новый сетевой вызов; не передавайте
-реальные студенческие работы без соответствующих разрешений. `--demo-scoring` в CLI
-разрешает **только фиксированную рубрику limit-demo**, а не произвольные пользовательские
-баллы. Для другого задания создайте `AssessmentBundle` через `freeze_bundle`, а
-тестовую `DemoRubric` предоставьте из **доверенного** Python-кода; действующий пример
-со второй задачей — [series_demo_bundle / series_demo_rubric](caliberr/demo.py).
-Прямой `evaluate` без доверенного scorer возвращает решения по критериям, но не баллы.
-
-Для связки direct + optional-stage используйте Python API `evaluate_combined(...,
-component=...)` и [пример на двух заданиях](examples/foundation/api_demo.py). Для
-ограниченного **офлайн** сравнения замороженных A/B-настроек, а не сравнения качества по
-экспертной разметке:
-
-```bash
-.venv/bin/caliberr-compare --manifest examples/foundation/manifest.json
-```
-
-Численные итоги файлового режима рассчитываются по явно выбранной локальной
-рубрике вызывающей стороны. Официальное утверждение и публикация оценок
-остаются за внешней границей. Подробности в [PRODUCT](docs/PRODUCT.md)
-и [архитектуре](docs/ARCHITECTURE.md).
-
-Эксперимент Issue #32: [инструментальный Python/SymPy режим](examples/tools/README.md)
-через `evaluate_tools` / `caliberr-tools`. Настоящие вычисления идут только в изолированном
-Docker runtime; доступен воспроизводимый offline scripted цикл. Новые живые Groq-вызовы
-не выполнялись, математическая надёжность и полный DoD не подтверждены.
-
-Практический файловый вход Issue #34 — [`caliberr-files`](examples/files/README.md).
-Манифест задаёт группы заданий, рубрики, материалы, решения и бюджет.
-Адаптер сохраняет предварительные оценки, снимки контекста и индекс запуска.
-В манифесте v2 доступен [локальный каталог внешних инструментов](examples/tool-catalog/README.md)
-с выбором и конфигурацией по группе. [Стенд P5](examples/experiment/README.md)
-сравнивает шесть стадийных конфигураций на фиксированном корпусе по сохранённым результатам.
-
-## Куда смотреть
-
-| Вопрос | Документ |
-| --- | --- |
-| Что, зачем, в каком порядке? | **[План W01–W33](docs/ROADMAP.md)** — одно представление из [реестра](planning/work_items.json) |
-| Цель и принятые решения? | [PRODUCT](docs/PRODUCT.md), [DECISIONS](docs/DECISIONS.md) |
-| Как работает Frankenstein? | [ARCHITECTURE](docs/ARCHITECTURE.md), [C01–C20](docs/CAPABILITIES.md) |
-| Как проверяем результат? | [REQUIREMENTS](docs/REQUIREMENTS.md), [ACCEPTANCE](docs/ACCEPTANCE.md), [ENGINEERING](docs/ENGINEERING.md) |
-| Как работают агент и владелец? | [AGENTS](AGENTS.md), [OWNER PLAYBOOK](docs/OWNER_PLAYBOOK.md) |
-
-Другие документы — справочники, которые читают **при необходимости конкретной задачи**, а не каждый раз.
-
-## Локальная разработка и проверки (W04)
-
-Нужен **Python 3.12** с `venv` и доступ к PyPI при установке. Из корня свежего checkout
-(Linux/macOS; в Windows используйте `.venv\Scripts\python.exe`):
+Нужны Python 3.12 и Linux или macOS. Выполните из checkout Caliberr.
 
 ```bash
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements-dev.txt
-.venv/bin/python -m pip install --no-build-isolation --no-deps -e .
-.venv/bin/python -m pip check
-.venv/bin/python -m ruff format --check .
-.venv/bin/python -m ruff check .
-.venv/bin/python -m mypy
-.venv/bin/python tools/check_repo.py
-.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python -m pip install .
+CALIBERR="$PWD/.venv/bin/caliberr"
+DEMO="$(mktemp -d)"
+cp -R examples/quickstart/. "$DEMO"
+cd "$DEMO"
+"$CALIBERR" run --config caliberr.json
 ```
 
-Эти же команды выполняет GitHub CI на PR. Для форматирования: `.venv/bin/python -m ruff format .`.
-Проверяются инструменты, документы, Core-контракты, API/CLI parity и offline failure/authority
-границы. **Математическая надёжность и нормативное оценивание не проверяются.**
-Активные проверки, ограничения и условия подключения Core-тестов — в
-[ENGINEERING](docs/ENGINEERING.md#executable-gates-w04); выбор инструментов — в
-[ADR-0002](adr/0002-python-quality-harness.md).
+Демонстрация использует заранее подготовленные ответы (**controlled**).
+Ключ, сеть и Docker для неё не нужны. В выводе должны появиться две задачи
+и четыре работы.
 
-Core формирует `GradingProposal`, не официальную оценку. Преподавательская рубрика нормативна; неизвестное/неподдерживаемое не означает ошибку студента. Старый Caliber не является базой исходного кода.
-
-```bash
-.venv/bin/caliberr evaluate --input examples/w06/request.json
+```text
+Task / submission   Score       Status
+residue / a         4/4         complete
+residue / b         —/4         partial
+slope / a           1.75/3.75   complete
+slope / b           0/3.75      complete
 ```
+
+## Свои входы
+
+```text
+caliberr.json
+tasks/
+  slope/
+    task.json          условие и допустимые методы
+    rubric.json        критерии, описания уровней и баллы
+    solutions/         файлы .txt или .tex
+    materials/         необязательные материалы .txt или .tex
+  residue/
+    task.json
+    rubric.json
+    solutions/
+```
+
+Скопируйте форматы [условия](examples/quickstart/tasks/slope/task.json) и
+[рубрики](examples/quickstart/tasks/slope/rubric.json). Каждая папка внутри
+`tasks` — одно задание. Имя решения без расширения становится его ID внутри
+задания. ID критериев и уровней задаются в рубрике. Хэши и список файлов
+Caliberr составляет сам. Баллы записываются строками, например `"1.25"`.
+
+Для модели замените содержимое `caliberr.json` на конфигурацию вашего подключения.
+Пример для нативного Gemini с выбранной моделью и уровнем рассуждения.
+
+```json
+{
+  "provider": {
+    "kind": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "reasoning_effort": "medium"
+  },
+  "strategy": "direct"
+}
+```
+
+Передайте `GEMINI_API_KEY` через окружение и выполните
+`caliberr run --config caliberr.json --allow-network`. Для `groq` используется
+`GROQ_API_KEY`, для `openai` — `OPENAI_API_KEY`. У `openai-compatible` укажите
+HTTPS `provider.endpoint`. У любого подключения можно указать
+`provider.api_key_env` и `provider.endpoint`. Доступность модели, поддержка
+настроек и стоимость зависят от вашего провайдера.
+
+Стратегия `"tools"` подключает одну изолированную сессию Python на работу.
+Настраиваемая последовательность стадий, независимые вызовы Python, B-check,
+каталог инструментов и лимиты описаны в [конфигурации](docs/CONFIGURATION.md).
+
+## Результаты
+
+По умолчанию запуск создаёт новую папку `results/`. Файл `summary.json` содержит
+таблицу и ссылки на отчёты. В `group-*/work-*/report.json` находятся решения по
+критериям, баллы и объяснения. Там же сохраняются запросы и ответы, а в
+инструментальном режиме — записи вычислений по стадиям. У неизвестного уровня
+или технического отказа итог отсутствует. Явно выбранный нулевой уровень даёт 0.
+
+Для отдельного запуска задайте другое поле `output` в конфиге. Существующий
+выходной каталог защищён от перезаписи. Студенческий текст и материалы
+передаются выбранному провайдеру. Используйте данные, на передачу которых
+есть разрешение. [Изоляция и ограничения](docs/CONFIGURATION.md#инструменты).
+
+Тот же путь доступен из Python.
+
+```python
+from pathlib import Path
+from caliberr.project import run_project
+
+result = run_project(Path("caliberr.json"), output_dir=Path("results-api"))
+for work in result.works:
+    print(work.task, work.submission, work.total, work.status)
+```
+
+[Разработка](docs/ENGINEERING.md) · [Сравнение конфигураций и архив исследований](experiments/README.md)

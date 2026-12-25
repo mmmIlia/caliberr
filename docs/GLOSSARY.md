@@ -9,7 +9,7 @@
 | **DoR / DoD** | Definition of Ready / Done → [ENGINEERING](ENGINEERING.md), stage gates not vibes |
 | **RFC / ADR** | Request for Comments / Architecture Decision Record → review options then record accepted technical choice in `adr/` |
 | **RTM** | Requirements Traceability Matrix → `FR/NFR → AC → work item → Issue/PR → test`; verified in project checks as work progresses |
-| **WBS** | Work Breakdown Structure → ordered slices in `planning/work_items.json` and generated [Roadmap](ROADMAP.md) |
+| **WBS** | Work Breakdown Structure → ordered slices in the archived [Roadmap](ROADMAP.md) |
 | **CI/CD** | Continuous Integration / Delivery → automated checks; CI alone does not imply safe release |
 | **Kanban/WIP** | Work-status board / Work in Progress limits → GitHub Issues / optional GitHub Project; status not maintained twice |
 | **API/SDK** | Application Programming Interface / Software Development Kit → Core boundaries and checker plugins |

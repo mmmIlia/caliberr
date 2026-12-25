@@ -7,32 +7,10 @@ from collections.abc import Sequence
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from .codec import InvalidContract, _array, _obj, _text, encode_json, load_json
+from .codec import InvalidContract, encode_json
+from .controlled import controlled_factory
 from .direct import ChatCompletionsProvider
-from .file_batch import BatchInputError, ProviderFactory, read_controlled_input, run_file_batch
-from .tools_cli import ScriptedDialogue
-
-
-def _controlled(path: Path, provider_id: str) -> ProviderFactory:
-    responses: dict[tuple[str, str], tuple[bytes, ...]] = {}
-    root = _obj(load_json(read_controlled_input(path)), "", "schema_version dialogues")
-    if type(root["schema_version"]) is not int or root["schema_version"] != 1:
-        raise InvalidContract("/schema_version")
-    for item in _array(root["dialogues"], "/dialogues", maximum=64):
-        row = _obj(item, "/dialogues", "task_id submission_id responses")
-        key = (_text(row["task_id"], "/task_id"), _text(row["submission_id"], "/submission_id"))
-        if key in responses:
-            raise InvalidContract("/dialogues")
-        responses[key] = tuple(
-            _text(value, "/responses", empty=True).encode("utf-8")
-            for value in _array(row["responses"], "/responses", minimum=1, maximum=8)
-        )
-
-    def provider(task: str, submission: str) -> ScriptedDialogue:
-        # A missing dialogue becomes an operational failure for this individual work.
-        return ScriptedDialogue(provider_id, responses.get((task, submission), ()))
-
-    return provider
+from .file_batch import BatchInputError, run_file_batch
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -56,7 +34,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.error("--endpoint requires --allow-network, and --controlled forbids it")
     try:
         if args.controlled:
-            factory = _controlled(args.controlled, args.provider_id)
+            factory = controlled_factory(args.controlled, args.provider_id)
         else:
             url = urlsplit(args.endpoint)
             _ = url.port

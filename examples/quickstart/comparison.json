@@ -1,0 +1,4 @@
+{
+  "gold": "gold.json",
+  "configs": {"direct": "caliberr.json", "analyzed": "alternate.json"}
+}

@@ -28,3 +28,5 @@ venv/
 *.log
 .idea/
 .vscode/
+/results/
+/examples/quickstart/results/

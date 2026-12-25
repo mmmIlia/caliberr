@@ -8,7 +8,7 @@
 | --- | --- |
 | Цель и принятые решения | [PRODUCT](PRODUCT.md), [DECISIONS](DECISIONS.md), принятые [ADR](../adr/) |
 | Целевая архитектура и механизмы | [ARCHITECTURE](ARCHITECTURE.md), [CAPABILITIES C01–C20](CAPABILITIES.md) |
-| Функциональные сборки, порядок, зависимости | [ROADMAP](ROADMAP.md) из `planning/work_items.json` |
+| Функциональные сборки, порядок, зависимости | [Дорожная карта и архив](ROADMAP.md) |
 | Конкретное задание и его приёмка | **Ready GitHub Issue** + [FR/NFR](REQUIREMENTS.md) + [AC](ACCEPTANCE.md) |
 | Реально сделано и проверено | GitHub Issue → PR/diff → фактические тесты и демонстрация → review/merge |
 | Наглядный обзор для владельца | [Notion Caliberr W01–W33](https://app.notion.com/p/40f53d46f4ee81169ceceed46148a843) — ручная датированная копия, **не** независимый источник технических решений |

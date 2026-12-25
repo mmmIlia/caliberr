@@ -1,0 +1,10 @@
+include README.md
+recursive-include caliberr/prompts *.txt
+recursive-include caliberr/fixtures *.json
+prune tests
+prune examples
+prune experiments
+prune docs
+prune adr
+prune planning
+prune sandbox

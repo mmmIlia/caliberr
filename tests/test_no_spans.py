@@ -82,9 +82,9 @@ class NoSpansTests(unittest.TestCase):
         self.assertTrue(all(d.level_id is None for d in result.proposal.decisions))
 
     def test_new_experiment_exact_offline_replay_is_not_live_inference(self) -> None:
-        root = ROOT / "examples/direct/experiments/groq-no-spans-2026-11-06"
+        root = ROOT / "tests/fixtures/replay/groq-no-spans-2026-11-06"
         paths = sorted(root.glob("*/result.json"))
-        self.assertEqual(len(paths), 15)
+        self.assertEqual(len(paths), 2)
         for path in paths:
             with self.subTest(case=path.parent.name):
                 folder = path.parent
@@ -101,7 +101,7 @@ class NoSpansTests(unittest.TestCase):
                 )
 
     def test_installed_closeout_recordings_and_injected_bad_candidates(self) -> None:
-        root = ROOT / "examples/direct/experiments/groq-closeout-2026-11-06"
+        root = ROOT / "tests/fixtures/replay/groq-closeout-2026-11-06"
         self.assertEqual(
             (root / "API-correct/provider_request.json").read_bytes(),
             (root / "CLI-correct/provider_request.json").read_bytes(),
