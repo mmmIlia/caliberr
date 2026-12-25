@@ -19,6 +19,7 @@ build-backend = "setuptools.build_meta"
 name = "caliberr"
 version = "0.5.0"
 description = "Headless rubric-based grading with optional tool-assisted analysis"
+readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = []
 
@@ -28,8 +29,8 @@ caliberr-compare = "caliberr.comparison:main"
 caliberr-tools = "caliberr.tools_cli:main"
 caliberr-files = "caliberr.file_cli:main"
 
-[tool.setuptools.packages.find]
-include = ["caliberr"]
+[tool.setuptools]
+packages = ["caliberr", "caliberr.fixtures", "caliberr.prompts"]
 
 [tool.setuptools.package-data]
 caliberr = ["fixtures/*.json", "prompts/*.txt", "py.typed"]
