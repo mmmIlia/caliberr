@@ -262,6 +262,16 @@ class GeminiProvider(ChatCompletionsProvider):
     def _wire(self, payload: bytes) -> bytes:
         return self._dialogue.request(payload)
 
+    def response_usage(self, raw: bytes) -> tuple[int | None, int | None]:
+        _, usage = native_envelope(raw)
+        prompt = usage.get("promptTokenCount")
+        if prompt is not None:
+            prompt += usage.get("toolUsePromptTokenCount", 0)
+        completion = usage.get("candidatesTokenCount")
+        if completion is not None:
+            completion += usage.get("thoughtsTokenCount", 0)
+        return prompt, completion
+
     def _normalize(self, raw: bytes) -> bytes:
         envelope, usage = native_envelope(raw)
         return self._dialogue.response(envelope, usage)

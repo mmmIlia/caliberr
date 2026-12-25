@@ -5,19 +5,22 @@ from __future__ import annotations
 import os
 import re
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
+from typing import Literal, cast
 from urllib.parse import urlsplit
 
-from .codec import InvalidContract, JSONValue, _array, _text, load_json, to_wire
-from .controlled import controlled_factory
-from .direct import ChatCompletionsProvider
+from .codec import InvalidContract, JSONValue, _array, _text, hash_json, load_json, to_wire
+from .controlled import controlled_dialogues
+from .direct import ChatCompletionsProvider, bytes_hash
 from .file_batch import (
     FORMATS,
     MAX_GROUPS,
     BatchIndex,
     BatchInputError,
+    PreparedBatch,
     ProviderFactory,
+    _check_input_credentials,
     _directory,
     _directory_from_root,
     _prepare_value,
@@ -28,7 +31,9 @@ from .file_batch import (
 )
 from .file_batch import WorkSummary as WorkSummary
 from .gemini_native import GeminiProvider
+from .provider_trace import contains_key
 from .python_tool import PythonTool
+from .scoring import Rubric
 from .stage_definitions import RUBRIC_GRADING_PROMPT
 from .tool_analysis import ToolBudget
 
@@ -48,6 +53,41 @@ class ProjectResult:
     output: Path
     index: BatchIndex
     works: tuple[WorkSummary, ...]
+
+
+@dataclass(frozen=True)
+class ProjectWork:
+    task: str
+    submission: str
+    context_hash: str
+    content_hash: str
+    submission_hash: str | None
+    rubric: Rubric
+    ready: bool
+
+
+@dataclass(frozen=True)
+class PreparedProject:
+    """A validated project with frozen inputs and no provider exchanges."""
+
+    config_text: str = field(repr=False)
+    manifest_hash: str
+    controlled_sha256: str | None
+    works: tuple[ProjectWork, ...]
+    source: str
+    output: Path
+    _batch: PreparedBatch = field(repr=False)
+    _factory: ProviderFactory = field(repr=False, compare=False)
+    _image: str | None = field(repr=False)
+
+    def run(self) -> ProjectResult:
+        """Grade the prepared inputs without reopening the config or input files."""
+        index, works = _run_prepared(self._batch, self.output, self._factory, self._image)
+        _write_json(
+            self.output / "summary.json",
+            {"works": to_wire(works), "official_release": False, "source": self.source},
+        )
+        return ProjectResult(self.output, index, works)
 
 
 def _fields(
@@ -148,7 +188,7 @@ def _provider(
         value,
         "/provider",
         "kind model",
-        "endpoint api_key_env reasoning_effort retry_503_delay_ms server_json_schema",
+        "endpoint api_key_env reasoning_effort retry_503_delay_ms server_json_schema proxy",
     )
     kind = _text(fields["kind"], "/provider/kind")
     model = _text(fields["model"], "/provider/model")
@@ -215,6 +255,10 @@ def _provider(
     schema = fields.get("server_json_schema", True)
     if type(schema) is not bool or ("server_json_schema" in fields and kind != "gemini"):
         raise InvalidContract("/provider/server_json_schema")
+    proxy_value = fields.get("proxy", "direct")
+    if proxy_value not in ("direct", "environment"):
+        raise InvalidContract("/provider/proxy")
+    proxy = cast(Literal["direct", "environment"], proxy_value)
     if controlled or injected:
         return kind, model, None
     key = os.environ.get(env, "")
@@ -237,6 +281,7 @@ def _provider(
                 server_json_schema=schema,
                 reasoning_effort=effort,
                 retry_503_delay_ms=retry,
+                proxy=proxy,
             )
         return ChatCompletionsProvider(
             kind,
@@ -245,6 +290,7 @@ def _provider(
             True,
             reasoning_effort=effort,
             retry_503_delay_ms=retry,
+            proxy=proxy,
         )
 
     return kind, model, build
@@ -291,18 +337,19 @@ def _limits(
     return model_limits, batch_limits, request_ms, budget
 
 
-def run_project(
+def prepare_project(
     config: Path,
     *,
     allow_network: bool = False,
     provider_factory: ProviderFactory | None = None,
     output_dir: Path | None = None,
-) -> ProjectResult:
-    """Load one project config and run its grading with the shared file engine."""
+) -> PreparedProject:
+    """Validate a project and read all grading inputs before any provider exchanges."""
 
     try:
+        config_text = read_controlled_input(config)
         fields = _fields(
-            load_json(read_controlled_input(config)),
+            load_json(config_text),
             "/",
             "provider",
             "inputs output strategy controlled sandbox_image tool_catalog limits",
@@ -332,6 +379,8 @@ def run_project(
         output = (output_dir or (root / _relative(fields.get("output", "results")))).absolute()
         if output == root / inputs or (root / inputs) in output.parents:
             raise BatchInputError("Choose an output outside the inputs directory")
+        if output != output.resolve(strict=False) or output.exists():
+            raise BatchInputError("Choose a new output directory without symlinks or traversal")
         with _directory_from_root(root) as directory:
             groups = _task_groups(directory, inputs)
             manifest: dict[str, JSONValue] = {
@@ -362,8 +411,17 @@ def run_project(
                 catalog,
                 grading_version=RUBRIC_GRADING_PROMPT,
             )
+        if adapter is not None:
+            credential = adapter().api_key
+            if credential:
+                if contains_key(fields, credential, escaped=True):
+                    raise BatchInputError("A provider credential appears in the project config")
+                _check_input_credentials(prepared, {credential}, escaped=True)
+        controlled_hash = None
         if controlled is not None:
-            factory = controlled_factory(root / controlled, kind)
+            responses = read_controlled_input(root / controlled)
+            controlled_hash = bytes_hash(responses.encode())
+            factory = controlled_dialogues(responses, kind)
         elif provider_factory is not None:
             factory = provider_factory
         else:
@@ -372,20 +430,52 @@ def run_project(
             def factory(task: str, submission: str) -> ChatCompletionsProvider:
                 return adapter()
 
-        index, works = _run_prepared(prepared, output, factory, image)
-        _write_json(
-            output / "summary.json",
-            {
-                "works": to_wire(works),
-                "official_release": False,
-                "source": "controlled"
-                if controlled is not None
-                else "injected"
-                if provider_factory is not None
-                else "live_transport",
-            },
+        # Snapshot identities include the material filenames relative to each task.
+        # Checkout layout is recorded separately in the effective context hash.
+        contexts = tuple(
+            hash_json(
+                {
+                    "bundle": to_wire(group.snapshot.bundle),
+                    "rubric": to_wire(group.snapshot.rubric),
+                    "materials": [
+                        {
+                            "name": PurePosixPath(material.path).name,
+                            "format": material.format,
+                            "text": material.text,
+                        }
+                        for material in group.snapshot.materials
+                    ],
+                }
+            )
+            for group in prepared.groups
         )
-        return ProjectResult(output, index, works)
+        return PreparedProject(
+            config_text,
+            prepared.manifest_hash,
+            controlled_hash,
+            tuple(
+                ProjectWork(
+                    group.snapshot.bundle.id,
+                    work.id,
+                    group.snapshot.hash,
+                    context,
+                    work.request.submission.hash if work.request is not None else None,
+                    group.snapshot.rubric,
+                    work.ready,
+                )
+                for group, context in zip(prepared.groups, contexts, strict=True)
+                for work in group.works
+            ),
+            "controlled"
+            if controlled is not None
+            else "injected"
+            if provider_factory is not None
+            else "live_transport",
+            output,
+            prepared,
+            factory,
+            image,
+        )
     except InvalidContract as exc:
         raise BatchInputError(
             f"Invalid project configuration or input at {exc.error.path or '/'}"
@@ -394,3 +484,19 @@ def run_project(
         if isinstance(exc, BatchInputError):
             raise
         raise BatchInputError("Cannot read project inputs or write evaluation results") from exc
+
+
+def run_project(
+    config: Path,
+    *,
+    allow_network: bool = False,
+    provider_factory: ProviderFactory | None = None,
+    output_dir: Path | None = None,
+) -> ProjectResult:
+    """Prepare and run one project through the shared file engine."""
+    return prepare_project(
+        config,
+        allow_network=allow_network,
+        provider_factory=provider_factory,
+        output_dir=output_dir,
+    ).run()

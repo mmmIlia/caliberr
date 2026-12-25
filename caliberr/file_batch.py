@@ -45,14 +45,14 @@ from .provider_trace import GuardedTool, RecordingProvider, contains_key
 from .python_session import EvaluationPython
 from .python_tool import PythonTool
 from .scoring import (
-    DemoCriterion,
-    DemoLevel,
-    DemoRubric,
+    Rubric,
+    RubricCriterion,
+    RubricLevel,
     ScoredResult,
     decimal_points,
     evaluate_scored,
     exact_total,
-    freeze_demo_rubric,
+    freeze_rubric,
 )
 from .stage_definitions import (
     CRITERION_GRADING_PROMPT,
@@ -162,7 +162,7 @@ class Material:
 @dataclass(frozen=True)
 class GroupSnapshot:
     bundle: AssessmentBundle
-    rubric: DemoRubric
+    rubric: Rubric
     materials: tuple[Material, ...]
     hash: str
 
@@ -173,6 +173,7 @@ class Work:
     path: str
     request: EvaluationRequest | None
     failure: str | None
+    ready: bool = True
 
 
 @dataclass(frozen=True)
@@ -197,22 +198,23 @@ class PreparedBatch:
     catalog: tuple[Registration, ...]
 
 
-def _scoring_map(bundle: AssessmentBundle, rubric_id: str, version: str) -> DemoRubric:
+def _scoring_map(bundle: AssessmentBundle, rubric_id: str, version: str) -> Rubric:
     criteria = []
     for criterion in bundle.criteria:
         maximum = criterion.max_points
         if maximum is None:
             raise BatchInputError(f"Missing maximum in criterion {criterion.id}")
-        decimal_points(maximum)
+        max_points = decimal_points(maximum)
         levels = []
         for level in criterion.levels:
             if level.points is None:
                 raise BatchInputError(f"Missing points for {criterion.id}/{level.id}")
-            decimal_points(level.points)
-            levels.append(DemoLevel(level.id, level.points))
-        criteria.append(DemoCriterion(criterion.id, maximum, tuple(levels)))
-    return freeze_demo_rubric(
-        DemoRubric(
+            levels.append(RubricLevel(level.id, level.points))
+        if max(decimal_points(level.points) for level in levels) != max_points:
+            raise BatchInputError(f"Unreachable maximum in criterion {criterion.id}")
+        criteria.append(RubricCriterion(criterion.id, maximum, tuple(levels)))
+    return freeze_rubric(
+        Rubric(
             rubric_id,
             version,
             "",
@@ -248,6 +250,22 @@ def _solutions(root: int, value: JSONValue) -> tuple[PurePosixPath, ...]:
         _require_file(root, path)
         _identifier(path.stem)
     return paths
+
+
+def _inputs_fit(
+    request: EvaluationRequest,
+    message: str,
+    strategy: StagePlan | None,
+    tools: tuple[Tool, ...],
+    budget: ToolBudget | None,
+) -> bool:
+    if strategy is not None:
+        return stage_inputs_fit(request, message, strategy, tools)
+    if budget is not None:
+        config = validate_tool_request(ToolRequest(request, budget), context=message)
+        return initial_tool_payload_fits(config, tools, context=message)
+    assert isinstance(request.plan, ModelPlan)
+    return len(provider_payload(request, context=message)) <= request.plan.model.max_input_bytes
 
 
 def _prepare_group(
@@ -323,17 +341,8 @@ def _prepare_group(
             "submission": {**dry_source, "hash": hash_json(dry_source), "interpretations": []},
         }
     )
-    if strategy is not None:
-        if not stage_inputs_fit(dry, message, strategy, tools):
-            raise BatchInputError("Shared context exceeds a stage input or trace budget")
-    elif budget is not None:
-        config = validate_tool_request(ToolRequest(dry, budget), context=message)
-        if not initial_tool_payload_fits(config, tools, context=message):
-            raise BatchInputError("Shared context exceeds initial tool payload or trace budget")
-    else:
-        assert isinstance(dry.plan, ModelPlan)
-        if len(provider_payload(dry, context=message)) > dry.plan.model.max_input_bytes:
-            raise BatchInputError("Shared context exceeds max_input_bytes")
+    if not _inputs_fit(dry, message, strategy, tools, budget):
+        raise BatchInputError("Shared context exceeds the model input or trace budget")
 
     solutions = _solutions(root, raw["solutions"])
     if len(solutions) > remaining_jobs:
@@ -343,7 +352,7 @@ def _prepare_group(
         try:
             content = _read(root, path)
         except (OSError, UnicodeError, BatchInputError):
-            works.append(Work(path.stem, str(path), None, "invalid_submission_file"))
+            works.append(Work(path.stem, str(path), None, "invalid_submission_file", False))
             continue
         source: dict[str, JSONValue] = {
             "id": path.stem,
@@ -357,7 +366,9 @@ def _prepare_group(
             hash_json(source),
             (),
         )
-        works.append(Work(path.stem, str(path), replace(dry, submission=submission), None))
+        request = replace(dry, submission=submission)
+        ready = _inputs_fit(request, message, strategy, tools, budget)
+        works.append(Work(path.stem, str(path), request, None, ready))
     return Group(snapshot, message, tuple(works), tools, tool_profile, strategy)
 
 
@@ -733,8 +744,6 @@ def _write_json(path: Path, value: JSONValue) -> None:
         stream.write("\n")
 
 
-# Detect literal credentials and their JSON/Python hex escapes, including inside
-# source, arguments or output strings that themselves contain serialized JSON.
 def _score_work(
     prepared: PreparedBatch,
     group: Group,
@@ -842,6 +851,89 @@ def run_file_batch(
     return index
 
 
+def _catalog_snapshot(prepared: PreparedBatch) -> dict[str, JSONValue]:
+    return {"schema_version": 1, "tools": [entry.snapshot() for entry in prepared.catalog]}
+
+
+def _check_input_credentials(prepared: PreparedBatch, keys: set[str], *, escaped: bool) -> None:
+    if not keys:
+        return
+    documents: list[JSONValue] = [load_json(prepared.manifest), _catalog_snapshot(prepared)]
+    for group in prepared.groups:
+        documents.append(to_wire(group.snapshot))
+        documents.extend(to_wire(work) for work in group.works)
+        if group.tool_profile is not None:
+            documents.append(load_json(group.tool_profile))
+    if any(contains_key(document, key, escaped=escaped) for key in keys for document in documents):
+        raise BatchInputError("A provider credential appears in batch input")
+
+
+def _prepare_providers(
+    prepared: PreparedBatch, provider_factory: ProviderFactory
+) -> tuple[dict[tuple[str, str], TextProvider], frozenset[str]]:
+    providers: dict[tuple[str, str], TextProvider] = {}
+    keys: set[str] = set()
+    for group in prepared.groups:
+        task_id = group.snapshot.bundle.id
+        for work in group.works:
+            if work.request is None:
+                continue
+            assert isinstance(work.request.plan, ModelPlan)
+            provider = provider_factory(task_id, work.id)
+            if provider.id != work.request.plan.model.provider:
+                raise BatchInputError("Provider ID must match manifest model.provider")
+            providers[task_id, work.id] = provider
+            if isinstance(provider, ChatCompletionsProvider) and provider.api_key:
+                keys.add(provider.api_key)
+    guarded_keys = frozenset(keys) if prepared.mode in {"staged", "tool-assisted"} else frozenset()
+    _check_input_credentials(prepared, keys, escaped=bool(guarded_keys))
+
+    return providers, guarded_keys
+
+
+@dataclass(frozen=True)
+class _WorkOutcome:
+    status: Literal["input_rejected", "technical_failure", "partial", "complete"]
+    failure: str | None = None
+    result: ScoredResult | ToolAnalysisResult | StagedResult | None = None
+    total: str | None = None
+
+
+def _evaluate_work(
+    prepared: PreparedBatch,
+    group: Group,
+    work: Work,
+    provider: TextProvider | None,
+    attempt: Path,
+    keys: frozenset[str],
+) -> _WorkOutcome:
+    if work.request is None:
+        return _WorkOutcome("input_rejected", work.failure)
+    assert provider is not None
+    _json_file(
+        attempt / "request.json",
+        ToolRequest(work.request, prepared.budget) if prepared.budget else work.request,
+    )
+    try:
+        result = _score_work(prepared, group, work.request, provider, attempt, keys)
+    except ToolCleanupError:
+        return _WorkOutcome("technical_failure", "tool_cleanup_failure")
+
+    if isinstance(result, (ToolAnalysisResult, StagedResult)):
+        scored, execution_failure = result.analysis, result.failure
+    else:
+        scored, execution_failure = result, None
+    if isinstance(scored.analysis, Rejected):
+        return _WorkOutcome("input_rejected", scored.scoring_reason, result)
+    proposal = scored.analysis.proposal
+    if proposal.execution != "ok":
+        return _WorkOutcome(
+            "technical_failure", execution_failure or proposal.failures[0].code, result
+        )
+    assert scored.scoring is not None
+    return _WorkOutcome(scored.scoring.completeness, result=result, total=scored.scoring.total)
+
+
 def _run_prepared(
     prepared: PreparedBatch,
     output_dir: Path,
@@ -858,40 +950,10 @@ def _run_prepared(
     except OSError as exc:
         raise BatchInputError(f"Cannot create output: {exc.strerror}") from exc
 
-    providers: dict[tuple[str, str], TextProvider] = {}
-    keys: set[str] = set()
-    for group in prepared.groups:
-        task_id = group.snapshot.bundle.id
-        for work in group.works:
-            if work.request is None:
-                continue
-            assert isinstance(work.request.plan, ModelPlan)
-            provider = provider_factory(task_id, work.id)
-            if provider.id != work.request.plan.model.provider:
-                raise BatchInputError("Provider ID must match manifest model.provider")
-            providers[task_id, work.id] = provider
-            if isinstance(provider, ChatCompletionsProvider) and provider.api_key:
-                keys.add(provider.api_key)
-    catalog_snapshot: dict[str, JSONValue] = {
-        "schema_version": 1,
-        "tools": [entry.snapshot() for entry in prepared.catalog],
-    }
-    guarded_keys = frozenset(keys) if prepared.mode in {"staged", "tool-assisted"} else frozenset()
-    if keys:
-        documents: list[JSONValue] = [load_json(prepared.manifest), catalog_snapshot]
-        for group in prepared.groups:
-            documents.extend((to_wire(group.snapshot), to_wire(group.works)))
-            if group.tool_profile is not None:
-                documents.append(load_json(group.tool_profile))
-        if any(
-            contains_key(document, key, escaped=bool(guarded_keys))
-            for key in keys
-            for document in documents
-        ):
-            raise BatchInputError("A provider credential appears in batch input")
+    providers, guarded_keys = _prepare_providers(prepared, provider_factory)
 
     if prepared.catalog:
-        _write_json(target / "tool-catalog.json", catalog_snapshot)
+        _write_json(target / "tool-catalog.json", _catalog_snapshot(prepared))
     index = BatchIndex(
         prepared.mode,
         prepared.manifest_hash,
@@ -923,44 +985,8 @@ def _run_prepared(
             attempt = directory / f"work-{j:02}"
             attempt.mkdir()
             context = group.snapshot
-            failure = work.failure
-            status: Literal["input_rejected", "technical_failure", "partial", "complete"] = (
-                "input_rejected"
-            )
-            result = None
-            total: str | None = None
-            if work.request is not None:
-                _json_file(
-                    attempt / "request.json",
-                    ToolRequest(work.request, prepared.budget) if prepared.budget else work.request,
-                )
-                try:
-                    result = _score_work(
-                        prepared,
-                        group,
-                        work.request,
-                        providers[context.bundle.id, work.id],
-                        attempt,
-                        guarded_keys,
-                    )
-                except ToolCleanupError:
-                    failure, status = "tool_cleanup_failure", "technical_failure"
-                else:
-                    if isinstance(result, (ToolAnalysisResult, StagedResult)):
-                        scored, execution_failure = result.analysis, result.failure
-                    else:
-                        scored, execution_failure = result, None
-                    if isinstance(scored.analysis, Rejected):
-                        failure = scored.scoring_reason
-                    else:
-                        proposal = scored.analysis.proposal
-                        if proposal.execution != "ok":
-                            status = "technical_failure"
-                            failure = execution_failure or proposal.failures[0].code
-                        else:
-                            assert scored.scoring is not None
-                            status = scored.scoring.completeness
-                            total = scored.scoring.total
+            provider = providers.get((context.bundle.id, work.id))
+            outcome = _evaluate_work(prepared, group, work, provider, attempt, guarded_keys)
             identity = FileResult(
                 context.bundle.id,
                 context.bundle.version,
@@ -968,11 +994,11 @@ def _run_prepared(
                 work.id,
                 work.path,
                 work.request.submission.hash if work.request else None,
-                status,
-                failure,
+                outcome.status,
+                outcome.failure,
                 str((attempt / "report.json").relative_to(target)),
             )
-            report = to_wire(SubmissionReport(identity, result))
+            report = to_wire(SubmissionReport(identity, outcome.result))
             assert isinstance(report, dict)
             if isinstance(profile, dict):
                 report["tool_profile_hash"] = profile["hash"]
@@ -985,10 +1011,10 @@ def _run_prepared(
                 WorkSummary(
                     identity.task_id,
                     identity.submission_id,
-                    total,
+                    outcome.total,
                     maximum,
-                    status,
-                    failure,
+                    identity.status,
+                    identity.failure,
                     identity.report,
                     identity.context_hash,
                     identity.submission_hash,

@@ -24,30 +24,27 @@ ScoringReason: TypeAlias = Literal[
 
 
 @dataclass(frozen=True)
-class DemoLevel:
+class RubricLevel:
     id: str
     points: str
 
 
 @dataclass(frozen=True)
-class DemoCriterion:
+class RubricCriterion:
     id: str
     max_points: str
-    levels: tuple[DemoLevel, ...]
+    levels: tuple[RubricLevel, ...]
 
 
 @dataclass(frozen=True)
-class DemoRubric:
-    """Versioned provisional rubric points selected by the caller.
-
-    The legacy name and result vocabulary are retained for wire compatibility.
-    """
+class Rubric:
+    """Versioned provisional rubric points selected by the caller."""
 
     id: str
     version: str
     hash: str
     bundle_ref: VersionedRef
-    criteria: tuple[DemoCriterion, ...]
+    criteria: tuple[RubricCriterion, ...]
 
 
 @dataclass(frozen=True)
@@ -59,7 +56,7 @@ class CriterionPoints:
 
 
 @dataclass(frozen=True)
-class DemoScore:
+class RubricScore:
     rubric_ref: VersionedRef
     criteria: tuple[CriterionPoints, ...]
     total: str | None
@@ -72,7 +69,7 @@ class DemoScore:
 @dataclass(frozen=True)
 class ScoredResult:
     analysis: EvaluationResult
-    scoring: DemoScore | None
+    scoring: RubricScore | None
     scoring_reason: ScoringReason | None
     schema_version: Literal[3] = 3
     kind: Literal["scored_result"] = "scored_result"
@@ -108,20 +105,20 @@ def exact_total(values: tuple[str, ...]) -> str:
     return text.rstrip("0").rstrip(".") if "." in text else text
 
 
-def rubric_hash(rubric: DemoRubric) -> str:
+def rubric_hash(rubric: Rubric) -> str:
     value = to_wire(rubric)
     assert isinstance(value, dict)
     return hash_json({k: v for k, v in value.items() if k != "hash"})
 
 
-def freeze_demo_rubric(rubric: DemoRubric) -> DemoRubric:
+def freeze_rubric(rubric: Rubric) -> Rubric:
     """Trusted code only; calculates identity, not approval. Validation happens before effects."""
     return replace(rubric, hash=rubric_hash(rubric))
 
 
-def _validate_rubric(rubric: DemoRubric, request: EvaluationRequest) -> None:
+def _validate_rubric(rubric: Rubric, request: EvaluationRequest) -> None:
     if (
-        type(rubric) is not DemoRubric
+        type(rubric) is not Rubric
         or type(rubric.id) is not str
         or not rubric.id
         or type(rubric.version) is not str
@@ -135,25 +132,28 @@ def _validate_rubric(rubric: DemoRubric, request: EvaluationRequest) -> None:
         raise InvalidContract("/demo_rubric", "invalid_bundle")
     for mapped, original in zip(rubric.criteria, request.bundle.criteria, strict=True):
         if (
-            type(mapped) is not DemoCriterion
+            type(mapped) is not RubricCriterion
             or mapped.id != original.id
             or mapped.max_points != original.max_points
             or type(mapped.levels) is not tuple
-            or any(type(level) is not DemoLevel for level in mapped.levels)
+            or any(type(level) is not RubricLevel for level in mapped.levels)
             or tuple(level.id for level in mapped.levels)
             != tuple(level.id for level in original.levels)
         ):
             raise InvalidContract("/demo_rubric", "invalid_bundle")
         maximum = decimal_points(mapped.max_points)
-        for level, declared in zip(mapped.levels, original.levels, strict=True):
-            if decimal_points(level.points) > maximum or (
-                declared.points is not None and level.points != declared.points
-            ):
-                raise InvalidContract("/demo_rubric", "invalid_bundle")
+        points = tuple(decimal_points(level.points) for level in mapped.levels)
+        if any(point > maximum for point in points) or any(
+            declared.points is not None and level.points != declared.points
+            for level, declared in zip(mapped.levels, original.levels, strict=True)
+        ):
+            raise InvalidContract("/demo_rubric", "invalid_bundle")
+        if all(level.points is not None for level in original.levels) and max(points) != maximum:
+            raise InvalidContract("/demo_rubric", "invalid_bundle")
 
 
 def evaluate_scored(
-    request: EvaluationRequest, *, evaluator: DirectEvaluator, demo_rubric: DemoRubric | None = None
+    request: EvaluationRequest, *, evaluator: DirectEvaluator, demo_rubric: Rubric | None = None
 ) -> ScoredResult:
     """One complete Core call, then exact mapping of validated hypotheses, never math truth."""
     validated = validate_request(request)
@@ -186,7 +186,7 @@ def evaluate_scored(
     return ScoredResult(analysis, score, None, analysis_origin=origin)
 
 
-def score_levels(rubric: DemoRubric, levels: tuple[str | None, ...]) -> DemoScore:
+def score_levels(rubric: Rubric, levels: tuple[str | None, ...]) -> RubricScore:
     """Map ordered levels against an already validated rubric."""
     rows = tuple(
         CriterionPoints(
@@ -198,7 +198,7 @@ def score_levels(rubric: DemoRubric, levels: tuple[str | None, ...]) -> DemoScor
         for level_id, criterion in zip(levels, rubric.criteria, strict=True)
     )
     complete = all(row.points is not None for row in rows)
-    return DemoScore(
+    return RubricScore(
         VersionedRef(rubric.id, rubric.version, rubric.hash),
         rows,
         exact_total(tuple(row.points for row in rows if row.points is not None))
@@ -207,3 +207,11 @@ def score_levels(rubric: DemoRubric, levels: tuple[str | None, ...]) -> DemoScor
         exact_total(tuple(row.max_points for row in rows)),
         "complete" if complete else "partial",
     )
+
+
+# Compatibility names for existing callers. The serialized result is unchanged.
+DemoLevel = RubricLevel
+DemoCriterion = RubricCriterion
+DemoRubric = Rubric
+DemoScore = RubricScore
+freeze_demo_rubric = freeze_rubric

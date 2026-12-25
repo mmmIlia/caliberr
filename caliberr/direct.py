@@ -11,7 +11,7 @@ import sys
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Protocol, runtime_checkable
+from typing import Literal, Protocol, runtime_checkable
 from urllib.parse import urlsplit
 
 from ._prompts import prompt_text
@@ -307,6 +307,15 @@ class ModelEvaluator:
         return ModelOutcome(candidate, failure, trace)
 
 
+def reported_tokens(usage: object) -> tuple[int | None, int | None]:
+    fields = usage if isinstance(usage, dict) else {}
+    prompt, completion = fields.get("prompt_tokens"), fields.get("completion_tokens")
+    return (
+        prompt if type(prompt) is int and prompt >= 0 else None,
+        completion if type(completion) is int and completion >= 0 else None,
+    )
+
+
 @dataclass(frozen=True)
 class HTTPAttempt:
     """One physical request and its bounded original response, when available."""
@@ -328,6 +337,7 @@ class ChatCompletionsProvider:
     allow_network: bool = False
     reasoning_effort: str | None = field(default=None, kw_only=True)
     retry_503_delay_ms: int | None = field(default=None, kw_only=True)
+    proxy: Literal["direct", "environment"] = field(default="direct", kw_only=True)
 
     @property
     def origin(self) -> AnalysisOrigin:
@@ -347,6 +357,10 @@ class ChatCompletionsProvider:
 
     def _normalize(self, raw: bytes) -> bytes:
         return raw
+
+    def response_usage(self, raw: bytes) -> tuple[int | None, int | None]:
+        envelope = _provider_envelope(raw)
+        return reported_tokens(envelope.get("usage") if isinstance(envelope, dict) else None)
 
     def complete(self, payload: bytes, *, timeout_ms: int) -> bytes:
         return self.complete_recorded(payload, timeout_ms=timeout_ms)
@@ -414,6 +428,7 @@ class ChatCompletionsProvider:
             raise AdapterError() from exc
         if (
             not self.allow_network
+            or self.proxy not in ("direct", "environment")
             or any(ord(c) < 33 for c in self.endpoint)
             or any(not 33 <= ord(c) <= 126 for c in self.api_key)
             or url.username
@@ -434,6 +449,7 @@ class ChatCompletionsProvider:
                 "endpoint": self.endpoint,
                 "api_key": self.api_key,
                 "auth_header": self._auth_header,
+                "proxy": self.proxy,
                 "payload": payload.decode("utf-8"),
                 "timeout_ms": timeout_ms,
             },

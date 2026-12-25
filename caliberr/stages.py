@@ -194,6 +194,16 @@ def stage_tools(
     return (CriterionPython(tools[0], tuple(item.id for item in request.bundle.criteria), 16384),)
 
 
+def _response_format(
+    stage: Stage, request: EvaluationRequest, criterion_pipeline: bool
+) -> JSONValue:
+    if stage.prompt_version == CHECK_GRADING_PROMPT:
+        return check_response_format(request)
+    if criterion_pipeline:
+        return criterion_response_format(stage.kind, request)
+    return None
+
+
 def stage_inputs_fit(
     request: EvaluationRequest, context: str, strategy: StagePlan, tools: tuple[Tool, ...]
 ) -> bool:
@@ -206,12 +216,8 @@ def stage_inputs_fit(
             _messages(request, context, stage, []),
             stage_tools(stage, request, tools),
             terminal=SUBMIT_EVALUATION if stage.prompt_version == GRADING_PROMPT else None,
-            response_format=(
-                check_response_format(request)
-                if stage.prompt_version == CHECK_GRADING_PROMPT
-                else criterion_response_format(stage.kind, request)
-                if strategy.stages[-1].prompt_version == CRITERION_GRADING_PROMPT
-                else None
+            response_format=_response_format(
+                stage, request, strategy.stages[-1].prompt_version == CRITERION_GRADING_PROMPT
             ),
         )
         for stage in strategy.stages
@@ -300,13 +306,7 @@ class StageEvaluator:
                 reserve_final_round=(
                     criterion_pipeline or stage.prompt_version in CONTENT_GRADING_VERSIONS
                 ),
-                response_format=(
-                    check_response_format(request)
-                    if stage.prompt_version == CHECK_GRADING_PROMPT
-                    else criterion_response_format(stage.kind, request)
-                    if criterion_pipeline
-                    else None
-                ),
+                response_format=_response_format(stage, request, criterion_pipeline),
                 recover_execution_errors=(
                     stage.prompt_version in (RECOVERABLE_GRADING_PROMPT, CHECK_GRADING_PROMPT)
                     if self.strategy.recover_execution_errors is None

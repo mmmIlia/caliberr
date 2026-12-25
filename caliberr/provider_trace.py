@@ -14,6 +14,7 @@ from .direct import (
     TextProvider,
     _provider_envelope,
     bytes_hash,
+    reported_tokens,
 )
 from .models import AdapterError
 from .provenance import AnalysisOrigin, origin_of
@@ -135,7 +136,9 @@ class RecordingProvider:
     def origin(self) -> AnalysisOrigin:
         return origin_of(self.provider)
 
-    def _record_http(self, stem: Path, attempt: HTTPAttempt) -> None:
+    def _record_http(
+        self, stem: Path, attempt: HTTPAttempt, provider: ChatCompletionsProvider
+    ) -> None:
         if self._has_credential(attempt.request) or (
             attempt.response is not None and self._has_credential(attempt.response)
         ):
@@ -145,9 +148,17 @@ class RecordingProvider:
         if attempt.response is not None and len(attempt.response) <= MAX_JSON_BYTES:
             with stem.with_suffix(".raw.bin").open("xb") as raw:
                 raw.write(attempt.response)
+        prompt = completion = None
+        if attempt.response is not None:
+            try:
+                prompt, completion = provider.response_usage(attempt.response)
+            except (InvalidContract, UnicodeError, RecursionError):
+                pass
         metadata: dict[str, JSONValue] = {
             "status": attempt.status,
             "timed_out": attempt.timed_out,
+            "prompt_tokens": prompt,
+            "completion_tokens": completion,
             "elapsed_ms": attempt.elapsed_ms,
             "request_hash": bytes_hash(attempt.request),
             "response_hash": bytes_hash(attempt.response) if attempt.response is not None else None,
@@ -174,6 +185,8 @@ class RecordingProvider:
         status = "error"
         try:
             provider = self.provider
+            # A caller's complete override is an injected port. Calling the HTTP
+            # implementation in its place would bypass the caller's transport.
             if (
                 isinstance(provider, ChatCompletionsProvider)
                 and type(provider).complete is ChatCompletionsProvider.complete
@@ -183,7 +196,9 @@ class RecordingProvider:
                 def record(attempt: HTTPAttempt) -> None:
                     nonlocal sends
                     sends += 1
-                    self._record_http(stem.with_name(f"{stem.name}-send-{sends:02}"), attempt)
+                    self._record_http(
+                        stem.with_name(f"{stem.name}-send-{sends:02}"), attempt, provider
+                    )
 
                 raw = provider.complete_recorded(payload, timeout_ms=timeout_ms, record=record)
             else:
@@ -224,14 +239,9 @@ class RecordingProvider:
                         envelope = _provider_envelope(raw)
                     except (InvalidContract, UnicodeError, RecursionError):
                         envelope = None
-                    usage = envelope.get("usage") if isinstance(envelope, dict) else None
-                    if type(usage) is dict:
-                        prompt = usage.get("prompt_tokens")
-                        completion = usage.get("completion_tokens")
-                        prompt_tokens = prompt if type(prompt) is int and prompt >= 0 else None
-                        completion_tokens = (
-                            completion if type(completion) is int and completion >= 0 else None
-                        )
+                    prompt_tokens, completion_tokens = reported_tokens(
+                        envelope.get("usage") if isinstance(envelope, dict) else None
+                    )
             # Metadata has a strict bounded shape, including for malformed replies.
             meta: dict[str, JSONValue] = {
                 "status": status,

@@ -4,31 +4,15 @@ import argparse
 import os
 import sys
 from collections.abc import Sequence
-from dataclasses import dataclass
 from pathlib import Path
 
 from .codec import MAX_JSON_BYTES, InvalidContract, encode_json, load_json
+from .controlled import ScriptedDialogue as ScriptedDialogue
 from .demo import limit_demo_rubric
 from .direct import ChatCompletionsProvider, TextProvider
-from .models import AdapterError, ModelPlan, Proposed, Rejected
+from .models import ModelPlan, Proposed, Rejected
 from .python_tool import PythonTool
 from .tool_analysis import decode_tool_request, evaluate_tools
-
-
-@dataclass
-class ScriptedDialogue:
-    """Unbound, authored test responses. Never matched replay or real model inference."""
-
-    id: str
-    responses: tuple[bytes, ...]
-    position: int = 0
-
-    def complete(self, payload: bytes, *, timeout_ms: int) -> bytes:
-        if self.position >= len(self.responses):
-            raise AdapterError()
-        raw = self.responses[self.position]
-        self.position += 1
-        return raw
 
 
 def read_bounded(path: Path) -> str:

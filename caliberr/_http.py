@@ -37,7 +37,8 @@ def main() -> int:
         job["endpoint"], data=job["payload"].encode("utf-8"), headers=headers, method="POST"
     )
     try:
-        with build_opener(ProxyHandler({}), NoRedirect()).open(
+        proxy = ProxyHandler() if job.get("proxy") == "environment" else ProxyHandler({})
+        with build_opener(proxy, NoRedirect()).open(
             request, timeout=job["timeout_ms"] / 1000
         ) as response:
             raw = response.read(MAX_JSON_BYTES + 1)

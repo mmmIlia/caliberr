@@ -12,6 +12,7 @@ from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Iterator
+from unittest.mock import patch
 
 from caliberr.file_batch import BatchInputError
 from caliberr.project import run_project
@@ -184,6 +185,46 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual(len(wire), 2)
         self.assertEqual(wire[0], wire[1])
         self.assertEqual(json.loads(wire[0]), requests[0])
+
+    def test_native_cli_proxy_policy_uses_environment_and_no_proxy(self) -> None:
+        self.only_slope()
+        cli = Path(sys.executable).with_name("caliberr")
+        response = [(200, native(part(final())))]
+        with server(response * 2) as (endpoint, direct), server(response) as (proxy, proxied):
+            proxy_url = proxy.removesuffix("/inference")
+            for policy, no_proxy, output in (
+                ("direct", "", "direct-run"),
+                ("environment", "", "proxy-run"),
+                ("environment", "127.0.0.1", "bypass-run"),
+            ):
+                config = self.options(endpoint, "gemini")
+                config["provider"]["proxy"] = policy
+                config["output"] = output
+                self.save(config)
+                with patch.dict(
+                    os.environ,
+                    {
+                        "http_proxy": proxy_url,
+                        "HTTP_PROXY": proxy_url,
+                        "no_proxy": no_proxy,
+                        "NO_PROXY": no_proxy,
+                    },
+                ):
+                    result = subprocess.run(
+                        [cli, "run", "--config", "caliberr.json", "--allow-network"],
+                        cwd=self.root,
+                        capture_output=True,
+                        check=True,
+                    )
+                self.assertIn(b"3.75/3.75", result.stdout)
+            self.assertEqual(len(direct), 2)
+            self.assertEqual(len(proxied), 1)
+            self.assertTrue(
+                all(
+                    request["generationConfig"]["thinkingConfig"] == {"thinkingLevel": "LOW"}
+                    for request in [*direct, *proxied]
+                )
+            )
 
     @unittest.skipUnless(IMAGE, "Explicit Docker image required")
     def test_native_session_recovery_isolation_fatal_limit_and_history(self) -> None:
