@@ -1,0 +1,15 @@
+{
+  "provider": {
+    "kind": "groq",
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": "medium",
+    "retry_503_delay_ms": 1500
+  },
+  "strategy": "tools",
+  "sandbox_image": "sha256:be69ac1db0396019ae646c3a83106ab7cdacd1d36e92a20c432be249005b136b",
+  "limits": {
+    "request_ms": 120000,
+    "work_ms": 390000,
+    "max_output_tokens": 3400
+  }
+}
