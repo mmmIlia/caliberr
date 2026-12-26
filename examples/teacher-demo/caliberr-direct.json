@@ -1,0 +1,14 @@
+{
+  "provider": {
+    "kind": "groq",
+    "model": "openai/gpt-oss-120b",
+    "reasoning_effort": "medium",
+    "retry_503_delay_ms": 1500
+  },
+  "strategy": "direct",
+  "limits": {
+    "request_ms": 120000,
+    "work_ms": 390000,
+    "max_output_tokens": 3400
+  }
+}
