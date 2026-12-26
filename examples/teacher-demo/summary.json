@@ -5,10 +5,12 @@
     "status": "complete",
     "total": "6",
     "maximum": "6",
-    "chosen_attempt": "b1-int--work-01--1",
+    "chosen_attempt": "attempts/b1-int--work-01--1",
+    "mode": "tools",
     "attempts": [
       {
-        "name": "b1-int--work-01--1",
+        "name": "attempts/b1-int--work-01--1",
+        "mode": "tools",
         "context_hash": "sha256:f29dd2b63ac7440b9cf5d01cccd927bc12b5adc2fedfa90b62f05d7e229f86dc",
         "failure": null,
         "maximum": "6",
@@ -27,10 +29,12 @@
     "status": "complete",
     "total": "6",
     "maximum": "6",
-    "chosen_attempt": "b1-int--work-02--1",
+    "chosen_attempt": "attempts/b1-int--work-02--1",
+    "mode": "tools",
     "attempts": [
       {
-        "name": "b1-int--work-02--1",
+        "name": "attempts/b1-int--work-02--1",
+        "mode": "tools",
         "context_hash": "sha256:f29dd2b63ac7440b9cf5d01cccd927bc12b5adc2fedfa90b62f05d7e229f86dc",
         "failure": null,
         "maximum": "6",
@@ -49,10 +53,12 @@
     "status": "complete",
     "total": "4",
     "maximum": "6",
-    "chosen_attempt": "b1-int--work-03--1",
+    "chosen_attempt": "attempts/b1-int--work-03--1",
+    "mode": "tools",
     "attempts": [
       {
-        "name": "b1-int--work-03--1",
+        "name": "attempts/b1-int--work-03--1",
+        "mode": "tools",
         "context_hash": "sha256:f29dd2b63ac7440b9cf5d01cccd927bc12b5adc2fedfa90b62f05d7e229f86dc",
         "failure": null,
         "maximum": "6",
@@ -71,10 +77,12 @@
     "status": "complete",
     "total": "5",
     "maximum": "6",
-    "chosen_attempt": "b1-int--work-04--1",
+    "chosen_attempt": "attempts/b1-int--work-04--1",
+    "mode": "tools",
     "attempts": [
       {
-        "name": "b1-int--work-04--1",
+        "name": "attempts/b1-int--work-04--1",
+        "mode": "tools",
         "context_hash": "sha256:f29dd2b63ac7440b9cf5d01cccd927bc12b5adc2fedfa90b62f05d7e229f86dc",
         "failure": null,
         "maximum": "6",
@@ -90,13 +98,15 @@
   {
     "task": "ai-fun",
     "work": "work-01",
-    "status": "technical_failure",
-    "total": null,
+    "status": "complete",
+    "total": "12",
     "maximum": "12",
-    "chosen_attempt": "ai-fun--work-01--1",
+    "chosen_attempt": "direct/attempts/ai-fun--work-01--1",
+    "mode": "direct",
     "attempts": [
       {
-        "name": "ai-fun--work-01--1",
+        "name": "attempts/ai-fun--work-01--1",
+        "mode": "tools",
         "context_hash": "sha256:2347b04e7e7a1867ba643694869fdd7fe725dac7099782c684f1392b1e58b484",
         "failure": "grading:provider_error",
         "maximum": "12",
@@ -106,19 +116,34 @@
         "submission_hash": "sha256:0340671f0a2ec78f19647535648bbc68c16893106f91d36cd165c1489fa3dea6",
         "task": "ai-fun",
         "total": null
+      },
+      {
+        "name": "direct/attempts/ai-fun--work-01--1",
+        "mode": "direct",
+        "context_hash": "sha256:2347b04e7e7a1867ba643694869fdd7fe725dac7099782c684f1392b1e58b484",
+        "failure": null,
+        "maximum": "12",
+        "report": "group-01/work-01/report.json",
+        "status": "complete",
+        "submission": "work-01",
+        "submission_hash": "sha256:0340671f0a2ec78f19647535648bbc68c16893106f91d36cd165c1489fa3dea6",
+        "task": "ai-fun",
+        "total": "12"
       }
     ]
   },
   {
     "task": "ai-fun",
     "work": "work-02",
-    "status": "technical_failure",
-    "total": null,
+    "status": "complete",
+    "total": "12",
     "maximum": "12",
-    "chosen_attempt": "ai-fun--work-02--1",
+    "chosen_attempt": "direct/attempts/ai-fun--work-02--1",
+    "mode": "direct",
     "attempts": [
       {
-        "name": "ai-fun--work-02--1",
+        "name": "attempts/ai-fun--work-02--1",
+        "mode": "tools",
         "context_hash": "sha256:2347b04e7e7a1867ba643694869fdd7fe725dac7099782c684f1392b1e58b484",
         "failure": "grading:provider_error",
         "maximum": "12",
@@ -128,19 +153,34 @@
         "submission_hash": "sha256:bfb846e05436b713f1e21b220806a5850bcc27fb8a3f1d1f5c161e24e1945b77",
         "task": "ai-fun",
         "total": null
+      },
+      {
+        "name": "direct/attempts/ai-fun--work-02--1",
+        "mode": "direct",
+        "context_hash": "sha256:2347b04e7e7a1867ba643694869fdd7fe725dac7099782c684f1392b1e58b484",
+        "failure": null,
+        "maximum": "12",
+        "report": "group-01/work-01/report.json",
+        "status": "complete",
+        "submission": "work-02",
+        "submission_hash": "sha256:bfb846e05436b713f1e21b220806a5850bcc27fb8a3f1d1f5c161e24e1945b77",
+        "task": "ai-fun",
+        "total": "12"
       }
     ]
   },
   {
     "task": "ai-fun",
     "work": "work-03",
-    "status": "technical_failure",
-    "total": null,
+    "status": "complete",
+    "total": "11",
     "maximum": "12",
-    "chosen_attempt": "ai-fun--work-03--1",
+    "chosen_attempt": "direct/attempts/ai-fun--work-03--1",
+    "mode": "direct",
     "attempts": [
       {
-        "name": "ai-fun--work-03--1",
+        "name": "attempts/ai-fun--work-03--1",
+        "mode": "tools",
         "context_hash": "sha256:2347b04e7e7a1867ba643694869fdd7fe725dac7099782c684f1392b1e58b484",
         "failure": "grading:provider_error",
         "maximum": "12",
@@ -150,19 +190,34 @@
         "submission_hash": "sha256:6830f6b01226a067be6bb70187334fb71b17c36ab18aea39d3e76b54d38979be",
         "task": "ai-fun",
         "total": null
+      },
+      {
+        "name": "direct/attempts/ai-fun--work-03--1",
+        "mode": "direct",
+        "context_hash": "sha256:2347b04e7e7a1867ba643694869fdd7fe725dac7099782c684f1392b1e58b484",
+        "failure": null,
+        "maximum": "12",
+        "report": "group-01/work-01/report.json",
+        "status": "complete",
+        "submission": "work-03",
+        "submission_hash": "sha256:6830f6b01226a067be6bb70187334fb71b17c36ab18aea39d3e76b54d38979be",
+        "task": "ai-fun",
+        "total": "11"
       }
     ]
   },
   {
     "task": "ai-fun",
     "work": "work-04",
-    "status": "technical_failure",
-    "total": null,
+    "status": "complete",
+    "total": "10",
     "maximum": "12",
-    "chosen_attempt": "ai-fun--work-04--1",
+    "chosen_attempt": "direct/attempts/ai-fun--work-04--1",
+    "mode": "direct",
     "attempts": [
       {
-        "name": "ai-fun--work-04--1",
+        "name": "attempts/ai-fun--work-04--1",
+        "mode": "tools",
         "context_hash": "sha256:2347b04e7e7a1867ba643694869fdd7fe725dac7099782c684f1392b1e58b484",
         "failure": "grading:provider_error",
         "maximum": "12",
@@ -172,19 +227,34 @@
         "submission_hash": "sha256:b3634e18ee759bab37df1794cd1ca946f8f3f10261ea6591ee665b98b01a3e6d",
         "task": "ai-fun",
         "total": null
+      },
+      {
+        "name": "direct/attempts/ai-fun--work-04--1",
+        "mode": "direct",
+        "context_hash": "sha256:2347b04e7e7a1867ba643694869fdd7fe725dac7099782c684f1392b1e58b484",
+        "failure": null,
+        "maximum": "12",
+        "report": "group-01/work-01/report.json",
+        "status": "complete",
+        "submission": "work-04",
+        "submission_hash": "sha256:b3634e18ee759bab37df1794cd1ca946f8f3f10261ea6591ee665b98b01a3e6d",
+        "task": "ai-fun",
+        "total": "10"
       }
     ]
   },
   {
     "task": "aiv-complex",
     "work": "work-01",
-    "status": "technical_failure",
-    "total": null,
+    "status": "complete",
+    "total": "8",
     "maximum": "8",
-    "chosen_attempt": "aiv-complex--work-01--1",
+    "chosen_attempt": "direct/attempts/aiv-complex--work-01--1",
+    "mode": "direct",
     "attempts": [
       {
-        "name": "aiv-complex--work-01--1",
+        "name": "attempts/aiv-complex--work-01--1",
+        "mode": "tools",
         "context_hash": "sha256:96aa9b853b41450cf9090cab4776fb8726e2537b7c34d7f1be41d62d25820f2c",
         "failure": "grading:provider_error",
         "maximum": "8",
@@ -194,6 +264,19 @@
         "submission_hash": "sha256:14bd76cb4365bcff4c166d51a1eb58585513e616557f391822fcdab058e36caf",
         "task": "aiv-complex",
         "total": null
+      },
+      {
+        "name": "direct/attempts/aiv-complex--work-01--1",
+        "mode": "direct",
+        "context_hash": "sha256:96aa9b853b41450cf9090cab4776fb8726e2537b7c34d7f1be41d62d25820f2c",
+        "failure": null,
+        "maximum": "8",
+        "report": "group-01/work-01/report.json",
+        "status": "complete",
+        "submission": "work-01",
+        "submission_hash": "sha256:14bd76cb4365bcff4c166d51a1eb58585513e616557f391822fcdab058e36caf",
+        "task": "aiv-complex",
+        "total": "8"
       }
     ]
   },
@@ -203,10 +286,12 @@
     "status": "complete",
     "total": "8",
     "maximum": "8",
-    "chosen_attempt": "aiv-complex--work-02--1",
+    "chosen_attempt": "attempts/aiv-complex--work-02--1",
+    "mode": "tools",
     "attempts": [
       {
-        "name": "aiv-complex--work-02--1",
+        "name": "attempts/aiv-complex--work-02--1",
+        "mode": "tools",
         "context_hash": "sha256:96aa9b853b41450cf9090cab4776fb8726e2537b7c34d7f1be41d62d25820f2c",
         "failure": null,
         "maximum": "8",
@@ -222,13 +307,15 @@
   {
     "task": "aiv-complex",
     "work": "work-03",
-    "status": "technical_failure",
-    "total": null,
+    "status": "complete",
+    "total": "3",
     "maximum": "8",
-    "chosen_attempt": "aiv-complex--work-03--1",
+    "chosen_attempt": "direct/attempts/aiv-complex--work-03--1",
+    "mode": "direct",
     "attempts": [
       {
-        "name": "aiv-complex--work-03--1",
+        "name": "attempts/aiv-complex--work-03--1",
+        "mode": "tools",
         "context_hash": "sha256:96aa9b853b41450cf9090cab4776fb8726e2537b7c34d7f1be41d62d25820f2c",
         "failure": "grading:provider_error",
         "maximum": "8",
@@ -238,19 +325,34 @@
         "submission_hash": "sha256:f440e28cd8711e4199e2c2a429f03b2b59d0916ad8be1a6355032ffb0bf0b3f0",
         "task": "aiv-complex",
         "total": null
+      },
+      {
+        "name": "direct/attempts/aiv-complex--work-03--1",
+        "mode": "direct",
+        "context_hash": "sha256:96aa9b853b41450cf9090cab4776fb8726e2537b7c34d7f1be41d62d25820f2c",
+        "failure": null,
+        "maximum": "8",
+        "report": "group-01/work-01/report.json",
+        "status": "complete",
+        "submission": "work-03",
+        "submission_hash": "sha256:f440e28cd8711e4199e2c2a429f03b2b59d0916ad8be1a6355032ffb0bf0b3f0",
+        "task": "aiv-complex",
+        "total": "3"
       }
     ]
   },
   {
     "task": "aiv-complex",
     "work": "work-04",
-    "status": "technical_failure",
-    "total": null,
+    "status": "complete",
+    "total": "6",
     "maximum": "8",
-    "chosen_attempt": "aiv-complex--work-04--1",
+    "chosen_attempt": "direct/attempts/aiv-complex--work-04--1",
+    "mode": "direct",
     "attempts": [
       {
-        "name": "aiv-complex--work-04--1",
+        "name": "attempts/aiv-complex--work-04--1",
+        "mode": "tools",
         "context_hash": "sha256:96aa9b853b41450cf9090cab4776fb8726e2537b7c34d7f1be41d62d25820f2c",
         "failure": "grading:provider_error",
         "maximum": "8",
@@ -260,6 +362,19 @@
         "submission_hash": "sha256:c01e3cd98109a2cd1225ad34e92f94d12d728aa7aa38e65f0cb03034054c095f",
         "task": "aiv-complex",
         "total": null
+      },
+      {
+        "name": "direct/attempts/aiv-complex--work-04--1",
+        "mode": "direct",
+        "context_hash": "sha256:96aa9b853b41450cf9090cab4776fb8726e2537b7c34d7f1be41d62d25820f2c",
+        "failure": null,
+        "maximum": "8",
+        "report": "group-01/work-01/report.json",
+        "status": "complete",
+        "submission": "work-04",
+        "submission_hash": "sha256:c01e3cd98109a2cd1225ad34e92f94d12d728aa7aa38e65f0cb03034054c095f",
+        "task": "aiv-complex",
+        "total": "6"
       }
     ]
   },
@@ -269,10 +384,25 @@
     "status": "technical_failure",
     "total": null,
     "maximum": "8",
-    "chosen_attempt": "integral--work-01--1",
+    "chosen_attempt": "direct/attempts/integral--work-01--1",
+    "mode": "direct",
     "attempts": [
       {
-        "name": "integral--work-01--1",
+        "name": "attempts/integral--work-01--1",
+        "mode": "tools",
+        "context_hash": "sha256:9e06dfeebf41cd6f35014ca974136bac8e2a3fc6a392d9fb91da0f7edd71da99",
+        "failure": "grading:provider_error",
+        "maximum": "8",
+        "report": "group-01/work-01/report.json",
+        "status": "technical_failure",
+        "submission": "work-01",
+        "submission_hash": "sha256:73e70604210b0be68ebadc1b851719f2d9787be5c74ac9a0773111e34b60dadf",
+        "task": "integral",
+        "total": null
+      },
+      {
+        "name": "direct/attempts/integral--work-01--1",
+        "mode": "direct",
         "context_hash": "sha256:9e06dfeebf41cd6f35014ca974136bac8e2a3fc6a392d9fb91da0f7edd71da99",
         "failure": "grading:provider_error",
         "maximum": "8",
@@ -288,38 +418,98 @@
   {
     "task": "integral",
     "work": "work-02",
-    "status": "not_attempted",
-    "total": null,
+    "status": "complete",
+    "total": "8",
     "maximum": "8",
-    "chosen_attempt": null,
-    "attempts": []
+    "chosen_attempt": "direct/attempts/integral--work-02--1",
+    "mode": "direct",
+    "attempts": [
+      {
+        "name": "direct/attempts/integral--work-02--1",
+        "mode": "direct",
+        "context_hash": "sha256:9e06dfeebf41cd6f35014ca974136bac8e2a3fc6a392d9fb91da0f7edd71da99",
+        "failure": null,
+        "maximum": "8",
+        "report": "group-01/work-01/report.json",
+        "status": "complete",
+        "submission": "work-02",
+        "submission_hash": "sha256:4daae2b20a9fbfb7a33fdc23a0299f41963ba22c0ac0b7014965ebb1d56a0dd7",
+        "task": "integral",
+        "total": "8"
+      }
+    ]
   },
   {
     "task": "integral",
     "work": "work-03",
-    "status": "not_attempted",
+    "status": "technical_failure",
     "total": null,
     "maximum": "8",
-    "chosen_attempt": null,
-    "attempts": []
+    "chosen_attempt": "direct/attempts/integral--work-03--1",
+    "mode": "direct",
+    "attempts": [
+      {
+        "name": "direct/attempts/integral--work-03--1",
+        "mode": "direct",
+        "context_hash": "sha256:9e06dfeebf41cd6f35014ca974136bac8e2a3fc6a392d9fb91da0f7edd71da99",
+        "failure": "grading:provider_error",
+        "maximum": "8",
+        "report": "group-01/work-01/report.json",
+        "status": "technical_failure",
+        "submission": "work-03",
+        "submission_hash": "sha256:bad439deb9340b7a23d9c0db90dc6239f50f460eba10508de88e9424c02871b3",
+        "task": "integral",
+        "total": null
+      }
+    ]
   },
   {
     "task": "taylor",
     "work": "work-04",
-    "status": "not_attempted",
+    "status": "technical_failure",
     "total": null,
     "maximum": "8",
-    "chosen_attempt": null,
-    "attempts": []
+    "chosen_attempt": "direct/attempts/taylor--work-04--1",
+    "mode": "direct",
+    "attempts": [
+      {
+        "name": "direct/attempts/taylor--work-04--1",
+        "mode": "direct",
+        "context_hash": "sha256:70560ebf6f52ddca6690543f92e57edb1be323caba099d83825445273c8c49bd",
+        "failure": "grading:provider_error",
+        "maximum": "8",
+        "report": "group-01/work-01/report.json",
+        "status": "technical_failure",
+        "submission": "work-04",
+        "submission_hash": "sha256:5cd6e5cb16919ba644869faf8021375642702dd5d38730c68f40d027202320f5",
+        "task": "taylor",
+        "total": null
+      }
+    ]
   },
   {
     "task": "taylor",
     "work": "work-05",
-    "status": "not_attempted",
+    "status": "technical_failure",
     "total": null,
     "maximum": "8",
-    "chosen_attempt": null,
-    "attempts": []
+    "chosen_attempt": "direct/attempts/taylor--work-05--1",
+    "mode": "direct",
+    "attempts": [
+      {
+        "name": "direct/attempts/taylor--work-05--1",
+        "mode": "direct",
+        "context_hash": "sha256:70560ebf6f52ddca6690543f92e57edb1be323caba099d83825445273c8c49bd",
+        "failure": "grading:provider_error",
+        "maximum": "8",
+        "report": "group-01/work-01/report.json",
+        "status": "technical_failure",
+        "submission": "work-05",
+        "submission_hash": "sha256:7f2d060853d12ae3be3fedb1fcaf0bc8c0ea5d2d30ca72dd066e31e6a9f26cf6",
+        "task": "taylor",
+        "total": null
+      }
+    ]
   },
   {
     "task": "taylor",
@@ -328,6 +518,7 @@
     "total": null,
     "maximum": "8",
     "chosen_attempt": null,
+    "mode": null,
     "attempts": []
   },
   {
@@ -337,6 +528,7 @@
     "total": null,
     "maximum": "8",
     "chosen_attempt": null,
+    "mode": null,
     "attempts": []
   },
   {
@@ -346,6 +538,7 @@
     "total": null,
     "maximum": "8",
     "chosen_attempt": null,
+    "mode": null,
     "attempts": []
   },
   {
@@ -355,6 +548,7 @@
     "total": null,
     "maximum": "8",
     "chosen_attempt": null,
+    "mode": null,
     "attempts": []
   },
   {
@@ -364,6 +558,7 @@
     "total": null,
     "maximum": "8",
     "chosen_attempt": null,
+    "mode": null,
     "attempts": []
   },
   {
@@ -373,6 +568,7 @@
     "total": null,
     "maximum": "8",
     "chosen_attempt": null,
+    "mode": null,
     "attempts": []
   },
   {
@@ -382,6 +578,7 @@
     "total": null,
     "maximum": "8",
     "chosen_attempt": null,
+    "mode": null,
     "attempts": []
   }
 ]
