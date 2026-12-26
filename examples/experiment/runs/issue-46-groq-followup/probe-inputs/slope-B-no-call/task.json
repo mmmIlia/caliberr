@@ -1,0 +1,1 @@
+{"id": "slope", "version": "1", "condition": "Найдите производную f(x)=x³ при x=2. For this synthetic compatibility probe, finish with the ordinary assistant JSON without using a tool. The written expansion is sufficient.", "method_policy": {"kind": "unrestricted", "text": "Любой корректный метод."}}

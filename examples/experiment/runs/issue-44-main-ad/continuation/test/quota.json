@@ -1,0 +1,155 @@
+{
+  "plan_id": "sha256:2d5a3f0b8b02d8155cfacfb6a808d0a77efb377a31a60ba73fa0eb118e1d2fab",
+  "wall_ms": 710364,
+  "attempts": [
+    {
+      "status": "ok",
+      "requested": 2730,
+      "reported": 3266,
+      "charged": 3266,
+      "wait_ms": 0,
+      "transport_ms": 3016
+    },
+    {
+      "status": "ok",
+      "requested": 2731,
+      "reported": 4008,
+      "charged": 4008,
+      "wait_ms": 10990,
+      "transport_ms": 3295
+    },
+    {
+      "status": "ok",
+      "requested": 2730,
+      "reported": 3387,
+      "charged": 3387,
+      "wait_ms": 0,
+      "transport_ms": 3633
+    },
+    {
+      "status": "ok",
+      "requested": 2731,
+      "reported": 4122,
+      "charged": 4122,
+      "wait_ms": 11694,
+      "transport_ms": 3221
+    },
+    {
+      "status": "ok",
+      "requested": 4096,
+      "reported": 5195,
+      "charged": 5195,
+      "wait_ms": 0,
+      "transport_ms": 5407
+    },
+    {
+      "status": "ok",
+      "requested": 4096,
+      "reported": 6362,
+      "charged": 6362,
+      "wait_ms": 37890,
+      "transport_ms": 6109
+    },
+    {
+      "status": "ok",
+      "requested": 4096,
+      "reported": 4263,
+      "charged": 4263,
+      "wait_ms": 0,
+      "transport_ms": 4199
+    },
+    {
+      "status": "ok",
+      "requested": 4096,
+      "reported": 2444,
+      "charged": 2444,
+      "wait_ms": 0,
+      "transport_ms": 2156
+    },
+    {
+      "status": "ok",
+      "requested": 4096,
+      "reported": 3055,
+      "charged": 3055,
+      "wait_ms": 11186,
+      "transport_ms": 2254
+    },
+    {
+      "status": "ok",
+      "requested": 4096,
+      "reported": 2491,
+      "charged": 2491,
+      "wait_ms": 0,
+      "transport_ms": 2125
+    },
+    {
+      "status": "ok",
+      "requested": 4096,
+      "reported": 3110,
+      "charged": 3110,
+      "wait_ms": 12240,
+      "transport_ms": 2633
+    },
+    {
+      "status": "http_400",
+      "requested": 2730,
+      "reported": null,
+      "charged": 12548,
+      "wait_ms": 0,
+      "transport_ms": 4457
+    },
+    {
+      "status": "http_400",
+      "requested": 2730,
+      "reported": null,
+      "charged": 12184,
+      "wait_ms": 0,
+      "transport_ms": 4665
+    },
+    {
+      "status": "ok",
+      "requested": 2730,
+      "reported": 2602,
+      "charged": 2602,
+      "wait_ms": 0,
+      "transport_ms": 2809
+    },
+    {
+      "status": "ok",
+      "requested": 2731,
+      "reported": 2223,
+      "charged": 2223,
+      "wait_ms": 3288,
+      "transport_ms": 939
+    },
+    {
+      "status": "http_400",
+      "requested": 2731,
+      "reported": null,
+      "charged": 12670,
+      "wait_ms": 17018,
+      "transport_ms": 555
+    },
+    {
+      "status": "ok",
+      "requested": 2730,
+      "reported": 2771,
+      "charged": 2771,
+      "wait_ms": 0,
+      "transport_ms": 2590
+    },
+    {
+      "status": "ok",
+      "requested": 2731,
+      "reported": 3352,
+      "charged": 3352,
+      "wait_ms": 6272,
+      "transport_ms": 1895
+    }
+  ],
+  "wait_ms": 653625,
+  "stop_reason": null,
+  "remaining_requests": 8,
+  "remaining_tokens": 13584,
+  "remaining_requested_output_tokens": 23213
+}

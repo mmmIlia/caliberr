@@ -1,0 +1,1 @@
+{"error":{"message":"Model called python tool which was not enabled for this request","type":"invalid_request_error","code":"tool_use_failed","failed_generation":"{\"name\": \"python\", \"arguments\": z = (-4+2*sp.I)*(3-sp.I) / ((3+sp.I)*(3-sp.I))\nsp.expand(z)}"}}

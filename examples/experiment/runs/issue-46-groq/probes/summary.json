@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "commit": "3bbbbbb20d2d3a43ea11cd6b5b3aa1c75c389477",
+  "plan_id": "sha256:7a6f90452f84b9c35f615f3a2130097fe97dd7c5dfbcacbeddd829beaf168cd1",
+  "model": "openai/gpt-oss-120b",
+  "planned_order": [
+    "A",
+    "F",
+    "B-no-call",
+    "B-python"
+  ],
+  "max_calls": 8,
+  "max_output_tokens": 24576,
+  "probes": [
+    {
+      "probe": "A",
+      "passed": true,
+      "status": "complete",
+      "failure": null,
+      "stages": [
+        "grading"
+      ],
+      "score": "3.75",
+      "requests": 1,
+      "requested_output_tokens": 3072,
+      "reported_input_tokens": [
+        1023
+      ],
+      "reported_output_tokens": [
+        625
+      ],
+      "http_statuses": [
+        "ok"
+      ],
+      "tool_events": 0,
+      "elapsed_ms": 1304
+    },
+    {
+      "probe": "F",
+      "passed": false,
+      "status": "technical_failure",
+      "failure": "grading:invalid_tool_call_or_final",
+      "stages": [
+        "decompose",
+        "analysis",
+        "grading"
+      ],
+      "score": null,
+      "requests": 3,
+      "requested_output_tokens": 9216,
+      "reported_input_tokens": [
+        1319,
+        896,
+        1723
+      ],
+      "reported_output_tokens": [
+        507,
+        508,
+        445
+      ],
+      "http_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "tool_events": 0,
+      "elapsed_ms": 3956
+    }
+  ],
+  "all_passed": false,
+  "elapsed_ms": 5260
+}

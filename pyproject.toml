@@ -9,7 +9,7 @@ select = ["E4", "E7", "E9", "F", "I"]
 python_version = "3.12"
 files = ["."]
 strict = true
-exclude = ["^build/"]
+exclude = ["^build/", "^examples/experiment/runs/(?:[^/]+/)+catalog/"]
 check_untyped_defs = true
 [build-system]
 requires = ["setuptools==80.9.0"]

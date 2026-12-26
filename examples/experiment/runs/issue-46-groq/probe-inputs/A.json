@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "mode": "staged",
+  "model": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "max_input_bytes": 65536,
+    "max_output_tokens": 8192
+  },
+  "timeout_ms": 30000,
+  "limits": {
+    "max_calls": 1,
+    "max_output_tokens": 3072
+  },
+  "groups": [
+    {
+      "task": "slope/task.json",
+      "rubric": "slope/rubric.json",
+      "materials": [
+        "slope/reference.tex"
+      ],
+      "solutions": [
+        "slope/solutions/alternative.txt"
+      ],
+      "tools": [],
+      "stages": [
+        {
+          "kind": "grading",
+          "tools": false
+        }
+      ],
+      "tool_budget": {
+        "max_rounds": 1,
+        "max_tool_calls": 0,
+        "max_output_tokens_total": 3072,
+        "timeout_ms": 120000,
+        "tool_timeout_ms": 8000,
+        "trace_bytes": 524288
+      }
+    }
+  ]
+}
