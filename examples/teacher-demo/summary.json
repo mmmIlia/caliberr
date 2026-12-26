@@ -381,10 +381,10 @@
   {
     "task": "integral",
     "work": "work-01",
-    "status": "technical_failure",
-    "total": null,
+    "status": "complete",
+    "total": "2",
     "maximum": "8",
-    "chosen_attempt": "direct/attempts/integral--work-01--1",
+    "chosen_attempt": "direct-5000/attempts/integral--work-01--1",
     "mode": "direct",
     "attempts": [
       {
@@ -412,6 +412,19 @@
         "submission_hash": "sha256:73e70604210b0be68ebadc1b851719f2d9787be5c74ac9a0773111e34b60dadf",
         "task": "integral",
         "total": null
+      },
+      {
+        "name": "direct-5000/attempts/integral--work-01--1",
+        "mode": "direct",
+        "context_hash": "sha256:9e06dfeebf41cd6f35014ca974136bac8e2a3fc6a392d9fb91da0f7edd71da99",
+        "failure": null,
+        "maximum": "8",
+        "report": "group-01/work-01/report.json",
+        "status": "complete",
+        "submission": "work-01",
+        "submission_hash": "sha256:73e70604210b0be68ebadc1b851719f2d9787be5c74ac9a0773111e34b60dadf",
+        "task": "integral",
+        "total": "2"
       }
     ]
   },
@@ -442,10 +455,10 @@
   {
     "task": "integral",
     "work": "work-03",
-    "status": "technical_failure",
-    "total": null,
+    "status": "complete",
+    "total": "5",
     "maximum": "8",
-    "chosen_attempt": "direct/attempts/integral--work-03--1",
+    "chosen_attempt": "direct-5000/attempts/integral--work-03--2",
     "mode": "direct",
     "attempts": [
       {
@@ -460,6 +473,32 @@
         "submission_hash": "sha256:bad439deb9340b7a23d9c0db90dc6239f50f460eba10508de88e9424c02871b3",
         "task": "integral",
         "total": null
+      },
+      {
+        "name": "direct-5000/attempts/integral--work-03--1",
+        "mode": "direct",
+        "context_hash": "sha256:9e06dfeebf41cd6f35014ca974136bac8e2a3fc6a392d9fb91da0f7edd71da99",
+        "failure": "grading:invalid_tool_call_or_final",
+        "maximum": "8",
+        "report": "group-01/work-01/report.json",
+        "status": "technical_failure",
+        "submission": "work-03",
+        "submission_hash": "sha256:bad439deb9340b7a23d9c0db90dc6239f50f460eba10508de88e9424c02871b3",
+        "task": "integral",
+        "total": null
+      },
+      {
+        "name": "direct-5000/attempts/integral--work-03--2",
+        "mode": "direct",
+        "context_hash": "sha256:9e06dfeebf41cd6f35014ca974136bac8e2a3fc6a392d9fb91da0f7edd71da99",
+        "failure": null,
+        "maximum": "8",
+        "report": "group-01/work-01/report.json",
+        "status": "complete",
+        "submission": "work-03",
+        "submission_hash": "sha256:bad439deb9340b7a23d9c0db90dc6239f50f460eba10508de88e9424c02871b3",
+        "task": "integral",
+        "total": "5"
       }
     ]
   },
@@ -469,11 +508,37 @@
     "status": "technical_failure",
     "total": null,
     "maximum": "8",
-    "chosen_attempt": "direct/attempts/taylor--work-04--1",
+    "chosen_attempt": "direct-5000/attempts/taylor--work-04--2",
     "mode": "direct",
     "attempts": [
       {
         "name": "direct/attempts/taylor--work-04--1",
+        "mode": "direct",
+        "context_hash": "sha256:70560ebf6f52ddca6690543f92e57edb1be323caba099d83825445273c8c49bd",
+        "failure": "grading:provider_error",
+        "maximum": "8",
+        "report": "group-01/work-01/report.json",
+        "status": "technical_failure",
+        "submission": "work-04",
+        "submission_hash": "sha256:5cd6e5cb16919ba644869faf8021375642702dd5d38730c68f40d027202320f5",
+        "task": "taylor",
+        "total": null
+      },
+      {
+        "name": "direct-5000/attempts/taylor--work-04--1",
+        "mode": "direct",
+        "context_hash": "sha256:70560ebf6f52ddca6690543f92e57edb1be323caba099d83825445273c8c49bd",
+        "failure": "grading:provider_error",
+        "maximum": "8",
+        "report": "group-01/work-01/report.json",
+        "status": "technical_failure",
+        "submission": "work-04",
+        "submission_hash": "sha256:5cd6e5cb16919ba644869faf8021375642702dd5d38730c68f40d027202320f5",
+        "task": "taylor",
+        "total": null
+      },
+      {
+        "name": "direct-5000/attempts/taylor--work-04--2",
         "mode": "direct",
         "context_hash": "sha256:70560ebf6f52ddca6690543f92e57edb1be323caba099d83825445273c8c49bd",
         "failure": "grading:provider_error",
@@ -490,10 +555,10 @@
   {
     "task": "taylor",
     "work": "work-05",
-    "status": "technical_failure",
-    "total": null,
+    "status": "complete",
+    "total": "8",
     "maximum": "8",
-    "chosen_attempt": "direct/attempts/taylor--work-05--1",
+    "chosen_attempt": "direct-5000/attempts/taylor--work-05--1",
     "mode": "direct",
     "attempts": [
       {
@@ -508,77 +573,214 @@
         "submission_hash": "sha256:7f2d060853d12ae3be3fedb1fcaf0bc8c0ea5d2d30ca72dd066e31e6a9f26cf6",
         "task": "taylor",
         "total": null
+      },
+      {
+        "name": "direct-5000/attempts/taylor--work-05--1",
+        "mode": "direct",
+        "context_hash": "sha256:70560ebf6f52ddca6690543f92e57edb1be323caba099d83825445273c8c49bd",
+        "failure": null,
+        "maximum": "8",
+        "report": "group-01/work-01/report.json",
+        "status": "complete",
+        "submission": "work-05",
+        "submission_hash": "sha256:7f2d060853d12ae3be3fedb1fcaf0bc8c0ea5d2d30ca72dd066e31e6a9f26cf6",
+        "task": "taylor",
+        "total": "8"
       }
     ]
   },
   {
     "task": "taylor",
     "work": "work-06",
-    "status": "not_attempted",
+    "status": "technical_failure",
     "total": null,
     "maximum": "8",
-    "chosen_attempt": null,
-    "mode": null,
-    "attempts": []
+    "chosen_attempt": "direct-5000/attempts/taylor--work-06--3",
+    "mode": "direct",
+    "attempts": [
+      {
+        "name": "direct-5000/attempts/taylor--work-06--1",
+        "mode": "direct",
+        "context_hash": "sha256:70560ebf6f52ddca6690543f92e57edb1be323caba099d83825445273c8c49bd",
+        "failure": "grading:provider_error",
+        "maximum": "8",
+        "report": "group-01/work-01/report.json",
+        "status": "technical_failure",
+        "submission": "work-06",
+        "submission_hash": "sha256:7f3770a6c6356a0245222dfe955e0787786268fb6ca17d7888ead396f306d950",
+        "task": "taylor",
+        "total": null
+      },
+      {
+        "name": "direct-5000/attempts/taylor--work-06--2",
+        "mode": "direct",
+        "context_hash": "sha256:70560ebf6f52ddca6690543f92e57edb1be323caba099d83825445273c8c49bd",
+        "failure": "grading:provider_error",
+        "maximum": "8",
+        "report": "group-01/work-01/report.json",
+        "status": "technical_failure",
+        "submission": "work-06",
+        "submission_hash": "sha256:7f3770a6c6356a0245222dfe955e0787786268fb6ca17d7888ead396f306d950",
+        "task": "taylor",
+        "total": null
+      },
+      {
+        "name": "direct-5000/attempts/taylor--work-06--3",
+        "mode": "direct",
+        "context_hash": "sha256:70560ebf6f52ddca6690543f92e57edb1be323caba099d83825445273c8c49bd",
+        "failure": "grading:provider_error",
+        "maximum": "8",
+        "report": "group-01/work-01/report.json",
+        "status": "technical_failure",
+        "submission": "work-06",
+        "submission_hash": "sha256:7f3770a6c6356a0245222dfe955e0787786268fb6ca17d7888ead396f306d950",
+        "task": "taylor",
+        "total": null
+      }
+    ]
   },
   {
     "task": "extrema",
     "work": "work-07",
-    "status": "not_attempted",
-    "total": null,
+    "status": "complete",
+    "total": "8",
     "maximum": "8",
-    "chosen_attempt": null,
-    "mode": null,
-    "attempts": []
+    "chosen_attempt": "direct-5000/attempts/extrema--work-07--1",
+    "mode": "direct",
+    "attempts": [
+      {
+        "name": "direct-5000/attempts/extrema--work-07--1",
+        "mode": "direct",
+        "context_hash": "sha256:53326e53fa58b10e8494f0b12636df5f0224ef69ec603c5de955ccc1ade5f8dc",
+        "failure": null,
+        "maximum": "8",
+        "report": "group-01/work-01/report.json",
+        "status": "complete",
+        "submission": "work-07",
+        "submission_hash": "sha256:2cae7df4295aa2109cd07fe958dce45a4bff4ed4b28ae30ae19babcf738c21b6",
+        "task": "extrema",
+        "total": "8"
+      }
+    ]
   },
   {
     "task": "extrema",
     "work": "work-08",
-    "status": "not_attempted",
-    "total": null,
+    "status": "complete",
+    "total": "8",
     "maximum": "8",
-    "chosen_attempt": null,
-    "mode": null,
-    "attempts": []
+    "chosen_attempt": "direct-5000/attempts/extrema--work-08--1",
+    "mode": "direct",
+    "attempts": [
+      {
+        "name": "direct-5000/attempts/extrema--work-08--1",
+        "mode": "direct",
+        "context_hash": "sha256:53326e53fa58b10e8494f0b12636df5f0224ef69ec603c5de955ccc1ade5f8dc",
+        "failure": null,
+        "maximum": "8",
+        "report": "group-01/work-01/report.json",
+        "status": "complete",
+        "submission": "work-08",
+        "submission_hash": "sha256:bcdfc6d04c361e44743a0a4adf6d2969bab890aa12dd44848489c77d01b4b582",
+        "task": "extrema",
+        "total": "8"
+      }
+    ]
   },
   {
     "task": "extrema",
     "work": "work-09",
-    "status": "not_attempted",
-    "total": null,
+    "status": "complete",
+    "total": "4",
     "maximum": "8",
-    "chosen_attempt": null,
-    "mode": null,
-    "attempts": []
+    "chosen_attempt": "direct-5000/attempts/extrema--work-09--1",
+    "mode": "direct",
+    "attempts": [
+      {
+        "name": "direct-5000/attempts/extrema--work-09--1",
+        "mode": "direct",
+        "context_hash": "sha256:53326e53fa58b10e8494f0b12636df5f0224ef69ec603c5de955ccc1ade5f8dc",
+        "failure": null,
+        "maximum": "8",
+        "report": "group-01/work-01/report.json",
+        "status": "complete",
+        "submission": "work-09",
+        "submission_hash": "sha256:dd02fe76285baf227838e56677db0499a2f8cc888e3f909db7b560eb25572e88",
+        "task": "extrema",
+        "total": "4"
+      }
+    ]
   },
   {
     "task": "euler",
     "work": "work-10",
-    "status": "not_attempted",
-    "total": null,
+    "status": "complete",
+    "total": "6",
     "maximum": "8",
-    "chosen_attempt": null,
-    "mode": null,
-    "attempts": []
+    "chosen_attempt": "direct-5000/attempts/euler--work-10--1",
+    "mode": "direct",
+    "attempts": [
+      {
+        "name": "direct-5000/attempts/euler--work-10--1",
+        "mode": "direct",
+        "context_hash": "sha256:0e963a93d729cc02cccf58cf2c479514db48904cea037818dfdffd9e108f02c0",
+        "failure": null,
+        "maximum": "8",
+        "report": "group-01/work-01/report.json",
+        "status": "complete",
+        "submission": "work-10",
+        "submission_hash": "sha256:b2d9d9d84bb52e9b54875e6c28d2b0d220f7c5fe575ecf0917386df876225715",
+        "task": "euler",
+        "total": "6"
+      }
+    ]
   },
   {
     "task": "euler",
     "work": "work-11",
-    "status": "not_attempted",
-    "total": null,
+    "status": "complete",
+    "total": "5",
     "maximum": "8",
-    "chosen_attempt": null,
-    "mode": null,
-    "attempts": []
+    "chosen_attempt": "direct-5000/attempts/euler--work-11--1",
+    "mode": "direct",
+    "attempts": [
+      {
+        "name": "direct-5000/attempts/euler--work-11--1",
+        "mode": "direct",
+        "context_hash": "sha256:0e963a93d729cc02cccf58cf2c479514db48904cea037818dfdffd9e108f02c0",
+        "failure": null,
+        "maximum": "8",
+        "report": "group-01/work-01/report.json",
+        "status": "complete",
+        "submission": "work-11",
+        "submission_hash": "sha256:60e16cc441a921d1dec1a2407263cc48fb51ca12d7e81b3c8303750f49da89f6",
+        "task": "euler",
+        "total": "5"
+      }
+    ]
   },
   {
     "task": "euler",
     "work": "work-12",
-    "status": "not_attempted",
-    "total": null,
+    "status": "complete",
+    "total": "8",
     "maximum": "8",
-    "chosen_attempt": null,
-    "mode": null,
-    "attempts": []
+    "chosen_attempt": "direct-5000/attempts/euler--work-12--1",
+    "mode": "direct",
+    "attempts": [
+      {
+        "name": "direct-5000/attempts/euler--work-12--1",
+        "mode": "direct",
+        "context_hash": "sha256:0e963a93d729cc02cccf58cf2c479514db48904cea037818dfdffd9e108f02c0",
+        "failure": null,
+        "maximum": "8",
+        "report": "group-01/work-01/report.json",
+        "status": "complete",
+        "submission": "work-12",
+        "submission_hash": "sha256:c07fdbfe6bcfcfc6b140bf4d5cce6bbdd3b75576f8167bc7a85da52d352d6f25",
+        "task": "euler",
+        "total": "8"
+      }
+    ]
   }
 ]
